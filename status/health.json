@@ -1,118 +1,117 @@
 {
- "checked_at": "2026-11-28T10:48:20Z",
+ "checked_at": "2026-11-29T01:59:28Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 218,
- "sitemap_addresses": 8159,
- "certificate_days_left": 34,
+ "slowest_ms": 211,
+ "sitemap_addresses": 8221,
+ "certificate_days_left": 33,
  "next_exams": [
   {
    "exam": "CAT 2026",
    "date": "2026-11-29",
-   "days": 1
+   "days": 0
   },
   {
    "exam": "APPSC Group-II 2026",
    "date": "2026-11-30",
-   "days": 2
+   "days": 1
   },
   {
    "exam": "SSC CHSL Tier-I 2026",
    "date": "2026-12-03",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 21
+   "days": 20
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 22
+   "days": 21
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 22
+   "days": 21
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 938
+  "ms": 555
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 160,
+   "ms": 127,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 136,
+   "ms": 133,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 113,
+   "ms": 133,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 89,
+   "ms": 146,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 104,
+   "ms": 120,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 218,
+   "ms": 153,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 51,
+   "ms": 116,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 66,
+   "ms": 153,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 80,
+   "ms": 211,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Quote",
-  "text": "High thoughts must have high language.",
-  "by": "Aristophanes",
-  "source": "zenquotes.io",
-  "date": "2026-11-28"
+  "kind": "Idea for the day",
+  "text": "Drink a glass of water before meals.",
+  "source": "adviceslip.com",
+  "date": "2026-11-29"
  },
- "surprises_kept": 6
+ "surprises_kept": 7
 }
