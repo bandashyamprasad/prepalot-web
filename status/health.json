@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-11-29T01:59:28Z",
+ "checked_at": "2026-11-29T08:58:30Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 211,
- "sitemap_addresses": 8221,
+ "slowest_ms": 137,
+ "sitemap_addresses": 8447,
  "certificate_days_left": 33,
  "next_exams": [
   {
@@ -40,76 +40,76 @@
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 555
+  "ms": 984
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 127,
+   "ms": 116,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 133,
+   "ms": 137,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 133,
+   "ms": 62,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 146,
+   "ms": 58,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 120,
+   "ms": 58,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 153,
+   "ms": 40,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 116,
+   "ms": 49,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 153,
+   "ms": 37,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 211,
+   "ms": 113,
    "ok": true
   }
  ],
  "surprise": {
   "kind": "Idea for the day",
-  "text": "Drink a glass of water before meals.",
+  "text": "Don't put off breaking up with someone when you know you want to. Prolonging the situation only makes it worse.",
   "source": "adviceslip.com",
   "date": "2026-11-29"
  },
