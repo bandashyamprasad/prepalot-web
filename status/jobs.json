@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-11-28T22:16:00Z",
-   "last_success": "2026-11-28T22:16:00Z",
+   "last_run": "2026-11-29T00:17:49Z",
+   "last_success": "2026-11-29T00:17:49Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -54,8 +54,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T00:14:30Z",
-   "last_success": "2026-11-29T00:14:30Z",
+   "last_run": "2026-11-29T00:16:02Z",
+   "last_success": "2026-11-29T00:16:02Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -92,8 +92,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T00:14:09Z",
-   "last_success": "2026-11-29T00:14:09Z",
+   "last_run": "2026-11-29T00:19:26Z",
+   "last_success": "2026-11-29T00:19:26Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -113,5 +113,5 @@
    "name": "Study chapters (free tiers)"
   }
  },
- "written_at": "2026-11-29T00:15:58Z"
+ "written_at": "2026-11-29T00:19:38Z"
 }
