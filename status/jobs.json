@@ -38,8 +38,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-29T00:15:41Z",
    "last_result": "ok",
-   "last_run": "2026-11-29T16:17:38Z",
-   "last_success": "2026-11-29T16:17:38Z",
+   "last_run": "2026-11-29T18:14:58Z",
+   "last_success": "2026-11-29T18:14:58Z",
    "name": "Current affairs"
   },
   "english-audio.yml": {
@@ -61,8 +61,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T16:17:58Z",
-   "last_success": "2026-11-29T16:17:58Z",
+   "last_run": "2026-11-29T16:26:47Z",
+   "last_success": "2026-11-29T16:26:47Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -76,8 +76,8 @@
   "interview-content.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T11:46:37Z",
-   "last_success": "2026-11-29T11:46:37Z",
+   "last_run": "2026-11-29T18:03:09Z",
+   "last_success": "2026-11-29T18:03:09Z",
    "name": "Interview tracks (paid, capped)"
   },
   "offline-bank.yml": {
@@ -127,5 +127,5 @@
    "name": "Study chapters (free tiers)"
   }
  },
- "written_at": "2026-11-29T16:26:43Z"
+ "written_at": "2026-11-29T18:15:14Z"
 }
