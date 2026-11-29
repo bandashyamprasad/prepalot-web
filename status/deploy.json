@@ -1,6 +1,14 @@
 {
- "checked_at": "2026-11-29T08:58:32Z",
- "state": "current",
- "files_compared": 1,
- "behind": []
+ "checked_at": "2026-11-29T10:54:04Z",
+ "state": "waiting",
+ "files_compared": 8,
+ "behind": [
+  "/deploy-stamp.txt",
+  "/sitemap-exam-guides.xml",
+  "/sitemap-exams.xml",
+  "/sitemap-general.xml",
+  "/sitemap-learn.xml",
+  "/sitemap-practice.xml",
+  "/sitemap-study.xml"
+ ]
 }

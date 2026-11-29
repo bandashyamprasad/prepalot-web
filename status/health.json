@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-11-29T08:58:30Z",
+ "checked_at": "2026-11-29T10:54:03Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 137,
- "sitemap_addresses": 8447,
+ "slowest_ms": 98,
+ "sitemap_addresses": 8519,
  "certificate_days_left": 33,
  "next_exams": [
   {
@@ -40,76 +40,76 @@
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 984
+  "ms": 930
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 116,
+   "ms": 85,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 137,
+   "ms": 98,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 62,
+   "ms": 49,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 58,
+   "ms": 49,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 58,
+   "ms": 45,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 40,
+   "ms": 98,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 49,
+   "ms": 73,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 37,
+   "ms": 45,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 113,
+   "ms": 49,
    "ok": true
   }
  ],
  "surprise": {
   "kind": "Idea for the day",
-  "text": "Don't put off breaking up with someone when you know you want to. Prolonging the situation only makes it worse.",
+  "text": "When hugging, hug with both arms and apply reasonable, affectionate pressure.",
   "source": "adviceslip.com",
   "date": "2026-11-29"
  },
