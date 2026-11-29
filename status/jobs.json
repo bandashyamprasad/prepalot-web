@@ -42,6 +42,13 @@
    "last_success": "2026-11-29T08:15:18Z",
    "name": "Current affairs"
   },
+  "english-audio.yml": {
+   "failures_in_a_row": 1,
+   "last_failure": "2026-11-29T10:10:36Z",
+   "last_result": "failed",
+   "last_run": "2026-11-29T10:10:36Z",
+   "name": "English tests listening audio (Google Text-to-Speech)"
+  },
   "exam-dates.yml": {
    "expect_hours": 26,
    "failures_in_a_row": 0,
@@ -54,8 +61,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T09:12:19Z",
-   "last_success": "2026-11-29T09:12:19Z",
+   "last_run": "2026-11-29T09:12:37Z",
+   "last_success": "2026-11-29T09:12:37Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -65,6 +72,13 @@
    "last_run": "2026-11-29T04:16:38Z",
    "last_success": "2026-11-29T04:16:38Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
+  },
+  "interview-content.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-11-29T09:32:34Z",
+   "last_success": "2026-11-29T09:32:34Z",
+   "name": "Interview tracks (paid, capped)"
   },
   "offline-bank.yml": {
    "expect_hours": 26,
@@ -92,8 +106,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T09:12:20Z",
-   "last_success": "2026-11-29T09:12:20Z",
+   "last_run": "2026-11-29T10:13:53Z",
+   "last_success": "2026-11-29T10:13:53Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -108,10 +122,10 @@
   "study-chapters.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-11-29T07:21:52Z",
-   "last_success": "2026-11-29T07:21:52Z",
+   "last_run": "2026-11-29T09:28:44Z",
+   "last_success": "2026-11-29T09:28:44Z",
    "name": "Study chapters (free tiers)"
   }
  },
- "written_at": "2026-11-29T09:12:34Z"
+ "written_at": "2026-11-29T10:14:15Z"
 }
