@@ -1,21 +1,21 @@
 # prepalot.in health
 
-Checked daily from GitHub's servers. Last check: 2026-11-30T10:06:46Z.
+Checked daily from GitHub's servers. Last check: 2026-11-30T12:10:18Z.
 
 | Page | Status | Response |
 |---|---|---|
-| Home | OK | 85 ms |
-| Exams | OK | 100 ms |
-| CAT | OK | 141 ms |
-| CAT mock | OK | 157 ms |
-| CLAT guide | OK | 209 ms |
-| Study notes | OK | 200 ms |
-| Code practice | OK | 165 ms |
-| Jobs | OK | 161 ms |
-| Sitemap | OK | 49 ms |
+| Home | OK | 214 ms |
+| Exams | OK | 178 ms |
+| CAT | OK | 227 ms |
+| CAT mock | OK | 269 ms |
+| CLAT guide | OK | 204 ms |
+| Study notes | OK | 213 ms |
+| Code practice | OK | 255 ms |
+| Jobs | OK | 214 ms |
+| Sitemap | OK | 161 ms |
 
 - Database (sign-in, mock submits, admin): answering
-- Addresses in the sitemaps: 8695
+- Addresses in the sitemaps: 8705
 - TLS certificate days left: 32
 
 ## Next official exam dates
@@ -29,6 +29,6 @@ Checked daily from GitHub's servers. Last check: 2026-11-30T10:06:46Z.
 
 ## Today's surprise
 
-**Fact.** There are 240 dots on an arcade Pac-Man game
+**Fact.** Truck driving is the most dangerous occupation by accidental deaths (799 in 2001).
 
 <sub>From uselessfacts.jsph.pl. The last year of them is in surprises.jsonl.</sub>
