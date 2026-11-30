@@ -1,11 +1,6 @@
 {
- "checked_at": "2026-11-30T02:01:39Z",
- "state": "waiting",
+ "checked_at": "2026-11-30T10:06:48Z",
+ "state": "current",
  "files_compared": 8,
- "behind": [
-  "/resources/automation-info.json",
-  "/sitemap-exam-guides.xml",
-  "/sitemap-learn.xml",
-  "/resources/exam-guides/cat.json"
- ]
+ "behind": []
 }
