@@ -43,4 +43,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FOUND: ${{ steps.look.outputs.found }}
-        run: gh issue create --repo "${{ github.repository }}" --title "An official answer key we were waiting for is out" --body "Found today on the board's own page: ${FOUND}. The paper on Prepalot still shows our own answers until the official key is read in and every explanation is checked against it."
+        run: |
+          gh issue create --repo "${{ github.repository }}" --title "An official answer key we were waiting for is out" --body "Found today on the board's own page. ${FOUND}. The paper on Prepalot still shows our own answers until the official key is read in and every explanation is checked against it."
