@@ -1,14 +1,11 @@
 {
- "checked_at": "2026-11-29T10:54:04Z",
+ "checked_at": "2026-11-30T02:01:39Z",
  "state": "waiting",
  "files_compared": 8,
  "behind": [
-  "/deploy-stamp.txt",
+  "/resources/automation-info.json",
   "/sitemap-exam-guides.xml",
-  "/sitemap-exams.xml",
-  "/sitemap-general.xml",
   "/sitemap-learn.xml",
-  "/sitemap-practice.xml",
-  "/sitemap-study.xml"
+  "/resources/exam-guides/cat.json"
  ]
 }

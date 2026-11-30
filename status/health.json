@@ -1,117 +1,117 @@
 {
- "checked_at": "2026-11-29T10:54:03Z",
+ "checked_at": "2026-11-30T02:01:37Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 98,
- "sitemap_addresses": 8519,
- "certificate_days_left": 33,
+ "slowest_ms": 291,
+ "sitemap_addresses": 8683,
+ "certificate_days_left": 32,
  "next_exams": [
-  {
-   "exam": "CAT 2026",
-   "date": "2026-11-29",
-   "days": 0
-  },
   {
    "exam": "APPSC Group-II 2026",
    "date": "2026-11-30",
-   "days": 1
+   "days": 0
   },
   {
    "exam": "SSC CHSL Tier-I 2026",
    "date": "2026-12-03",
-   "days": 4
+   "days": 3
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 20
+   "days": 19
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 21
+   "days": 20
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 21
+   "days": 20
+  },
+  {
+   "exam": "AP DSC 2026 SA Telugu",
+   "date": "2026-12-20",
+   "days": 20
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 930
+  "ms": 848
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 85,
+   "ms": 215,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 98,
+   "ms": 131,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 49,
+   "ms": 263,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 49,
+   "ms": 261,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 45,
+   "ms": 253,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 98,
+   "ms": 291,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 73,
+   "ms": 161,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 45,
+   "ms": 89,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 49,
+   "ms": 94,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Idea for the day",
-  "text": "When hugging, hug with both arms and apply reasonable, affectionate pressure.",
-  "source": "adviceslip.com",
-  "date": "2026-11-29"
+  "kind": "Fact",
+  "text": "5,840 people with pillow related injuries checked into U.S. emergency rooms in 1992.",
+  "source": "uselessfacts.jsph.pl",
+  "date": "2026-11-30"
  },
- "surprises_kept": 7
+ "surprises_kept": 8
 }
