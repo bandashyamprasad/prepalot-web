@@ -1,34 +1,34 @@
 # prepalot.in health
 
-Checked daily from GitHub's servers. Last check: 2026-11-30T12:10:18Z.
+Checked daily from GitHub's servers. Last check: 2026-12-01T02:20:15Z.
 
 | Page | Status | Response |
 |---|---|---|
-| Home | OK | 214 ms |
-| Exams | OK | 178 ms |
-| CAT | OK | 227 ms |
-| CAT mock | OK | 269 ms |
-| CLAT guide | OK | 204 ms |
-| Study notes | OK | 213 ms |
-| Code practice | OK | 255 ms |
-| Jobs | OK | 214 ms |
-| Sitemap | OK | 161 ms |
+| Home | OK | 309 ms |
+| Exams | OK | 231 ms |
+| CAT | OK | 298 ms |
+| CAT mock | OK | 270 ms |
+| CLAT guide | OK | 231 ms |
+| Study notes | OK | 243 ms |
+| Code practice | OK | 288 ms |
+| Jobs | OK | 219 ms |
+| Sitemap | OK | 232 ms |
 
 - Database (sign-in, mock submits, admin): answering
-- Addresses in the sitemaps: 8705
-- TLS certificate days left: 32
+- Addresses in the sitemaps: 8756
+- TLS certificate days left: 31
 
 ## Next official exam dates
 
-- APPSC Group-II 2026: 2026-11-30 (0 days)
-- SSC CHSL Tier-I 2026: 2026-12-03 (3 days)
-- CSIR NET December 2026: 2026-12-19 (19 days)
-- MAT December 2026: 2026-12-20 (20 days)
-- AP DSC 2026 SGT: 2026-12-20 (20 days)
-- AP DSC 2026 SA Telugu: 2026-12-20 (20 days)
+- SSC CHSL Tier-I 2026: 2026-12-03 (2 days)
+- CSIR NET December 2026: 2026-12-19 (18 days)
+- MAT December 2026: 2026-12-20 (19 days)
+- AP DSC 2026 SGT: 2026-12-20 (19 days)
+- AP DSC 2026 SA Telugu: 2026-12-20 (19 days)
+- AP DSC 2026 SA Hindi: 2026-12-20 (19 days)
 
 ## Today's surprise
 
-**Fact.** Truck driving is the most dangerous occupation by accidental deaths (799 in 2001).
+**Joke.** Where’s the bin? Dad: I haven’t been anywhere!
 
-<sub>From uselessfacts.jsph.pl. The last year of them is in surprises.jsonl.</sub>
+<sub>From icanhazdadjoke.com. The last year of them is in surprises.jsonl.</sub>
