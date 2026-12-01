@@ -75,8 +75,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T16:21:42Z",
-   "last_success": "2026-12-01T16:21:42Z",
+   "last_run": "2026-12-01T16:33:26Z",
+   "last_success": "2026-12-01T16:33:26Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -151,8 +151,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T16:21:18Z",
-   "last_success": "2026-12-01T16:21:18Z",
+   "last_run": "2026-12-01T16:38:28Z",
+   "last_success": "2026-12-01T16:38:28Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -175,10 +175,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-01T12:39:21Z",
    "last_result": "ok",
-   "last_run": "2026-12-01T12:44:20Z",
-   "last_success": "2026-12-01T12:44:20Z",
+   "last_run": "2026-12-01T16:38:11Z",
+   "last_success": "2026-12-01T16:38:11Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-01T16:33:07Z"
+ "written_at": "2026-12-01T16:38:49Z"
 }
