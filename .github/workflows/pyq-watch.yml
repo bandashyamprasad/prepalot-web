@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      via:
+        description: "Who started it: manual (you, or a Run now button) always runs; cloudflare / supabase are their schedules and run only when the repository variable JOBS_SCHEDULER names them"
+        type: choice
+        default: manual
+        options: [manual, cloudflare, supabase]
 permissions:
   contents: write
   issues: write
@@ -16,8 +22,35 @@ env:
   CONTENT_REPO: bandashyamprasad/prepalot
   CONTENT_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
 jobs:
+  guard:
+    # 1 Dec 2026: GitHub's own cron fires hours late on this repository, so the Supabase timer (pg_cron -> jobs-dispatch)
+    # owns this job's time. The workflow's own schedule below is only a late safety net: it goes ahead only when the
+    # job has not run in its window (tools/jobs/window_guard.py) and otherwise ends here at once.
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.window.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          sparse-checkout: tools/jobs/window_guard.py
+          sparse-checkout-cone-mode: false
+      - name: Has this job already run in its window?
+        id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: pyq-watch.yml
+          WINDOW_MINUTES: "1200"
+        run: python3 tools/jobs/window_guard.py
   watch:
-    if: github.ref == 'refs/heads/main'
+    needs: guard
+    if: ${{ !cancelled() && (needs.guard.result == 'success' || needs.guard.result == 'skipped') && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && needs.guard.outputs.go == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.via == '' || inputs.via == 'manual' || inputs.via == vars.JOBS_SCHEDULER))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -46,6 +46,8 @@ jobs:
           # Study-chapter run reports by email; checks the caller itself (service key only).
           supabase functions deploy study-report --project-ref atpelambkmpakdlkqefg --no-verify-jwt --yes
           supabase functions deploy jobs-dispatch --project-ref atpelambkmpakdlkqefg --no-verify-jwt --yes
+          # The 08:00 and 20:00 email to the administrators; checks the caller itself (timer key or an administrator).
+          supabase functions deploy admin-digest --project-ref atpelambkmpakdlkqefg --no-verify-jwt --yes
           # 23 Nov 2026: jobs run in bandashyamprasad/prepalot-web. The functions read and start them with the
           # prepalot-runs token (both repositories), passed here without printing it.
           if [ -n "$RUNS_TOKEN" ]; then printf 'CA_GITHUB_TOKEN=%s\n' "$RUNS_TOKEN" > /tmp/fn.env && supabase secrets set --env-file /tmp/fn.env --project-ref atpelambkmpakdlkqefg --yes && rm -f /tmp/fn.env; fi

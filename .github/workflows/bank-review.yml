@@ -9,13 +9,18 @@ on:
   # fire only now and then here, so the twice-daily AI verification start (auto.py) also starts it when it is not running.
   workflow_dispatch:
     inputs:
+      via:
+        description: "Who started it: manual (you, or a Run now button) always runs; cloudflare / supabase are their schedules and run only when the repository variable JOBS_SCHEDULER names them"
+        type: choice
+        default: manual
+        options: [manual, cloudflare, supabase]
       not_before:
         description: "UTC time (ISO) the job waits for before it starts reviewing; the previous job sets it to the rate-limit reset"
         required: false
         default: ""
         type: string
   schedule:
-    - cron: "37 * * * *"
+    - cron: "52 * * * *"
 permissions:
   contents: write   # status/bank-review* files in this repository (the admin page reads them)
   actions: write    # starts the next job; reads which daily jobs are running
@@ -26,8 +31,36 @@ env:
   CONTENT_REPO: bandashyamprasad/prepalot
   CONTENT_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
 jobs:
+  guard:
+    # 1 Dec 2026: GitHub's own cron fires hours late on this repository, so the Supabase timer (pg_cron -> jobs-dispatch)
+    # owns this job's time. The workflow's own schedule below is only a late safety net: it goes ahead only when the
+    # job has not run in its window (tools/jobs/window_guard.py) and otherwise ends here at once.
+    # Active mode: the hourly watchdog start does nothing while a review job is queued, waiting or running.
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.via == 'supabase') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.window.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          sparse-checkout: tools/jobs/window_guard.py
+          sparse-checkout-cone-mode: false
+      - name: Has this job already run in its window?
+        id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: bank-review.yml
+          MODE: active
+        run: python3 tools/jobs/window_guard.py
   review:
-    if: github.ref == 'refs/heads/main'
+    needs: guard
+    if: ${{ !cancelled() && (needs.guard.result == 'success' || needs.guard.result == 'skipped') && github.ref == 'refs/heads/main' && (needs.guard.outputs.go == 'true' || (github.event_name == 'workflow_dispatch' && (inputs.via == '' || inputs.via == 'manual'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:

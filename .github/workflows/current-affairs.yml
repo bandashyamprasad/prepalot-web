@@ -41,13 +41,41 @@ env:
   CONTENT_REPO: bandashyamprasad/prepalot
   CONTENT_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
 jobs:
+  guard:
+    # 1 Dec 2026: GitHub's own cron fires hours late on this repository, so the Supabase timer (pg_cron -> jobs-dispatch)
+    # owns this job's time. The workflow's own schedule below is only a late safety net: it goes ahead only when the
+    # job has not run in its window (tools/jobs/window_guard.py) and otherwise ends here at once.
+    # (current affairs: any run in the last 100 minutes is enough; the 2-hourly Supabase start never lets a gap pass.)
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.window.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          sparse-checkout: tools/jobs/window_guard.py
+          sparse-checkout-cone-mode: false
+      - name: Has this job already run in its window?
+        id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: current-affairs.yml
+          WINDOW_MINUTES: "100"
+        run: python3 tools/jobs/window_guard.py
   run:
+    needs: guard
     # Hard kill switch: setting the repository variable CA_PIPELINE_ENABLED to "false"
     # stops every run. Day to day, the switches on /admin/#ca decide what runs.
     # WHO STARTS IT: the repository variable JOBS_SCHEDULER (github when not set, cloudflare, supabase
     # or pc) picks the one scheduler whose timed runs go ahead; the others are skipped at once and use
     # no minutes. Runs you start by hand or from a Run now button on /admin always go ahead.
-    if: ${{ (vars.CA_PIPELINE_ENABLED != 'false' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run')) && ((github.event_name == 'schedule' && (vars.JOBS_SCHEDULER == '' || vars.JOBS_SCHEDULER == 'github')) || (github.event_name == 'workflow_dispatch' && (inputs.via == '' || inputs.via == 'manual' || inputs.via == vars.JOBS_SCHEDULER)) || (github.event_name != 'schedule' && github.event_name != 'workflow_dispatch')) }}
+    if: ${{ !cancelled() && (needs.guard.result == 'success' || needs.guard.result == 'skipped') && ((vars.CA_PIPELINE_ENABLED != 'false' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run')) && ((github.event_name == 'schedule' && needs.guard.outputs.go == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.via == '' || inputs.via == 'manual' || inputs.via == vars.JOBS_SCHEDULER)) || (github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -111,6 +139,11 @@ jobs:
         env:
           TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
+          # 1 Dec 2026: the hourly Supabase timer (pib-trigger.yml, :40) owns the PIB schedule; this trigger is the backup
+          # and does nothing when a PIB run started in the last 45 minutes, so the Oracle machine is not asked twice.
+          since=$(date -u -d '-45 minutes' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(curl -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/bandashyamprasad/prepalot/actions/workflows/current-affairs-pib.yml/runs?created=%3E%3D$since&per_page=1" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("total_count",0))' 2>/dev/null || echo 0)
+          if [ "$n" != "0" ]; then echo "A PIB run started in the last 45 minutes; not asking for another."; exit 0; fi
           code=$(curl -sS -o /tmp/out.txt -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/bandashyamprasad/prepalot/dispatches \

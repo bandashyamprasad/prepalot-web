@@ -2,8 +2,14 @@ name: PIB trigger (starts the PIB job on the Oracle runner)
 
 on:
   schedule:
-    - cron: "50 * * * *"
+    - cron: "40 * * * *"   # late safety net only: the Supabase timer starts it at :40 (jobs.json job pib_trigger)
   workflow_dispatch:
+    inputs:
+      via:
+        description: "Who started it: manual (you, or a Run now button) always runs; cloudflare / supabase are their schedules and run only when the repository variable JOBS_SCHEDULER names them"
+        type: choice
+        default: manual
+        options: [manual, cloudflare, supabase]
 
 permissions: {}
 
@@ -16,6 +22,13 @@ jobs:
         env:
           TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
+          # 1 Dec 2026: GitHub's own cron may fire hours late; it only asks when no PIB run started in the last 40 minutes
+          # (the Supabase start always asks: one PIB run at a time is kept by the job's concurrency group).
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            since=$(date -u -d '-40 minutes' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(curl -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/bandashyamprasad/prepalot/actions/workflows/current-affairs-pib.yml/runs?created=%3E%3D$since&per_page=1" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("total_count",0))' 2>/dev/null || echo 0)
+            if [ "$n" != "0" ]; then echo "A PIB run started in the last 40 minutes; nothing to ask."; exit 0; fi
+          fi
           code=$(curl -sS -o /tmp/out.txt -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/bandashyamprasad/prepalot/dispatches \
