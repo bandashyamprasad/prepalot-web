@@ -37,7 +37,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ugc-batch-${{ inputs.name }}
+  group: ugc-batch
   cancel-in-progress: false
 env:
   CONTENT_REPO: bandashyamprasad/prepalot
