@@ -1,1 +1,1 @@
-{}
+{"med_med_fmt_02_0011":{"at":"2026-12-01T05:57:16Z","c":"key_differs_split","e":"fmge","m":[["nemotron-3.5-super-vl","opt_01",0.75],["nemotron-3.5-lightning","opt_02",0.8]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose A (\"40 to 50 years\"); nemotron-3.5-lightning chose B (\"Above 65 years\")); the key is A (\"40 to 50 years\")."}}
