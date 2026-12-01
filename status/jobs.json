@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-01T19:20:40Z",
-   "last_success": "2026-12-01T19:20:40Z",
+   "last_run": "2026-12-01T19:30:10Z",
+   "last_success": "2026-12-01T19:30:10Z",
    "name": "AI verification"
   },
   "bank-review.yml": {
@@ -75,8 +75,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T19:03:32Z",
-   "last_success": "2026-12-01T19:03:32Z",
+   "last_run": "2026-12-01T19:25:36Z",
+   "last_success": "2026-12-01T19:25:36Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -98,8 +98,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T09:58:00Z",
-   "last_success": "2026-12-01T09:58:00Z",
+   "last_run": "2026-12-01T19:29:38Z",
+   "last_success": "2026-12-01T19:29:38Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -175,10 +175,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-01T12:39:21Z",
    "last_result": "ok",
-   "last_run": "2026-12-01T19:23:40Z",
-   "last_success": "2026-12-01T19:23:40Z",
+   "last_run": "2026-12-01T19:27:08Z",
+   "last_success": "2026-12-01T19:27:08Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-01T19:25:31Z"
+ "written_at": "2026-12-01T19:33:24Z"
 }
