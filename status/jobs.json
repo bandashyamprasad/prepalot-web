@@ -36,8 +36,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-01T21:44:46Z",
-   "last_success": "2026-12-01T21:44:46Z",
+   "last_run": "2026-12-01T22:44:53Z",
+   "last_success": "2026-12-01T22:44:53Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -75,8 +75,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T22:17:13Z",
-   "last_success": "2026-12-01T22:17:13Z",
+   "last_run": "2026-12-01T22:33:22Z",
+   "last_success": "2026-12-01T22:33:22Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -105,8 +105,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T21:40:10Z",
-   "last_success": "2026-12-01T21:40:10Z",
+   "last_run": "2026-12-01T22:40:10Z",
+   "last_success": "2026-12-01T22:40:10Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -172,13 +172,13 @@
    "name": "Study chapters (free tiers)"
   },
   "ugc-batch.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-01T12:39:21Z",
-   "last_result": "ok",
-   "last_run": "2026-12-01T19:27:08Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-01T22:59:53Z",
+   "last_result": "failed",
+   "last_run": "2026-12-01T22:59:53Z",
    "last_success": "2026-12-01T19:27:08Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-01T22:22:19Z"
+ "written_at": "2026-12-01T23:03:20Z"
 }
