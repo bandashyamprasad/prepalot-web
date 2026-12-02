@@ -1,117 +1,117 @@
 {
- "checked_at": "2026-12-01T02:20:15Z",
+ "checked_at": "2026-12-02T02:20:18Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 309,
- "sitemap_addresses": 8756,
- "certificate_days_left": 31,
+ "slowest_ms": 231,
+ "sitemap_addresses": 8933,
+ "certificate_days_left": 89,
  "next_exams": [
   {
    "exam": "SSC CHSL Tier-I 2026",
    "date": "2026-12-03",
-   "days": 2
+   "days": 1
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 18
+   "days": 17
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 19
+   "days": 18
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 19
+   "days": 18
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 19
+   "days": 18
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 19
+   "days": 18
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1086
+  "ms": 881
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 309,
+   "ms": 86,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 231,
+   "ms": 151,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 298,
+   "ms": 122,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 270,
+   "ms": 84,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 231,
+   "ms": 161,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 243,
+   "ms": 213,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 288,
+   "ms": 231,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 219,
+   "ms": 75,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 232,
+   "ms": 54,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Joke",
-  "text": "Where\u2019s the bin? Dad: I haven\u2019t been anywhere!",
-  "source": "icanhazdadjoke.com",
-  "date": "2026-12-01"
+  "kind": "On this day",
+  "text": "2016: A fire broke out at an illegally converted warehouse in Oakland, California, killing 36 people.",
+  "source": "Wikipedia",
+  "date": "2026-12-02"
  },
- "surprises_kept": 9
+ "surprises_kept": 10
 }
