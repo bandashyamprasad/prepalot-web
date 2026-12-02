@@ -1,1 +1,1 @@
-{}
+{"apdsc_sa_hindi_hin_sc_05_0306":{"at":"2026-12-02T08:59:41Z","c":"key_differs_split","e":"ap-dsc-pgt-hindi","m":[["nemotron-3.5-super-vl","opt_04",0.95],["nemotron-3.5-lightning","opt_02",0.9]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose D (\"दीर्घ संधि\"); nemotron-3.5-lightning chose B (\"यण संधि\")); the key is C (\"गुण संधि\")."}}
