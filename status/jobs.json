@@ -4,8 +4,8 @@
    "expect_hours": 50,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-01T19:52:27Z",
-   "last_success": "2026-12-01T19:52:27Z",
+   "last_run": "2026-12-02T02:45:43Z",
+   "last_success": "2026-12-02T02:45:43Z",
    "name": "Verification model names and syllabus labels"
   },
   "ai-verification.yml": {
@@ -36,8 +36,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-02T01:45:03Z",
-   "last_success": "2026-12-02T01:45:03Z",
+   "last_run": "2026-12-02T02:46:57Z",
+   "last_success": "2026-12-02T02:46:57Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -75,8 +75,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-02T02:20:24Z",
-   "last_success": "2026-12-02T02:20:24Z",
+   "last_run": "2026-12-02T02:33:18Z",
+   "last_success": "2026-12-02T02:33:18Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -105,8 +105,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-02T01:40:10Z",
-   "last_success": "2026-12-02T01:40:10Z",
+   "last_run": "2026-12-02T02:40:13Z",
+   "last_success": "2026-12-02T02:40:13Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -175,10 +175,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-01T23:28:00Z",
    "last_result": "ok",
-   "last_run": "2026-12-02T02:10:06Z",
-   "last_success": "2026-12-02T02:10:06Z",
+   "last_run": "2026-12-02T02:59:14Z",
+   "last_success": "2026-12-02T02:59:14Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-02T02:20:58Z"
+ "written_at": "2026-12-02T03:03:41Z"
 }
