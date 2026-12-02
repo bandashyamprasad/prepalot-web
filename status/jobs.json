@@ -37,8 +37,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-02T18:24:03Z",
-   "last_success": "2026-12-02T18:24:03Z",
+   "last_run": "2026-12-02T19:06:37Z",
+   "last_success": "2026-12-02T19:06:37Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -76,8 +76,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-02T18:33:30Z",
-   "last_success": "2026-12-02T18:33:30Z",
+   "last_run": "2026-12-02T19:07:08Z",
+   "last_success": "2026-12-02T19:07:08Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -174,12 +174,12 @@
   },
   "ugc-batch.yml": {
    "failures_in_a_row": 0,
-   "last_failure": "2026-12-01T23:28:00Z",
+   "last_failure": "2026-12-02T19:16:55Z",
    "last_result": "ok",
-   "last_run": "2026-12-02T18:46:02Z",
-   "last_success": "2026-12-02T18:46:02Z",
+   "last_run": "2026-12-02T19:25:29Z",
+   "last_success": "2026-12-02T19:25:29Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-02T19:07:04Z"
+ "written_at": "2026-12-02T19:33:57Z"
 }
