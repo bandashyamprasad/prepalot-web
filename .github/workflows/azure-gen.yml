@@ -56,6 +56,7 @@ jobs:
           SPECS: ${{ inputs.spec }}
           DRY: ${{ inputs.dry && '--dry-run' || '' }}
         run: |
+          git config user.name prepalot-writer; git config user.email actions@users.noreply.github.com
           IFS=',' read -ra N <<< "$NAMES"; IFS=',' read -ra S <<< "$SPECS"
           if [ "${#N[@]}" != "${#S[@]}" ]; then echo "::error::names and specs differ in number"; exit 1; fi
           rc=0
@@ -63,7 +64,7 @@ jobs:
             python3 tools/jobs/azure_gen.py run --name "${N[$i]}" --spec "${S[$i]}" $DRY || rc=$?
             if [ -z "$DRY" ]; then
               git add "tools/data/claude_batches/${N[$i]}" tools/data/azure_spend.json
-              git -c user.name=prepalot-writer -c user.email=actions@users.noreply.github.com commit -q -m "UGC Azure run ${N[$i]} [skip ci]" || true
+              git commit -q -m "UGC Azure run ${N[$i]} [skip ci]" || true
               for k in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi; sleep $((k * 5)); done
             fi
             if [ "$rc" = "3" ]; then echo "::error::refused (cap); later runs not started"; exit 3; fi
