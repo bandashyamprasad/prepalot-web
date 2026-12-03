@@ -37,8 +37,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-03T02:48:40Z",
-   "last_success": "2026-12-03T02:48:40Z",
+   "last_run": "2026-12-03T03:46:58Z",
+   "last_success": "2026-12-03T03:46:58Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -76,16 +76,16 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-03T03:03:18Z",
-   "last_success": "2026-12-03T03:03:18Z",
+   "last_run": "2026-12-03T03:33:36Z",
+   "last_success": "2026-12-03T03:33:36Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-03T03:14:21Z",
-   "last_success": "2026-12-03T03:14:21Z",
+   "last_run": "2026-12-03T03:51:51Z",
+   "last_success": "2026-12-03T03:51:51Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -106,8 +106,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-03T02:40:12Z",
-   "last_success": "2026-12-03T02:40:12Z",
+   "last_run": "2026-12-03T03:40:13Z",
+   "last_success": "2026-12-03T03:40:13Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -176,10 +176,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-03T01:59:07Z",
    "last_result": "ok",
-   "last_run": "2026-12-03T02:03:07Z",
-   "last_success": "2026-12-03T02:03:07Z",
+   "last_run": "2026-12-03T04:00:30Z",
+   "last_success": "2026-12-03T04:00:30Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-03T03:33:31Z"
+ "written_at": "2026-12-03T04:03:30Z"
 }
