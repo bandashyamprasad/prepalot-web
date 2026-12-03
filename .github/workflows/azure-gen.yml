@@ -10,15 +10,15 @@ on:
   workflow_dispatch:
     inputs:
       name:
-        description: "Run name, also the folder tools/data/claude_batches/<name>"
+        description: "Run name, also the folder tools/data/claude_batches/<name>; several names separated by commas run one after another"
         required: true
         type: string
       spec:
-        description: "Spec file (same format as ugc-batch.yml)"
+        description: "Spec file (same format as ugc-batch.yml); with several names, the same number of specs separated by commas"
         required: true
         type: string
       run_cap_usd:
-        description: "Hard cap for this run in USD"
+        description: "Hard cap in USD for each run named"
         required: true
         default: "2"
         type: string
@@ -47,14 +47,28 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           fetch-depth: 0
       - name: Write the questions
-        uses: ./.github/actions/python-run
         env:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
           AZURE_RUN_CAP_USD: ${{ inputs.run_cap_usd }}
           AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '100' }}
-        with:
-          args: tools/jobs/azure_gen.py run --name "${{ inputs.name }}" --spec "${{ inputs.spec }}" ${{ inputs.dry && '--dry-run' || '' }}
+          NAMES: ${{ inputs.name }}
+          SPECS: ${{ inputs.spec }}
+          DRY: ${{ inputs.dry && '--dry-run' || '' }}
+        run: |
+          IFS=',' read -ra N <<< "$NAMES"; IFS=',' read -ra S <<< "$SPECS"
+          if [ "${#N[@]}" != "${#S[@]}" ]; then echo "::error::names and specs differ in number"; exit 1; fi
+          rc=0
+          for i in "${!N[@]}"; do
+            python3 tools/jobs/azure_gen.py run --name "${N[$i]}" --spec "${S[$i]}" $DRY || rc=$?
+            if [ -z "$DRY" ]; then
+              git add "tools/data/claude_batches/${N[$i]}" tools/data/azure_spend.json
+              git -c user.name=prepalot-writer -c user.email=actions@users.noreply.github.com commit -q -m "UGC Azure run ${N[$i]} [skip ci]" || true
+              for k in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi; sleep $((k * 5)); done
+            fi
+            if [ "$rc" = "3" ]; then echo "::error::refused (cap); later runs not started"; exit 3; fi
+          done
+          exit $rc
       - name: Push the results and ledger (runs even after a failure)
         if: always() && !inputs.dry
         env:
@@ -64,7 +78,9 @@ jobs:
           GIT_COMMITTER_NAME: prepalot-writer
           GIT_COMMITTER_EMAIL: actions@users.noreply.github.com
         run: |
-          git add "tools/data/claude_batches/$RUN_NAME" tools/data/azure_spend.json
+          IFS=',' read -ra N <<< "$RUN_NAME"
+          for n in "${N[@]}"; do [ -d "tools/data/claude_batches/$n" ] && git add "tools/data/claude_batches/$n"; done
+          git add tools/data/azure_spend.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
           git commit -q -m "UGC Azure run $RUN_NAME [skip ci]"
           for i in 1 2 3 4 5; do
