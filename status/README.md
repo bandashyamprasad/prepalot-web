@@ -1,18 +1,18 @@
 # prepalot.in health
 
-Checked daily from GitHub's servers. Last check: 2026-12-03T00:35:02Z.
+Checked daily from GitHub's servers. Last check: 2026-12-03T02:20:17Z.
 
 | Page | Status | Response |
 |---|---|---|
-| Home | OK | 131 ms |
-| Exams | OK | 162 ms |
-| CAT | OK | 92 ms |
-| CAT mock | OK | 153 ms |
-| CLAT guide | OK | 116 ms |
-| Study notes | OK | 137 ms |
-| Code practice | OK | 153 ms |
-| Jobs | OK | 183 ms |
-| Sitemap | OK | 116 ms |
+| Home | OK | 311 ms |
+| Exams | OK | 252 ms |
+| CAT | OK | 165 ms |
+| CAT mock | OK | 133 ms |
+| CLAT guide | OK | 153 ms |
+| Study notes | OK | 195 ms |
+| Code practice | OK | 92 ms |
+| Jobs | OK | 159 ms |
+| Sitemap | OK | 128 ms |
 
 - Database (sign-in, mock submits, admin): answering
 - Addresses in the sitemaps: 9422

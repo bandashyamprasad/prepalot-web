@@ -1,8 +1,8 @@
 {
- "checked_at": "2026-12-03T00:35:02Z",
+ "checked_at": "2026-12-03T02:20:17Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 183,
+ "slowest_ms": 311,
  "sitemap_addresses": 9422,
  "certificate_days_left": 88,
  "next_exams": [
@@ -40,70 +40,70 @@
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1168
+  "ms": 1009
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 131,
+   "ms": 311,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 162,
+   "ms": 252,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 92,
+   "ms": 165,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 153,
+   "ms": 133,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 116,
+   "ms": 153,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 137,
+   "ms": 195,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 153,
+   "ms": 92,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 183,
+   "ms": 159,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 116,
+   "ms": 128,
    "ok": true
   }
  ],
