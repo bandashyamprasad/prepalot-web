@@ -1,1 +1,1 @@
-{}
+{"caf_20260913_001":{"at":"2026-12-04T05:04:27Z","c":"model_cannot_solve","e":"ibps-po","m":[["nemotron-3.5-super-vl","cannot_solve",0.5],["nemotron-3.5-lightning","cannot_solve",0.1]],"n":"2 of 2 models said they could not solve it: US Open 2026 is a future event; result not in knowledge."}}
