@@ -13,15 +13,15 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T19:33:15Z",
-   "last_success": "2026-12-04T19:33:15Z",
+   "last_run": "2026-12-04T19:42:48Z",
+   "last_success": "2026-12-04T19:42:48Z",
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-04T19:22:00Z",
-   "last_result": "ok",
-   "last_run": "2026-12-04T19:31:29Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-04T19:48:26Z",
+   "last_result": "failed",
+   "last_run": "2026-12-04T19:48:26Z",
    "last_success": "2026-12-04T19:31:29Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
@@ -45,8 +45,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T18:49:45Z",
-   "last_success": "2026-12-04T18:49:45Z",
+   "last_run": "2026-12-04T19:49:57Z",
+   "last_success": "2026-12-04T19:49:57Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -54,8 +54,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-29T00:15:41Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T18:15:05Z",
-   "last_success": "2026-12-04T18:15:05Z",
+   "last_run": "2026-12-04T19:38:47Z",
+   "last_success": "2026-12-04T19:38:47Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -84,8 +84,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-04T19:03:20Z",
-   "last_success": "2026-12-04T19:03:20Z",
+   "last_run": "2026-12-04T19:33:37Z",
+   "last_success": "2026-12-04T19:33:37Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -107,15 +107,15 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-04T10:41:54Z",
-   "last_success": "2026-12-04T10:41:54Z",
+   "last_run": "2026-12-04T19:43:56Z",
+   "last_success": "2026-12-04T19:43:56Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-04T18:40:10Z",
-   "last_success": "2026-12-04T18:40:10Z",
+   "last_run": "2026-12-04T19:40:12Z",
+   "last_success": "2026-12-04T19:40:12Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -189,5 +189,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-04T19:33:32Z"
+ "written_at": "2026-12-04T20:03:31Z"
 }
