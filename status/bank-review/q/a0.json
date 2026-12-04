@@ -1,1 +1,1 @@
-{}
+{"caf_20260610_002":{"at":"2026-12-04T01:11:23Z","c":"single_model_differs","e":"ibps-po","m":[["nemotron-3.5-super-vl","opt_03",0.4],["nemotron-3.5-lightning","opt_05",0.9]],"n":"nemotron-3.5-lightning chose E (\"Motera Stadium\"); the key is A (\"the Airport\"). No second model gave an answer."}}
