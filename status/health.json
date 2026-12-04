@@ -1,118 +1,117 @@
 {
- "checked_at": "2026-12-03T02:20:17Z",
+ "checked_at": "2026-12-04T02:20:16Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 311,
- "sitemap_addresses": 9422,
- "certificate_days_left": 88,
+ "slowest_ms": 241,
+ "sitemap_addresses": 9609,
+ "certificate_days_left": 87,
  "next_exams": [
-  {
-   "exam": "SSC CHSL Tier-I 2026",
-   "date": "2026-12-03",
-   "days": 0
-  },
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 11
+   "days": 10
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 16
+   "days": 15
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 17
+   "days": 16
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 17
+   "days": 16
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 17
+   "days": 16
+  },
+  {
+   "exam": "AP DSC 2026 SA Hindi",
+   "date": "2026-12-20",
+   "days": 16
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1009
+  "ms": 962
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 311,
+   "ms": 180,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 252,
+   "ms": 162,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 165,
+   "ms": 128,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 133,
+   "ms": 148,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 153,
+   "ms": 132,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 195,
+   "ms": 184,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 92,
+   "ms": 241,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 159,
+   "ms": 143,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 128,
+   "ms": 123,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Quote",
-  "text": "The greatest value of a picture is when it forces us to notice what we never expected to see.",
-  "by": "John Tukey",
-  "source": "zenquotes.io",
-  "date": "2026-12-03"
+  "kind": "Idea for the day",
+  "text": "Take time once in a while to look up at the stars for at least 5 minutes, in order to comprehend your cosmic significance.",
+  "source": "adviceslip.com",
+  "date": "2026-12-04"
  },
- "surprises_kept": 11
+ "surprises_kept": 12
 }
