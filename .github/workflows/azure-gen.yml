@@ -22,6 +22,11 @@ on:
         required: true
         default: "2"
         type: string
+      lane:
+        description: "Concurrency lane: runs in different lanes go at the same time (e.g. deepseek for writing, kimi for reviews)"
+        required: false
+        default: "main"
+        type: string
       dry:
         description: "Estimate only, no API call"
         required: false
@@ -30,7 +35,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: azure-gen
+  group: azure-gen-${{ inputs.lane || 'main' }}
   cancel-in-progress: false
 env:
   CONTENT_REPO: bandashyamprasad/prepalot
@@ -63,7 +68,7 @@ jobs:
           for i in "${!N[@]}"; do
             python3 tools/jobs/azure_gen.py run --name "${N[$i]}" --spec "${S[$i]}" $DRY || rc=$?
             if [ -z "$DRY" ]; then
-              git add "tools/data/claude_batches/${N[$i]}" tools/data/azure_spend.json
+              git add "tools/data/claude_batches/${N[$i]}" tools/data/azure_spend
               git commit -q -m "UGC Azure run ${N[$i]} [skip ci]" || true
               for k in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi; sleep $((k * 5)); done
             fi
@@ -81,7 +86,7 @@ jobs:
         run: |
           IFS=',' read -ra N <<< "$RUN_NAME"
           for n in "${N[@]}"; do [ -d "tools/data/claude_batches/$n" ] && git add "tools/data/claude_batches/$n"; done
-          git add tools/data/azure_spend.json 2>/dev/null || true
+          git add tools/data/azure_spend 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
           git commit -q -m "UGC Azure run $RUN_NAME [skip ci]"
           for i in 1 2 3 4 5; do
