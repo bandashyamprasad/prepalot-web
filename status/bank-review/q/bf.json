@@ -1,1 +1,1 @@
-{}
+{"caf_20261030_002":{"at":"2026-12-04T02:30:31Z","c":"single_model_differs","e":"ibps-po","m":[["nemotron-3.5-lightning","opt_03",0.85],["nemotron-3-ultra-550b-a55b","cannot_solve",0.1]],"n":"nemotron-3.5-lightning chose C (\"more than ₹20,010 crore\"); the key is A (\"more than ₹18,690 crore\"). No second model gave an answer."}}

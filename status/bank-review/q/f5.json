@@ -1,1 +1,1 @@
-{}
+{"caf_20261028_008":{"at":"2026-12-04T02:39:39Z","c":"low_confidence","e":"ibps-po","m":[["nemotron-3.5-super-vl","opt_03",0.4],["nemotron-3.5-lightning","cannot_solve",0.1]],"n":"The models were unsure (nemotron-3.5-super-vl 40%); one gave up on part of it."}}
