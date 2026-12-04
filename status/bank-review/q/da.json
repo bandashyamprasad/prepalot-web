@@ -1,1 +1,1 @@
-{}
+{"caf_20260731_002":{"at":"2026-12-04T00:57:34Z","c":"single_model_differs","e":"ibps-po","m":[["nemotron-3.5-super-vl","opt_01",0.85],["nemotron-3.5-lightning","ambiguous",0.45]],"n":"nemotron-3.5-super-vl chose A (\"deep-sea mineral mining\"); the key is B (\"offshore oil and gas exploration\"). No second model gave an answer."}}

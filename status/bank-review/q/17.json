@@ -1,1 +1,1 @@
-{}
+{"caf_20260611_001":{"at":"2026-12-04T00:52:03Z","c":"low_confidence","e":"ibps-po","m":[["nemotron-3.5-super-vl","cannot_solve",0.3],["nemotron-3.5-lightning","opt_02",0.7]],"n":"The models were unsure (nemotron-3.5-lightning 70%)."},"caf_20260815_001":{"at":"2026-12-04T00:39:38Z","c":"needs_context","e":"ibps-po","m":[["nemotron-3.5-super-vl","cannot_solve",0.5],["nemotron-3.5-lightning","needs_context",0.3]],"n":"1 of 2 models: No passage or data provided to determine the numbers."}}
