@@ -1,1 +1,1 @@
-{}
+{"gs_polity_gsp_08_0117":{"at":"2026-12-04T03:56:03Z","c":"key_differs_split","e":"tgpsc-group-3","m":[["nemotron-3.5-super-vl","opt_01",0.6],["nemotron-3.5-lightning","opt_02",0.9]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose A (\"The Concurrent List\"); nemotron-3.5-lightning chose B (\"The State List\")); the key is A (\"The Concurrent List\")."}}
