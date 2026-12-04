@@ -18,10 +18,10 @@
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-04T01:40:18Z",
-   "last_result": "ok",
-   "last_run": "2026-12-04T03:36:17Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-04T03:52:47Z",
+   "last_result": "failed",
+   "last_run": "2026-12-04T03:52:47Z",
    "last_success": "2026-12-04T03:36:17Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
@@ -45,8 +45,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T02:50:20Z",
-   "last_success": "2026-12-04T02:50:20Z",
+   "last_run": "2026-12-04T03:51:20Z",
+   "last_success": "2026-12-04T03:51:20Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -84,16 +84,16 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-04T03:33:25Z",
-   "last_success": "2026-12-04T03:33:25Z",
+   "last_run": "2026-12-04T03:43:10Z",
+   "last_success": "2026-12-04T03:43:10Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-03T03:51:51Z",
-   "last_success": "2026-12-03T03:51:51Z",
+   "last_run": "2026-12-04T03:51:42Z",
+   "last_success": "2026-12-04T03:51:42Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -184,10 +184,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-03T11:39:07Z",
    "last_result": "ok",
-   "last_run": "2026-12-03T14:17:36Z",
-   "last_success": "2026-12-03T14:17:36Z",
+   "last_run": "2026-12-04T03:51:51Z",
+   "last_success": "2026-12-04T03:51:51Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-04T03:43:06Z"
+ "written_at": "2026-12-04T04:03:21Z"
 }
