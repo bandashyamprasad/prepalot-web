@@ -1,1 +1,1 @@
-{}
+{"px_pj_0016":{"at":"2026-12-04T07:32:43Z","c":"key_differs_split","e":"nmat","m":[["nemotron-3.5-super-vl","opt_01",0.95],["nemotron-3.5-lightning","opt_03",0.9]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose A (\"1342\"); nemotron-3.5-lightning chose C (\"3124\")); the key is E (\"1324\")."}}
