@@ -18,10 +18,10 @@
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-04T03:52:47Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-04T04:13:04Z",
    "last_result": "failed",
-   "last_run": "2026-12-04T03:52:47Z",
+   "last_run": "2026-12-04T04:13:04Z",
    "last_success": "2026-12-04T03:36:17Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-02T06:35:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-02T17:53:17Z",
-   "last_success": "2026-12-02T17:53:17Z",
+   "last_run": "2026-12-04T04:13:09Z",
+   "last_success": "2026-12-04T04:13:09Z",
    "name": "Question bank review (free models)"
   },
   "copy-r2-key.yml": {
@@ -54,8 +54,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-29T00:15:41Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T02:17:42Z",
-   "last_success": "2026-12-04T02:17:42Z",
+   "last_run": "2026-12-04T04:14:53Z",
+   "last_success": "2026-12-04T04:14:53Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -84,8 +84,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-04T03:43:10Z",
-   "last_success": "2026-12-04T03:43:10Z",
+   "last_run": "2026-12-04T04:03:25Z",
+   "last_success": "2026-12-04T04:03:25Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -184,10 +184,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-03T11:39:07Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T03:51:51Z",
-   "last_success": "2026-12-04T03:51:51Z",
+   "last_run": "2026-12-04T04:09:57Z",
+   "last_success": "2026-12-04T04:09:57Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-04T04:03:21Z"
+ "written_at": "2026-12-04T04:15:20Z"
 }
