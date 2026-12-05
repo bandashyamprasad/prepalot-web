@@ -1,74 +1,74 @@
 {
- "checked_at": "2026-12-04T02:20:16Z",
+ "checked_at": "2026-12-05T02:20:13Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 241,
- "sitemap_addresses": 9609,
- "certificate_days_left": 87,
+ "slowest_ms": 468,
+ "sitemap_addresses": 10042,
+ "certificate_days_left": 86,
  "next_exams": [
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 10
+   "days": 9
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 15
+   "days": 14
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 16
+   "days": 15
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 16
+   "days": 15
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 16
+   "days": 15
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 16
+   "days": 15
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 962
+  "ms": 917
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 180,
+   "ms": 140,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 162,
+   "ms": 130,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 128,
+   "ms": 62,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 148,
+   "ms": 81,
    "ok": true
   },
   {
@@ -82,36 +82,36 @@
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 184,
+   "ms": 254,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 241,
+   "ms": 89,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 143,
+   "ms": 177,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 123,
+   "ms": 468,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Idea for the day",
-  "text": "Take time once in a while to look up at the stars for at least 5 minutes, in order to comprehend your cosmic significance.",
-  "source": "adviceslip.com",
-  "date": "2026-12-04"
+  "kind": "Fact",
+  "text": "A man named Charles Osborne had the hiccups for 69 years!",
+  "source": "uselessfacts.jsph.pl",
+  "date": "2026-12-05"
  },
- "surprises_kept": 12
+ "surprises_kept": 13
 }

@@ -1,6 +1,8 @@
 {
- "checked_at": "2026-12-04T02:20:18Z",
- "state": "current",
- "files_compared": 0,
- "behind": []
+ "checked_at": "2026-12-05T02:20:15Z",
+ "state": "waiting",
+ "files_compared": 2,
+ "behind": [
+  "/assets/ads.js"
+ ]
 }
