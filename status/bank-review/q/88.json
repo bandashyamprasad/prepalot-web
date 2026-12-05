@@ -1,1 +1,1 @@
-{}
+{"state_tg_tge_01_0108":{"at":"2026-12-05T02:45:17Z","c":"key_differs_split","e":"tgpsc-group-2","m":[["nemotron-3.5-super-vl","opt_02",0.72],["nemotron-3.5-lightning","opt_04",0.9]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose B (\"implementation of the land transf...\"); nemotron-3.5-lightning chose D (\"assessment of surplus revenue and...\")); the key is B (\"implementation of the land transf...\")."}}
