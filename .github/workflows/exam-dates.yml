@@ -79,8 +79,7 @@ jobs:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       # 26 Nov 2026: free OpenRouter models are asked first for exam dates (only ':free' models can be called)
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      FREE_QUOTA_JOB: dates   # 5 Dec 2026: this job's share of the free daily requests (tools/free_quota.py); paid keys removed from this job
       DATES_AI_MODELS: ${{ vars.DATES_AI_MODELS }}
       GEMINI_MODEL: ${{ vars.EXAM_DATES_GEMINI_MODEL }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

@@ -61,6 +61,7 @@ jobs:
           sparse-checkout: |
             tools/jobs/site_health.py
             tools/jobs/deploy_check.py
+            tools/jobs/weekly_health.py
           sparse-checkout-cone-mode: false
       - name: Check the site
         id: check
@@ -73,6 +74,13 @@ jobs:
           CONTENT_REPO: bandashyamprasad/prepalot
           CONTENT_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: python3 .tools/tools/jobs/deploy_check.py .
+      - name: Weekly health note (written once a week; shown on /admin)
+        if: always()
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 .tools/tools/jobs/weekly_health.py .
       - name: Publish the result
         if: always()
         run: |
@@ -84,7 +92,7 @@ jobs:
           # 25 Nov 2026: another job can push a status file in the same minute; take its commit in and try again.
           for n in 1 2 3 4; do git push -q && break; git pull -q --rebase || true; sleep $((n * 5)); done
           # The admin page reads status/ through jsDelivr; clear its cache so the new result shows at once.
-          for f in health.json deploy.json surprises.jsonl; do curl -fsS -o /dev/null "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/status/$f" || echo "jsDelivr purge failed for $f"; done
+          for f in health.json deploy.json surprises.jsonl weekly.json; do curl -fsS -o /dev/null "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/status/$f" || echo "jsDelivr purge failed for $f"; done
       - name: Fail when a page is down, the database is not answering or the site could not be deployed
         if: steps.check.outcome == 'failure' || steps.deploy.outcome == 'failure'
         run: exit 1

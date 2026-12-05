@@ -86,8 +86,7 @@ jobs:
       CA_PIPELINE_ENABLED: ${{ vars.CA_PIPELINE_ENABLED }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      FREE_QUOTA_JOB: ca   # 5 Dec 2026: this job's share of the free daily requests (tools/free_quota.py); paid keys removed from this job
       CA_DRAFT_MODELS: ${{ vars.CA_DRAFT_MODELS }}
       CA_VERIFY_MODELS: ${{ vars.CA_VERIFY_MODELS }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL }}
