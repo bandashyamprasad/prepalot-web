@@ -54,8 +54,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-29T00:15:41Z",
    "last_result": "ok",
-   "last_run": "2026-12-05T22:14:40Z",
-   "last_success": "2026-12-05T22:14:40Z",
+   "last_run": "2026-12-05T22:26:21Z",
+   "last_success": "2026-12-05T22:26:21Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -84,8 +84,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-05T22:15:02Z",
-   "last_success": "2026-12-05T22:15:02Z",
+   "last_run": "2026-12-05T22:19:42Z",
+   "last_success": "2026-12-05T22:19:42Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -129,8 +129,8 @@
   "pyq-fetch.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-02T12:19:26Z",
-   "last_success": "2026-12-02T12:19:26Z",
+   "last_run": "2026-12-05T22:21:34Z",
+   "last_success": "2026-12-05T22:21:34Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -189,5 +189,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-05T22:19:37Z"
+ "written_at": "2026-12-05T22:26:38Z"
 }
