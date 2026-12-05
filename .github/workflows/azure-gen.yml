@@ -56,7 +56,7 @@ jobs:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
           AZURE_RUN_CAP_USD: ${{ inputs.run_cap_usd }}
-          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '100' }}
+          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '150' }}   # owner, 5 Dec 2026: up to 150 USD to finish UGC NET History
           NAMES: ${{ inputs.name }}
           SPECS: ${{ inputs.spec }}
           DRY: ${{ inputs.dry && '--dry-run' || '' }}
