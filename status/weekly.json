@@ -1,0 +1,46 @@
+{
+ "written_at": "2026-12-06T02:20:26Z",
+ "week_ending": "2026-12-06",
+ "overall": "act",
+ "summary": "1 thing(s) need you.",
+ "lines": [
+  {
+   "mark": "act",
+   "area": "Jobs",
+   "text": "Failing: Current affairs (1 failed run in a row)."
+  },
+  {
+   "mark": "ok",
+   "area": "Site",
+   "text": "9 of 9 pages up, slowest 214 ms; 10183 sitemap addresses; certificate 85 days left."
+  },
+  {
+   "mark": "ok",
+   "area": "Deploy",
+   "text": "Changes saved without a deploy are waiting for the next deploy (/sitemap-practice.xml, /sitemap-general.xml)."
+  },
+  {
+   "mark": "watch",
+   "area": "Bank review",
+   "text": "18334 reviewed, 333600 left (about 112 days at this pace); 127 failed, 217 could not be checked. Free requests a day: 12-01: 507, 12-02: 509, 12-03: 275, 12-04: 605, 12-05: 556. It used more than 600 free requests on 1 day(s); its share is 550."
+  },
+  {
+   "mark": "watch",
+   "area": "Waiting on /admin",
+   "text": "Waiting for you: 2 current affairs, 28 changed pages, 1 messages."
+  },
+  {
+   "mark": "watch",
+   "area": "Free limits",
+   "text": "Not readable by this job: Supabase usage (Dashboard, Usage: egress under 5 GB, database under 500 MB), Cloudflare build minutes and R2 storage, OpenRouter balance (must stay above zero). Look once a week."
+  },
+  {
+   "mark": "ok",
+   "area": "Next exams",
+   "text": "UGC NET December 2026 on 2026-12-14; CSIR NET December 2026 on 2026-12-19; MAT December 2026 on 2026-12-20; AP DSC 2026 SGT on 2026-12-20; AP DSC 2026 SA Telugu on 2026-12-20."
+  }
+ ],
+ "numbers": {
+  "bank_failed": 127
+ }
+}

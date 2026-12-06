@@ -1,117 +1,117 @@
 {
- "checked_at": "2026-12-05T02:20:13Z",
+ "checked_at": "2026-12-06T02:20:14Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 468,
- "sitemap_addresses": 10042,
- "certificate_days_left": 86,
+ "slowest_ms": 214,
+ "sitemap_addresses": 10183,
+ "certificate_days_left": 85,
  "next_exams": [
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 9
+   "days": 8
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 14
+   "days": 13
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 15
+   "days": 14
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 15
+   "days": 14
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 15
+   "days": 14
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 15
+   "days": 14
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 917
+  "ms": 1015
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 140,
+   "ms": 131,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 130,
+   "ms": 120,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 62,
+   "ms": 114,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 81,
+   "ms": 214,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 132,
+   "ms": 138,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 254,
+   "ms": 149,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 89,
+   "ms": 146,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 177,
+   "ms": 132,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 468,
+   "ms": 67,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Fact",
-  "text": "A man named Charles Osborne had the hiccups for 69 years!",
-  "source": "uselessfacts.jsph.pl",
-  "date": "2026-12-05"
+  "kind": "Joke",
+  "text": "I was just looking at my ceiling. Not sure if it\u2019s the best ceiling in the world, but it\u2019s definitely up there.",
+  "source": "icanhazdadjoke.com",
+  "date": "2026-12-06"
  },
- "surprises_kept": 13
+ "surprises_kept": 14
 }
