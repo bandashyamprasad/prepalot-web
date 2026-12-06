@@ -13,15 +13,15 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-06T18:51:44Z",
-   "last_success": "2026-12-06T18:51:44Z",
+   "last_run": "2026-12-06T19:03:19Z",
+   "last_success": "2026-12-06T19:03:19Z",
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-06T02:10:09Z",
-   "last_result": "ok",
-   "last_run": "2026-12-06T18:38:03Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-06T19:09:19Z",
+   "last_result": "failed",
+   "last_run": "2026-12-06T19:09:19Z",
    "last_success": "2026-12-06T18:38:03Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
@@ -45,8 +45,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-06T18:37:49Z",
-   "last_success": "2026-12-06T18:37:49Z",
+   "last_run": "2026-12-06T18:53:34Z",
+   "last_success": "2026-12-06T18:53:34Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -54,8 +54,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-06T18:14:31Z",
-   "last_success": "2026-12-06T18:14:31Z",
+   "last_run": "2026-12-06T19:06:47Z",
+   "last_success": "2026-12-06T19:06:47Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -84,8 +84,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-06T18:33:20Z",
-   "last_success": "2026-12-06T18:33:20Z",
+   "last_run": "2026-12-06T19:03:16Z",
+   "last_success": "2026-12-06T19:03:16Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -160,8 +160,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-06T18:19:49Z",
-   "last_success": "2026-12-06T18:19:49Z",
+   "last_run": "2026-12-06T19:10:32Z",
+   "last_success": "2026-12-06T19:10:32Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -189,5 +189,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-06T18:52:02Z"
+ "written_at": "2026-12-06T19:10:51Z"
 }
