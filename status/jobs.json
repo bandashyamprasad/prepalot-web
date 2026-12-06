@@ -18,11 +18,11 @@
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-06T01:27:10Z",
-   "last_result": "failed",
-   "last_run": "2026-12-06T01:27:10Z",
-   "last_success": "2026-12-06T01:19:06Z",
+   "last_result": "ok",
+   "last_run": "2026-12-06T01:52:19Z",
+   "last_success": "2026-12-06T01:52:19Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "bank-review.yml": {
@@ -45,8 +45,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-06T00:52:02Z",
-   "last_success": "2026-12-06T00:52:02Z",
+   "last_run": "2026-12-06T01:52:10Z",
+   "last_success": "2026-12-06T01:52:10Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -84,8 +84,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-06T01:03:18Z",
-   "last_success": "2026-12-06T01:03:18Z",
+   "last_run": "2026-12-06T01:33:28Z",
+   "last_success": "2026-12-06T01:33:28Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -114,8 +114,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-06T01:10:16Z",
-   "last_success": "2026-12-06T01:10:16Z",
+   "last_run": "2026-12-06T01:40:08Z",
+   "last_success": "2026-12-06T01:40:08Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -160,8 +160,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-06T00:40:37Z",
-   "last_success": "2026-12-06T00:40:37Z",
+   "last_run": "2026-12-06T01:56:28Z",
+   "last_success": "2026-12-06T01:56:28Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -189,5 +189,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-06T01:33:24Z"
+ "written_at": "2026-12-06T01:56:47Z"
 }
