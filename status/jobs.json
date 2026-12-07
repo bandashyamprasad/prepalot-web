@@ -18,11 +18,11 @@
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-07T06:52:55Z",
-   "last_result": "ok",
-   "last_run": "2026-12-07T07:48:38Z",
-   "last_success": "2026-12-07T07:48:38Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-07T08:14:01Z",
+   "last_result": "failed",
+   "last_run": "2026-12-07T08:14:01Z",
+   "last_success": "2026-12-07T08:06:15Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "bank-review.yml": {
@@ -91,8 +91,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T07:33:17Z",
-   "last_success": "2026-12-07T07:33:17Z",
+   "last_run": "2026-12-07T08:03:33Z",
+   "last_success": "2026-12-07T08:03:33Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -196,5 +196,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-07T08:03:28Z"
+ "written_at": "2026-12-07T08:16:25Z"
 }
