@@ -50,7 +50,7 @@ jobs:
           python-version: "3.12"
       - name: Synthesise
         env:
-          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY_NEW || secrets.GOOGLE_TTS_API_KEY }}
         run: python tools/english/build_audio.py --max-chars=${{ inputs.max_chars }} ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.redo && '--redo' || '' }} --only=${{ inputs.only }} --voices=${{ inputs.voices }}
       - name: Rebuild test files and save
         if: ${{ !inputs.dry_run }}
