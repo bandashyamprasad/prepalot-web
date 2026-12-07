@@ -26,10 +26,10 @@
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-07T15:07:23Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-07T15:26:25Z",
    "last_result": "failed",
-   "last_run": "2026-12-07T15:07:23Z",
+   "last_run": "2026-12-07T15:26:25Z",
    "last_success": "2026-12-07T11:08:25Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
@@ -99,8 +99,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T15:09:17Z",
-   "last_success": "2026-12-07T15:09:17Z",
+   "last_run": "2026-12-07T15:22:55Z",
+   "last_success": "2026-12-07T15:22:55Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -204,5 +204,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-07T15:22:50Z"
+ "written_at": "2026-12-07T15:33:19Z"
 }
