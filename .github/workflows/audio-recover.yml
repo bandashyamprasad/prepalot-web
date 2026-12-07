@@ -8,8 +8,8 @@ name: English audio recovery from a cancelled run's "recordings" artifact
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: "Run id of the english-audio run whose 'recordings' artifact to recover"
+      artifact_id:
+        description: "Id of the 'recordings' artifact to recover (GET /repos/<owner>/<repo>/actions/artifacts?name=recordings; the run itself may already be deleted by export-logs)"
         required: true
         type: string
 
@@ -33,12 +33,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download the recordings artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: recordings
-          path: ${{ runner.temp }}/recordings
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        run: |
+          case "$ARTIFACT_ID" in (*[!0-9]*|"") echo "artifact_id must be a number"; exit 1;; esac
+          mkdir -p "$RUNNER_TEMP/recordings"
+          curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/$ARTIFACT_ID/zip" -o "$RUNNER_TEMP/recordings.zip"
+          unzip -q "$RUNNER_TEMP/recordings.zip" -d "$RUNNER_TEMP/recordings"
+          du -sh "$RUNNER_TEMP/recordings"
       - name: Recover
         run: python -I tools/english/recover_audio.py "${{ runner.temp }}/recordings"
       - name: Save
@@ -47,7 +51,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add media/interview
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
-          git commit -m "English interview recordings recovered from run ${{ inputs.run_id }}"
+          git commit -m "English interview recordings recovered from artifact ${{ inputs.artifact_id }}"
           for attempt in 1 2 3 4 5 6; do
             if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
             sleep $((attempt * 10))
