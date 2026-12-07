@@ -17,6 +17,13 @@
    "last_success": "2026-12-07T18:52:27Z",
    "name": "AI verification"
   },
+  "audio-recover.yml": {
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-07T19:00:52Z",
+   "last_result": "failed",
+   "last_run": "2026-12-07T19:00:52Z",
+   "name": "English audio recovery from a cancelled run's \"recordings\" artifact"
+  },
   "azure-gen.yml": {
    "failures_in_a_row": 9,
    "last_failure": "2026-12-07T18:51:58Z",
@@ -29,8 +36,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-07T16:13:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-07T18:10:48Z",
-   "last_success": "2026-12-07T18:10:48Z",
+   "last_run": "2026-12-07T19:01:20Z",
+   "last_success": "2026-12-07T19:01:20Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
   "bank-review.yml": {
@@ -60,8 +67,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-07T17:57:34Z",
-   "last_success": "2026-12-07T17:57:34Z",
+   "last_run": "2026-12-07T18:56:09Z",
+   "last_success": "2026-12-07T18:56:09Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -100,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T18:33:22Z",
-   "last_success": "2026-12-07T18:33:22Z",
+   "last_run": "2026-12-07T18:53:16Z",
+   "last_success": "2026-12-07T18:53:16Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -205,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-07T18:53:10Z"
+ "written_at": "2026-12-07T19:03:26Z"
 }
