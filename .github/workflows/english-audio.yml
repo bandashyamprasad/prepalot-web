@@ -39,7 +39,7 @@ env:
 jobs:
   audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,11 +49,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Synthesise
+        # Ends the step (not the whole job) at 330 minutes, so the save steps below still run and paid recordings are kept.
+        timeout-minutes: 330
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY_NEW || secrets.GOOGLE_TTS_API_KEY }}
         run: python tools/english/build_audio.py --max-chars=${{ inputs.max_chars }} ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.redo && '--redo' || '' }} --only=${{ inputs.only }} --voices=${{ inputs.voices }}
       - name: Rebuild test files and save
-        if: ${{ !inputs.dry_run }}
+        # always(): also after a timeout or failure of the step above, so recordings already paid for are committed.
+        if: ${{ always() && !inputs.dry_run }}
         run: |
           python tools/build_english_pages.py
           git config user.name "github-actions[bot]"
@@ -78,7 +81,7 @@ jobs:
       # Interview recordings are served from Cloudflare R2 (17 Nov 2026): send the new ones there too (a push made with
       # this run's token does not start r2-sync.yml).
       - name: Copy new interview recordings to R2
-        if: ${{ !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run }}
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
