@@ -1,117 +1,117 @@
 {
- "checked_at": "2026-12-06T02:20:14Z",
+ "checked_at": "2026-12-07T02:20:15Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 214,
- "sitemap_addresses": 10183,
- "certificate_days_left": 85,
+ "slowest_ms": 393,
+ "sitemap_addresses": 11004,
+ "certificate_days_left": 84,
  "next_exams": [
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 8
+   "days": 7
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 13
+   "days": 12
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 14
+   "days": 13
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 14
+   "days": 13
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 14
+   "days": 13
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 14
+   "days": 13
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1015
+  "ms": 1190
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 131,
+   "ms": 304,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 120,
+   "ms": 209,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 114,
+   "ms": 393,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 214,
+   "ms": 239,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 138,
+   "ms": 331,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 149,
+   "ms": 257,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 146,
+   "ms": 205,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 132,
+   "ms": 209,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 67,
+   "ms": 279,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Joke",
-  "text": "I was just looking at my ceiling. Not sure if it\u2019s the best ceiling in the world, but it\u2019s definitely up there.",
-  "source": "icanhazdadjoke.com",
-  "date": "2026-12-06"
+  "kind": "On this day",
+  "text": "2014: The annual furry convention Midwest FurFest was targeted in an unsolved chlorine gas attack.",
+  "source": "Wikipedia",
+  "date": "2026-12-07"
  },
- "surprises_kept": 14
+ "surprises_kept": 15
 }
