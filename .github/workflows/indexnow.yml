@@ -18,6 +18,10 @@ on:
   schedule:
     - cron: "47 3 * * *"
     - cron: "13 4 * * 0"
+    # 7 Dec 2026: the public repository never sees pushes to the private one (tools/jobs/make_public_workflows.py drops the push
+    # trigger), so "after each deploy" depends on the clock: every 6 hours it sends the addresses whose sitemap date is in the
+    # last two days, which includes whatever the last deploy changed (build_sitemaps.py dates a changed page today).
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       via:
@@ -61,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           WORKFLOW: indexnow.yml
-          WINDOW_MINUTES: "1200"
+          WINDOW_MINUTES: "300"
         run: python3 tools/jobs/window_guard.py
   ping:
     needs: guard
