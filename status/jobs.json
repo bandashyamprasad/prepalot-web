@@ -18,11 +18,11 @@
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-07T01:59:26Z",
-   "last_result": "failed",
-   "last_run": "2026-12-07T01:59:26Z",
-   "last_success": "2026-12-06T22:42:52Z",
+   "last_result": "ok",
+   "last_run": "2026-12-07T02:19:27Z",
+   "last_success": "2026-12-07T02:19:27Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "bank-review.yml": {
@@ -84,8 +84,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T02:12:26Z",
-   "last_success": "2026-12-07T02:12:26Z",
+   "last_run": "2026-12-07T02:14:40Z",
+   "last_success": "2026-12-07T02:14:40Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -160,8 +160,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T02:12:07Z",
-   "last_success": "2026-12-07T02:12:07Z",
+   "last_run": "2026-12-07T02:19:39Z",
+   "last_success": "2026-12-07T02:19:39Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -189,5 +189,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-07T02:14:36Z"
+ "written_at": "2026-12-07T02:19:55Z"
 }
