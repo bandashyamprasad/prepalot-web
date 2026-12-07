@@ -1,1 +1,1 @@
-{"med_med_dermatology_01_k031":{"at":"2026-12-04T05:36:24Z","c":"picture_question","e":"fmge","m":[],"n":"Picture question: it needs a model that can see the picture"}}
+{"clat_ca_b_030_q_003":{"at":"2026-12-07T05:11:31Z","c":"needs_context","e":"clat","m":[["nemotron-3.5-super-vl","needs_context",0.5]],"n":"1 of 1 models: The five elected countries are referenced but not listed in the passage."},"med_med_dermatology_01_k031":{"at":"2026-12-04T05:36:24Z","c":"picture_question","e":"fmge","m":[],"n":"Picture question: it needs a model that can see the picture"}}
