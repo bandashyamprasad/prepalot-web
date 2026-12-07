@@ -18,27 +18,27 @@
    "name": "AI verification"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 15,
-   "last_failure": "2026-12-07T17:01:23Z",
+   "failures_in_a_row": 20,
+   "last_failure": "2026-12-07T17:29:33Z",
    "last_result": "failed",
-   "last_run": "2026-12-07T17:01:23Z",
+   "last_run": "2026-12-07T17:29:33Z",
    "last_success": "2026-12-07T15:42:53Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
-   "failures_in_a_row": 4,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-07T16:13:58Z",
-   "last_result": "failed",
-   "last_run": "2026-12-07T16:13:58Z",
-   "last_success": "2026-12-07T11:08:25Z",
+   "last_result": "ok",
+   "last_run": "2026-12-07T17:29:13Z",
+   "last_success": "2026-12-07T17:29:13Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
   "bank-review.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-02T06:35:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-07T11:43:55Z",
-   "last_success": "2026-12-07T11:43:55Z",
+   "last_run": "2026-12-07T17:24:06Z",
+   "last_success": "2026-12-07T17:24:06Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -81,10 +81,11 @@
    "name": "Deploy Supabase functions"
   },
   "english-audio.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-11-29T10:47:45Z",
-   "last_result": "failed",
-   "last_run": "2026-11-29T10:47:45Z",
+   "last_result": "ok",
+   "last_run": "2026-12-07T17:10:54Z",
+   "last_success": "2026-12-07T17:10:54Z",
    "name": "English tests listening audio (Google Text-to-Speech)"
   },
   "exam-dates.yml": {
@@ -99,8 +100,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T16:33:21Z",
-   "last_success": "2026-12-07T16:33:21Z",
+   "last_run": "2026-12-07T17:03:48Z",
+   "last_success": "2026-12-07T17:03:48Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -204,5 +205,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-07T17:03:43Z"
+ "written_at": "2026-12-07T17:34:11Z"
 }
