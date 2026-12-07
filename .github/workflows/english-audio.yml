@@ -16,14 +16,14 @@ on:
         type: boolean
         default: false
       only:
-        description: "What to record: all, interview (interviewer voices and corporate speaking tasks) or interview-voices (interviewer voices only)"
+        description: "What to record: all, interview (interviewer voices and corporate speaking tasks), interview-voices (interviewer voices only) or versant (Amazon Versant dictation and conversations, limit 30,000 characters)"
         type: choice
-        options: [all, interview, interview-voices]
+        options: [all, interview, interview-voices, versant]
         default: all
       voices:
-        description: "Interviewer voices to record: in-f (Indian English female), in-m (Indian English male) or both"
+        description: "Interviewer voices to record: in-f (Indian English female), in-m (Indian English male), both, or gb-f (British English female, whole tracks, most-used first, within the limit)"
         type: choice
-        options: ["in-f,in-m", "in-f", "in-m"]
+        options: ["in-f,in-m", "in-f", "in-m", "gb-f"]
         default: "in-f,in-m"
       dry_run:
         description: "Only count the characters still to synthesise"
