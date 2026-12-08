@@ -25,19 +25,19 @@
    "name": "English audio recovery from a cancelled run's \"recordings\" artifact"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-07T23:17:15Z",
-   "last_result": "ok",
-   "last_run": "2026-12-08T08:03:06Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-08T13:14:30Z",
+   "last_result": "failed",
+   "last_run": "2026-12-08T13:14:30Z",
    "last_success": "2026-12-08T08:03:06Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
    "failures_in_a_row": 1,
-   "last_failure": "2026-12-08T11:16:44Z",
+   "last_failure": "2026-12-08T13:16:34Z",
    "last_result": "failed",
-   "last_run": "2026-12-08T11:16:44Z",
-   "last_success": "2026-12-08T11:15:31Z",
+   "last_run": "2026-12-08T13:16:34Z",
+   "last_success": "2026-12-08T13:15:36Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
   "bank-review.yml": {
@@ -67,8 +67,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T12:19:49Z",
-   "last_success": "2026-12-08T12:19:49Z",
+   "last_run": "2026-12-08T13:00:11Z",
+   "last_success": "2026-12-08T13:00:11Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -107,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T12:16:46Z",
-   "last_success": "2026-12-08T12:16:46Z",
+   "last_run": "2026-12-08T13:03:23Z",
+   "last_success": "2026-12-08T13:03:23Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -192,8 +192,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T10:13:04Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T02:20:54Z",
-   "last_success": "2026-12-08T02:20:54Z",
+   "last_run": "2026-12-08T13:18:48Z",
+   "last_success": "2026-12-08T13:18:48Z",
    "name": "Site health check"
   },
   "study-chapters.yml": {
@@ -212,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-08T12:26:10Z"
+ "written_at": "2026-12-08T13:19:17Z"
 }
