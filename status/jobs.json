@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T06:52:43Z",
-   "last_success": "2026-12-08T06:52:43Z",
+   "last_run": "2026-12-08T07:05:33Z",
+   "last_success": "2026-12-08T07:05:33Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -67,8 +67,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T05:59:40Z",
-   "last_success": "2026-12-08T05:59:40Z",
+   "last_run": "2026-12-08T07:00:18Z",
+   "last_success": "2026-12-08T07:00:18Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -76,8 +76,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T06:15:37Z",
-   "last_success": "2026-12-08T06:15:37Z",
+   "last_run": "2026-12-08T07:13:42Z",
+   "last_success": "2026-12-08T07:13:42Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -107,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T06:33:18Z",
-   "last_success": "2026-12-08T06:33:18Z",
+   "last_run": "2026-12-08T07:03:18Z",
+   "last_success": "2026-12-08T07:03:18Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -130,8 +130,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-07T21:22:29Z",
-   "last_success": "2026-12-07T21:22:29Z",
+   "last_run": "2026-12-08T07:19:45Z",
+   "last_success": "2026-12-08T07:19:45Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -212,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-08T06:53:11Z"
+ "written_at": "2026-12-08T07:33:28Z"
 }
