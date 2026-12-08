@@ -1,1 +1,1 @@
-{}
+{"ga_2319":{"at":"2026-12-08T01:23:57Z","c":"key_differs_split","e":"sbi-clerk","m":[["nemotron-3.5-super-vl","opt_03",0.6],["nemotron-3.5-lightning","opt_02",0.8]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose C (\"National Payments Corporation of ...\"); nemotron-3.5-lightning chose B (\"Indian Banks' Association\")); the key is C (\"National Payments Corporation of ...\")."}}
