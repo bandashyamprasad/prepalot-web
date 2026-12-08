@@ -107,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T20:17:34Z",
-   "last_success": "2026-12-08T20:17:34Z",
+   "last_run": "2026-12-08T20:24:02Z",
+   "last_success": "2026-12-08T20:24:02Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -130,8 +130,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T19:51:29Z",
-   "last_success": "2026-12-08T19:51:29Z",
+   "last_run": "2026-12-08T20:24:10Z",
+   "last_success": "2026-12-08T20:24:10Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -212,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-08T20:23:57Z"
+ "written_at": "2026-12-08T20:33:20Z"
 }
