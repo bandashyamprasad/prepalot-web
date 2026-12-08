@@ -36,8 +36,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-07T16:13:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T02:21:41Z",
-   "last_success": "2026-12-08T02:21:41Z",
+   "last_run": "2026-12-08T04:44:15Z",
+   "last_success": "2026-12-08T04:44:15Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
   "bank-review.yml": {
@@ -67,8 +67,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-25T03:48:54Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T03:57:00Z",
-   "last_success": "2026-12-08T03:57:00Z",
+   "last_run": "2026-12-08T04:57:01Z",
+   "last_success": "2026-12-08T04:57:01Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -76,8 +76,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T04:33:51Z",
-   "last_success": "2026-12-08T04:33:51Z",
+   "last_run": "2026-12-08T04:56:48Z",
+   "last_success": "2026-12-08T04:56:48Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -107,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T04:36:57Z",
-   "last_success": "2026-12-08T04:36:57Z",
+   "last_run": "2026-12-08T04:42:51Z",
+   "last_success": "2026-12-08T04:42:51Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -212,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-08T04:42:46Z"
+ "written_at": "2026-12-08T04:57:09Z"
 }
