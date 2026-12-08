@@ -90,7 +90,7 @@ jobs:
         run: |
           git add "tools/data/claude_batches/$BATCH_NAME" tools/data/claude_spend.json
           if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
-          git commit -q -m "UGC batch $BATCH_NAME: ${{ inputs.mode }}"
+          git commit -q -m "UGC batch $BATCH_NAME: ${{ inputs.mode }} [skip ci]"
           for i in 1 2 3 4 5; do
             if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
             sleep $((i * 5))

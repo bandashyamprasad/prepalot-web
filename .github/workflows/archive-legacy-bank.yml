@@ -44,6 +44,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to archive."
           else
-            git commit -m "Archive earlier mock reviews"
+            git commit -m "Archive earlier mock reviews [skip ci]"
             git push
           fi

@@ -63,7 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/english public/corporate media/interview
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
-          git commit -m "English and corporate tests: recordings"
+          git commit -m "English and corporate tests: recordings [skip ci]"
           # Page rebuilds outside the recording folders are not needed here (the site rebuilds
           # them), and leaving them would block the pull below; the recordings are committed.
           git reset --hard HEAD
