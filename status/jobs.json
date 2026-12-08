@@ -33,11 +33,11 @@
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-08T08:24:48Z",
-   "last_result": "ok",
-   "last_run": "2026-12-08T10:08:52Z",
-   "last_success": "2026-12-08T10:08:52Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-08T11:16:44Z",
+   "last_result": "failed",
+   "last_run": "2026-12-08T11:16:44Z",
+   "last_success": "2026-12-08T11:15:31Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
   "bank-review.yml": {
@@ -107,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T11:03:43Z",
-   "last_success": "2026-12-08T11:03:43Z",
+   "last_run": "2026-12-08T11:11:52Z",
+   "last_success": "2026-12-08T11:11:52Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -183,8 +183,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T10:22:47Z",
-   "last_success": "2026-12-08T10:22:47Z",
+   "last_run": "2026-12-08T11:18:22Z",
+   "last_success": "2026-12-08T11:18:22Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -212,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-08T11:11:48Z"
+ "written_at": "2026-12-08T11:18:57Z"
 }
