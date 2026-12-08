@@ -33,10 +33,10 @@
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-07T16:13:58Z",
-   "last_result": "ok",
-   "last_run": "2026-12-08T04:44:15Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-08T08:12:25Z",
+   "last_result": "failed",
+   "last_run": "2026-12-08T08:12:25Z",
    "last_success": "2026-12-08T04:44:15Z",
    "name": "Question writing on Azure with a blind review on OpenRouter in the same run (capped)"
   },
@@ -76,8 +76,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-08T07:13:42Z",
-   "last_success": "2026-12-08T07:13:42Z",
+   "last_run": "2026-12-08T08:14:39Z",
+   "last_success": "2026-12-08T08:14:39Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -91,8 +91,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-29T10:47:45Z",
    "last_result": "ok",
-   "last_run": "2026-12-07T23:42:03Z",
-   "last_success": "2026-12-07T23:42:03Z",
+   "last_run": "2026-12-08T08:04:12Z",
+   "last_success": "2026-12-08T08:04:12Z",
    "name": "English tests listening audio (Google Text-to-Speech)"
   },
   "exam-dates.yml": {
@@ -107,8 +107,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-08T07:33:32Z",
-   "last_success": "2026-12-08T07:33:32Z",
+   "last_run": "2026-12-08T08:03:31Z",
+   "last_success": "2026-12-08T08:03:31Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -212,5 +212,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-08T08:03:27Z"
+ "written_at": "2026-12-08T08:15:09Z"
 }
