@@ -1,1 +1,1 @@
-{"bva_gr_127":{"at":"2026-12-03T03:38:38Z","c":"key_differs_agreed","e":"xat","m":[["nemotron-3.5-super-vl","opt_01",0.9],["nemotron-3-ultra-550b-a55b","opt_01",0.95]],"n":"2 of 2 models chose A (\"Part 1\"); the key is C (\"Part 3\")."}}
+{"bva_gr_127":{"at":"2026-12-03T03:38:38Z","c":"repaired_waiting","e":"xat","m":[["nemotron-3.5-super-vl","opt_01",0.9],["nemotron-3-ultra-550b-a55b","opt_01",0.95]],"n":"Changed after this result (Models agree with each other, not with the key: 2 of 2 models chose A (\"Part 1\"); the key is C (\"Part 3\").). Waiting for its re-review."}}

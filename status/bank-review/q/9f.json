@@ -1,1 +1,1 @@
-{"va_3974":{"at":"2026-12-04T06:08:50Z","c":"key_differs_agreed","e":"nmat","m":[["nemotron-3.5-super-vl","opt_04",0.95],["nemotron-3.5-lightning","opt_04",0.9]],"n":"2 of 2 models chose D (\"4132\"); the key is C (\"4123\")."}}
+{"va_3974":{"at":"2026-12-04T06:08:50Z","c":"repaired_waiting","e":"nmat","m":[["nemotron-3.5-super-vl","opt_04",0.95],["nemotron-3.5-lightning","opt_04",0.9]],"n":"Changed after this result (Models agree with each other, not with the key: 2 of 2 models chose D (\"4132\"); the key is C (\"4123\").). Waiting for its re-review."}}
