@@ -1,117 +1,117 @@
 {
- "checked_at": "2026-12-08T02:20:14Z",
+ "checked_at": "2026-12-09T02:20:17Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 269,
- "sitemap_addresses": 11118,
- "certificate_days_left": 83,
+ "slowest_ms": 439,
+ "sitemap_addresses": 11162,
+ "certificate_days_left": 82,
  "next_exams": [
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 6
+   "days": 5
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 11
+   "days": 10
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 12
+   "days": 11
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 12
+   "days": 11
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 12
+   "days": 11
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 12
+   "days": 11
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 979
+  "ms": 1099
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 150,
+   "ms": 439,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 145,
+   "ms": 215,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 145,
+   "ms": 314,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 215,
+   "ms": 292,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 129,
+   "ms": 109,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 177,
+   "ms": 333,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 118,
+   "ms": 276,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 269,
+   "ms": 139,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 134,
+   "ms": 232,
    "ok": true
   }
  ],
  "surprise": {
   "kind": "Idea for the day",
-  "text": "Don't always believe what you think.",
+  "text": "The most delicious cocktails often have the highest alcohol content. Always pace yourself to preserve your dignity.",
   "source": "adviceslip.com",
-  "date": "2026-12-08"
+  "date": "2026-12-09"
  },
- "surprises_kept": 16
+ "surprises_kept": 17
 }
