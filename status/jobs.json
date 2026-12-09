@@ -114,8 +114,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T03:33:27Z",
-   "last_success": "2026-12-09T03:33:27Z",
+   "last_run": "2026-12-09T03:38:42Z",
+   "last_success": "2026-12-09T03:38:42Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -144,8 +144,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T00:40:11Z",
-   "last_success": "2026-12-09T00:40:11Z",
+   "last_run": "2026-12-09T03:40:10Z",
+   "last_success": "2026-12-09T03:40:10Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -190,8 +190,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T02:25:47Z",
-   "last_success": "2026-12-09T02:25:47Z",
+   "last_run": "2026-12-09T03:44:49Z",
+   "last_success": "2026-12-09T03:44:49Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -219,5 +219,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-09T03:38:37Z"
+ "written_at": "2026-12-09T03:45:10Z"
 }
