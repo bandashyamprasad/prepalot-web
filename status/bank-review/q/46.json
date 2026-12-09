@@ -1,1 +1,1 @@
-{}
+{"state_tg_tge_01_0242":{"at":"2026-12-05T02:18:52Z","c":"repaired_waiting","e":"tgpsc-group-2","m":[["nemotron-3.5-super-vl","opt_03",0.72],["nemotron-3.5-lightning","opt_01",0.85]],"n":"Changed after this result (Models chose different answers, none is the key: 2 models, 2 different answers (nemotron-3.5-super-vl chose C (\"Estimating the financial surplus ...\"); nemotron-3.5-ligh). Waiting for its re-review."}}
