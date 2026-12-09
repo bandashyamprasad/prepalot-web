@@ -92,7 +92,7 @@ jobs:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
           AZURE_RUN_CAP_USD: ${{ inputs.run_cap_usd }}
-          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '204' }}   # owner, 9 Dec 2026: at most 40 USD more from a ledger of 166.77 (code ceiling 204 in azure_gen.py)
+          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '194.7' }}   # owner, 9 Dec 2026 08:38 IST: at most 28 USD more from a ledger of 166.77
           NAMES: ${{ inputs.name }}
           SPECS: ${{ inputs.spec }}
           MODE: ${{ inputs.mode || 'run' }}
