@@ -51,8 +51,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-02T06:35:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T07:56:58Z",
-   "last_success": "2026-12-09T07:56:58Z",
+   "last_run": "2026-12-09T11:57:15Z",
+   "last_success": "2026-12-09T11:57:15Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -114,8 +114,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T11:33:28Z",
-   "last_success": "2026-12-09T11:33:28Z",
+   "last_run": "2026-12-09T11:54:05Z",
+   "last_success": "2026-12-09T11:54:05Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -190,8 +190,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T10:21:47Z",
-   "last_success": "2026-12-09T10:21:47Z",
+   "last_run": "2026-12-09T11:58:52Z",
+   "last_success": "2026-12-09T11:58:52Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -219,5 +219,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-09T11:54:00Z"
+ "written_at": "2026-12-09T11:59:15Z"
 }
