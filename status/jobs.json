@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T06:54:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T10:07:23Z",
-   "last_success": "2026-12-09T10:07:23Z",
+   "last_run": "2026-12-09T11:10:51Z",
+   "last_success": "2026-12-09T11:10:51Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -114,16 +114,16 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T10:16:50Z",
-   "last_success": "2026-12-09T10:16:50Z",
+   "last_run": "2026-12-09T11:03:28Z",
+   "last_success": "2026-12-09T11:03:28Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T03:53:31Z",
-   "last_success": "2026-12-09T03:53:31Z",
+   "last_run": "2026-12-09T11:29:57Z",
+   "last_success": "2026-12-09T11:29:57Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -219,5 +219,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-09T10:22:19Z"
+ "written_at": "2026-12-09T11:33:23Z"
 }
