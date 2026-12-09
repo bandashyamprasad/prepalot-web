@@ -56,7 +56,7 @@ jobs:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
           AZURE_RUN_CAP_USD: ${{ inputs.run_cap_usd }}
-          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '185' }}   # owner, 5 Dec 2026 22:55: up to 185 USD of the 200 USD credit for new UGC NET subjects (Home Science first)
+          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '204' }}   # owner, 9 Dec 2026: at most 40 USD more from a ledger of 166.77 (code ceiling 204 in azure_gen.py)
           NAMES: ${{ inputs.name }}
           SPECS: ${{ inputs.spec }}
           DRY: ${{ inputs.dry && '--dry-run' || '' }}
