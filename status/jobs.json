@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T07:30:52Z",
-   "last_success": "2026-12-09T07:30:52Z",
+   "last_run": "2026-12-09T07:44:02Z",
+   "last_success": "2026-12-09T07:44:02Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -51,8 +51,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-02T06:35:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T05:58:36Z",
-   "last_success": "2026-12-09T05:58:36Z",
+   "last_run": "2026-12-09T07:56:58Z",
+   "last_success": "2026-12-09T07:56:58Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -114,8 +114,8 @@
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T07:38:11Z",
-   "last_success": "2026-12-09T07:38:11Z",
+   "last_run": "2026-12-09T07:43:29Z",
+   "last_success": "2026-12-09T07:43:29Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -219,5 +219,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-09T07:43:25Z"
+ "written_at": "2026-12-09T08:03:32Z"
 }
