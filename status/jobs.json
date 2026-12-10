@@ -4,8 +4,8 @@
    "expect_hours": 50,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T02:48:34Z",
-   "last_success": "2026-12-10T02:48:34Z",
+   "last_run": "2026-12-10T17:18:08Z",
+   "last_success": "2026-12-10T17:18:08Z",
    "name": "Verification model names and syllabus labels"
   },
   "ai-verification.yml": {
@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T06:54:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T16:23:31Z",
-   "last_success": "2026-12-10T16:23:31Z",
+   "last_run": "2026-12-10T17:22:15Z",
+   "last_success": "2026-12-10T17:22:15Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T16:33:28Z",
-   "last_success": "2026-12-10T16:33:28Z",
+   "last_run": "2026-12-10T17:03:31Z",
+   "last_success": "2026-12-10T17:03:31Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -184,8 +184,8 @@
   "qbank-review.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T15:58:33Z",
-   "last_success": "2026-12-10T15:58:33Z",
+   "last_run": "2026-12-10T17:10:54Z",
+   "last_success": "2026-12-10T17:10:54Z",
    "name": "Question bank review (free models)"
   },
   "qbank-write.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T16:56:14Z"
+ "written_at": "2026-12-10T17:33:27Z"
 }
