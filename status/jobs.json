@@ -4,8 +4,8 @@
    "expect_hours": 50,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T15:27:39Z",
-   "last_success": "2026-12-09T15:27:39Z",
+   "last_run": "2026-12-10T02:48:34Z",
+   "last_success": "2026-12-10T02:48:34Z",
    "name": "Verification model names and syllabus labels"
   },
   "ai-verification.yml": {
@@ -28,8 +28,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T21:02:07Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T02:04:49Z",
-   "last_success": "2026-12-10T02:04:49Z",
+   "last_run": "2026-12-10T02:58:59Z",
+   "last_success": "2026-12-10T02:58:59Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -51,8 +51,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:52:14Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T20:57:25Z",
-   "last_success": "2026-12-09T20:57:25Z",
+   "last_run": "2026-12-10T02:57:37Z",
+   "last_success": "2026-12-10T02:57:37Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T02:22:34Z",
-   "last_success": "2026-12-10T02:22:34Z",
+   "last_run": "2026-12-10T02:33:28Z",
+   "last_success": "2026-12-10T02:33:28Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -145,8 +145,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T00:40:15Z",
-   "last_success": "2026-12-10T00:40:15Z",
+   "last_run": "2026-12-10T02:40:14Z",
+   "last_success": "2026-12-10T02:40:14Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -158,11 +158,11 @@
    "name": "Delete inactive accounts"
   },
   "pyq-fetch.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-10T02:29:31Z",
-   "last_result": "failed",
-   "last_run": "2026-12-10T02:29:31Z",
-   "last_success": "2026-12-10T02:19:49Z",
+   "last_result": "ok",
+   "last_run": "2026-12-10T02:45:39Z",
+   "last_success": "2026-12-10T02:45:39Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -221,5 +221,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T02:33:23Z"
+ "written_at": "2026-12-10T03:03:27Z"
 }
