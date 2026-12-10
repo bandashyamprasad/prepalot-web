@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T02:21:11Z",
-   "last_success": "2026-12-10T02:21:11Z",
+   "last_run": "2026-12-10T02:22:34Z",
+   "last_success": "2026-12-10T02:22:34Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -158,9 +158,10 @@
    "name": "Delete inactive accounts"
   },
   "pyq-fetch.yml": {
-   "failures_in_a_row": 0,
-   "last_result": "ok",
-   "last_run": "2026-12-10T02:19:49Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-10T02:29:31Z",
+   "last_result": "failed",
+   "last_run": "2026-12-10T02:29:31Z",
    "last_success": "2026-12-10T02:19:49Z",
    "name": "Previous papers: fetch"
   },
@@ -220,5 +221,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T02:22:30Z"
+ "written_at": "2026-12-10T02:33:23Z"
 }
