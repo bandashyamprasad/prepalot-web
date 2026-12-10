@@ -28,8 +28,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T21:02:07Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T22:21:26Z",
-   "last_success": "2026-12-09T22:21:26Z",
+   "last_run": "2026-12-10T02:04:49Z",
+   "last_success": "2026-12-10T02:04:49Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T06:54:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T00:36:38Z",
-   "last_success": "2026-12-10T00:36:38Z",
+   "last_run": "2026-12-10T01:06:38Z",
+   "last_success": "2026-12-10T01:06:38Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -107,16 +107,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-07T02:08:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-09T13:04:52Z",
-   "last_success": "2026-12-09T13:04:52Z",
+   "last_run": "2026-12-10T02:05:10Z",
+   "last_success": "2026-12-10T02:05:10Z",
    "name": "Exam dates and official sources"
   },
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T00:36:15Z",
-   "last_success": "2026-12-10T00:36:15Z",
+   "last_run": "2026-12-10T02:03:34Z",
+   "last_success": "2026-12-10T02:03:34Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -160,8 +160,8 @@
   "pyq-fetch.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-09T19:56:30Z",
-   "last_success": "2026-12-09T19:56:30Z",
+   "last_run": "2026-12-10T02:04:40Z",
+   "last_success": "2026-12-10T02:04:40Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -220,5 +220,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T00:42:36Z"
+ "written_at": "2026-12-10T02:05:35Z"
 }
