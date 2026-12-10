@@ -25,11 +25,11 @@
    "name": "English audio recovery from a cancelled run's \"recordings\" artifact"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-10T06:59:56Z",
-   "last_result": "ok",
-   "last_run": "2026-12-10T07:38:32Z",
-   "last_success": "2026-12-10T07:38:32Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-10T13:56:32Z",
+   "last_result": "failed",
+   "last_run": "2026-12-10T13:56:32Z",
+   "last_success": "2026-12-10T13:38:26Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -51,8 +51,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:52:14Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T10:02:36Z",
-   "last_success": "2026-12-10T10:02:36Z",
+   "last_run": "2026-12-10T13:59:11Z",
+   "last_success": "2026-12-10T13:59:11Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T06:54:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T11:50:49Z",
-   "last_success": "2026-12-10T11:50:49Z",
+   "last_run": "2026-12-10T13:21:10Z",
+   "last_success": "2026-12-10T13:21:10Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T12:17:25Z",
-   "last_success": "2026-12-10T12:17:25Z",
+   "last_run": "2026-12-10T13:33:34Z",
+   "last_success": "2026-12-10T13:33:34Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -145,8 +145,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T10:01:04Z",
-   "last_success": "2026-12-10T10:01:04Z",
+   "last_run": "2026-12-10T13:40:10Z",
+   "last_success": "2026-12-10T13:40:10Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T02:29:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T12:12:05Z",
-   "last_success": "2026-12-10T12:12:05Z",
+   "last_run": "2026-12-10T13:57:47Z",
+   "last_success": "2026-12-10T13:57:47Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -216,10 +216,10 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-03T11:39:07Z",
    "last_result": "ok",
-   "last_run": "2026-12-04T05:27:25Z",
-   "last_success": "2026-12-04T05:27:25Z",
+   "last_run": "2026-12-10T14:02:15Z",
+   "last_success": "2026-12-10T14:02:15Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T12:23:15Z"
+ "written_at": "2026-12-10T14:03:43Z"
 }
