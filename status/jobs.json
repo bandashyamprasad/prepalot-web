@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T07:06:21Z",
-   "last_success": "2026-12-10T07:06:21Z",
+   "last_run": "2026-12-10T07:36:58Z",
+   "last_success": "2026-12-10T07:36:58Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -28,8 +28,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T06:59:56Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T07:30:37Z",
-   "last_success": "2026-12-10T07:30:37Z",
+   "last_run": "2026-12-10T07:38:32Z",
+   "last_success": "2026-12-10T07:38:32Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T07:03:30Z",
-   "last_success": "2026-12-10T07:03:30Z",
+   "last_run": "2026-12-10T07:33:28Z",
+   "last_success": "2026-12-10T07:33:28Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T02:29:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T07:09:08Z",
-   "last_success": "2026-12-10T07:09:08Z",
+   "last_run": "2026-12-10T07:38:44Z",
+   "last_success": "2026-12-10T07:38:44Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -192,8 +192,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T05:58:51Z",
-   "last_success": "2026-12-10T05:58:51Z",
+   "last_run": "2026-12-10T07:38:57Z",
+   "last_success": "2026-12-10T07:38:57Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -221,5 +221,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T07:33:07Z"
+ "written_at": "2026-12-10T07:39:24Z"
 }
