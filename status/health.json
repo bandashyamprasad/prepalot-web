@@ -1,117 +1,117 @@
 {
- "checked_at": "2026-12-09T16:21:23Z",
+ "checked_at": "2026-12-10T02:20:16Z",
  "pages_ok": 9,
  "pages_checked": 9,
- "slowest_ms": 646,
- "sitemap_addresses": 11355,
- "certificate_days_left": 82,
+ "slowest_ms": 534,
+ "sitemap_addresses": 11363,
+ "certificate_days_left": 81,
  "next_exams": [
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 10
+   "days": 9
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 11
+   "days": 10
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 11
+   "days": 10
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 11
+   "days": 10
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 11
+   "days": 10
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1169
+  "ms": 1081
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 202,
+   "ms": 319,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 625,
+   "ms": 226,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 399,
+   "ms": 296,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 278,
+   "ms": 303,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 646,
+   "ms": 202,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 297,
+   "ms": 534,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 284,
+   "ms": 168,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 266,
+   "ms": 230,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 197,
+   "ms": 259,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Idea for the day",
-  "text": "When you're looking up at birds flying overhead, keep your mouth closed.",
-  "source": "adviceslip.com",
-  "date": "2026-12-09"
+  "kind": "Fact",
+  "text": "The site with the highest number of women visitors between the age of 35 and 44 years old: Alka-Seltzer.com",
+  "source": "uselessfacts.jsph.pl",
+  "date": "2026-12-10"
  },
- "surprises_kept": 17
+ "surprises_kept": 18
 }
