@@ -37,6 +37,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  DEPLOY_RECORD_REPO: ${{ github.repository }}
+  DEPLOY_RECORD_TOKEN: ${{ github.token }}
   CONTENT_REPO: bandashyamprasad/prepalot
   CONTENT_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
 jobs:
