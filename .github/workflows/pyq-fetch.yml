@@ -37,6 +37,7 @@ jobs:
         run: |
           git config user.name prepalot-writer
           git config user.email actions@users.noreply.github.com
-          git add tools/pyq/src
+          git add tools/pyq/src tools/pyq/sources.json
+          if [ -f tools/pyq/nta_index.jsonl ]; then git add tools/pyq/nta_index.jsonl; fi
           git diff --cached --quiet || git commit -m "Previous papers: official PDFs fetched [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
