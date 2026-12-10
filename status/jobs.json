@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T19:58:12Z",
-   "last_success": "2026-12-10T19:58:12Z",
+   "last_run": "2026-12-10T20:13:52Z",
+   "last_success": "2026-12-10T20:13:52Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -83,8 +83,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T18:17:05Z",
-   "last_success": "2026-12-10T18:17:05Z",
+   "last_run": "2026-12-10T20:19:09Z",
+   "last_success": "2026-12-10T20:19:09Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T19:33:33Z",
-   "last_success": "2026-12-10T19:33:33Z",
+   "last_run": "2026-12-10T20:03:33Z",
+   "last_success": "2026-12-10T20:03:33Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T20:03:29Z"
+ "written_at": "2026-12-10T20:19:32Z"
 }
