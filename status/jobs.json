@@ -26,10 +26,10 @@
   },
   "azure-gen.yml": {
    "failures_in_a_row": 0,
-   "last_failure": "2026-12-10T03:25:13Z",
+   "last_failure": "2026-12-10T04:00:18Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T03:38:23Z",
-   "last_success": "2026-12-10T03:38:23Z",
+   "last_run": "2026-12-10T04:00:58Z",
+   "last_success": "2026-12-10T04:00:58Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -51,8 +51,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:52:14Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T02:57:37Z",
-   "last_success": "2026-12-10T02:57:37Z",
+   "last_run": "2026-12-10T03:58:37Z",
+   "last_success": "2026-12-10T03:58:37Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -115,16 +115,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T03:33:41Z",
-   "last_success": "2026-12-10T03:33:41Z",
+   "last_run": "2026-12-10T03:55:19Z",
+   "last_success": "2026-12-10T03:55:19Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T03:09:01Z",
-   "last_success": "2026-12-10T03:09:01Z",
+   "last_run": "2026-12-10T03:52:36Z",
+   "last_success": "2026-12-10T03:52:36Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -221,5 +221,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T03:45:26Z"
+ "written_at": "2026-12-10T04:03:35Z"
 }
