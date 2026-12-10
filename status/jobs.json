@@ -28,8 +28,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T03:25:13Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T03:27:57Z",
-   "last_success": "2026-12-10T03:27:57Z",
+   "last_run": "2026-12-10T03:38:23Z",
+   "last_success": "2026-12-10T03:38:23Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T03:03:30Z",
-   "last_success": "2026-12-10T03:03:30Z",
+   "last_run": "2026-12-10T03:33:41Z",
+   "last_success": "2026-12-10T03:33:41Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -145,8 +145,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T02:40:14Z",
-   "last_success": "2026-12-10T02:40:14Z",
+   "last_run": "2026-12-10T03:40:09Z",
+   "last_success": "2026-12-10T03:40:09Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T02:29:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T03:10:43Z",
-   "last_success": "2026-12-10T03:10:43Z",
+   "last_run": "2026-12-10T03:39:27Z",
+   "last_success": "2026-12-10T03:39:27Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -192,8 +192,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T02:22:08Z",
-   "last_success": "2026-12-10T02:22:08Z",
+   "last_run": "2026-12-10T03:44:57Z",
+   "last_success": "2026-12-10T03:44:57Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -221,5 +221,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T03:33:37Z"
+ "written_at": "2026-12-10T03:45:26Z"
 }
