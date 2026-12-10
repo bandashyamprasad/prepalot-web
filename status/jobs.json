@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T08:19:48Z",
-   "last_success": "2026-12-10T08:19:48Z",
+   "last_run": "2026-12-10T18:52:56Z",
+   "last_success": "2026-12-10T18:52:56Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-10T18:33:21Z",
-   "last_success": "2026-12-10T18:33:21Z",
+   "last_run": "2026-12-10T18:35:08Z",
+   "last_success": "2026-12-10T18:35:08Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -145,8 +145,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-10T16:40:12Z",
-   "last_success": "2026-12-10T16:40:12Z",
+   "last_run": "2026-12-10T18:40:11Z",
+   "last_success": "2026-12-10T18:40:11Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-10T18:35:04Z"
+ "written_at": "2026-12-10T18:53:21Z"
 }
