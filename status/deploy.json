@@ -1,6 +1,13 @@
 {
- "checked_at": "2026-12-10T02:20:19Z",
- "state": "current",
+ "checked_at": "2026-12-11T02:21:50Z",
+ "state": "behind",
  "files_compared": 8,
- "behind": []
+ "behind": [
+  "/resources/exams/bob-lbo/study-materials/notes-ca.json",
+  "/resources/exams/ibps-clerk-mains/study-materials/notes-ca.json",
+  "/resources/exams/ibps-po-mains/study-materials/notes-ca.json",
+  "/resources/exams/indian-bank-lbo/study-materials/notes-ca.json",
+  "/resources/exams/iob-lbo/study-materials/notes-ca.json"
+ ],
+ "action": "deploy started"
 }

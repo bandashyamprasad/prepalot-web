@@ -1,117 +1,611 @@
 {
- "checked_at": "2026-12-10T02:20:16Z",
- "pages_ok": 9,
- "pages_checked": 9,
- "slowest_ms": 534,
- "sitemap_addresses": 11363,
- "certificate_days_left": 81,
+ "checked_at": "2026-12-11T02:21:49Z",
+ "pages_ok": 228,
+ "pages_checked": 228,
+ "slowest_ms": 584,
+ "sitemap_addresses": 11456,
+ "summary": {
+  "checked_ok": 228,
+  "checked_total": 228,
+  "sitemap_sample": 150,
+  "sitemap_sample_ok": 150,
+  "sitemap_addresses": 11456,
+  "slowest_ms": 584,
+  "failures": [],
+  "failures_total": 0
+ },
+ "key_pages_checked": 65,
+ "certificate_days_left": 80,
  "next_exams": [
   {
    "exam": "UGC NET December 2026",
    "date": "2026-12-14",
-   "days": 4
+   "days": 3
   },
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 9
+   "days": 8
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 10
+   "days": 9
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 10
+   "days": 9
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 10
+   "days": 9
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 10
+   "days": 9
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1081
+  "ms": 516
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 319,
+   "ms": 118,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 226,
+   "ms": 257,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 296,
+   "ms": 190,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 303,
+   "ms": 116,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 202,
+   "ms": 152,
    "ok": true
   },
   {
    "page": "Study notes",
    "path": "/learn/",
    "status": 200,
-   "ms": 534,
+   "ms": 211,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 168,
+   "ms": 185,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 230,
+   "ms": 106,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 259,
+   "ms": 150,
+   "ok": true
+  },
+  {
+   "page": "Exam home: cuet-pg-life-sciences (CUET)",
+   "path": "/cuet-pg-life-sciences/",
+   "status": 200,
+   "ms": 153,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: cuet-pg-life-sciences (CUET)",
+   "path": "/mock/?exam=cuet-pg-life-sciences",
+   "status": 200,
+   "ms": 73,
+   "ok": true
+  },
+  {
+   "page": "Practice: cuet-pg-life-sciences (CUET)",
+   "path": "/practice/cuet-pg-life-sciences/",
+   "status": 200,
+   "ms": 205,
+   "ok": true
+  },
+  {
+   "page": "Study: cuet-pg-life-sciences (CUET)",
+   "path": "/learn/?for=cuet-pg-life-sciences",
+   "status": 200,
+   "ms": 167,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: cuet-pg-life-sciences (CUET)",
+   "path": "/cuet-pg-life-sciences/previous-papers/",
+   "status": 200,
+   "ms": 127,
+   "ok": true
+  },
+  {
+   "page": "Exam home: gate-da (Engineering)",
+   "path": "/gate-da/",
+   "status": 200,
+   "ms": 165,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: gate-da (Engineering)",
+   "path": "/mock/?exam=gate-da",
+   "status": 200,
+   "ms": 74,
+   "ok": true
+  },
+  {
+   "page": "Practice: gate-da (Engineering)",
+   "path": "/practice/gate-da/",
+   "status": 200,
+   "ms": 141,
+   "ok": true
+  },
+  {
+   "page": "Study: gate-da (Engineering)",
+   "path": "/study-materials/gate-da/",
+   "status": 200,
+   "ms": 174,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: gate-da (Engineering)",
+   "path": "/gate-da/previous-papers/",
+   "status": 200,
+   "ms": 187,
+   "ok": true
+  },
+  {
+   "page": "Exam home: lsat (Law)",
+   "path": "/lsat/",
+   "status": 200,
+   "ms": 177,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: lsat (Law)",
+   "path": "/mock/?exam=lsat",
+   "status": 200,
+   "ms": 71,
+   "ok": true
+  },
+  {
+   "page": "Practice: lsat (Law)",
+   "path": "/practice/lsat/",
+   "status": 200,
+   "ms": 104,
+   "ok": true
+  },
+  {
+   "page": "Study: lsat (Law)",
+   "path": "/learn/?for=lsat",
+   "status": 200,
+   "ms": 426,
+   "ok": true
+  },
+  {
+   "page": "Exam home: snap (Management entrance)",
+   "path": "/snap/",
+   "status": 200,
+   "ms": 188,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: snap (Management entrance)",
+   "path": "/mock/?exam=snap",
+   "status": 200,
+   "ms": 275,
+   "ok": true
+  },
+  {
+   "page": "Practice: snap (Management entrance)",
+   "path": "/practice/snap/",
+   "status": 200,
+   "ms": 104,
+   "ok": true
+  },
+  {
+   "page": "Study: snap (Management entrance)",
+   "path": "/study-materials/snap/",
+   "status": 200,
+   "ms": 117,
+   "ok": true
+  },
+  {
+   "page": "Exam home: neet-mds (Medical)",
+   "path": "/neet-mds/",
+   "status": 200,
+   "ms": 55,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: neet-mds (Medical)",
+   "path": "/mock/?exam=neet-mds",
+   "status": 200,
+   "ms": 81,
+   "ok": true
+  },
+  {
+   "page": "Practice: neet-mds (Medical)",
+   "path": "/practice/neet-mds/",
+   "status": 200,
+   "ms": 182,
+   "ok": true
+  },
+  {
+   "page": "Study: neet-mds (Medical)",
+   "path": "/learn/?for=neet-mds",
+   "status": 200,
+   "ms": 126,
+   "ok": true
+  },
+  {
+   "page": "Exam home: ibps-po-prelims (Banking)",
+   "path": "/ibps-po-prelims/",
+   "status": 200,
+   "ms": 138,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: ibps-po-prelims (Banking)",
+   "path": "/mock/?exam=ibps-po-prelims",
+   "status": 200,
+   "ms": 260,
+   "ok": true
+  },
+  {
+   "page": "Practice: ibps-po-prelims (Banking)",
+   "path": "/practice/ibps-po-prelims/",
+   "status": 200,
+   "ms": 254,
+   "ok": true
+  },
+  {
+   "page": "Study: ibps-po-prelims (Banking)",
+   "path": "/study-materials/library/?exam=ibps-po-prelims",
+   "status": 200,
+   "ms": 101,
+   "ok": true
+  },
+  {
+   "page": "Exam home: upsc-cse-mains-optional-mechanical-engg (Civil services and state PSC)",
+   "path": "/upsc-cse-mains-optional-mechanical-engg/",
+   "status": 200,
+   "ms": 155,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: upsc-cse-mains-optional-mechanical-engg (Civil services and state PSC)",
+   "path": "/mock/?exam=upsc-cse-mains-optional-mechanical-engg",
+   "status": 200,
+   "ms": 73,
+   "ok": true
+  },
+  {
+   "page": "Exam home: lic-aao-mains (Insurance)",
+   "path": "/lic-aao-mains/",
+   "status": 200,
+   "ms": 113,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: lic-aao-mains (Insurance)",
+   "path": "/mock/?exam=lic-aao-mains",
+   "status": 200,
+   "ms": 319,
+   "ok": true
+  },
+  {
+   "page": "Practice: lic-aao-mains (Insurance)",
+   "path": "/practice/lic-aao-mains/",
+   "status": 200,
+   "ms": 208,
+   "ok": true
+  },
+  {
+   "page": "Study: lic-aao-mains (Insurance)",
+   "path": "/study-materials/library/?exam=lic-aao-mains",
+   "status": 200,
+   "ms": 204,
+   "ok": true
+  },
+  {
+   "page": "Exam home: rbi-manager-electrical (RBI, SEBI and regulators)",
+   "path": "/rbi-manager-electrical/",
+   "status": 200,
+   "ms": 145,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: rbi-manager-electrical (RBI, SEBI and regulators)",
+   "path": "/mock/?exam=rbi-manager-electrical",
+   "status": 200,
+   "ms": 285,
+   "ok": true
+  },
+  {
+   "page": "Practice: rbi-manager-electrical (RBI, SEBI and regulators)",
+   "path": "/practice/rbi-manager-electrical/",
+   "status": 200,
+   "ms": 159,
+   "ok": true
+  },
+  {
+   "page": "Study: rbi-manager-electrical (RBI, SEBI and regulators)",
+   "path": "/learn/?for=rbi-manager-electrical",
+   "status": 200,
+   "ms": 178,
+   "ok": true
+  },
+  {
+   "page": "Exam home: rrb-ntpc-graduate-cbt-2 (SSC and Railways)",
+   "path": "/rrb-ntpc-graduate-cbt-2/",
+   "status": 200,
+   "ms": 60,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: rrb-ntpc-graduate-cbt-2 (SSC and Railways)",
+   "path": "/mock/?exam=rrb-ntpc-graduate-cbt-2",
+   "status": 200,
+   "ms": 83,
+   "ok": true
+  },
+  {
+   "page": "Practice: rrb-ntpc-graduate-cbt-2 (SSC and Railways)",
+   "path": "/practice/rrb-ntpc-graduate-cbt-2/",
+   "status": 200,
+   "ms": 277,
+   "ok": true
+  },
+  {
+   "page": "Study: rrb-ntpc-graduate-cbt-2 (SSC and Railways)",
+   "path": "/study-materials/library/?exam=rrb-ntpc-graduate-cbt-2",
+   "status": 200,
+   "ms": 194,
+   "ok": true
+  },
+  {
+   "page": "Exam home: ap-dsc-tgt-special-education (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/ap-dsc-tgt-special-education/",
+   "status": 200,
+   "ms": 161,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: ap-dsc-tgt-special-education (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/mock/?exam=ap-dsc-tgt-special-education",
+   "status": 200,
+   "ms": 279,
+   "ok": true
+  },
+  {
+   "page": "Practice: ap-dsc-tgt-special-education (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/practice/ap-dsc-tgt-special-education/",
+   "status": 200,
+   "ms": 321,
+   "ok": true
+  },
+  {
+   "page": "Study: ap-dsc-tgt-special-education (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/learn/?for=ap-dsc-tgt-special-education",
+   "status": 200,
+   "ms": 159,
+   "ok": true
+  },
+  {
+   "page": "Exam home: ugc-net-computer-science (Research and lectureship)",
+   "path": "/ugc-net-computer-science/",
+   "status": 200,
+   "ms": 134,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: ugc-net-computer-science (Research and lectureship)",
+   "path": "/mock/?exam=ugc-net-computer-science",
+   "status": 200,
+   "ms": 349,
+   "ok": true
+  },
+  {
+   "page": "Practice: ugc-net-computer-science (Research and lectureship)",
+   "path": "/practice/ugc-net-computer-science/",
+   "status": 200,
+   "ms": 184,
+   "ok": true
+  },
+  {
+   "page": "Study: ugc-net-computer-science (Research and lectureship)",
+   "path": "/learn/?for=ugc-net-computer-science",
+   "status": 200,
+   "ms": 141,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: ugc-net-computer-science (Research and lectureship)",
+   "path": "/ugc-net-computer-science/previous-papers/",
+   "status": 200,
+   "ms": 54,
+   "ok": true
+  },
+  {
+   "page": "Exam home: toefl (Study abroad and English)",
+   "path": "/toefl/",
+   "status": 200,
+   "ms": 172,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: toefl (Study abroad and English)",
+   "path": "/mock-tests/toefl/",
+   "status": 200,
+   "ms": 218,
+   "ok": true
+  },
+  {
+   "page": "Practice: toefl (Study abroad and English)",
+   "path": "/practice/toefl/",
+   "status": 200,
+   "ms": 282,
+   "ok": true
+  },
+  {
+   "page": "Study: toefl (Study abroad and English)",
+   "path": "/study-materials/toefl/",
+   "status": 200,
+   "ms": 97,
+   "ok": true
+  },
+  {
+   "page": "Exam home: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
+   "path": "/api-653-aboveground-storage-tank-inspector/",
+   "status": 200,
+   "ms": 136,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
+   "path": "/mock/?exam=api-653-aboveground-storage-tank-inspector",
+   "status": 200,
+   "ms": 294,
+   "ok": true
+  },
+  {
+   "page": "Practice: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
+   "path": "/practice/api-653-aboveground-storage-tank-inspector/",
+   "status": 200,
+   "ms": 156,
+   "ok": true
+  },
+  {
+   "page": "Study: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
+   "path": "/learn/?for=api-653-aboveground-storage-tank-inspector",
+   "status": 200,
+   "ms": 142,
+   "ok": true
+  },
+  {
+   "page": "Exam home: corporate-test (Placement and jobs)",
+   "path": "/corporate-test/",
+   "status": 200,
+   "ms": 149,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: corporate-test (Placement and jobs)",
+   "path": "/mock-tests/corporate-test/",
+   "status": 200,
+   "ms": 60,
+   "ok": true
+  },
+  {
+   "page": "Practice: corporate-test (Placement and jobs)",
+   "path": "/practice/corporate-test/",
+   "status": 200,
+   "ms": 148,
+   "ok": true
+  },
+  {
+   "page": "Study: corporate-test (Placement and jobs)",
+   "path": "/study-materials/corporate-test/",
+   "status": 200,
+   "ms": 194,
+   "ok": true
+  },
+  {
+   "page": "Exam home: comptia-security-plus-sy0-801 (Professional certifications)",
+   "path": "/comptia-security-plus-sy0-801/",
+   "status": 200,
+   "ms": 173,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: comptia-security-plus-sy0-801 (Professional certifications)",
+   "path": "/mock/?exam=comptia-security-plus-sy0-801",
+   "status": 200,
+   "ms": 283,
+   "ok": true
+  },
+  {
+   "page": "Practice: comptia-security-plus-sy0-801 (Professional certifications)",
+   "path": "/practice/comptia-security-plus-sy0-801/",
+   "status": 200,
+   "ms": 209,
+   "ok": true
+  },
+  {
+   "page": "Study: comptia-security-plus-sy0-801 (Professional certifications)",
+   "path": "/learn/?for=comptia-security-plus-sy0-801",
+   "status": 200,
+   "ms": 132,
+   "ok": true
+  },
+  {
+   "page": "API: health (database)",
+   "path": "/api/health",
+   "status": 200,
+   "ms": 516,
+   "ok": true
+  },
+  {
+   "page": "API: Bank index",
+   "path": "/bank/v1/index.json",
+   "status": 200,
+   "ms": 152,
+   "ok": true
+  },
+  {
+   "page": "API: Practice index",
+   "path": "/bank/v1/practice/index.json",
+   "status": 200,
+   "ms": 136,
+   "ok": true
+  },
+  {
+   "page": "API: Practice summary",
+   "path": "/bank/v1/practice/summary.json",
+   "status": 200,
+   "ms": 297,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Fact",
-  "text": "The site with the highest number of women visitors between the age of 35 and 44 years old: Alka-Seltzer.com",
-  "source": "uselessfacts.jsph.pl",
-  "date": "2026-12-10"
+  "kind": "Joke",
+  "text": "I'd like to start a diet, but I've got too much on my plate right now.",
+  "source": "icanhazdadjoke.com",
+  "date": "2026-12-11"
  },
- "surprises_kept": 18
+ "surprises_kept": 19
 }
