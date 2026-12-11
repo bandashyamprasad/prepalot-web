@@ -199,8 +199,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-11T16:16:00Z",
-   "last_success": "2026-12-11T16:16:00Z",
+   "last_run": "2026-12-11T16:23:12Z",
+   "last_success": "2026-12-11T16:23:12Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-11T16:18:59Z"
+ "written_at": "2026-12-11T16:23:29Z"
 }
