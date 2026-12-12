@@ -8,14 +8,22 @@
   "/notifications/upcoming.json"
  ],
  "last_deploy": {
-  "sha": "33c57f2d246140919c2f48362159af92cdd2ffc8",
-  "time": "2026-12-11T20:19:13Z",
+  "sha": "2eb4dd102e5c9c6111a51b02757682f68104b84a",
+  "time": "2026-12-12T07:13:52Z",
   "job": "Current affairs",
-  "previous_deploy": "d25e3f8",
+  "previous_deploy": "bb675bc",
   "commits_since_previous": 0,
   "commits": []
  },
  "deploys": [
+  {
+   "sha": "2eb4dd102e5c9c6111a51b02757682f68104b84a",
+   "time": "2026-12-12T07:13:52Z",
+   "job": "Current affairs",
+   "previous_deploy": "bb675bc",
+   "commits_since_previous": 0,
+   "commits": []
+  },
   {
    "sha": "33c57f2d246140919c2f48362159af92cdd2ffc8",
    "time": "2026-12-11T20:19:13Z",
@@ -24,5 +32,10 @@
    "commits_since_previous": 0,
    "commits": []
   }
- ]
+ ],
+ "deploys_today": {
+  "day": "2026-12-12",
+  "n": 11,
+  "cap": 18
+ }
 }
