@@ -1,15 +1,12 @@
 {
- "checked_at": "2026-12-11T02:21:50Z",
- "state": "behind",
+ "checked_at": "2026-12-12T02:21:36Z",
+ "state": "waiting",
  "files_compared": 8,
  "behind": [
-  "/resources/exams/bob-lbo/study-materials/notes-ca.json",
-  "/resources/exams/ibps-clerk-mains/study-materials/notes-ca.json",
-  "/resources/exams/ibps-po-mains/study-materials/notes-ca.json",
-  "/resources/exams/indian-bank-lbo/study-materials/notes-ca.json",
-  "/resources/exams/iob-lbo/study-materials/notes-ca.json"
+  "/data/exam-activity.json",
+  "/notifications/feed.json",
+  "/notifications/upcoming.json"
  ],
- "action": "deploy started",
  "last_deploy": {
   "sha": "33c57f2d246140919c2f48362159af92cdd2ffc8",
   "time": "2026-12-11T20:19:13Z",
@@ -17,11 +14,6 @@
   "previous_deploy": "d25e3f8",
   "commits_since_previous": 0,
   "commits": []
- },
- "deploys_today": {
-  "day": "2026-12-12",
-  "n": 2,
-  "cap": 18
  },
  "deploys": [
   {
