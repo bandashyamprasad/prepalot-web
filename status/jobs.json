@@ -26,10 +26,10 @@
   },
   "azure-gen.yml": {
    "failures_in_a_row": 0,
-   "last_failure": "2026-12-13T07:50:23Z",
+   "last_failure": "2026-12-13T08:12:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T08:02:31Z",
-   "last_success": "2026-12-13T08:02:31Z",
+   "last_run": "2026-12-13T08:18:55Z",
+   "last_success": "2026-12-13T08:18:55Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -83,8 +83,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T06:17:45Z",
-   "last_success": "2026-12-13T06:17:45Z",
+   "last_run": "2026-12-13T08:18:46Z",
+   "last_success": "2026-12-13T08:18:46Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T07:33:37Z",
-   "last_success": "2026-12-13T07:33:37Z",
+   "last_run": "2026-12-13T08:03:54Z",
+   "last_success": "2026-12-13T08:03:54Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T16:00:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T07:55:19Z",
-   "last_success": "2026-12-13T07:55:19Z",
+   "last_run": "2026-12-13T08:16:25Z",
+   "last_success": "2026-12-13T08:16:25Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-13T08:03:50Z"
+ "written_at": "2026-12-13T08:19:25Z"
 }
