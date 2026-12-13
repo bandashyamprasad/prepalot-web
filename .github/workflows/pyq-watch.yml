@@ -60,9 +60,11 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
       - name: Look for the keys
         id: look
+        timeout-minutes: 7
         shell: bash
         run: python3 tools/pyq/watch_key.py
       - name: Save what was seen
+        if: ${{ always() }}   # 13 Dec 2026: also after a failure or timeout of the step above
         shell: bash
         run: |
           git config user.name prepalot-writer

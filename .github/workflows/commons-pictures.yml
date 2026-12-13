@@ -33,6 +33,7 @@ jobs:
         with:
           args: tools/study/commons_pictures.py harvest --limit ${{ inputs.limit }}
       - name: Download them
+        timeout-minutes: 35   # 13 Dec 2026: ends before the job's 45, so "Save them" always has time
         uses: ./.github/actions/python-run
         with:
           args: tools/study/fetch_commons.py
@@ -41,6 +42,8 @@ jobs:
         with:
           args: tools/study/fetch_commons.py --stage
       - name: Save them
+        if: ${{ always() }}   # 13 Dec 2026: also after a failure or timeout of the steps above
+        timeout-minutes: 8
         shell: bash
         run: |
           git config user.name prepalot-writer

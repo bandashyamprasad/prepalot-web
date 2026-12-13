@@ -63,6 +63,7 @@ jobs:
           args: tools/jobs/claude_batch.py submit --name "${{ inputs.name }}" --spec "${{ inputs.spec || format('tools/ugc/batch/{0}.json', inputs.name) }}" --ttl ${{ inputs.ttl }} --dry-run
       - name: Submit the batch
         if: inputs.mode == 'submit'
+        timeout-minutes: 320   # 13 Dec 2026: ends before the job's 340, so the push step below always has time
         uses: ./.github/actions/python-run
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -72,6 +73,7 @@ jobs:
           args: tools/jobs/claude_batch.py submit --name "${{ inputs.name }}" --spec "${{ inputs.spec || format('tools/ugc/batch/{0}.json', inputs.name) }}" --ttl ${{ inputs.ttl }}
       - name: Collect the results (waits up to the job limit)
         if: inputs.mode == 'collect'
+        timeout-minutes: 320   # 13 Dec 2026: ends before the job's 340, so the push step below always has time
         uses: ./.github/actions/python-run
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}

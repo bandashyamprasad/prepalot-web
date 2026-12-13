@@ -53,6 +53,7 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           fetch-depth: 0
       - name: Write, check, review and push
+        timeout-minutes: 325   # 13 Dec 2026: ends before the job's 340, so the push step below always has time
         uses: ./.github/actions/python-run
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}

@@ -52,6 +52,7 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           fetch-depth: 0
       - name: Write the questions
+        timeout-minutes: 285   # 13 Dec 2026: ends before the job's 300, so the push step below always has time
         env:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}

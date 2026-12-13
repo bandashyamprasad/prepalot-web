@@ -83,6 +83,7 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           fetch-depth: 0
       - name: Write the questions and review them
+        timeout-minutes: 285   # 13 Dec 2026: ends before the job's 300, so the push step below always has time
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           FREE_DAILY_CAP: ${{ inputs.free_daily_cap }}

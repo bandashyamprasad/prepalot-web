@@ -44,8 +44,11 @@ jobs:
           unzip -q "$RUNNER_TEMP/recordings.zip" -d "$RUNNER_TEMP/recordings"
           du -sh "$RUNNER_TEMP/recordings"
       - name: Recover
+        timeout-minutes: 105   # 13 Dec 2026: ends before the job's 120, so "Save" always has time
         run: python -I tools/english/recover_audio.py "${{ runner.temp }}/recordings"
       - name: Save
+        if: ${{ always() }}   # 13 Dec 2026: also after a failure or timeout of the step above
+        timeout-minutes: 8
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

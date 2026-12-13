@@ -37,6 +37,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python3 tools/legacy/archive_legacy.py
       - name: Commit
+        if: ${{ always() }}   # 13 Dec 2026: also after a failure or cancel of the step above, so what was archived is kept
         run: |
           git config user.name "prepalot-archive"
           git config user.email "actions@users.noreply.github.com"
@@ -45,5 +46,5 @@ jobs:
             echo "Nothing new to archive."
           else
             git commit -m "Archive earlier mock reviews [skip ci]"
-            git push
+            for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
           fi

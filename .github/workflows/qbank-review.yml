@@ -38,6 +38,7 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           fetch-depth: 0
       - name: Review and push the results
+        timeout-minutes: 285   # 13 Dec 2026: ends before the job's 300, so the push step below always has time
         uses: ./.github/actions/python-run
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

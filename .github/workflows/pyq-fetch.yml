@@ -46,11 +46,24 @@ jobs:
             /tools/bundle_figures.py
             /public/bank/v1/papers/gate-*-benchmark-1.json
             /public/_private/bank/v1/keys/gate-*-benchmark-1.json
+      - name: Git identity (the download also commits and pushes each finished paper)
+        shell: bash
+        run: |
+          git config user.name prepalot-writer
+          git config user.email actions@users.noreply.github.com
+      # 13 Dec 2026: nothing downloaded or built may be lost. The step ends itself at 47 minutes (the job limit is 60), so "Save them" always
+      # has time; fetch.py (PYQ_AUTOSAVE=1) also commits and pushes each finished paper at once; and "Save them" runs after a failure, a
+      # timeout or a cancel and pushes whatever is on disk.
       - name: Download the papers
+        timeout-minutes: 47
+        env:
+          PYQ_AUTOSAVE: "1"
         uses: ./.github/actions/python-run
         with:
           args: tools/pyq/fetch.py ${{ inputs.ids }}
       - name: Save them
+        if: ${{ always() }}
+        timeout-minutes: 8
         shell: bash
         run: |
           git config user.name prepalot-writer
@@ -59,4 +72,5 @@ jobs:
           git add --sparse tools/pyq/src tools/pyq/sources.json
           if [ -f tools/pyq/nta_index.jsonl ]; then git add --sparse tools/pyq/nta_index.jsonl; fi
           git diff --cached --quiet || git commit -m "Previous papers: official PDFs fetched [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          # --autostash: a step that was cut short can leave other tracked files changed (for example the picture-name log)
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done

@@ -48,6 +48,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Draft and check
+        timeout-minutes: 285   # 13 Dec 2026: ends before the job's 300, so "Save" always has time
         env:
           CLAUDE_API_KEY: ${{ !inputs.free_only && secrets.CLAUDE_API_KEY || '' }}
           OPENAI_API_KEY: ${{ !inputs.free_only && secrets.OPENAI_API_KEY || '' }}
