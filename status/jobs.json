@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T15:33:41Z",
-   "last_success": "2026-12-13T15:33:41Z",
+   "last_run": "2026-12-13T15:39:24Z",
+   "last_success": "2026-12-13T15:39:24Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -145,8 +145,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-13T14:40:11Z",
-   "last_success": "2026-12-13T14:40:11Z",
+   "last_run": "2026-12-13T15:40:10Z",
+   "last_success": "2026-12-13T15:40:10Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T16:00:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T15:39:08Z",
-   "last_success": "2026-12-13T15:39:08Z",
+   "last_run": "2026-12-13T15:44:00Z",
+   "last_success": "2026-12-13T15:44:00Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -199,8 +199,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-13T14:25:17Z",
-   "last_success": "2026-12-13T14:25:17Z",
+   "last_run": "2026-12-13T15:46:46Z",
+   "last_success": "2026-12-13T15:46:46Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-13T15:39:20Z"
+ "written_at": "2026-12-13T15:47:10Z"
 }
