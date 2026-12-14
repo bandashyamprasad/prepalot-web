@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T07:49:56Z",
-   "last_success": "2026-12-14T07:49:56Z",
+   "last_run": "2026-12-14T08:09:28Z",
+   "last_success": "2026-12-14T08:09:28Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -83,8 +83,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-06T02:14:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T07:28:11Z",
-   "last_success": "2026-12-14T07:28:11Z",
+   "last_run": "2026-12-14T08:22:46Z",
+   "last_success": "2026-12-14T08:22:46Z",
    "name": "Current affairs"
   },
   "deploy-support-function.yml": {
@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T07:33:35Z",
-   "last_success": "2026-12-14T07:33:35Z",
+   "last_run": "2026-12-14T08:03:37Z",
+   "last_success": "2026-12-14T08:03:37Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -145,8 +145,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-14T07:40:10Z",
-   "last_success": "2026-12-14T07:40:10Z",
+   "last_run": "2026-12-14T08:12:58Z",
+   "last_success": "2026-12-14T08:12:58Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T16:00:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T07:57:41Z",
-   "last_success": "2026-12-14T07:57:41Z",
+   "last_run": "2026-12-14T08:18:58Z",
+   "last_success": "2026-12-14T08:18:58Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-14T08:03:32Z"
+ "written_at": "2026-12-14T08:23:18Z"
 }
