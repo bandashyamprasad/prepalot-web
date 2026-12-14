@@ -57,7 +57,7 @@ jobs:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
           AZURE_RUN_CAP_USD: ${{ inputs.run_cap_usd }}
-          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '194.7' }}   # owner, 9 Dec 2026 08:38 IST: at most 28 USD more from a ledger of 166.77
+          AZURE_TOTAL_CAP_USD: ${{ vars.AZURE_TOTAL_CAP_USD || '202' }}   # owner, 14 Dec 2026 19:11 IST: total cap 202 (ledger terms); this work at most 15.68 USD more
           NAMES: ${{ inputs.name }}
           SPECS: ${{ inputs.spec }}
           DRY: ${{ inputs.dry && '--dry-run' || '' }}
