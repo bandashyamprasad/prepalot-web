@@ -25,10 +25,10 @@
    "name": "English audio recovery from a cancelled run's \"recordings\" artifact"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-14T16:22:17Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-14T16:30:01Z",
    "last_result": "failed",
-   "last_run": "2026-12-14T16:22:17Z",
+   "last_run": "2026-12-14T16:30:01Z",
    "last_success": "2026-12-14T15:42:32Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T15:41:10Z",
-   "last_success": "2026-12-14T15:41:10Z",
+   "last_run": "2026-12-14T16:25:02Z",
+   "last_success": "2026-12-14T16:25:02Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -122,8 +122,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T16:21:05Z",
-   "last_success": "2026-12-14T16:21:05Z",
+   "last_run": "2026-12-14T16:22:43Z",
+   "last_success": "2026-12-14T16:22:43Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -235,5 +235,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-14T16:22:38Z"
+ "written_at": "2026-12-14T16:30:25Z"
 }
