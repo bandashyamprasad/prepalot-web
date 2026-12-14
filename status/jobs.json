@@ -115,8 +115,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-14T00:39:16Z",
-   "last_success": "2026-12-14T00:39:16Z",
+   "last_run": "2026-12-14T01:03:22Z",
+   "last_success": "2026-12-14T01:03:22Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-10T16:00:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-13T23:00:00Z",
-   "last_success": "2026-12-13T23:00:00Z",
+   "last_run": "2026-12-14T01:19:07Z",
+   "last_success": "2026-12-14T01:19:07Z",
    "name": "Previous papers: fetch"
   },
   "pyq-solve.yml": {
@@ -199,8 +199,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-14T00:47:42Z",
-   "last_success": "2026-12-14T00:47:42Z",
+   "last_run": "2026-12-14T01:20:26Z",
+   "last_success": "2026-12-14T01:20:26Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -228,5 +228,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-14T00:48:08Z"
+ "written_at": "2026-12-14T01:20:47Z"
 }
