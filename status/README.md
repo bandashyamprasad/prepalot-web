@@ -1,104 +1,105 @@
 # prepalot.in health
 
-Checked daily from GitHub's servers. Last check: 2026-12-14T02:21:41Z.
+Checked daily from GitHub's servers. Last check: 2026-12-15T02:21:44Z.
 
-**227 of 227 checked OK today**, sample of 150 sitemap pages (of 11731 listed).
+**228 of 228 checked OK today**, sample of 150 sitemap pages (of 11959 listed).
 
 | Page | Status | Response |
 |---|---|---|
-| Home | OK | 211 ms |
-| Exams | OK | 133 ms |
-| CAT | OK | 114 ms |
-| CAT mock | OK | 127 ms |
-| CLAT guide | OK | 172 ms |
-| Study notes | OK | 189 ms |
-| Code practice | OK | 122 ms |
-| Jobs | OK | 179 ms |
-| Sitemap | OK | 143 ms |
-| Exam home: cuet-pg-physics (CUET) | OK | 239 ms |
-| Mock start page: cuet-pg-physics (CUET) | OK | 91 ms |
-| Practice: cuet-pg-physics (CUET) | OK | 263 ms |
-| Study: cuet-pg-physics (CUET) | OK | 182 ms |
-| Previous papers: cuet-pg-physics (CUET) | OK | 170 ms |
-| Exam home: gate-xh (Engineering) | OK | 159 ms |
-| Mock start page: gate-xh (Engineering) | OK | 93 ms |
-| Previous papers: gate-xh (Engineering) | OK | 248 ms |
-| Exam home: clat (Law) | OK | 135 ms |
-| Mock start page: clat (Law) | OK | 105 ms |
-| Practice: clat (Law) | OK | 222 ms |
-| Study: clat (Law) | OK | 55 ms |
-| Previous papers: clat (Law) | OK | 160 ms |
-| Exam home: cmat (Management entrance) | OK | 169 ms |
-| Mock start page: cmat (Management entrance) | OK | 72 ms |
-| Practice: cmat (Management entrance) | OK | 124 ms |
-| Study: cmat (Management entrance) | OK | 155 ms |
-| Exam home: fmge (Medical) | OK | 140 ms |
-| Mock start page: fmge (Medical) | OK | 70 ms |
-| Practice: fmge (Medical) | OK | 136 ms |
-| Study: fmge (Medical) | OK | 84 ms |
-| Exam home: ibps-rrb-office-assistant-prelims (Banking) | OK | 109 ms |
-| Mock start page: ibps-rrb-office-assistant-prelims (Banking) | OK | 80 ms |
-| Practice: ibps-rrb-office-assistant-prelims (Banking) | OK | 138 ms |
-| Study: ibps-rrb-office-assistant-prelims (Banking) | OK | 177 ms |
-| Exam home: ap-police-si-final (Civil services and state PSC) | OK | 117 ms |
-| Mock start page: ap-police-si-final (Civil services and state PSC) | OK | 97 ms |
-| Practice: ap-police-si-final (Civil services and state PSC) | OK | 143 ms |
-| Study: ap-police-si-final (Civil services and state PSC) | OK | 53 ms |
-| Exam home: lic-ado-prelims (Insurance) | OK | 142 ms |
-| Mock start page: lic-ado-prelims (Insurance) | OK | 88 ms |
-| Practice: lic-ado-prelims (Insurance) | OK | 73 ms |
-| Study: lic-ado-prelims (Insurance) | OK | 42 ms |
-| Exam home: sidbi-grade-a-phase-1 (RBI, SEBI and regulators) | OK | 193 ms |
-| Mock start page: sidbi-grade-a-phase-1 (RBI, SEBI and regulators) | OK | 104 ms |
-| Practice: sidbi-grade-a-phase-1 (RBI, SEBI and regulators) | OK | 126 ms |
-| Study: sidbi-grade-a-phase-1 (RBI, SEBI and regulators) | OK | 97 ms |
-| Exam home: ssc-cgl-tier-1 (SSC and Railways) | OK | 163 ms |
-| Mock start page: ssc-cgl-tier-1 (SSC and Railways) | OK | 85 ms |
-| Practice: ssc-cgl-tier-1 (SSC and Railways) | OK | 289 ms |
-| Study: ssc-cgl-tier-1 (SSC and Railways) | OK | 265 ms |
-| Exam home: ap-dsc-pgt-botany (Andhra Pradesh teacher recruitment (DSC)) | OK | 109 ms |
-| Mock start page: ap-dsc-pgt-botany (Andhra Pradesh teacher recruitment (DSC)) | OK | 66 ms |
-| Practice: ap-dsc-pgt-botany (Andhra Pradesh teacher recruitment (DSC)) | OK | 119 ms |
-| Study: ap-dsc-pgt-botany (Andhra Pradesh teacher recruitment (DSC)) | OK | 36 ms |
-| Exam home: ugc-net-home-science (Research and lectureship) | OK | 301 ms |
-| Mock start page: ugc-net-home-science (Research and lectureship) | OK | 56 ms |
-| Practice: ugc-net-home-science (Research and lectureship) | OK | 145 ms |
-| Study: ugc-net-home-science (Research and lectureship) | OK | 59 ms |
-| Previous papers: ugc-net-home-science (Research and lectureship) | OK | 86 ms |
-| Exam home: sat (Study abroad and English) | OK | 150 ms |
-| Mock start page: sat (Study abroad and English) | OK | 94 ms |
-| Practice: sat (Study abroad and English) | OK | 304 ms |
-| Study: sat (Study abroad and English) | OK | 242 ms |
-| Exam home: aramco-rigger (Aramco, Gulf and inspection certifications) | OK | 126 ms |
-| Mock start page: aramco-rigger (Aramco, Gulf and inspection certifications) | OK | 74 ms |
-| Practice: aramco-rigger (Aramco, Gulf and inspection certifications) | OK | 106 ms |
-| Study: aramco-rigger (Aramco, Gulf and inspection certifications) | OK | 222 ms |
-| Exam home: interview (Placement and jobs) | OK | 156 ms |
-| Study: interview (Placement and jobs) | OK | 57 ms |
-| Exam home: iassc-lean-six-sigma-green-belt (Professional certifications) | OK | 127 ms |
-| Mock start page: iassc-lean-six-sigma-green-belt (Professional certifications) | OK | 74 ms |
-| Practice: iassc-lean-six-sigma-green-belt (Professional certifications) | OK | 157 ms |
-| Study: iassc-lean-six-sigma-green-belt (Professional certifications) | OK | 184 ms |
-| API: health (database) | OK | 522 ms |
-| API: Bank index | OK | 211 ms |
-| API: Practice index | OK | 177 ms |
-| API: Practice summary | OK | 267 ms |
+| Home | OK | 124 ms |
+| Exams | OK | 189 ms |
+| CAT | OK | 127 ms |
+| CAT mock | OK | 89 ms |
+| CLAT guide | OK | 125 ms |
+| Study materials | OK | 181 ms |
+| Code practice | OK | 142 ms |
+| Jobs | OK | 143 ms |
+| Sitemap | OK | 100 ms |
+| Exam home: cuet-business-studies (CUET) | OK | 163 ms |
+| Mock start page: cuet-business-studies (CUET) | OK | 162 ms |
+| Practice: cuet-business-studies (CUET) | OK | 263 ms |
+| Study: cuet-business-studies (CUET) | OK | 200 ms |
+| Previous papers: cuet-business-studies (CUET) | OK | 109 ms |
+| Exam home: jee-advanced (Engineering) | OK | 104 ms |
+| Mock start page: jee-advanced (Engineering) | OK | 114 ms |
+| Practice: jee-advanced (Engineering) | OK | 59 ms |
+| Study: jee-advanced (Engineering) | OK | 122 ms |
+| Previous papers: jee-advanced (Engineering) | OK | 119 ms |
+| Exam home: lsat (Law) | OK | 65 ms |
+| Mock start page: lsat (Law) | OK | 215 ms |
+| Practice: lsat (Law) | OK | 112 ms |
+| Study: lsat (Law) | OK | 222 ms |
+| Exam home: gmat (Management entrance) | OK | 127 ms |
+| Mock start page: gmat (Management entrance) | OK | 60 ms |
+| Practice: gmat (Management entrance) | OK | 292 ms |
+| Study: gmat (Management entrance) | OK | 346 ms |
+| Exam home: neet-mds (Medical) | OK | 133 ms |
+| Mock start page: neet-mds (Medical) | OK | 90 ms |
+| Practice: neet-mds (Medical) | OK | 116 ms |
+| Study: neet-mds (Medical) | OK | 268 ms |
+| Exam home: bob-lbo (Banking) | OK | 183 ms |
+| Mock start page: bob-lbo (Banking) | OK | 90 ms |
+| Practice: bob-lbo (Banking) | OK | 127 ms |
+| Study: bob-lbo (Banking) | OK | 120 ms |
+| Exam home: ap-police-si-prelims (Civil services and state PSC) | OK | 125 ms |
+| Mock start page: ap-police-si-prelims (Civil services and state PSC) | OK | 119 ms |
+| Practice: ap-police-si-prelims (Civil services and state PSC) | OK | 99 ms |
+| Study: ap-police-si-prelims (Civil services and state PSC) | OK | 208 ms |
+| Exam home: niacl-assistant-prelims (Insurance) | OK | 72 ms |
+| Mock start page: niacl-assistant-prelims (Insurance) | OK | 103 ms |
+| Practice: niacl-assistant-prelims (Insurance) | OK | 63 ms |
+| Study: niacl-assistant-prelims (Insurance) | OK | 130 ms |
+| Exam home: irdai-am-phase-1 (RBI, SEBI and regulators) | OK | 117 ms |
+| Mock start page: irdai-am-phase-1 (RBI, SEBI and regulators) | OK | 94 ms |
+| Practice: irdai-am-phase-1 (RBI, SEBI and regulators) | OK | 108 ms |
+| Study: irdai-am-phase-1 (RBI, SEBI and regulators) | OK | 43 ms |
+| Exam home: ssc-cgl-tier-2 (SSC and Railways) | OK | 167 ms |
+| Mock start page: ssc-cgl-tier-2 (SSC and Railways) | OK | 142 ms |
+| Practice: ssc-cgl-tier-2 (SSC and Railways) | OK | 114 ms |
+| Study: ssc-cgl-tier-2 (SSC and Railways) | OK | 76 ms |
+| Exam home: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC)) | OK | 117 ms |
+| Mock start page: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC)) | OK | 63 ms |
+| Practice: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC)) | OK | 121 ms |
+| Study: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC)) | OK | 151 ms |
+| Exam home: ugc-net-comparative-study-of-religions (Research and lectureship) | OK | 90 ms |
+| Mock start page: ugc-net-comparative-study-of-religions (Research and lectureship) | OK | 172 ms |
+| Previous papers: ugc-net-comparative-study-of-religions (Research and lectureship) | OK | 111 ms |
+| Exam home: gre (Study abroad and English) | OK | 67 ms |
+| Mock start page: gre (Study abroad and English) | OK | 176 ms |
+| Practice: gre (Study abroad and English) | OK | 124 ms |
+| Study: gre (Study abroad and English) | OK | 263 ms |
+| Exam home: aramco-safety-officer (Aramco, Gulf and inspection certifications) | OK | 145 ms |
+| Mock start page: aramco-safety-officer (Aramco, Gulf and inspection certifications) | OK | 93 ms |
+| Practice: aramco-safety-officer (Aramco, Gulf and inspection certifications) | OK | 123 ms |
+| Study: aramco-safety-officer (Aramco, Gulf and inspection certifications) | OK | 156 ms |
+| Exam home: corporate-test (Placement and jobs) | OK | 137 ms |
+| Mock start page: corporate-test (Placement and jobs) | OK | 41 ms |
+| Practice: corporate-test (Placement and jobs) | OK | 160 ms |
+| Study: corporate-test (Placement and jobs) | OK | 72 ms |
+| Exam home: pmi-pmp (Professional certifications) | OK | 160 ms |
+| Mock start page: pmi-pmp (Professional certifications) | OK | 72 ms |
+| Practice: pmi-pmp (Professional certifications) | OK | 196 ms |
+| Study: pmi-pmp (Professional certifications) | OK | 194 ms |
+| API: health (database) | OK | 1181 ms |
+| API: Bank index | OK | 98 ms |
+| API: Practice index | OK | 164 ms |
+| API: Practice summary | OK | 234 ms |
 
 - Database (sign-in, mock submits, admin): answering
-- Addresses in the sitemaps: 11731
-- TLS certificate days left: 77
+- Addresses in the sitemaps: 11959
+- TLS certificate days left: 76
 
 ## Next official exam dates
 
-- UGC NET December 2026: 2026-12-14 (0 days)
-- CSIR NET December 2026: 2026-12-19 (5 days)
-- MAT December 2026: 2026-12-20 (6 days)
-- AP DSC 2026 SGT: 2026-12-20 (6 days)
-- AP DSC 2026 SA Telugu: 2026-12-20 (6 days)
-- AP DSC 2026 SA Hindi: 2026-12-20 (6 days)
+- CSIR NET December 2026: 2026-12-19 (4 days)
+- MAT December 2026: 2026-12-20 (5 days)
+- AP DSC 2026 SGT: 2026-12-20 (5 days)
+- AP DSC 2026 SA Telugu: 2026-12-20 (5 days)
+- AP DSC 2026 SA Hindi: 2026-12-20 (5 days)
+- AP DSC 2026 SA English: 2026-12-20 (5 days)
 
 ## Today's surprise
 
-**Idea for the day.** Always double check you actually attached the file to the email.
+**Fact.** 28% of Africa is classified as wilderness. In North America, its 38%.
 
-<sub>From adviceslip.com. The last year of them is in surprises.jsonl.</sub>
+<sub>From uselessfacts.jsph.pl. The last year of them is in surprises.jsonl.</sub>

@@ -1,8 +1,15 @@
 {
- "checked_at": "2026-12-14T02:21:41Z",
- "state": "current",
- "files_compared": 8,
- "behind": [],
+ "checked_at": "2026-12-15T02:21:44Z",
+ "state": "waiting",
+ "files_compared": 6,
+ "behind": [
+  "/assets/chapters.js",
+  "/assets/exam-picker.js",
+  "/assets/guide.js",
+  "/assets/learn.css",
+  "/assets/search.js",
+  "/assets/student-dashboard.js"
+ ],
  "last_deploy": {
   "sha": "38acd3e42b7c0d9328b3ea570d9b128d5cd32093",
   "time": "2026-12-14T02:09:53Z",
