@@ -25,11 +25,11 @@
    "name": "English audio recovery from a cancelled run's \"recordings\" artifact"
   },
   "azure-gen.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-15T03:39:17Z",
-   "last_result": "failed",
-   "last_run": "2026-12-15T03:39:17Z",
-   "last_success": "2026-12-15T02:24:52Z",
+   "last_result": "ok",
+   "last_run": "2026-12-15T03:52:51Z",
+   "last_success": "2026-12-15T03:52:51Z",
    "name": "UGC NET question writing on Azure (paid, capped)"
   },
   "azure-pair.yml": {
@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-15T02:43:03Z",
-   "last_success": "2026-12-15T02:43:03Z",
+   "last_run": "2026-12-15T03:41:06Z",
+   "last_success": "2026-12-15T03:41:06Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -122,8 +122,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-15T03:33:16Z",
-   "last_success": "2026-12-15T03:33:16Z",
+   "last_run": "2026-12-15T03:40:28Z",
+   "last_success": "2026-12-15T03:40:28Z",
    "name": "Export and delete run logs"
   },
   "indexnow.yml": {
@@ -235,5 +235,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-15T03:39:40Z"
+ "written_at": "2026-12-15T03:53:05Z"
 }
