@@ -13,8 +13,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-11-27T08:03:35Z",
    "last_result": "ok",
-   "last_run": "2026-12-15T07:32:25Z",
-   "last_success": "2026-12-15T07:32:25Z",
+   "last_run": "2026-12-15T07:50:51Z",
+   "last_success": "2026-12-15T07:50:51Z",
    "name": "AI verification"
   },
   "audio-recover.yml": {
@@ -74,8 +74,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-15T06:43:16Z",
-   "last_success": "2026-12-15T06:43:16Z",
+   "last_run": "2026-12-15T07:43:22Z",
+   "last_success": "2026-12-15T07:43:22Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -122,8 +122,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-15T07:03:16Z",
-   "last_success": "2026-12-15T07:03:16Z",
+   "last_run": "2026-12-15T08:00:24Z",
+   "last_success": "2026-12-15T08:00:24Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -235,13 +235,13 @@
    "name": "Study chapters (free tiers)"
   },
   "ugc-batch.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-10T15:56:23Z",
-   "last_result": "failed",
-   "last_run": "2026-12-10T15:56:23Z",
-   "last_success": "2026-12-10T15:41:19Z",
+   "last_result": "ok",
+   "last_run": "2026-12-15T08:02:12Z",
+   "last_success": "2026-12-15T08:02:12Z",
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-15T07:33:20Z"
+ "written_at": "2026-12-15T08:02:39Z"
 }
