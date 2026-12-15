@@ -90,8 +90,8 @@
   "deploy-site.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-15T14:43:04Z",
-   "last_success": "2026-12-15T14:43:04Z",
+   "last_run": "2026-12-15T16:04:07Z",
+   "last_success": "2026-12-15T16:04:07Z",
    "name": "Deploy site"
   },
   "deploy-support-function.yml": {
@@ -122,8 +122,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-15T15:52:26Z",
-   "last_success": "2026-12-15T15:52:26Z",
+   "last_run": "2026-12-15T16:03:20Z",
+   "last_success": "2026-12-15T16:03:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -214,8 +214,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-15T15:41:33Z",
-   "last_success": "2026-12-15T15:41:33Z",
+   "last_run": "2026-12-15T16:04:15Z",
+   "last_success": "2026-12-15T16:04:15Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -243,5 +243,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-15T15:53:28Z"
+ "written_at": "2026-12-15T16:04:36Z"
 }
