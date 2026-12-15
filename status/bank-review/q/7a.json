@@ -1,1 +1,1 @@
-{"lrv_cube_cutting_0013":{"at":"2026-12-06T00:55:11Z","c":"picture_question","e":"ssc","m":[],"n":"Picture question: it needs a model that can see the picture"}}
+{"lrgen_syl_0363":{"at":"2026-12-03T04:04:13Z","c":"repaired_waiting","e":"nmat","m":[["nemotron-3.5-super-vl","D",0.9],["nemotron-3-ultra-550b-a55b","D",0.95]],"n":"Changed after this result (Models agree with each other, not with the key: 2 of 2 models chose D (\"Neither conclusion I nor conclusi...\"); the key is C (\"Either conclusion I or conclusion...\").). Waiting for its re-review."}}
