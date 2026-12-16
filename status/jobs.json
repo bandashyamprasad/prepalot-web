@@ -122,8 +122,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T18:19:20Z",
    "last_result": "ok",
-   "last_run": "2026-12-16T12:01:29Z",
-   "last_success": "2026-12-16T12:01:29Z",
+   "last_run": "2026-12-16T12:39:44Z",
+   "last_success": "2026-12-16T12:39:44Z",
    "name": "Deploy site"
   },
   "deploy-support-function.yml": {
@@ -146,16 +146,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-07T02:08:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-16T02:59:55Z",
-   "last_success": "2026-12-16T02:59:55Z",
+   "last_run": "2026-12-16T12:39:27Z",
+   "last_success": "2026-12-16T12:39:27Z",
    "name": "Exam dates and official sources"
   },
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-16T12:33:19Z",
-   "last_success": "2026-12-16T12:33:19Z",
+   "last_run": "2026-12-16T12:34:07Z",
+   "last_success": "2026-12-16T12:34:07Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -275,5 +275,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-16T12:34:02Z"
+ "written_at": "2026-12-16T12:39:50Z"
 }
