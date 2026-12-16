@@ -5,11 +5,11 @@ Separate from the website. Files: `.github/workflows/apps-*.yml`. Do not add web
 |---|---|---|
 | apps-mantra-deploy | daily 02:17 | mantra-helper |
 | apps-market-deploy | daily 03:00 | market-replay |
-| apps-market-data | Wed, Sat 02:30 | market-replay |
+| apps-market-replay | weekdays 23:30 | market-replay (stock data to R2) |
 | apps-label-data | 4th of month 03:23 | label-reader |
 | apps-android | by hand | mantra-helper, market-replay, ride-tracker, prepalot-app |
 
-Secrets: APPS_REPO_TOKEN, HF_API_KEY, MR_UPLOAD_TOKEN, plus the existing CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
+Secrets: APPS_REPO_TOKEN, HF_API_KEY (MR_UPLOAD_TOKEN is no longer used), plus the existing CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
 (optional APPS_CLOUDFLARE_API_TOKEN if the existing token cannot deploy Pages or write R2).
 
 Logs and APKs: `export-logs.yml` copies them to R2 `prepalot-store/logs/apps-*` and deletes the run from GitHub.
