@@ -1,6 +1,6 @@
 # Apps jobs (not part of the website). Added by Claude for Shyam, 16 Dec 2026. See docs/APPS_JOBS.md.
 # Logs and artifacts go to R2 prepalot-store (logs/apps-*) through export-logs.yml, then the run is deleted here. R2 copies are kept.
-name: Apps: Label Reader monthly data
+name: "Apps: Label Reader monthly data"
 on:
   schedule:
     - cron: "23 3 4 * *"   # 4th of every month, 03:23 UTC
