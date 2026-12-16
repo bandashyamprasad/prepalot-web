@@ -1,5 +1,5 @@
 """Download the official sources that can be fetched unattended and rebuild their staging extracts.
-Each source is all-or-nothing: if the download or parse fails, or it yields clearly fewer rows than last time,
+Each source is all-or-nothing: if the download or parse fails, or the row counts jump (over 10% fewer or 15% more than last time),
 the previous extract (from the private snapshot) stays. Downloads are untrusted data: the builder is run with -I
 from a copy that lives outside the raw folder.
   python refresh.py STAGING_DIR"""
@@ -158,8 +158,8 @@ def main(staging):
             subprocess.run([sys.executable, "-I", str(run)], cwd=ref / folders[0], env=env, check=True, timeout=1200)
             for f in folders:
                 after = rows(ref / f)
-                if any(a < 0.9 * b for a, b in zip(after, before[f])):
-                    raise ValueError("%s: rows fell from %s to %s" % (f, before[f], after))
+                if any(a < 0.9 * b or a > 1.15 * b for a, b in zip(after, before[f])):
+                    raise ValueError("%s: row counts changed too much, %s to %s" % (f, before[f], after))
                 if not (ref / f / "report.md").exists():
                     (ref / f / "report.md").write_text("built " + TODAY, encoding="utf-8")
                 print(name, f, "ingredients/rules", before[f], "->", after)

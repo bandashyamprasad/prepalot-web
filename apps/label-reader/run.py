@@ -73,6 +73,8 @@ def main(store):
     if not (STAGING / "pubchem" / "manifest.csv").exists():
         tool("download PubChem identity files", [HERE / "pubchem.py", STAGING])
 
+    (OUT / "review").mkdir(parents=True, exist_ok=True)
+    (OUT / "work").mkdir(exist_ok=True)
     tool("merge and acceptance checks", [APP / "pipeline" / "merge" / "merge.py"], {"LR_OCRDB": str(BASE)})
     say("acceptance checks passed")
     if os.environ.get("GITHUB_ACTIONS"):
