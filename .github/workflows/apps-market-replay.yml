@@ -13,6 +13,7 @@ on:
         default: false
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: apps-market-replay
 jobs:
@@ -21,42 +22,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - name: Check secret
-        run: |
-          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: bandashyamprasad/market-replay
-          token: ${{ secrets.APPS_REPO_TOKEN }}
-          persist-credentials: false
-          path: mr
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pandas pyarrow boto3
       - id: dl
-        working-directory: mr
+        working-directory: apps/market-replay
         env:
           HF_API_KEY: ${{ secrets.HF_API_KEY }}
         run: |
           echo "HF_API_KEY=$HF_API_KEY" > .env
           set +e
-          python scripts/download_iex.py --all --fresh
+          python download_iex.py --all --fresh
           echo "code=$?" >> "$GITHUB_OUTPUT"
           rm -f .env
       - name: Open an issue if the data key was rejected
         if: steps.dl.outputs.code == '3'
         env:
-          GH_TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
-          GH_REPO: bandashyamprasad/market-replay
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           n=$(gh issue list --state open --search "Stock data key expired in:title" --json number -q '.[0].number')
-          [ -n "$n" ] || gh issue create --title "Stock data key expired" --body "The HF Data Library key was rejected, so stock data is not updating. See docs/UPDATE_HF_KEY.md."
+          [ -n "$n" ] || gh issue create --title "Stock data key expired" --body "The HF Data Library key was rejected, so stock data is not updating. Steps: https://github.com/bandashyamprasad/market-replay/blob/main/docs/UPDATE_HF_KEY.md"
           exit 1
       - if: steps.dl.outputs.code != '0' && steps.dl.outputs.code != '3'
         run: exit 1
-      - run: python scripts/build_data.py raw ../built/iex
-        working-directory: mr
+      - run: python build_data.py raw ../../built/iex
+        working-directory: apps/market-replay
         env:
           MR_FROM_YEAR: "2018"
       - name: Upload to R2 (bucket market-replay-data only)
