@@ -62,7 +62,10 @@ def work(f):
         if last.normalize() >= target: return 0
         res = chart(f[:-8]); time.sleep(0.25)
         if res == "error": STATUS[f[:-8]] = "error"; return -1
-        if res == "dead" or not res or not (res.get("timestamp") or []): STATUS[f[:-8]] = "dead"; return 0
+        if res == "dead" or not res or not (res.get("timestamp") or []):
+            STATUS[f[:-8]] = "dead"
+            if last >= HFNEW - pd.Timedelta(days=15): print("RENAME-OR-DELISTED candidate (HF ended recently, Yahoo has nothing):", f[:-8])
+            return 0
         n = frame(res)
         STATUS[f[:-8]] = "ok" if (not n.empty and n.datetime.max().normalize() >= target - pd.Timedelta(days=10)) else "dead"
         n = n[n.datetime > last]
