@@ -1,0 +1,69 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 16 Dec 2026. See docs/APPS_JOBS.md.
+# Daily after the US close: download completed-session 5-minute data for every HF ticker, build, upload to R2 market-replay-data.
+# Logs go to R2 through export-logs.yml, then the run is deleted here.
+name: "Apps: Market Replay daily data"
+on:
+  schedule:
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Upload every year file (first run). Default uploads only the newest 2 years."
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: apps-market-replay
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check secret
+        run: |
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/market-replay
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: mr
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas pyarrow boto3
+      - id: dl
+        working-directory: mr
+        env:
+          HF_API_KEY: ${{ secrets.HF_API_KEY }}
+        run: |
+          echo "HF_API_KEY=$HF_API_KEY" > .env
+          set +e
+          python scripts/download_iex.py --all --fresh
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          rm -f .env
+      - name: Open an issue if the data key was rejected
+        if: steps.dl.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+          GH_REPO: bandashyamprasad/market-replay
+        run: |
+          n=$(gh issue list --state open --search "Stock data key expired in:title" --json number -q '.[0].number')
+          [ -n "$n" ] || gh issue create --title "Stock data key expired" --body "The HF Data Library key was rejected, so stock data is not updating. See docs/UPDATE_HF_KEY.md."
+          exit 1
+      - if: steps.dl.outputs.code != '0' && steps.dl.outputs.code != '3'
+        run: exit 1
+      - run: python scripts/build_data.py raw ../built/iex
+        working-directory: mr
+        env:
+          MR_FROM_YEAR: "2018"
+      - name: Upload to R2 (bucket market-replay-data only)
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ "${{ inputs.full }}" = "true" ]; then python apps/market-replay/upload_r2.py built/iex
+          else python apps/market-replay/upload_r2.py built/iex --recent 2; fi
