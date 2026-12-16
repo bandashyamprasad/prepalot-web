@@ -32,3 +32,17 @@ data = [p for p in files if not p.endswith("index.json")]
 with ThreadPoolExecutor(12) as ex: ok = sum(ex.map(put, data))
 ok += sum(put(p) for p in files if p.endswith("index.json"))
 print(f"uploaded {ok}/{len(files)}"); sys.exit(0 if ok == len(files) else 1)
+
+# prune: remove stored symbols that are no longer in the index (delisted / inactive). Only under iex/, only on a full upload.
+if not recent:
+    import json
+    keep = {x["symbol"] for x in json.load(open(os.path.join(root, "index.json")))["symbols"]}
+    gone, tok = [], None
+    while True:
+        r = s3.list_objects_v2(Bucket=BUCKET, Prefix="iex/", **({"ContinuationToken": tok} if tok else {}))
+        gone += [o["Key"] for o in r.get("Contents", []) if o["Key"] != "iex/index.json" and o["Key"].split("/")[1] not in keep]
+        tok = r.get("NextContinuationToken")
+        if not tok: break
+    for i in range(0, len(gone), 1000):
+        s3.delete_objects(Bucket=BUCKET, Delete={"Objects": [{"Key": k} for k in gone[i:i + 1000]]})
+    print(f"pruned {len(gone)} stored files of inactive symbols")

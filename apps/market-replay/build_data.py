@@ -34,5 +34,14 @@ for f in sorted(os.listdir(raw)):
         body = struct.pack("<i", len(g)) + enc(g.t) + b"".join(enc((g[c] * 10000).round()) for c in ("open", "high", "low", "close")) + g.volume.fillna(0).to_numpy().astype("<i4").tobytes()
         open(os.path.join(out, sym, f"{y}.dat"), "wb").write(gzip.compress(body, 9))
     index.append({"symbol": sym, "first": int(df.t.min()), "last": int(df.t.max()), "years": sorted(int(y) for y in df.y.unique() if y >= FROM_YEAR)})
+# drop symbols that are no longer actively traded (last bar more than STALE_DAYS before the newest bar overall)
+STALE = int(os.environ.get("MR_STALE_DAYS", "10")) * 86400
+newest = max((x["last"] for x in index), default=0)
+dead = [x["symbol"] for x in index if x["last"] < newest - STALE]
+if dead:
+    import shutil
+    for d in dead: shutil.rmtree(os.path.join(out, d), ignore_errors=True)
+    index = [x for x in index if x["symbol"] not in dead]
+    print("dropped", len(dead), "inactive symbols")
 json.dump({"built": int(time.time()), "tf": "5m", "source": "IEX via HF Data Library (CC BY 4.0)", "symbols": index}, open(os.path.join(out, "index.json"), "w"))
 print(len(index), "symbols written to", out)

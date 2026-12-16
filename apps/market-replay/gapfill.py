@@ -40,7 +40,7 @@ def work(f):
         last = pd.to_datetime(d["datetime"]).max()
         if last.normalize() >= target: return 0
         res = chart(f[:-8]); time.sleep(0.25)
-        if not res: return 0
+        if not res: return -1
         n = frame(res); n = n[n.datetime > last]
         if n.empty: return 0
         d["datetime"] = pd.to_datetime(d["datetime"])
@@ -48,4 +48,10 @@ def work(f):
     except Exception as e:
         print("skip", f, str(e)[:80]); return 0
 with ThreadPoolExecutor(4) as ex: r = list(ex.map(work, files))
-print(f"filled {sum(1 for x in r if x)} symbols, {sum(r)} bars")
+for rnd in range(2):  # slower retry passes for symbols Yahoo failed to answer (rate limits); real delistings stay missing
+    miss = [f for f, x in zip(files, r) if x == -1]
+    if not miss: break
+    print(f"retry pass {rnd + 1}: {len(miss)} symbols"); time.sleep(20)
+    for f in miss:
+        time.sleep(1.2); r[files.index(f)] = work(f)
+print(f"filled {sum(1 for x in r if x>0)} symbols, {sum(x for x in r if x>0)} bars")
