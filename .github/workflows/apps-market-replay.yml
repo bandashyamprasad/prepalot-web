@@ -56,6 +56,9 @@ jobs:
         working-directory: apps/market-replay
         env:
           MR_FROM_YEAR: "2018"
+      - name: Daily market gist
+        working-directory: apps/market-replay
+        run: python gist.py raw ../../built/iex/gist.json
       - name: Upload to R2 (bucket market-replay-data only)
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}

@@ -40,7 +40,7 @@ if not recent:
     gone, tok = [], None
     while True:
         r = s3.list_objects_v2(Bucket=BUCKET, Prefix="iex/", **({"ContinuationToken": tok} if tok else {}))
-        gone += [o["Key"] for o in r.get("Contents", []) if o["Key"] != "iex/index.json" and o["Key"].split("/")[1] not in keep]
+        gone += [o["Key"] for o in r.get("Contents", []) if o["Key"].count("/") == 2 and o["Key"].split("/")[1] not in keep]
         tok = r.get("NextContinuationToken")
         if not tok: break
     for i in range(0, len(gone), 1000):
