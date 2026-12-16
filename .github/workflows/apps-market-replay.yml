@@ -31,6 +31,7 @@ jobs:
         env:
           HF_API_KEY: ${{ secrets.HF_API_KEY }}
         run: |
+          [ -n "$HF_API_KEY" ] || { echo "::error::Secret HF_API_KEY is not set in prepalot-web (Settings > Secrets > Actions)"; echo "code=9" >> "$GITHUB_OUTPUT"; exit 0; }
           echo "HF_API_KEY=$HF_API_KEY" > .env
           set +e
           python download_iex.py --all --fresh
