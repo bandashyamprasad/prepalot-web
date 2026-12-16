@@ -46,5 +46,7 @@ if dead:
     for d in dead: shutil.rmtree(os.path.join(out, d), ignore_errors=True)
     index = [x for x in index if x["symbol"] not in dead]
     print("dropped", len(dead), "inactive symbols")
-json.dump({"built": int(time.time()), "tf": "5m", "source": "IEX via HF Data Library (CC BY 4.0)", "symbols": index}, open(os.path.join(out, "index.json"), "w"))
+try: aliases = json.load(open(os.path.join(raw, "aliases.json")))
+except Exception: aliases = {}
+json.dump({"built": int(time.time()), "aliases": aliases, "tf": "5m", "source": "IEX via HF Data Library (CC BY 4.0)", "symbols": index}, open(os.path.join(out, "index.json"), "w"))
 print(len(index), "symbols written to", out)

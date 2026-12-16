@@ -35,6 +35,25 @@ ref = frame(_r if isinstance(_r, dict) else {"timestamp": [], "indicators": {"qu
 if ref.empty: print("no Yahoo reference, skipping gap fill"); sys.exit(0)
 target = ref.datetime.max().normalize()
 print("newest completed session:", target.date())
+# ---- ticker renames: if HF stopped recently under the old ticker and Yahoo has the new one, continue the history under the new ticker.
+# (A rename is only applied when Yahoo says the old ticker is dead AND the new one trades; renames that ended long ago are not joined, to avoid a hole in the history.)
+RENAMES = {"BK": "BNY", "FB": "META", "ABC": "COR", "ANTM": "ELV", "FLT": "CPAY", "ADS": "BFH", "PKI": "RVTY", "FBHS": "FBIN", "BLL": "BALL", "CDAY": "DAY", "HFC": "DINO", "FISV": "FI", "RE": "EG", "GPS": "GAP", "PEAK": "DOC", "MMC": "MRSH"}
+ALIASES = {}
+try:
+    _s = pd.read_parquet(os.path.join(raw, "SPY.parquet")); _s.columns = [c.lower() for c in _s.columns]; HFNEW = pd.to_datetime(_s["datetime"]).max()
+except Exception: HFNEW = target - pd.Timedelta(days=30)
+for old, new in RENAMES.items():
+    po, pn = os.path.join(raw, old + ".parquet"), os.path.join(raw, new + ".parquet")
+    try:
+        if not os.path.exists(po) or os.path.exists(pn): continue
+        d = pd.read_parquet(po); d.columns = [c.lower() for c in d.columns]
+        if pd.to_datetime(d["datetime"]).max() < HFNEW - pd.Timedelta(days=15): continue
+        ro, rn = chart(old), chart(new)
+        if (ro == "dead" or (isinstance(ro, dict) and not (ro.get("timestamp") or []))) and isinstance(rn, dict) and (rn.get("timestamp") or []):
+            d.to_parquet(pn, index=False); os.remove(po); ALIASES[old] = new; print("renamed", old, "->", new)
+    except Exception as e: print("rename skipped", old, str(e)[:60])
+json.dump(ALIASES, open(os.path.join(raw, "aliases.json"), "w"))
+files = sorted(f for f in os.listdir(raw) if f.endswith(".parquet"))
 STATUS = {}
 def work(f):
     try:
