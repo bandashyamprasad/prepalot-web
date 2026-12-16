@@ -18,6 +18,20 @@
    "last_success": "2026-12-15T21:53:06Z",
    "name": "AI verification"
   },
+  "apps-mantra-deploy.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-16T03:48:41Z",
+   "last_success": "2026-12-16T03:48:41Z",
+   "name": "Apps: Mantra Helper deploy"
+  },
+  "apps-market-deploy.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-16T03:48:54Z",
+   "last_success": "2026-12-16T03:48:54Z",
+   "name": "Apps: Market Replay deploy"
+  },
   "apps-market-replay.yml": {
    "failures_in_a_row": 2,
    "last_failure": "2026-12-16T03:37:31Z",
@@ -82,8 +96,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-16T02:43:06Z",
-   "last_success": "2026-12-16T02:43:06Z",
+   "last_run": "2026-12-16T03:41:11Z",
+   "last_success": "2026-12-16T03:41:11Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -131,8 +145,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-16T03:33:16Z",
-   "last_success": "2026-12-16T03:33:16Z",
+   "last_run": "2026-12-16T03:43:15Z",
+   "last_success": "2026-12-16T03:43:15Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -252,5 +266,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-16T03:40:28Z"
+ "written_at": "2026-12-16T03:52:27Z"
 }
