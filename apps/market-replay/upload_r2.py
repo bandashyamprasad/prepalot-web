@@ -5,6 +5,7 @@ import os, sys, boto3
 from concurrent.futures import ThreadPoolExecutor
 BUCKET = "market-replay-data"
 MAX_FULL_BYTES = 900 * 1024 * 1024  # bucket cap is 1 GB
+PREFIX = sys.argv[sys.argv.index("--prefix") + 1] if "--prefix" in sys.argv else "iex"
 root = sys.argv[1]
 recent = int(sys.argv[sys.argv.index("--recent") + 1]) if "--recent" in sys.argv else 0
 files = [os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs]
@@ -20,7 +21,7 @@ if not recent and total > MAX_FULL_BYTES: sys.exit("ERROR: full set exceeds 900 
 s3 = boto3.client("s3", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com", region_name="auto",
                   aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
 def put(p):
-    key = "iex/" + os.path.relpath(p, root).replace("\\", "/")
+    key = PREFIX + "/" + os.path.relpath(p, root).replace("\\", "/")
     for n in range(4):
         try:
             s3.put_object(Bucket=BUCKET, Key=key, Body=open(p, "rb").read(),
@@ -34,7 +35,7 @@ ok += sum(put(p) for p in files if p.endswith("index.json"))
 print(f"uploaded {ok}/{len(files)}"); sys.exit(0 if ok == len(files) else 1)
 
 # prune: remove stored symbols that are no longer in the index (delisted / inactive). Only under iex/, only on a full upload.
-if not recent:
+if not recent and PREFIX == "iex":
     import json
     keep = {x["symbol"] for x in json.load(open(os.path.join(root, "index.json")))["symbols"]}
     gone, tok = [], None

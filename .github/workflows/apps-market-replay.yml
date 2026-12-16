@@ -63,3 +63,17 @@ jobs:
         run: |
           if [ "${{ inputs.full }}" = "true" ]; then python apps/market-replay/upload_r2.py built/iex
           else python apps/market-replay/upload_r2.py built/iex --recent 2; fi
+      - name: Private recent-sessions copy (not served)
+        if: always() && steps.dl.outputs.code == '0'
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          MR_FROM_YEAR: "2026"
+        run: |
+          rm -rf mr && git clone -q "https://x-access-token:${{ secrets.APPS_REPO_TOKEN }}@github.com/bandashyamprasad/market-replay.git" mr
+          cd apps/market-replay && cp -r raw raw_p
+          python ../../mr/scripts/recent_private.py raw_p
+          python build_data.py raw_p ../../built/p
+          cd ../.. && python apps/market-replay/upload_r2.py built/p --recent 2 --prefix private/recent
