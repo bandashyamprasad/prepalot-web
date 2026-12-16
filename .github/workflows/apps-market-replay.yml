@@ -48,10 +48,6 @@ jobs:
           exit 1
       - if: steps.dl.outputs.code != '0' && steps.dl.outputs.code != '3'
         run: exit 1
-      - name: Fill the gap to the last completed session (Yahoo, best effort)
-        working-directory: apps/market-replay
-        continue-on-error: true
-        run: python gapfill.py raw
       - run: python build_data.py raw ../../built/iex
         working-directory: apps/market-replay
         env:
