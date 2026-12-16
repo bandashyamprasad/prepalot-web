@@ -1,0 +1,51 @@
+"""Fill the gap between the HF data end and the last COMPLETED US session with Yahoo 5-minute bars (last ~60 days).
+Usage: python gapfill.py [raw_dir=raw]. Edits raw/<SYM>.parquet in place (naive US/Eastern 'datetime', like HF data).
+Never adds the current unfinished session. Best effort: any failure for a symbol is skipped, exit code is always 0."""
+import sys, os, json, time, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+import pandas as pd
+raw = sys.argv[1] if len(sys.argv) > 1 else "raw"
+NY = "America/New_York"
+UA = {"User-Agent": "Mozilla/5.0"}
+def chart(sym):
+    y = sym.replace(".", "-")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?range=60d&interval=5m&includePrePost=false"
+    for n in range(4):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30))["chart"]["result"][0]
+        except Exception as e:
+            if "404" in str(e): return None
+            time.sleep(1.5 * (n + 1))
+    return None
+def frame(res):
+    q = res["indicators"]["quote"][0]
+    df = pd.DataFrame({"t": res.get("timestamp") or [], "open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"], "volume": q["volume"]}).dropna(subset=["open", "high", "low", "close"])
+    ts = pd.to_datetime(df.t, unit="s", utc=True).dt.tz_convert(NY)
+    now = pd.Timestamp.now(tz=NY)
+    done = (ts.dt.normalize() < now.normalize()) | ((ts.dt.normalize() == now.normalize()) & (now.hour >= 17))  # completed sessions only
+    df = df[done.values].assign(datetime=ts[done.values].dt.tz_localize(None))
+    return df[["datetime", "open", "high", "low", "close", "volume"]]
+files = sorted(f for f in os.listdir(raw) if f.endswith(".parquet"))
+def last_of(f):
+    d = pd.read_parquet(os.path.join(raw, f), columns=None); d.columns = [c.lower() for c in d.columns]
+    return pd.to_datetime(d["datetime"]).max()
+# reference: newest completed session according to SPY (or the first symbol)
+ref = frame(chart("SPY") or {"timestamp": [], "indicators": {"quote": [{"open": [], "high": [], "low": [], "close": [], "volume": []}]}})
+if ref.empty: print("no Yahoo reference, skipping gap fill"); sys.exit(0)
+target = ref.datetime.max().normalize()
+print("newest completed session:", target.date())
+def work(f):
+    try:
+        p = os.path.join(raw, f); d = pd.read_parquet(p); d.columns = [c.lower() for c in d.columns]
+        last = pd.to_datetime(d["datetime"]).max()
+        if last.normalize() >= target: return 0
+        res = chart(f[:-8]); time.sleep(0.25)
+        if not res: return 0
+        n = frame(res); n = n[n.datetime > last]
+        if n.empty: return 0
+        d["datetime"] = pd.to_datetime(d["datetime"])
+        pd.concat([d, n], ignore_index=True).to_parquet(p, index=False); return len(n)
+    except Exception as e:
+        print("skip", f, str(e)[:80]); return 0
+with ThreadPoolExecutor(4) as ex: r = list(ex.map(work, files))
+print(f"filled {sum(1 for x in r if x)} symbols, {sum(r)} bars")
