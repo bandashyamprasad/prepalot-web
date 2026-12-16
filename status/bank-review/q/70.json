@@ -1,1 +1,1 @@
-{}
+{"apdsc_sa_hindi_hin_sc_06_0071":{"at":"2026-12-16T16:33:04Z","c":"key_differs_split","e":"ap-dsc-tgt-hindi","m":[["nemotron-3.5-super-vl","opt_02",0.5],["glm-latest","opt_01",0.75]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose B (\"पर्वतों को\"); glm-latest chose A (\"बादलों को\")); the key is A (\"बादलों को\")."}}
