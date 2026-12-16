@@ -1,0 +1,51 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 16 Dec 2026. See docs/APPS_JOBS.md.
+# Logs and artifacts go to R2 prepalot-store (logs/apps-*) through export-logs.yml, then the run is deleted here. R2 copies are kept.
+name: Apps: Market Replay stock data
+on:
+  schedule:
+    - cron: "30 2 * * 3,6"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: apps-market-data
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check secret
+        run: |
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/market-replay
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas pyarrow
+      - id: dl
+        env:
+          HF_API_KEY: ${{ secrets.HF_API_KEY }}
+        run: |
+          echo "HF_API_KEY=$HF_API_KEY" > .env
+          set +e
+          python scripts/download_iex.py scripts/symbols.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open an issue if the data key was rejected
+        if: steps.dl.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+          GH_REPO: bandashyamprasad/market-replay
+        run: |
+          n=$(gh issue list --state open --search "Stock data key expired in:title" --json number -q '.[0].number')
+          [ -n "$n" ] || gh issue create --title "Stock data key expired" --body "The HF Data Library key was rejected, so stock data is not updating. See docs/UPDATE_HF_KEY.md."
+          exit 1
+      - if: steps.dl.outputs.code != '0' && steps.dl.outputs.code != '3'
+        run: exit 1
+      - run: python scripts/build_data.py raw public/data/iex
+      - run: python scripts/upload_data.py public/data/iex --recent 2
+        env:
+          MR_UPLOAD_TOKEN: ${{ secrets.MR_UPLOAD_TOKEN }}

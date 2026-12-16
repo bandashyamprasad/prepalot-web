@@ -1,0 +1,45 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 16 Dec 2026. See docs/APPS_JOBS.md.
+# Logs and artifacts go to R2 prepalot-store (logs/apps-*) through export-logs.yml, then the run is deleted here. R2 copies are kept.
+name: Apps: Android build
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        type: choice
+        options: [mantra-helper, market-replay, ride-tracker]
+permissions:
+  contents: read
+concurrency:
+  group: apps-android
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check secret
+        run: |
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/${{ inputs.app }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build the debug APK
+        env:
+          APP: ${{ inputs.app }}
+        run: |
+          [ "$APP" = mantra-helper ] || cd android-app
+          npm install
+          npx cap add android && bash patch-android.sh && npx cap sync android
+          mkdir -p ~/.android
+          if [ "$APP" = mantra-helper ]; then cp ci-debug.keystore ~/.android/debug.keystore
+          elif [ "$APP" = market-replay ]; then keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -validity 10000 -dname "CN=debug"; fi
+          cd android && ./gradlew assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/out" && cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/$APP-debug.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: debug-apk, path: out/, retention-days: 1 }
