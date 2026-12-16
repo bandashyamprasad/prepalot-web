@@ -6,7 +6,7 @@ Separate from the website. Files: `.github/workflows/apps-*.yml`. Do not add web
 | apps-mantra-deploy | daily 02:17 | mantra-helper |
 | apps-market-deploy | daily 03:00 | market-replay |
 | apps-market-replay | weekdays 23:30 | market-replay (stock data to R2) |
-| apps-label-data | 4th of month 03:23 | label-reader |
+| (label data) | removed 16 Dec 2026 | label-reader disabled its monthly rebuild (old data format) |
 | apps-android | by hand | mantra-helper, market-replay, ride-tracker, prepalot-app |
 
 Secrets: APPS_REPO_TOKEN, HF_API_KEY (MR_UPLOAD_TOKEN is no longer used), plus the existing CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
