@@ -1,611 +1,695 @@
 {
- "checked_at": "2026-12-15T02:21:44Z",
- "pages_ok": 228,
- "pages_checked": 228,
- "slowest_ms": 1181,
- "sitemap_addresses": 11959,
+ "checked_at": "2026-12-16T02:21:48Z",
+ "pages_ok": 240,
+ "pages_checked": 240,
+ "slowest_ms": 1014,
+ "sitemap_addresses": 12676,
  "summary": {
-  "checked_ok": 228,
-  "checked_total": 228,
+  "checked_ok": 240,
+  "checked_total": 240,
   "sitemap_sample": 150,
   "sitemap_sample_ok": 150,
-  "sitemap_addresses": 11959,
-  "slowest_ms": 1181,
+  "sitemap_addresses": 12676,
+  "slowest_ms": 1014,
   "failures": [],
   "failures_total": 0
  },
- "key_pages_checked": 65,
- "certificate_days_left": 76,
+ "key_pages_checked": 77,
+ "certificate_days_left": 75,
  "next_exams": [
   {
    "exam": "CSIR NET December 2026",
    "date": "2026-12-19",
-   "days": 4
+   "days": 3
   },
   {
    "exam": "MAT December 2026",
    "date": "2026-12-20",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "AP DSC 2026 SGT",
    "date": "2026-12-20",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "AP DSC 2026 SA Telugu",
    "date": "2026-12-20",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "AP DSC 2026 SA Hindi",
    "date": "2026-12-20",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "AP DSC 2026 SA English",
    "date": "2026-12-20",
-   "days": 5
+   "days": 4
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 1181
+  "ms": 1014
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 124,
+   "ms": 228,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 189,
+   "ms": 144,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 127,
+   "ms": 238,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 89,
+   "ms": 123,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 125,
+   "ms": 162,
    "ok": true
   },
   {
    "page": "Study materials",
    "path": "/learn/",
    "status": 200,
-   "ms": 181,
+   "ms": 196,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 142,
+   "ms": 143,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 143,
+   "ms": 148,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 100,
+   "ms": 123,
    "ok": true
   },
   {
-   "page": "Exam home: cuet-business-studies (CUET)",
-   "path": "/cuet-business-studies/",
-   "status": 200,
-   "ms": 163,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: cuet-business-studies (CUET)",
-   "path": "/mock/?exam=cuet-business-studies",
-   "status": 200,
-   "ms": 162,
-   "ok": true
-  },
-  {
-   "page": "Practice: cuet-business-studies (CUET)",
-   "path": "/practice/cuet-business-studies/",
-   "status": 200,
-   "ms": 263,
-   "ok": true
-  },
-  {
-   "page": "Study: cuet-business-studies (CUET)",
-   "path": "/learn/?for=cuet-business-studies",
-   "status": 200,
-   "ms": 200,
-   "ok": true
-  },
-  {
-   "page": "Previous papers: cuet-business-studies (CUET)",
-   "path": "/cuet-business-studies/previous-papers/",
-   "status": 200,
-   "ms": 109,
-   "ok": true
-  },
-  {
-   "page": "Exam home: jee-advanced (Engineering)",
-   "path": "/jee-advanced/",
-   "status": 200,
-   "ms": 104,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: jee-advanced (Engineering)",
-   "path": "/mock/?exam=jee-advanced",
-   "status": 200,
-   "ms": 114,
-   "ok": true
-  },
-  {
-   "page": "Practice: jee-advanced (Engineering)",
-   "path": "/practice/library/?exam=jee-advanced",
-   "status": 200,
-   "ms": 59,
-   "ok": true
-  },
-  {
-   "page": "Study: jee-advanced (Engineering)",
-   "path": "/study-materials/jee-advanced/",
-   "status": 200,
-   "ms": 122,
-   "ok": true
-  },
-  {
-   "page": "Previous papers: jee-advanced (Engineering)",
-   "path": "/jee-advanced/previous-papers/",
-   "status": 200,
-   "ms": 119,
-   "ok": true
-  },
-  {
-   "page": "Exam home: lsat (Law)",
-   "path": "/lsat/",
-   "status": 200,
-   "ms": 65,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: lsat (Law)",
-   "path": "/mock/?exam=lsat",
-   "status": 200,
-   "ms": 215,
-   "ok": true
-  },
-  {
-   "page": "Practice: lsat (Law)",
-   "path": "/practice/lsat/",
-   "status": 200,
-   "ms": 112,
-   "ok": true
-  },
-  {
-   "page": "Study: lsat (Law)",
-   "path": "/learn/?for=lsat",
-   "status": 200,
-   "ms": 222,
-   "ok": true
-  },
-  {
-   "page": "Exam home: gmat (Management entrance)",
-   "path": "/gmat/",
-   "status": 200,
-   "ms": 127,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: gmat (Management entrance)",
-   "path": "/mock/?exam=gmat",
-   "status": 200,
-   "ms": 60,
-   "ok": true
-  },
-  {
-   "page": "Practice: gmat (Management entrance)",
-   "path": "/practice/gmat/",
-   "status": 200,
-   "ms": 292,
-   "ok": true
-  },
-  {
-   "page": "Study: gmat (Management entrance)",
-   "path": "/study-materials/gmat/",
-   "status": 200,
-   "ms": 346,
-   "ok": true
-  },
-  {
-   "page": "Exam home: neet-mds (Medical)",
-   "path": "/neet-mds/",
-   "status": 200,
-   "ms": 133,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: neet-mds (Medical)",
-   "path": "/mock/?exam=neet-mds",
-   "status": 200,
-   "ms": 90,
-   "ok": true
-  },
-  {
-   "page": "Practice: neet-mds (Medical)",
-   "path": "/practice/neet-mds/",
-   "status": 200,
-   "ms": 116,
-   "ok": true
-  },
-  {
-   "page": "Study: neet-mds (Medical)",
-   "path": "/learn/?for=neet-mds",
-   "status": 200,
-   "ms": 268,
-   "ok": true
-  },
-  {
-   "page": "Exam home: bob-lbo (Banking)",
-   "path": "/bob-lbo/",
-   "status": 200,
-   "ms": 183,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: bob-lbo (Banking)",
-   "path": "/mock/?exam=bob-lbo",
-   "status": 200,
-   "ms": 90,
-   "ok": true
-  },
-  {
-   "page": "Practice: bob-lbo (Banking)",
-   "path": "/practice/library/?exam=bob-lbo",
-   "status": 200,
-   "ms": 127,
-   "ok": true
-  },
-  {
-   "page": "Study: bob-lbo (Banking)",
-   "path": "/study-materials/library/?exam=bob-lbo",
-   "status": 200,
-   "ms": 120,
-   "ok": true
-  },
-  {
-   "page": "Exam home: ap-police-si-prelims (Civil services and state PSC)",
-   "path": "/ap-police-si-prelims/",
-   "status": 200,
-   "ms": 125,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: ap-police-si-prelims (Civil services and state PSC)",
-   "path": "/mock/?exam=ap-police-si-prelims",
-   "status": 200,
-   "ms": 119,
-   "ok": true
-  },
-  {
-   "page": "Practice: ap-police-si-prelims (Civil services and state PSC)",
-   "path": "/practice/ap-police-si-prelims/",
-   "status": 200,
-   "ms": 99,
-   "ok": true
-  },
-  {
-   "page": "Study: ap-police-si-prelims (Civil services and state PSC)",
-   "path": "/learn/?for=ap-police-si-prelims",
-   "status": 200,
-   "ms": 208,
-   "ok": true
-  },
-  {
-   "page": "Exam home: niacl-assistant-prelims (Insurance)",
-   "path": "/niacl-assistant-prelims/",
-   "status": 200,
-   "ms": 72,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: niacl-assistant-prelims (Insurance)",
-   "path": "/mock/?exam=niacl-assistant-prelims",
-   "status": 200,
-   "ms": 103,
-   "ok": true
-  },
-  {
-   "page": "Practice: niacl-assistant-prelims (Insurance)",
-   "path": "/practice/library/?exam=niacl-assistant-prelims",
-   "status": 200,
-   "ms": 63,
-   "ok": true
-  },
-  {
-   "page": "Study: niacl-assistant-prelims (Insurance)",
-   "path": "/learn/?for=niacl-assistant-prelims",
-   "status": 200,
-   "ms": 130,
-   "ok": true
-  },
-  {
-   "page": "Exam home: irdai-am-phase-1 (RBI, SEBI and regulators)",
-   "path": "/irdai-am-phase-1/",
-   "status": 200,
-   "ms": 117,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: irdai-am-phase-1 (RBI, SEBI and regulators)",
-   "path": "/mock/?exam=irdai-am-phase-1",
-   "status": 200,
-   "ms": 94,
-   "ok": true
-  },
-  {
-   "page": "Practice: irdai-am-phase-1 (RBI, SEBI and regulators)",
-   "path": "/practice/library/?exam=irdai-am-phase-1",
-   "status": 200,
-   "ms": 108,
-   "ok": true
-  },
-  {
-   "page": "Study: irdai-am-phase-1 (RBI, SEBI and regulators)",
-   "path": "/study-materials/library/?exam=irdai-am-phase-1",
-   "status": 200,
-   "ms": 43,
-   "ok": true
-  },
-  {
-   "page": "Exam home: ssc-cgl-tier-2 (SSC and Railways)",
-   "path": "/ssc-cgl-tier-2/",
-   "status": 200,
-   "ms": 167,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: ssc-cgl-tier-2 (SSC and Railways)",
-   "path": "/mock/?exam=ssc-cgl-tier-2",
+   "page": "Mock start page: ap-polycet (Andhra Pradesh state exams)",
+   "path": "/mock/?exam=ap-polycet",
    "status": 200,
    "ms": 142,
    "ok": true
   },
   {
-   "page": "Practice: ssc-cgl-tier-2 (SSC and Railways)",
-   "path": "/practice/ssc-cgl-tier-2/",
+   "page": "Practice: ap-polycet (Andhra Pradesh state exams)",
+   "path": "/practice/ap-polycet/",
+   "status": 200,
+   "ms": 166,
+   "ok": true
+  },
+  {
+   "page": "Study: ap-polycet (Andhra Pradesh state exams)",
+   "path": "/learn/?for=ap-polycet",
+   "status": 200,
+   "ms": 140,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: ap-polycet (Andhra Pradesh state exams)",
+   "path": "/ap-polycet/previous-papers/",
+   "status": 200,
+   "ms": 174,
+   "ok": true
+  },
+  {
+   "page": "Exam home: cuet-chemistry (CUET)",
+   "path": "/cuet-chemistry/",
    "status": 200,
    "ms": 114,
    "ok": true
   },
   {
-   "page": "Study: ssc-cgl-tier-2 (SSC and Railways)",
-   "path": "/study-materials/library/?exam=ssc-cgl-tier-2",
+   "page": "Mock start page: cuet-chemistry (CUET)",
+   "path": "/mock/?exam=cuet-chemistry",
    "status": 200,
-   "ms": 76,
+   "ms": 103,
    "ok": true
   },
   {
-   "page": "Exam home: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/ap-dsc-pgt-civics/",
+   "page": "Practice: cuet-chemistry (CUET)",
+   "path": "/practice/cuet-chemistry/",
    "status": 200,
-   "ms": 117,
+   "ms": 259,
    "ok": true
   },
   {
-   "page": "Mock start page: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/mock/?exam=ap-dsc-pgt-civics",
+   "page": "Study: cuet-chemistry (CUET)",
+   "path": "/learn/?for=cuet-chemistry",
    "status": 200,
-   "ms": 63,
+   "ms": 239,
    "ok": true
   },
   {
-   "page": "Practice: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/practice/ap-dsc-pgt-civics/",
+   "page": "Previous papers: cuet-chemistry (CUET)",
+   "path": "/cuet-chemistry/previous-papers/",
    "status": 200,
-   "ms": 121,
+   "ms": 140,
    "ok": true
   },
   {
-   "page": "Study: ap-dsc-pgt-civics (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/learn/?for=ap-dsc-pgt-civics",
+   "page": "Exam home: jee-advanced-paper-2 (Engineering)",
+   "path": "/jee-advanced-paper-2/",
+   "status": 200,
+   "ms": 141,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: jee-advanced-paper-2 (Engineering)",
+   "path": "/mock/?exam=jee-advanced-paper-2",
+   "status": 200,
+   "ms": 109,
+   "ok": true
+  },
+  {
+   "page": "Practice: jee-advanced-paper-2 (Engineering)",
+   "path": "/practice/library/?exam=jee-advanced-paper-2",
    "status": 200,
    "ms": 151,
    "ok": true
   },
   {
-   "page": "Exam home: ugc-net-comparative-study-of-religions (Research and lectureship)",
-   "path": "/ugc-net-comparative-study-of-religions/",
+   "page": "Study: jee-advanced-paper-2 (Engineering)",
+   "path": "/learn/?for=jee-advanced-paper-2",
    "status": 200,
-   "ms": 90,
+   "ms": 45,
    "ok": true
   },
   {
-   "page": "Mock start page: ugc-net-comparative-study-of-religions (Research and lectureship)",
-   "path": "/mock/?exam=ugc-net-comparative-study-of-religions",
+   "page": "Previous papers: jee-advanced-paper-2 (Engineering)",
+   "path": "/jee-advanced-paper-2/previous-papers/",
    "status": 200,
-   "ms": 172,
+   "ms": 169,
    "ok": true
   },
   {
-   "page": "Previous papers: ugc-net-comparative-study-of-religions (Research and lectureship)",
-   "path": "/ugc-net-comparative-study-of-religions/previous-papers/",
+   "page": "Exam home: clat (Law)",
+   "path": "/clat/",
    "status": 200,
-   "ms": 111,
+   "ms": 142,
    "ok": true
   },
   {
-   "page": "Exam home: gre (Study abroad and English)",
-   "path": "/gre/",
+   "page": "Mock start page: clat (Law)",
+   "path": "/mock/?exam=clat",
+   "status": 200,
+   "ms": 148,
+   "ok": true
+  },
+  {
+   "page": "Practice: clat (Law)",
+   "path": "/practice/clat/",
+   "status": 200,
+   "ms": 155,
+   "ok": true
+  },
+  {
+   "page": "Study: clat (Law)",
+   "path": "/learn/?for=clat",
+   "status": 200,
+   "ms": 79,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: clat (Law)",
+   "path": "/clat/previous-papers/",
+   "status": 200,
+   "ms": 143,
+   "ok": true
+  },
+  {
+   "page": "Exam home: mat (Management entrance)",
+   "path": "/mat/",
+   "status": 200,
+   "ms": 152,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: mat (Management entrance)",
+   "path": "/mock/?exam=mat",
+   "status": 200,
+   "ms": 68,
+   "ok": true
+  },
+  {
+   "page": "Practice: mat (Management entrance)",
+   "path": "/practice/mat/",
+   "status": 200,
+   "ms": 125,
+   "ok": true
+  },
+  {
+   "page": "Study: mat (Management entrance)",
+   "path": "/study-materials/library/?exam=mat",
+   "status": 200,
+   "ms": 149,
+   "ok": true
+  },
+  {
+   "page": "Exam home: neet-pg (Medical)",
+   "path": "/neet-pg/",
+   "status": 200,
+   "ms": 154,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: neet-pg (Medical)",
+   "path": "/mock/?exam=neet-pg",
+   "status": 200,
+   "ms": 110,
+   "ok": true
+  },
+  {
+   "page": "Practice: neet-pg (Medical)",
+   "path": "/practice/neet-pg/",
+   "status": 200,
+   "ms": 105,
+   "ok": true
+  },
+  {
+   "page": "Study: neet-pg (Medical)",
+   "path": "/study-materials/neet-pg/",
+   "status": 200,
+   "ms": 150,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: tg-polycet (Telangana state exams)",
+   "path": "/mock/?exam=tg-polycet",
+   "status": 200,
+   "ms": 98,
+   "ok": true
+  },
+  {
+   "page": "Practice: tg-polycet (Telangana state exams)",
+   "path": "/practice/tg-polycet/",
+   "status": 200,
+   "ms": 100,
+   "ok": true
+  },
+  {
+   "page": "Study: tg-polycet (Telangana state exams)",
+   "path": "/learn/?for=tg-polycet",
+   "status": 200,
+   "ms": 50,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: tg-polycet (Telangana state exams)",
+   "path": "/tg-polycet/previous-papers/",
+   "status": 200,
+   "ms": 132,
+   "ok": true
+  },
+  {
+   "page": "Exam home: indian-bank-lbo (Banking)",
+   "path": "/indian-bank-lbo/",
+   "status": 200,
+   "ms": 233,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: indian-bank-lbo (Banking)",
+   "path": "/mock/?exam=indian-bank-lbo",
+   "status": 200,
+   "ms": 83,
+   "ok": true
+  },
+  {
+   "page": "Practice: indian-bank-lbo (Banking)",
+   "path": "/practice/library/?exam=indian-bank-lbo",
+   "status": 200,
+   "ms": 39,
+   "ok": true
+  },
+  {
+   "page": "Study: indian-bank-lbo (Banking)",
+   "path": "/study-materials/library/?exam=indian-bank-lbo",
+   "status": 200,
+   "ms": 99,
+   "ok": true
+  },
+  {
+   "page": "Exam home: appsc-group-2-screening (Civil services and state PSC)",
+   "path": "/appsc-group-2-screening/",
+   "status": 200,
+   "ms": 132,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: appsc-group-2-screening (Civil services and state PSC)",
+   "path": "/mock/?exam=appsc-group-2-screening",
+   "status": 200,
+   "ms": 75,
+   "ok": true
+  },
+  {
+   "page": "Practice: appsc-group-2-screening (Civil services and state PSC)",
+   "path": "/practice/appsc-group-2-screening/",
+   "status": 200,
+   "ms": 154,
+   "ok": true
+  },
+  {
+   "page": "Study: appsc-group-2-screening (Civil services and state PSC)",
+   "path": "/learn/?for=appsc-group-2-screening",
+   "status": 200,
+   "ms": 39,
+   "ok": true
+  },
+  {
+   "page": "Exam home: icg-navik-db (Defence and Coast Guard)",
+   "path": "/icg-navik-db/",
+   "status": 200,
+   "ms": 133,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: icg-navik-db (Defence and Coast Guard)",
+   "path": "/mock/?exam=icg-navik-db",
+   "status": 200,
+   "ms": 98,
+   "ok": true
+  },
+  {
+   "page": "Practice: icg-navik-db (Defence and Coast Guard)",
+   "path": "/practice/icg-navik-db/",
+   "status": 200,
+   "ms": 101,
+   "ok": true
+  },
+  {
+   "page": "Exam home: nicl-ao-mains (Insurance)",
+   "path": "/nicl-ao-mains/",
+   "status": 200,
+   "ms": 128,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: nicl-ao-mains (Insurance)",
+   "path": "/mock/?exam=nicl-ao-mains",
+   "status": 200,
+   "ms": 81,
+   "ok": true
+  },
+  {
+   "page": "Practice: nicl-ao-mains (Insurance)",
+   "path": "/practice/nicl-ao-mains/",
+   "status": 200,
+   "ms": 161,
+   "ok": true
+  },
+  {
+   "page": "Study: nicl-ao-mains (Insurance)",
+   "path": "/study-materials/library/?exam=nicl-ao-mains",
    "status": 200,
    "ms": 67,
    "ok": true
   },
   {
-   "page": "Mock start page: gre (Study abroad and English)",
-   "path": "/mock/?exam=gre",
+   "page": "Exam home: rbi-assistant-prelims (RBI, SEBI and regulators)",
+   "path": "/rbi-assistant-prelims/",
    "status": 200,
-   "ms": 176,
+   "ms": 128,
    "ok": true
   },
   {
-   "page": "Practice: gre (Study abroad and English)",
-   "path": "/practice/gre/",
+   "page": "Mock start page: rbi-assistant-prelims (RBI, SEBI and regulators)",
+   "path": "/mock/?exam=rbi-assistant-prelims",
    "status": 200,
-   "ms": 124,
+   "ms": 64,
    "ok": true
   },
   {
-   "page": "Study: gre (Study abroad and English)",
-   "path": "/study-materials/gre/",
+   "page": "Practice: rbi-assistant-prelims (RBI, SEBI and regulators)",
+   "path": "/practice/library/?exam=rbi-assistant-prelims",
    "status": 200,
-   "ms": 263,
+   "ms": 71,
    "ok": true
   },
   {
-   "page": "Exam home: aramco-safety-officer (Aramco, Gulf and inspection certifications)",
-   "path": "/aramco-safety-officer/",
+   "page": "Study: rbi-assistant-prelims (RBI, SEBI and regulators)",
+   "path": "/study-materials/library/?exam=rbi-assistant-prelims",
    "status": 200,
-   "ms": 145,
+   "ms": 83,
    "ok": true
   },
   {
-   "page": "Mock start page: aramco-safety-officer (Aramco, Gulf and inspection certifications)",
-   "path": "/mock/?exam=aramco-safety-officer",
+   "page": "Exam home: rrb-ntpc-undergraduate-cbt-2 (SSC and Railways)",
+   "path": "/rrb-ntpc-undergraduate-cbt-2/",
    "status": 200,
-   "ms": 93,
+   "ms": 218,
    "ok": true
   },
   {
-   "page": "Practice: aramco-safety-officer (Aramco, Gulf and inspection certifications)",
-   "path": "/practice/aramco-safety-officer/",
+   "page": "Mock start page: rrb-ntpc-undergraduate-cbt-2 (SSC and Railways)",
+   "path": "/mock/?exam=rrb-ntpc-undergraduate-cbt-2",
    "status": 200,
-   "ms": 123,
+   "ms": 111,
    "ok": true
   },
   {
-   "page": "Study: aramco-safety-officer (Aramco, Gulf and inspection certifications)",
-   "path": "/learn/?for=aramco-safety-officer",
+   "page": "Practice: rrb-ntpc-undergraduate-cbt-2 (SSC and Railways)",
+   "path": "/practice/library/?exam=rrb-ntpc-undergraduate-cbt-2",
    "status": 200,
-   "ms": 156,
+   "ms": 96,
    "ok": true
   },
   {
-   "page": "Exam home: corporate-test (Placement and jobs)",
-   "path": "/corporate-test/",
+   "page": "Study: rrb-ntpc-undergraduate-cbt-2 (SSC and Railways)",
+   "path": "/study-materials/library/?exam=rrb-ntpc-undergraduate-cbt-2",
    "status": 200,
-   "ms": 137,
+   "ms": 47,
    "ok": true
   },
   {
-   "page": "Mock start page: corporate-test (Placement and jobs)",
-   "path": "/mock-tests/corporate-test/",
+   "page": "Exam home: ap-dsc-pgt-commerce (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/ap-dsc-pgt-commerce/",
    "status": 200,
-   "ms": 41,
+   "ms": 131,
    "ok": true
   },
   {
-   "page": "Practice: corporate-test (Placement and jobs)",
-   "path": "/practice/corporate-test/",
+   "page": "Mock start page: ap-dsc-pgt-commerce (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/mock/?exam=ap-dsc-pgt-commerce",
    "status": 200,
-   "ms": 160,
+   "ms": 90,
    "ok": true
   },
   {
-   "page": "Study: corporate-test (Placement and jobs)",
-   "path": "/study-materials/corporate-test/",
+   "page": "Practice: ap-dsc-pgt-commerce (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/practice/ap-dsc-pgt-commerce/",
    "status": 200,
-   "ms": 72,
+   "ms": 101,
    "ok": true
   },
   {
-   "page": "Exam home: pmi-pmp (Professional certifications)",
-   "path": "/pmi-pmp/",
+   "page": "Study: ap-dsc-pgt-commerce (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/learn/?for=ap-dsc-pgt-commerce",
    "status": 200,
-   "ms": 160,
+   "ms": 38,
    "ok": true
   },
   {
-   "page": "Mock start page: pmi-pmp (Professional certifications)",
-   "path": "/mock/?exam=pmi-pmp",
+   "page": "Exam home: ugc-net-physical-education (Research and lectureship)",
+   "path": "/ugc-net-physical-education/",
    "status": 200,
-   "ms": 72,
+   "ms": 122,
    "ok": true
   },
   {
-   "page": "Practice: pmi-pmp (Professional certifications)",
-   "path": "/practice/pmi-pmp/",
+   "page": "Mock start page: ugc-net-physical-education (Research and lectureship)",
+   "path": "/mock/?exam=ugc-net-physical-education",
    "status": 200,
-   "ms": 196,
+   "ms": 116,
    "ok": true
   },
   {
-   "page": "Study: pmi-pmp (Professional certifications)",
-   "path": "/learn/?for=pmi-pmp",
+   "page": "Practice: ugc-net-physical-education (Research and lectureship)",
+   "path": "/practice/ugc-net-physical-education/",
    "status": 200,
-   "ms": 194,
+   "ms": 136,
+   "ok": true
+  },
+  {
+   "page": "Study: ugc-net-physical-education (Research and lectureship)",
+   "path": "/learn/?for=ugc-net-physical-education",
+   "status": 200,
+   "ms": 58,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: ugc-net-physical-education (Research and lectureship)",
+   "path": "/ugc-net-physical-education/previous-papers/",
+   "status": 200,
+   "ms": 130,
+   "ok": true
+  },
+  {
+   "page": "Exam home: ielts (Study abroad and English)",
+   "path": "/ielts/",
+   "status": 200,
+   "ms": 147,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: ielts (Study abroad and English)",
+   "path": "/mock-tests/ielts/",
+   "status": 200,
+   "ms": 96,
+   "ok": true
+  },
+  {
+   "page": "Practice: ielts (Study abroad and English)",
+   "path": "/practice/ielts/",
+   "status": 200,
+   "ms": 239,
+   "ok": true
+  },
+  {
+   "page": "Study: ielts (Study abroad and English)",
+   "path": "/study-materials/ielts/",
+   "status": 200,
+   "ms": 130,
+   "ok": true
+  },
+  {
+   "page": "Exam home: aramco-standby-man (Aramco, Gulf and inspection certifications)",
+   "path": "/aramco-standby-man/",
+   "status": 200,
+   "ms": 151,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: aramco-standby-man (Aramco, Gulf and inspection certifications)",
+   "path": "/mock/?exam=aramco-standby-man",
+   "status": 200,
+   "ms": 84,
+   "ok": true
+  },
+  {
+   "page": "Practice: aramco-standby-man (Aramco, Gulf and inspection certifications)",
+   "path": "/practice/aramco-standby-man/",
+   "status": 200,
+   "ms": 121,
+   "ok": true
+  },
+  {
+   "page": "Study: aramco-standby-man (Aramco, Gulf and inspection certifications)",
+   "path": "/learn/?for=aramco-standby-man",
+   "status": 200,
+   "ms": 48,
+   "ok": true
+  },
+  {
+   "page": "Exam home: interview (Placement and jobs)",
+   "path": "/interview/",
+   "status": 200,
+   "ms": 141,
+   "ok": true
+  },
+  {
+   "page": "Study: interview (Placement and jobs)",
+   "path": "/learn/?for=interview",
+   "status": 200,
+   "ms": 34,
+   "ok": true
+  },
+  {
+   "page": "Exam home: salesforce-platform-administrator (Professional certifications)",
+   "path": "/salesforce-platform-administrator/",
+   "status": 200,
+   "ms": 128,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: salesforce-platform-administrator (Professional certifications)",
+   "path": "/mock/?exam=salesforce-platform-administrator",
+   "status": 200,
+   "ms": 121,
+   "ok": true
+  },
+  {
+   "page": "Practice: salesforce-platform-administrator (Professional certifications)",
+   "path": "/practice/salesforce-platform-administrator/",
+   "status": 200,
+   "ms": 228,
+   "ok": true
+  },
+  {
+   "page": "Study: salesforce-platform-administrator (Professional certifications)",
+   "path": "/learn/?for=salesforce-platform-administrator",
+   "status": 200,
+   "ms": 55,
    "ok": true
   },
   {
    "page": "API: health (database)",
    "path": "/api/health",
    "status": 200,
-   "ms": 1181,
+   "ms": 1014,
    "ok": true
   },
   {
    "page": "API: Bank index",
    "path": "/bank/v1/index.json",
    "status": 200,
-   "ms": 98,
+   "ms": 234,
    "ok": true
   },
   {
    "page": "API: Practice index",
    "path": "/bank/v1/practice/index.json",
    "status": 200,
-   "ms": 164,
+   "ms": 191,
    "ok": true
   },
   {
    "page": "API: Practice summary",
    "path": "/bank/v1/practice/summary.json",
    "status": 200,
-   "ms": 234,
+   "ms": 260,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "Fact",
-  "text": "28% of Africa is classified as wilderness. In North America, its 38%.",
-  "source": "uselessfacts.jsph.pl",
-  "date": "2026-12-15"
+  "kind": "Joke",
+  "text": "How come the stadium got hot after the game? Because all of the fans left.",
+  "source": "icanhazdadjoke.com",
+  "date": "2026-12-16"
  },
- "surprises_kept": 23
+ "surprises_kept": 24
 }
