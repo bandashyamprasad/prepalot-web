@@ -37,9 +37,9 @@ for f in sorted(os.listdir(raw)):
 # drop symbols that are no longer actively traded (last bar more than STALE_DAYS before the newest bar overall)
 STALE = int(os.environ.get("MR_STALE_DAYS", "10")) * 86400
 newest = max((x["last"] for x in index), default=0)
-try: ystat = json.load(open(os.path.join(raw, "yahoo_status.json")))
+try: ystat = json.load(open(os.path.join(raw, "status.json")))
 except Exception: ystat = {}
-# drop symbols whose newest bar is more than STALE days before the newest bar of all symbols (delisted / inactive). No Yahoo involved.
+# drop symbols whose newest bar is more than STALE days before the newest bar of all symbols (delisted / inactive).
 dead = [x["symbol"] for x in index if x["last"] < newest - STALE and ystat.get(x["symbol"], "dead") == "dead"]
 if dead:
     import shutil
