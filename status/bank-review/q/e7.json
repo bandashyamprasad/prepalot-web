@@ -1,1 +1,1 @@
-{}
+{"apdsc_sa_hindi_hin_sc_06_0252":{"at":"2026-12-16T17:04:28Z","c":"key_differs_split","e":"ap-dsc-tgt-hindi","m":[["nemotron-3.5-super-vl","opt_04",0.6],["glm-latest","opt_03",0.85]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose D (\"हिमालय से निकलने वाली नदियों का\"); glm-latest chose C (\"हिमालय के वन्य प्राणियों, जीव-जंत...\")); the key is D (\"हिमालय से निकलने वाली नदियों का\")."}}
