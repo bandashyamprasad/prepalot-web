@@ -1,1 +1,1 @@
-{}
+{"apdsc_sa_hindi_hin_sc_06_0276":{"at":"2026-12-16T13:49:17Z","c":"key_differs_split","e":"ap-dsc-tgt-hindi","m":[["nemotron-3.5-super-vl","opt_01",0.9],["glm-latest","opt_04",0.95]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose A (\"सोहनलाल द्विवेदी\"); glm-latest chose D (\"सुमित्रानंदन पंत\")); the key is C (\"केदारनाथ अग्रवाल\")."}}
