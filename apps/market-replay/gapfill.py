@@ -14,9 +14,9 @@ def chart(sym):
         try:
             return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30))["chart"]["result"][0]
         except Exception as e:
-            if "404" in str(e): return None
-            time.sleep(1.5 * (n + 1))
-    return None
+            if "404" in str(e): return "dead"
+            time.sleep(2 * (n + 1) * (2 if "429" in str(e) else 1))
+    return "error"
 def frame(res):
     q = res["indicators"]["quote"][0]
     df = pd.DataFrame({"t": res.get("timestamp") or [], "open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"], "volume": q["volume"]}).dropna(subset=["open", "high", "low", "close"])
@@ -30,28 +30,37 @@ def last_of(f):
     d = pd.read_parquet(os.path.join(raw, f), columns=None); d.columns = [c.lower() for c in d.columns]
     return pd.to_datetime(d["datetime"]).max()
 # reference: newest completed session according to SPY (or the first symbol)
-ref = frame(chart("SPY") or {"timestamp": [], "indicators": {"quote": [{"open": [], "high": [], "low": [], "close": [], "volume": []}]}})
+_r = chart("SPY")
+ref = frame(_r if isinstance(_r, dict) else {"timestamp": [], "indicators": {"quote": [{"open": [], "high": [], "low": [], "close": [], "volume": []}]}})
 if ref.empty: print("no Yahoo reference, skipping gap fill"); sys.exit(0)
 target = ref.datetime.max().normalize()
 print("newest completed session:", target.date())
+STATUS = {}
 def work(f):
     try:
         p = os.path.join(raw, f); d = pd.read_parquet(p); d.columns = [c.lower() for c in d.columns]
         last = pd.to_datetime(d["datetime"]).max()
         if last.normalize() >= target: return 0
         res = chart(f[:-8]); time.sleep(0.25)
-        if not res: return -1
-        n = frame(res); n = n[n.datetime > last]
+        if res == "error": STATUS[f[:-8]] = "error"; return -1
+        if res == "dead" or not res or not (res.get("timestamp") or []): STATUS[f[:-8]] = "dead"; return 0
+        n = frame(res)
+        STATUS[f[:-8]] = "ok" if (not n.empty and n.datetime.max().normalize() >= target - pd.Timedelta(days=10)) else "dead"
+        n = n[n.datetime > last]
         if n.empty: return 0
         d["datetime"] = pd.to_datetime(d["datetime"])
         pd.concat([d, n], ignore_index=True).to_parquet(p, index=False); return len(n)
     except Exception as e:
         print("skip", f, str(e)[:80]); return 0
-with ThreadPoolExecutor(4) as ex: r = list(ex.map(work, files))
-for rnd in range(2):  # slower retry passes for symbols Yahoo failed to answer (rate limits); real delistings stay missing
+with ThreadPoolExecutor(3) as ex: r = list(ex.map(work, files))
+for rnd in range(4):  # slower retry passes for symbols Yahoo failed to answer (rate limits); real delistings stay missing
     miss = [f for f, x in zip(files, r) if x == -1]
     if not miss: break
-    print(f"retry pass {rnd + 1}: {len(miss)} symbols"); time.sleep(20)
+    print(f"retry pass {rnd + 1}: {len(miss)} symbols"); time.sleep(30)
     for f in miss:
-        time.sleep(1.2); r[files.index(f)] = work(f)
+        time.sleep(2.0); r[files.index(f)] = work(f)
 print(f"filled {sum(1 for x in r if x>0)} symbols, {sum(x for x in r if x>0)} bars")
+
+# status per symbol so the build only drops symbols Yahoo confirms are not trading (never because of a failed request)
+json.dump(STATUS, open(os.path.join(raw, "yahoo_status.json"), "w"))
+print("status:", {k: sum(1 for v in STATUS.values() if v == k) for k in set(STATUS.values())})
