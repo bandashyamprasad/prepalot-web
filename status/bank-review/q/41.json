@@ -1,1 +1,1 @@
-{}
+{"med_med_ophthalmology_04_0052":{"at":"2026-12-16T11:25:57Z","c":"key_differs_split","e":"neet-pg","m":[["nemotron-3.5-super-vl","opt_02",0.9],["nemotron-3.5-lightning","opt_01",0.92]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose B (\"Gunn sign\"); nemotron-3.5-lightning chose A (\"Bonnet sign\")); the key is C (\"Salus sign\")."}}
