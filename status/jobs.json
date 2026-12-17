@@ -2,11 +2,11 @@
  "jobs": {
   "ai-verification-models.yml": {
    "expect_hours": 50,
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-17T02:49:22Z",
-   "last_result": "failed",
-   "last_run": "2026-12-17T02:49:22Z",
-   "last_success": "2026-12-16T13:43:36Z",
+   "last_result": "ok",
+   "last_run": "2026-12-17T08:49:56Z",
+   "last_success": "2026-12-17T08:49:56Z",
    "name": "Verification model names and syllabus labels"
   },
   "ai-verification.yml": {
@@ -105,8 +105,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-17T07:43:27Z",
-   "last_success": "2026-12-17T07:43:27Z",
+   "last_run": "2026-12-17T08:41:22Z",
+   "last_success": "2026-12-17T08:41:22Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -154,8 +154,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-17T08:30:45Z",
-   "last_success": "2026-12-17T08:30:45Z",
+   "last_run": "2026-12-17T08:40:34Z",
+   "last_success": "2026-12-17T08:40:34Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -275,5 +275,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-17T08:33:17Z"
+ "written_at": "2026-12-17T08:50:17Z"
 }
