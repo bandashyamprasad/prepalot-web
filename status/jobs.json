@@ -105,8 +105,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T20:32:39Z",
-   "last_success": "2026-12-19T20:32:39Z",
+   "last_run": "2026-12-19T20:41:15Z",
+   "last_success": "2026-12-19T20:41:15Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -154,8 +154,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T20:34:02Z",
-   "last_success": "2026-12-19T20:34:02Z",
+   "last_run": "2026-12-19T20:40:45Z",
+   "last_success": "2026-12-19T20:40:45Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -185,8 +185,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-19T08:18:20Z",
-   "last_success": "2026-12-19T08:18:20Z",
+   "last_run": "2026-12-19T20:42:02Z",
+   "last_success": "2026-12-19T20:42:02Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -276,5 +276,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-19T20:34:44Z"
+ "written_at": "2026-12-19T21:03:22Z"
 }
