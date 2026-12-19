@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T06:53:44Z",
-   "last_success": "2026-12-19T06:53:44Z",
+   "last_run": "2026-12-19T07:30:43Z",
+   "last_success": "2026-12-19T07:30:43Z",
    "name": "AI verification"
   },
   "apps-label-reader.yml": {
@@ -154,8 +154,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T06:52:23Z",
-   "last_success": "2026-12-19T06:52:23Z",
+   "last_run": "2026-12-19T07:03:21Z",
+   "last_success": "2026-12-19T07:03:21Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -276,5 +276,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-19T06:54:02Z"
+ "written_at": "2026-12-19T07:33:19Z"
 }
