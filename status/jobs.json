@@ -146,16 +146,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-07T02:08:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-18T06:53:04Z",
-   "last_success": "2026-12-18T06:53:04Z",
+   "last_run": "2026-12-19T02:37:27Z",
+   "last_success": "2026-12-19T02:37:27Z",
    "name": "Exam dates and official sources"
   },
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T02:33:47Z",
-   "last_success": "2026-12-19T02:33:47Z",
+   "last_run": "2026-12-19T02:36:03Z",
+   "last_success": "2026-12-19T02:36:03Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -276,5 +276,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-19T02:35:58Z"
+ "written_at": "2026-12-19T02:37:45Z"
 }
