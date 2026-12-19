@@ -154,8 +154,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T19:03:26Z",
-   "last_success": "2026-12-19T19:03:26Z",
+   "last_run": "2026-12-19T19:15:03Z",
+   "last_success": "2026-12-19T19:15:03Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -247,8 +247,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-19T18:36:41Z",
-   "last_success": "2026-12-19T18:36:41Z",
+   "last_run": "2026-12-19T19:23:52Z",
+   "last_success": "2026-12-19T19:23:52Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -276,5 +276,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-19T19:14:59Z"
+ "written_at": "2026-12-19T19:24:21Z"
 }
