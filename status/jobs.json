@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-20T06:57:39Z",
-   "last_success": "2026-12-20T06:57:39Z",
+   "last_run": "2026-12-20T07:29:57Z",
+   "last_success": "2026-12-20T07:29:57Z",
    "name": "AI verification"
   },
   "apps-label-reader.yml": {
@@ -105,8 +105,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-20T06:41:09Z",
-   "last_success": "2026-12-20T06:41:09Z",
+   "last_run": "2026-12-20T07:07:51Z",
+   "last_success": "2026-12-20T07:07:51Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -154,8 +154,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-20T06:52:22Z",
-   "last_success": "2026-12-20T06:52:22Z",
+   "last_run": "2026-12-20T07:03:34Z",
+   "last_success": "2026-12-20T07:03:34Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -276,5 +276,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-20T06:58:02Z"
+ "written_at": "2026-12-20T07:33:19Z"
 }
