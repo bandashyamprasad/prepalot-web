@@ -21,7 +21,7 @@ jobs:
       - name: Install
         run: |
           pip install --quiet "git+https://github.com/huggingface/parler-tts.git" soundfile
-          pip install --quiet --force-reinstall torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet --force-reinstall "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
           pip list 2>/dev/null | grep -i -E "^(torch|torchaudio|transformers|parler)"
           python -c "import torch,torchaudio;print('torch ok',torch.__version__,torchaudio.__version__)"
       - name: Make samples
