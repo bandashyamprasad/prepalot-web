@@ -20,8 +20,10 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: |
-          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet "git+https://github.com/huggingface/parler-tts.git" transformers soundfile
+          pip install --quiet "git+https://github.com/huggingface/parler-tts.git" soundfile
+          pip install --quiet --force-reinstall torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip list 2>/dev/null | grep -i -E "^(torch|torchaudio|transformers|parler)"
+          python -c "import torch,torchaudio;print('torch ok',torch.__version__,torchaudio.__version__)"
       - name: Make samples
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
