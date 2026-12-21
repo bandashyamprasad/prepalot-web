@@ -68,11 +68,14 @@ def names_eu(title):
 
 
 def names_us(title):
-    m = re.search(r"\b(?:use of|uses of|for|of) (?:the )?(.+?)(?: (?:on|in|as|for|from|to|and)\b|;|,|$)", title.split(";")[-1] if ";" in title and len(title.split(";")[-1]) > 4 else title, re.I)
-    seg = title.split(";")[-1].strip() if ";" in title else ""
+    """the substance named after a semicolon ('Listing of Color Additives Exempt From Certification; Spirulina Extract; Delay of Effective Date')
+    or after 'Use of' ('Revocation of the Color Additive Listing for Use of Orange B on Casings')"""
     cand = []
-    if seg and len(seg) < 70 and not re.search(r"effective date|confirmation|amendment|petition|final rule", seg, re.I):
-        cand.append(seg)
+    for seg in title.split(";")[1:]:
+        seg = seg.strip()
+        if seg and len(seg) < 70 and not re.search(r"effective date|confirmation|delay|stay|amendment|petition|final rule|response|objection|technical|correction", seg, re.I):
+            cand.append(seg)
+            break
     m2 = re.search(r"\bUse of ([A-Z][^,;]*?)(?: (?:on|in|as|for|from|to)\b|[;,]|$)", title)
     if m2:
         cand.append(m2.group(1))
@@ -107,6 +110,25 @@ def classify_eu(title, base):
     return "changed"
 
 
+# "confirmed" = the title says so in so many words, so the app may change an ingredient's colour and score from it.
+# Everything else (limits, unclear changes) is shown as a dated note only.
+SURE_BAN_US = re.compile(r"\b(revocation|revoking|revoke|delisting)\b.*\b(listing|authorization|approval)\b|\bdelisting\b", re.I)
+SURE_OK_US = re.compile(r"listing of color additives|safe use of|to provide for", re.I)
+NOT_FINAL_US = re.compile(r"delay|stay of|postpone|withdrawal of (?:the )?(?:petition|rule)|proposed", re.I)
+SURE_BAN_EU = re.compile(r"withdraw\w* (?:of )?(?:the )?authori[sz]ation|no longer (?:be )?(?:authori[sz]ed|permitted|used)|prohibit\w*|(?:deletion|removal) of .* from", re.I)
+SURE_OK_EU = re.compile(r"inclusion of .* in the union list|authori[sz]ing the use of", re.I)
+
+
+def confirmed(region, kind, title, names, ins):
+    if kind not in ("banned", "permitted") or not (names or ins):
+        return False
+    if region == "US":
+        return not NOT_FINAL_US.search(title) and bool(SURE_BAN_US.search(title) if kind == "banned" else SURE_OK_US.search(title))
+    if region == "EU":
+        return bool(SURE_BAN_EU.search(title) if kind == "banned" else SURE_OK_EU.search(title))
+    return region == "IN" and kind == "banned"
+
+
 # ---------- sources ----------
 def us_items(since):
     out, review = {}, []
@@ -137,8 +159,9 @@ def us_items(since):
                 review.append({"id": "fr-" + n, "reason": "FDA rule with no food or cosmetic part in its CFR references", "title": short(title), "url": d["html_url"], "date": d["publication_date"]})
             continue
         kind = classify_us(title)
+        nm = names_us(title)
         items.append({"id": "fr-" + n, "kind": kind, "region": "US", "date": d["publication_date"], "title": short(title),
-                      "names": names_us(title), "ins": [], "url": d["html_url"], "source": "Federal Register", "ref": d.get("citation") or "",
+                      "confirmed": confirmed("US", kind, title, nm, []), "names": nm, "ins": [], "url": d["html_url"], "source": "Federal Register", "ref": d.get("citation") or "",
                       "effective": d.get("effective_on") or ""})
     return items, review
 
@@ -170,7 +193,7 @@ SELECT ?c ?d ?t ?base WHERE {
             review.append({"id": "eu-" + celex, "reason": "EU act is a language correction", "title": short(title), "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex, "date": date})
             continue
         items.append({"id": "eu-" + celex, "kind": kind, "region": "EU", "date": date, "title": short(title),
-                      "names": nm, "ins": ins_codes(title), "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex,
+                      "confirmed": confirmed("EU", kind, title, nm, ins_codes(title)), "names": nm, "ins": ins_codes(title), "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex,
                       "source": "EUR-Lex", "ref": ref, "effective": ""})
     return items, review
 
@@ -228,7 +251,8 @@ def in_items(since):
         nid = "in-" + hashlib.sha1(n["url"].encode()).hexdigest()[:10]
         kind = classify_in(n["title"])
         if kind:
-            items.append({"id": nid, "kind": kind, "region": "IN", "date": n["date"], "title": short(n["title"]), "names": [], "ins": ins_codes(n["title"]),
+            items.append({"id": nid, "kind": kind, "region": "IN", "date": n["date"], "title": short(n["title"]), "confirmed": confirmed("IN", kind, n["title"], [], ins_codes(n["title"])),
+                          "names": [], "ins": ins_codes(n["title"]),
                           "url": n["url"], "source": "FSSAI", "ref": "FSSAI notification", "effective": ""})
         elif not ROUTINE.search(n["title"]):
             review.append({"id": nid, "reason": "FSSAI notice: the title does not clearly say ban, omission or limit. Read it and add it by hand if it matters",
@@ -280,6 +304,41 @@ class Store:
         return len(raw)
 
 
+def norm_key(s):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (s or "").lower().replace("&", " and "))
+    t = re.sub(r"[\u0300-\u036f]", "", t)
+    t = re.sub(r"[^\w]+|_", " ", t)
+    for a, b in (("sulph", "sulf"), ("colour", "color"), ("flavour", "flavor"), ("aluminium", "aluminum"), ("iodised", "iodized"), ("fibre", "fiber")):
+        t = t.replace(a, b)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def dictionary_index(store):
+    """names and codes of the live dictionary, to see whether a feed item names an ingredient we have. None when it cannot be read."""
+    if store.local:
+        return None
+    import gzip
+    try:
+        man = store.read("manifest.json", None)
+        p = store.tmp / "dictionary.json.gz"
+        store.r2.get(man["dictionary"]["key"], p)
+        doc = json.loads(gzip.decompress(p.read_bytes()))
+    except Exception:
+        return None
+    names, codes = set(), set()
+    for row in doc["ingredients"]:
+        names.add(norm_key(row[1]))
+        names.update(norm_key(x) for x in row[4])
+        codes.update(str(c).lower() for c in row[3])
+    return names, codes
+
+
+def matched(item, idx):
+    names, codes = idx
+    return any(c[1:].lower() in codes for c in item.get("ins", [])) or any(norm_key(n) in names for n in item.get("names", []))
+
+
 def main():
     local = sys.argv[sys.argv.index("--local") + 1] if "--local" in sys.argv else None
     store = Store(local)
@@ -320,7 +379,7 @@ def main():
         o = overrides.get(i["id"], {})
         if o.get("hide") or i["date"] < cutoff:
             continue
-        for k in ("kind", "names", "ins", "title", "note"):
+        for k in ("kind", "names", "ins", "title", "note", "confirmed"):
             if k in o:
                 i[k] = o[k]
         i["label"] = LABEL[i["kind"]]
@@ -330,6 +389,12 @@ def main():
            "sources": {"US": "Federal Register (FDA final rules)", "EU": "EUR-Lex (acts amending Regulations 1333/2008, 1334/2008, 1223/2009)",
                        "IN": "FSSAI gazette notifications (only titles that clearly say ban, omission or limit are listed; the rest go to a review file)"},
            "stale": sorted(errors), "items": items}
+    idx = dictionary_index(store)
+    if idx:
+        for i in items:
+            if i["kind"] in ("banned", "permitted", "limit") and not matched(i, idx):
+                review.append({"id": "nomatch-" + i["id"], "reason": "No ingredient in our data matches this item, so the app shows it as a plain note. Add an alias or an override",
+                               "title": i["title"], "url": i["url"], "date": i["date"]})
     old_items = json.dumps(feed.get("items"), sort_keys=True)
     seen_review = {r["id"] for r in store.read(REVIEW, {"items": []})["items"]}
     rev_all = store.read(REVIEW, {"items": []})["items"] + [r for r in review if r["id"] not in seen_review]

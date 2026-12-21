@@ -53,5 +53,15 @@ class India(unittest.TestCase):
         self.assertTrue(got[0]["url"].startswith("https://www.fssai.gov.in/docs/") and " " not in got[0]["url"])
 
 
+class Confirmed(unittest.TestCase):
+    def test_only_clear_titles_are_confirmed(self):
+        self.assertTrue(c.confirmed("US", "banned", "Revocation of the Color Additive Listing for Use of Orange B", ["orange b"], []))
+        self.assertFalse(c.confirmed("US", "banned", "Revocation of the Color Additive Listing for Use of Orange B; Delay of Effective Date", ["orange b"], []))
+        self.assertFalse(c.confirmed("US", "banned", "Revocation of the Color Additive Listing for Use of Orange B", [], []))
+        self.assertTrue(c.confirmed("EU", "banned", "Regulation as regards the withdrawal of the authorisation of E 171", [], ["E171"]))
+        self.assertFalse(c.confirmed("EU", "limit", "Regulation as regards the use of E 407", [], ["E407"]))
+        self.assertFalse(c.confirmed("EU", "changed", "Regulation amending Annex II", [], []))
+
+
 if __name__ == "__main__":
     unittest.main()
