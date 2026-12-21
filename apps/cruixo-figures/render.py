@@ -100,11 +100,61 @@ def mhclo_header(path):
     return keep
 
 
+SUITS = {"male": ("male_casualsuit06", "shoes01"), "female": ("female_casualsuit01", "shoes04")}
+WEIGHT = {"male": 0.42, "female": 0.35}
+SHIRT = (0.91, 0.40, 0.17)
+PANTS = (0.16, 0.21, 0.30)
+SHOES = (0.94, 0.94, 0.94)
+TONES = ["light", "medium", "tan", "dark"]
+
+
+def split_suit(o):
+    """Give the shirt and the trousers of a one-piece suit mesh different material slots (islands, else a z split)."""
+    me = o.data
+    n = len(me.vertices)
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for p in me.polygons:
+        vs = p.vertices
+        for v in vs[1:]:
+            ra, rb = find(vs[0]), find(v)
+            if ra != rb:
+                parent[ra] = rb
+    zs = {}
+    for v in me.vertices:
+        zs.setdefault(find(v.index), []).append(v.co.z)
+    P("ISLANDS", o.name, len(zs), sorted(((round(sum(z) / len(z), 2), len(z)) for z in zs.values()), reverse=True)[:6])
+    if len(zs) >= 2:
+        top = max(zs, key=lambda r: sum(zs[r]) / len(zs[r]))
+        for p in me.polygons:
+            p.material_index = 0 if find(p.vertices[0]) == top else 1
+    else:
+        split = G['hip_rest_z'] - 0.03
+        for p in me.polygons:
+            zc = sum(me.vertices[v].co.z for v in p.vertices) / len(p.vertices)
+            p.material_index = 0 if zc > split else 1
+
+
+def style_outfit():
+    suit, shoes = G['clothes'][0], G['clothes'][1]
+    split_suit(suit)
+    suit.data.materials.clear()
+    suit.data.materials.append(flat_mat("shirt", SHIRT, 0.75))
+    suit.data.materials.append(flat_mat("pants", PANTS, 0.7))
+    shoes.data.materials.clear()
+    shoes.data.materials.append(flat_mat("shoes", SHOES, 0.6))
+
+
 def build_human(gender, cloth_names):
     clear_scene()
     base = HumanService.create_human()
     HumanObjectProperties.set_value("gender", 1.0 if gender == "male" else 0.0, entity_reference=base)
-    HumanObjectProperties.set_value("weight", 0.42, entity_reference=base)
+    HumanObjectProperties.set_value("weight", WEIGHT[gender], entity_reference=base)
     TargetService.reapply_macro_details(base)
     rig = HumanService.add_builtin_rig(base, "default")
     clothes = []
@@ -112,6 +162,7 @@ def build_human(gender, cloth_names):
         path = os.path.join(CLOTHES_DIR, n, n + ".mhclo")
         clothes.append(HumanService.add_mhclo_asset(path, base, asset_type="Clothes"))
     G.update(base=base, rig=rig, clothes=clothes, gender=gender)
+    G['hip_rest_z'] = float(rig.data.bones['upperleg01.R'].head_local.z)
     # smooth shading on the body, subdivision for a cleaner silhouette
     for p in base.data.polygons:
         p.use_smooth = True
@@ -327,21 +378,19 @@ def p_quad():
     trunk([0] * 5, [0] * 3, 0)
     LL = G['LL']
     A = hip('R')
-    a1, a2 = 183.0, 183.0 + 128.0
-    knee = A + dirv(a1) * G['L1']
-    ankle = knee + dirv(a2) * G['L2']
-    leg_dirs('R', a1, a2, 'rel', 18)
+    # heel pulled up to the buttock: thigh stays under the hip, knee folded
+    knee, ankle = leg('R', Vector((A.x, A.y + 0.13, A.z - 0.04)), FWD, 'rel', 15)
     leg('L', hip('L') + Vector((0, 0, -LL * 0.998)), FWD)
-    hold = ankle + dirv(a2 + 180) * 0.05
-    arm('R', Vector((shoulder('R').x, hold.y, hold.z)), Vector((0, 1, -0.6)))
+    S = shoulder('R')
+    arm('R', Vector((S.x, ankle.y, ankle.z)), Vector((0, 1, -0.6)))
     S = shoulder('L')
-    arm('L', S + dirv(105) * G['AL'] * 0.97, DOWN)
+    arm('L', S + dirv(100) * G['AL'] * 0.97, DOWN)
     return {}
 
 
 def p_ham_seated():
-    t = 62.0
-    trunk([t] * 5, [t] * 3, 52)
+    t = 58.0
+    trunk([t] * 5, [t] * 3, 48)
     LL = G['LL']
     A = hip('R')
     leg('R', A + Vector((0, -LL * 0.998, 0)), UP, 'rel', 0)
@@ -406,7 +455,7 @@ def p_cow():
 
 
 def p_child():
-    trunk([60, 75, 90, 105, 120], [112, 125, 135], 140)
+    trunk([70, 82, 92, 100, 108], [100, 110, 120], 135)
     for s in 'RL':
         leg_dirs(s, 100, 270, 'abs', 262)
     hz = hip('R').z
@@ -450,7 +499,7 @@ def p_twist_seated():
     seat_top = hz - 0.09
     for s, pole, x in (('R', Vector((-1, 0.2, -0.4)), -0.17), ('L', Vector((0.4, -1, -0.4)), 0.17)):
         arm(s, Vector((x, back_y - 0.02, seat_top + 0.32)), pole)
-    return {"chair": dict(back_y=back_y, seat_top=seat_top, hip_y=hy, L1=L1), "cam_deg": 38}
+    return {"chair": dict(back_y=back_y, seat_top=seat_top, hip_y=hy, L1=L1), "cam_deg": 15}
 
 
 def p_neck_tilt():
@@ -668,60 +717,99 @@ def contact_sheet(paths, out, cols=5, cell=300, labels=None):
     sheet.convert("RGB").save(out)
 
 
-def mode_test():
-    os.makedirs(os.path.join(OUT, "test"), exist_ok=True)
-    td = os.path.join(OUT, "test")
-    avail = sorted(os.path.basename(p) for p in glob.glob(os.path.join(CLOTHES_DIR, "*")))
-    P("CLOTHES AVAILABLE", avail)
-    for n in avail:
-        P("HEADER", n, mhclo_header(os.path.join(CLOTHES_DIR, n, n + ".mhclo")))
-    setup_scene(480)
-    # 1) clothes candidate sheets, standing
-    for gender, cands in (("male", [c for c in avail if c.startswith("male_")] + ["shoes01", "shoes02", "shoes03"]),
-                          ("female", [c for c in avail if c.startswith("female_")] + ["shoes04", "shoes05", "shoes06"])):
-        imgs, labels = [], []
-        for c in cands:
+def credits_text():
+    return """# Credits: Cruixo stretch figures
+
+The pictures in `out/` are renders made by `render.py` (Blender, as the `bpy` Python module) on a GitHub Actions
+runner. Every 3D asset used is CC0 (public domain). The poses, props, colours and camera are our own work.
+
+| What | Used for | Author | Licence | Source |
+|---|---|---|---|---|
+| MakeHuman base mesh (hm08), shape targets, default skeleton and weights, as shipped in MPFB2 `src/mpfb/data` | the human body | MakeHuman community | CC0 1.0 (`LICENSE.ASSETS.md` of the repo) | https://github.com/makehumancommunity/mpfb2 |
+| `male_casualsuit06` (t-shirt and trousers) | male outfit | MakeHuman community (system assets) | CC0 | pack `hm08-mh_system_CC0.zip`, https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/tag/CC0 |
+| `female_casualsuit01` (t-shirt and leggings) | female outfit | MakeHuman community (system assets) | CC0 | same pack |
+| `shoes01` (male) and `shoes04` (female), sports shoes | shoes | MakeHuman community (system assets) | CC0 | same pack |
+
+The licence of each clothing item is listed as CC0 on https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+(columns "Source: makehuman_system asset repo", "License: CC0"). The clothing files carry no author names; the page lists none either.
+Only the meshes were used. Colours were set in our own script; the packs' textures were not used.
+
+Tools (not shipped in the pictures): MPFB2 (code GPL-3.0-or-later, used only to build and fit the human), Blender / `bpy` (GPL), Pillow, NumPy.
+The skin tones, shirt, trousers, shoes, wall, chair and mat colours are our own flat colours.
+"""
+
+
+def mode_full():
+    os.makedirs(OUT, exist_ok=True)
+    setup_scene(720)
+    for gender in ("male", "female"):
+        build_human(gender, list(SUITS[gender]))
+        measure()
+        style_outfit()
+        for pose in POSES:
             try:
-                build_human(gender, [c])
-                if gender == "male" and c == cands[0]:
-                    dump_rig()
-                measure()
-                style_clothes([PALETTE])
-                P("CLOTH", c, "slots", [len(o.material_slots) for o in G['clothes']], "verts", [len(o.data.vertices) for o in G['clothes']])
-                set_skin("medium")
-                reset_pose()
-                p_stand()
-                vs = verts_of([G['base']] + G['clothes'])
-                tmp = os.path.join(td, "cand-%s-%s.png" % (gender, c))
-                render_view(tmp, Vector((0, -1, 0)), [G['base']] + G['clothes'])
-                imgs.append(tmp)
-                labels.append(c)
+                render_pose(pose, TONES, OUT, gender, res=720, final=360, webp=True)
+                P("DONE", gender, pose)
             except Exception:
-                P("FAILED candidate", c)
+                P("FAILED pose", gender, pose)
                 traceback.print_exc()
-        if imgs:
-            contact_sheet(imgs, os.path.join(td, "sheet-%s.png" % gender), cols=4, cell=360, labels=labels)
-    # 2) pose test with first candidates
-    for gender, suit in (("male", "male_casualsuit01"), ("female", "female_casualsuit01")):
-        try:
-            build_human(gender, [suit, "shoes01"])
-            measure()
-            style_clothes([PALETTE, [(0.95, 0.95, 0.95), (0.4, 0.4, 0.4)]])
-            outs = []
-            for pose in (POSES if gender == "male" else ["stand", "calf_wall", "child"]):
-                try:
-                    pp = render_pose(pose, ["medium"], td, gender, res=480, final=360, webp=False)
-                    outs.append(pp["medium"])
-                except Exception:
-                    P("FAILED pose", gender, pose)
-                    traceback.print_exc()
-            contact_sheet(outs, os.path.join(td, "poses-%s.png" % gender), cols=4, cell=360,
-                          labels=[os.path.basename(o) for o in outs])
-        except Exception:
-            P("FAILED gender build", gender)
-            traceback.print_exc()
+    total = 0
+    n = 0
+    for f in sorted(glob.glob(os.path.join(OUT, "*.webp"))):
+        total += os.path.getsize(f)
+        n += 1
+    P("TOTAL files", n, "bytes", total)
+    with open(os.path.join(HERE, "CREDITS.md"), "w", encoding="utf-8") as fh:
+        fh.write(credits_text())
+
+
+def mode_test():
+    td = os.path.join(OUT, "test")
+    os.makedirs(td, exist_ok=True)
+    setup_scene(480)
+    for gender in ("male", "female"):
+        build_human(gender, list(SUITS[gender]))
+        measure()
+        style_outfit()
+        outs, labels = [], []
+        for pose in POSES:
+            try:
+                pp = render_pose(pose, ["medium"], td, gender, res=480, final=360, webp=False)
+                outs.append(pp["medium"])
+                labels.append(os.path.basename(pp["medium"]))
+            except Exception:
+                P("FAILED pose", gender, pose)
+                traceback.print_exc()
+        if gender == "male":
+            # extra: other skin tones on the stand pose, and alternative shoes
+            pass
+        contact_sheet(outs, os.path.join(td, "poses-%s.png" % gender), cols=4, cell=360, labels=labels)
+        tone_imgs = []
+        for pose in ("stand", "neck_tilt"):
+            pp = render_pose(pose, TONES, td, gender, res=480, final=360, webp=False)
+            tone_imgs += [pp[t] for t in TONES]
+        contact_sheet(tone_imgs, os.path.join(td, "tones-%s.png" % gender), cols=4, cell=360)
+    # alternative shoes, male
+    alt = []
+    for sh in ("shoes02", "shoes03"):
+        build_human("male", [SUITS["male"][0], sh])
+        measure()
+        style_outfit()
+        pp = render_pose("stand", ["medium"], td, "male_" + sh, res=480, final=360, webp=False)
+        alt.append(pp["medium"])
+    contact_sheet(alt, os.path.join(td, "shoes-alt.png"), cols=2, cell=360)
+    P("FILES", sorted(os.listdir(CLOTHES_DIR)))
+    for n in list(SUITS["male"]) + list(SUITS["female"]):
+        d = os.path.join(CLOTHES_DIR, n)
+        P("ASSET FILES", n, sorted(os.listdir(d)))
+        for f in os.listdir(d):
+            if f.endswith((".mhmat", ".txt", ".md", ".json")):
+                with open(os.path.join(d, f), encoding="utf-8", errors="ignore") as fh:
+                    P("  ", f, [l.strip() for l in fh.read().splitlines()[:12]])
 
 
 if __name__ == "__main__":
     if MODE == "test":
         mode_test()
+    else:
+        mode_full()
