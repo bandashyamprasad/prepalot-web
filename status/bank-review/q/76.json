@@ -1,1 +1,1 @@
-{"gate_ce_gce_08_2_0076":{"at":"2026-12-17T08:09:16Z","c":"numeric_off","e":"gate-ce","m":[["glm-latest","6.30",0.85],["glm-5.3","6.30",0.85]],"n":"Key 7.2 (accepted 7.18 to 7.22); glm-latest: 6.30, glm-5.3: 6.30."}}
+{"gate_ce_gce_08_2_0076":{"at":"2026-12-17T08:09:16Z","c":"repaired_waiting","e":"gate-ce","m":[["glm-latest","6.30",0.85],["glm-5.3","6.30",0.85]],"n":"Changed after this result (Numerical answer outside the accepted range: Key 7.2 (accepted 7.18 to 7.22); glm-latest: 6.30, glm-5.3: 6.30.). Waiting for its re-review."}}
