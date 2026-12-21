@@ -2,10 +2,10 @@
  "jobs": {
   "ai-verification-models.yml": {
    "expect_hours": 50,
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-20T02:51:09Z",
-   "last_result": "ok",
-   "last_run": "2026-12-20T08:43:17Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-21T02:48:15Z",
+   "last_result": "failed",
+   "last_run": "2026-12-21T02:48:15Z",
    "last_success": "2026-12-20T08:43:17Z",
    "name": "Verification model names and syllabus labels"
   },
@@ -114,8 +114,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T01:41:21Z",
-   "last_success": "2026-12-21T01:41:21Z",
+   "last_run": "2026-12-21T02:41:29Z",
+   "last_success": "2026-12-21T02:41:29Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -131,8 +131,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T18:19:20Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T02:14:05Z",
-   "last_success": "2026-12-21T02:14:05Z",
+   "last_run": "2026-12-21T02:47:07Z",
+   "last_success": "2026-12-21T02:47:07Z",
    "name": "Deploy site"
   },
   "deploy-support-function.yml": {
@@ -163,8 +163,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T02:34:25Z",
-   "last_success": "2026-12-21T02:34:25Z",
+   "last_run": "2026-12-21T02:44:15Z",
+   "last_success": "2026-12-21T02:44:15Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -285,5 +285,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-21T02:34:44Z"
+ "written_at": "2026-12-21T02:48:36Z"
 }
