@@ -1,15 +1,16 @@
 #!/bin/bash
-set -x
 cd "$(dirname "$0")"
 mkdir -p out work
 if [ "$1" = explore ]; then
-  git clone --depth 1 https://github.com/makehumancommunity/mpfb2 work/mpfb2 || true
-  find work/mpfb2 -maxdepth 3 -not -path '*/.git*' | head -150
-  du -sh work/mpfb2/src/mpfb/data 2>/dev/null
-  curl -sL https://api.github.com/repos/makehumancommunity/mpfb2/releases | python -c "import json,sys;[print(r['tag_name'],[a['name'] for a in r['assets']]) for r in json.load(sys.stdin)[:5]]"
-  curl -sL https://api.github.com/orgs/makehumancommunity/repos?per_page=100 | python -c "import json,sys;[print(r['name'],r['size']) for r in json.load(sys.stdin)]"
-  git clone --depth 1 https://github.com/makehumancommunity/makehuman-system-assets work/sysassets || true
-  ls work/sysassets | head -50
-  python -c "import bpy;print(bpy.app.version_string)"
+  git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 work/mpfb2
+  M=work/mpfb2
+  find $M/src/mpfb/data -maxdepth 2 | head -80
+  grep -rhoi "https\?://[^ )\"']*\(asset\|zip\)[^ )\"']*" $M/docs $M/README.md $M/src/mpfb --include=*.md --include=*.py --include=*.json | sort -u | head -30
+  for f in 01_create_a_basic_human 05_setting_skin 06_adding_basic_assets 03_adding_a_default_rig 07_listing_asset_packs 08_listing_installed_clothes; do echo "=== $f"; cat $M/script_samples/$f.py; done
+  echo "=== test_headless"; head -60 $M/test/test_headless.py
+  echo "=== humanservice sigs"; grep -n "    def " $M/src/mpfb/services/humanservice.py
+  echo "=== rigservice sigs"; grep -n "    def " $M/src/mpfb/services/rigservice.py
+  echo "=== assetservice sigs"; grep -n "    def " $M/src/mpfb/services/assetservice.py
+  echo "=== LICENSE.ASSETS"; cat $M/LICENSE.ASSETS.md | head -60
   exit 0
 fi
