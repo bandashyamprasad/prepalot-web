@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "explore | render"
-        default: "render"
+        description: "test | full"
+        default: "test"
 permissions:
   contents: read
 jobs:
