@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T20:11:00Z",
-   "last_success": "2026-12-21T20:11:00Z",
+   "last_run": "2026-12-21T20:50:00Z",
+   "last_success": "2026-12-21T20:50:00Z",
    "name": "AI verification"
   },
   "apps-cruixo-figures.yml": {
@@ -37,8 +37,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-21T20:20:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T20:30:58Z",
-   "last_success": "2026-12-21T20:30:58Z",
+   "last_run": "2026-12-21T20:44:43Z",
+   "last_success": "2026-12-21T20:44:43Z",
    "name": "Apps: Label Reader EU feed materials"
   },
   "apps-label-reader.yml": {
@@ -137,8 +137,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T19:41:13Z",
-   "last_success": "2026-12-21T19:41:13Z",
+   "last_run": "2026-12-21T20:41:17Z",
+   "last_success": "2026-12-21T20:41:17Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -186,8 +186,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T20:34:23Z",
-   "last_success": "2026-12-21T20:34:23Z",
+   "last_run": "2026-12-21T20:40:43Z",
+   "last_success": "2026-12-21T20:40:43Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -308,5 +308,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-21T20:40:38Z"
+ "written_at": "2026-12-21T20:52:49Z"
 }
