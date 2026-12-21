@@ -19,6 +19,17 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "test"
 bpy.utils.extension_path_user = lambda package, *a, **k: HOME
 sys.path.insert(0, os.path.join(WORK, "mpfb2", "src"))
 import mpfb  # noqa
+try:
+    mpfb.register()
+except Exception:
+    traceback.print_exc()
+try:
+    _a = bpy.context.preferences.addons.new()
+    _a.module = "mpfb"
+    P_ok = "mpfb" in bpy.context.preferences.addons
+    print("addon pref entry:", P_ok, flush=True)
+except Exception:
+    traceback.print_exc()
 from mpfb.services.humanservice import HumanService  # noqa
 from mpfb.entities.objectproperties import HumanObjectProperties  # noqa
 from mpfb.services.targetservice import TargetService  # noqa
