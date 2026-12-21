@@ -345,7 +345,7 @@ def main():
     state = store.read(STATE, {})
     feed = store.read(FEED, {"items": []})
     overrides = store.read(OVERRIDES, {})
-    first = not feed.get("items")
+    first = not feed.get("items") or os.environ.get("CHANGES_BACKFILL") == "1"
     since = TODAY - datetime.timedelta(days=WINDOW_DAYS if first else 45)  # a later run only looks back 45 days; older items are already kept
     new, review, errors = [], [], {}
     for name, fn in (("US", us_items), ("EU", eu_items), ("IN", in_items)):
