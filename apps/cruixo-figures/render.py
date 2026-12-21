@@ -100,7 +100,7 @@ def mhclo_header(path):
     return keep
 
 
-SUITS = {"male": ("male_casualsuit06", "shoes02"), "female": ("female_casualsuit01", "shoes05")}
+SUITS = {"male": ("male_casualsuit06", "shoes02"), "female": ("female_casualsuit02", "shoes06")}
 WEIGHT = {"male": 0.42, "female": 0.35}
 SHIRT = (0.91, 0.40, 0.17)
 PANTS = (0.16, 0.21, 0.30)
@@ -729,8 +729,8 @@ runner. Every 3D asset used is CC0 (public domain). The poses, props, colours an
 |---|---|---|---|---|
 | MakeHuman base mesh (hm08), shape targets, default skeleton and weights, as shipped in MPFB2 `src/mpfb/data` | the human body | MakeHuman community | CC0 1.0 (`LICENSE.ASSETS.md` of the repo) | https://github.com/makehumancommunity/mpfb2 |
 | `male_casualsuit06` (t-shirt and trousers) | male outfit | MakeHuman community (system assets) | CC0 | pack `hm08-mh_system_CC0.zip`, https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/tag/CC0 |
-| `female_casualsuit01` (t-shirt and leggings) | female outfit | MakeHuman community (system assets) | CC0 | same pack |
-| `shoes02` (male) and `shoes05` (female), sports shoes | shoes | MakeHuman community (system assets) | CC0 | same pack |
+| `female_casualsuit02` (t-shirt and shorts) | female outfit | MakeHuman community (system assets) | CC0 | same pack |
+| `shoes02` (male) and `shoes06` (female), sports shoes | shoes | MakeHuman community (system assets) | CC0 | same pack |
 
 The licence of each clothing item is listed as CC0 on https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
 (columns "Source: makehuman_system asset repo", "License: CC0"). The clothing files carry no author names; the page lists none either.
@@ -837,8 +837,35 @@ def mode_test2():
     contact_sheet(outs, os.path.join(td, "poses-male.png"), cols=4, cell=360, labels=labs)
 
 
+def mode_test3():
+    import inspect
+    from mpfb.services.modifierservice import ModifierService
+    td = os.path.join(OUT, "test")
+    os.makedirs(td, exist_ok=True)
+    setup_scene(480)
+    tdir = os.path.join(mpfb.__path__[0], "data", "targets", "stomach")
+    P("STOMACH TARGETS", sorted(os.listdir(tdir)))
+    for cls in (TargetService, ModifierService):
+        for n, f in inspect.getmembers(cls, inspect.isfunction):
+            if not n.startswith("_"):
+                try:
+                    P("SIG", cls.__name__, n, str(inspect.signature(f)))
+                except Exception:
+                    pass
+    build_human("female", list(SUITS["female"]))
+    measure()
+    style_outfit()
+    outs, labs = [], []
+    for pose in POSES:
+        pp = render_pose(pose, ["medium"], td, "female", res=480, final=360, webp=False)
+        outs.append(pp["medium"]); labs.append(pose)
+    contact_sheet(outs, os.path.join(td, "poses-female.png"), cols=4, cell=360, labels=labs)
+
+
 if __name__ == "__main__":
-    if MODE == "test2":
+    if MODE == "test3":
+        mode_test3()
+    elif MODE == "test2":
         mode_test2()
     elif MODE == "test":
         mode_test()
