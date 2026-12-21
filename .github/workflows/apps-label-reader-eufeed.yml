@@ -1,0 +1,64 @@
+# Apps jobs (not part of the website). See docs/APPS_JOBS.md.
+# One-off: add the EU catalogue of feed materials (Regulation 68/2013) to the label reader data. Only that source is refreshed; every other source comes from the private snapshot.
+# The old monthly job text follows, for reference: official sources -> merge -> checks -> publish to R2 (label-reader-data).
+# Merge code and dictionary builder are read from the private app repository.
+# Run logs go to R2 through export-logs.yml, then the run is deleted here. Detailed tool output never reaches the public
+# log: it is stored in the bucket as private/last_run.log.
+name: "Apps: Label Reader EU feed materials"
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and check only, publish nothing"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: apps-label-reader-eufeed
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Check secret
+        run: |
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+      - name: Merge and dictionary code from the app repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/label-reader
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: app
+          sparse-checkout: |
+            pipeline/merge
+            pipeline/scripts
+            scripts
+            data
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Tools
+        run: |
+          pip install --quiet boto3
+          npm install --silent -g wrangler@4
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
+          df -h "$RUNNER_TEMP" | tail -1
+      - name: Update the data
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LR_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          LR_WORK: ${{ runner.temp }}/label-reader
+          LR_APP: app
+          LR_ONLY_SOURCES: eu_feed
+          LR_EXPECT_SAME_GRADES: '1'
+          LR_KEEP_PREVIOUS: '1'
+        run: python apps/label-reader/run.py

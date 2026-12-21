@@ -65,7 +65,7 @@ def main(store):
 
     if os.environ.get("LR_SKIP_REFRESH") != "1":
         tool("refresh official sources", [HERE / "refresh.py", STAGING])
-        sources = json.loads((BASE / "refresh_result.json").read_text(encoding="utf-8"))
+        sources = {**state.get("sources", {}), **json.loads((BASE / "refresh_result.json").read_text(encoding="utf-8"))}
         for k, v in sources.items():
             say("  source", k, v)
     else:
@@ -89,6 +89,14 @@ def main(store):
     low = {k: (v, now.get(k, 0)) for k, v in state.get("counts", {}).items() if now.get(k, 0) < DROP * v}
     if low:
         raise SystemExit("NOT PUBLISHED: counts dropped (previous, now): %s" % json.dumps(low))
+    if os.environ.get("LR_EXPECT_SAME_GRADES") == "1":
+        # a data-only addition: every entry that is live now must come out with the same rules
+        probe = WORK / "probe.json"
+        store.get("manifest.json", probe)
+        lk = json.loads(probe.read_text(encoding="utf-8"))["dictionary"]["key"]
+        store.get(lk, WORK / "live_dict.json.gz")
+        say("compare with the live dictionary")
+        tool("grades unchanged check", [HERE / "compare_dict.py", WORK / "live_dict.json.gz", WORK / "dict" / "dictionary.json.gz", WORK / "compare_details.txt"])
     tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
 
     # new private snapshot: the same layout, with the refreshed extracts
@@ -129,9 +137,14 @@ def main(store):
     mf.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     store.put(mf, "manifest.json", "application/json")
     say("published", len(files), "files, version", dictionary["version"])
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        list(pool.map(store.delete, old))
-    say("deleted", len(old), "old objects")
+    if os.environ.get("LR_KEEP_PREVIOUS") == "1":
+        # rollback copy: the previous manifest is kept next to the live one and the old data files are not deleted this time
+        store.put(live_file, "rollback/manifest.%s.json" % built.strftime("%Y%m%d%H%M"), "application/json")
+        say("kept the previous manifest and", len(old), "old objects for rollback")
+    else:
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            list(pool.map(store.delete, old))
+        say("deleted", len(old), "old objects")
     (WORK / "state.json").write_text(json.dumps({"counts": now, "sources": sources, "published": dictionary["version"]}), encoding="utf-8")
     store.put(snap, SNAPSHOT, "application/gzip")
     store.put(WORK / "state.json", STATE, "application/json")

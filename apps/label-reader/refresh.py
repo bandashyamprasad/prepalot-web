@@ -102,6 +102,19 @@ def japan(st, raw):
     return {}
 
 
+def eu_feed(st, raw):
+    """EU Catalogue of feed materials: the latest consolidated text of Regulation (EU) No 68/2013."""
+    for celex in latest_celex("02013R0068"):
+        try:
+            fetch("https://publications.europa.eu/resource/celex/" + celex, raw["eu_feed"] / ("cons_%s.xhtml" % celex),
+                  {"Accept": "application/xhtml+xml", "Accept-Language": "en"}, tries=2, minimum=200000)
+        except IOError:
+            continue
+        print("celex", celex)
+        return {}
+    raise IOError("no consolidated text for 02013R0068")
+
+
 def petfood(st, raw):
     fetch("https://www.vet.cornell.edu/hospitals/pharmacy/consumer-clinical-care-guidelines-animals/small-animal-toxins",
           raw["petfood"] / "cornell_small_animal_toxins.html", minimum=30000)
@@ -120,6 +133,7 @@ SOURCES = {
     "fssai": (["fssai"], "fssai.py", fssai),
     "japan": (["japan"], "japan.py", japan),
     "petfood": (["petfood"], "petfood.py", petfood),
+    "eu_feed": (["eu_feed"], "eu_feed.py", eu_feed),
 }
 
 
@@ -139,7 +153,10 @@ def main(staging):
     ref = staging / "refresh"
     result = {}
     shutil.copy(HERE / "common.py", ref / "common.py")
+    only = [x for x in os.environ.get("LR_ONLY_SOURCES", "").split(",") if x]  # a one-off run of just these sources
     for name, (folders, script, download) in SOURCES.items():
+        if only and name not in only:
+            continue
         keep = staging.parent / "keep" / name
         shutil.rmtree(keep, ignore_errors=True)
         before = {}
@@ -158,7 +175,7 @@ def main(staging):
             subprocess.run([sys.executable, "-I", str(run)], cwd=ref / folders[0], env=env, check=True, timeout=1200)
             for f in folders:
                 after = rows(ref / f)
-                if any(a < 0.9 * b or a > 1.15 * b for a, b in zip(after, before[f])):
+                if any(b and (a < 0.9 * b or a > 1.15 * b) for a, b in zip(after, before[f])):
                     raise ValueError("%s: row counts changed too much, %s to %s" % (f, before[f], after))
                 if not (ref / f / "report.md").exists():
                     (ref / f / "report.md").write_text("built " + TODAY, encoding="utf-8")
