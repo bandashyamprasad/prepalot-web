@@ -13,6 +13,7 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-market-deploy.yml` | Publishes the Market Replay (Morcket) site, if it changed | daily 03:00 | `market-replay` |
 | `apps-market-replay.yml` | Downloads stock data and uploads it to R2. Code in `apps/market-replay/` and the private repo | weekdays 23:30 | `market-replay` |
 | `apps-label-reader.yml` | Refreshes the ingredient data (IngreSense). Code in `apps/label-reader/` | 4th of each month 03:23 | `label-reader` |
+| `apps-ingresense-changes.yml` | Checks official sources for bans, new permissions and limit changes and publishes a small dated feed (IngreSense, "Recent changes"). Code in `apps/label-reader/changes.py` | daily 03:40 | Federal Register, EUR-Lex (no keys needed) |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
 The Play Store release build for the Prepalot app stays in the private `prepalot-app` repo, because it uses the signing key.

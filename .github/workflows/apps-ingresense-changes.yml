@@ -1,0 +1,35 @@
+# Apps jobs (not part of the website). See apps/README.md.
+# Daily check of official sources for bans, new permissions and limit changes (IngreSense). Writes a small dated feed to R2
+# (label-reader-data, changes.json). Run logs go to R2 through export-logs.yml, then the run is deleted here. R2 copies are kept.
+name: "Apps: IngreSense daily rule changes"
+on:
+  schedule:
+    - cron: "40 3 * * *"   # every day, 03:40 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apps-ingresense-changes
+jobs:
+  changes:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/label-reader
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - name: Tools
+        run: |
+          pip install --quiet boto3
+          npm install --silent -g wrangler@4
+      - name: Check the sources and publish the feed
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python apps/label-reader/changes.py
