@@ -178,8 +178,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-21T15:03:22Z",
-   "last_success": "2026-12-21T15:03:22Z",
+   "last_run": "2026-12-21T15:04:25Z",
+   "last_success": "2026-12-21T15:04:25Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -194,8 +194,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-21T11:20:12Z",
-   "last_success": "2026-12-21T11:20:12Z",
+   "last_run": "2026-12-21T15:25:11Z",
+   "last_success": "2026-12-21T15:25:11Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -300,5 +300,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-21T15:04:21Z"
+ "written_at": "2026-12-21T15:25:36Z"
 }
