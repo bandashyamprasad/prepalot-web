@@ -5,9 +5,9 @@ on:
     inputs:
       mode:
         description: "test | full"
-        default: "test"
+        default: "full"
 permissions:
-  contents: write
+  contents: read
 jobs:
   figures:
     runs-on: ubuntu-22.04
@@ -28,17 +28,3 @@ jobs:
           name: cruixo-figures
           path: apps/cruixo-figures/out
           if-no-files-found: ignore
-      - name: Publish preview images to a side branch (never main)
-        if: always()
-        run: |
-          [ -d apps/cruixo-figures/out ] || exit 0
-          d=$(mktemp -d)
-          cp -r apps/cruixo-figures/out/. "$d"/
-          cd "$d"
-          git init -q
-          git checkout -q -b preview
-          git config user.name "figures-bot"
-          git config user.email "figures-bot@users.noreply.github.com"
-          git add -A
-          git commit -qm "preview [skip ci]"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" preview:cruixo-figures-preview
