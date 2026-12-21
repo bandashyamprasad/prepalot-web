@@ -26,4 +26,10 @@ if len(sys.argv) > 3:
             f.write("## %s (%d)\n" % (lab, len(ks)))
             for k in ks[:2000]:
                 f.write("%s\n" % src[k][0])
+                if lab == "grades changed":
+                    a_, b_ = set(live[k][1]), set(new[k][1])
+                    for x in sorted(a_ - b_)[:3]:
+                        f.write("   was only live: %s\n" % x[:200])
+                    for x in sorted(b_ - a_)[:3]:
+                        f.write("   only in new: %s\n" % x[:200])
 sys.exit(1 if (changed or removed) else 0)

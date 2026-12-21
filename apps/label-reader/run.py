@@ -96,7 +96,15 @@ def main(store):
         lk = json.loads(probe.read_text(encoding="utf-8"))["dictionary"]["key"]
         store.get(lk, WORK / "live_dict.json.gz")
         say("compare with the live dictionary")
-        tool("grades unchanged check", [HERE / "compare_dict.py", WORK / "live_dict.json.gz", WORK / "dict" / "dictionary.json.gz", WORK / "compare_details.txt"])
+        say("grades unchanged check")
+        with open(LOG, "a", encoding="utf-8") as f:
+            rc = subprocess.run([sys.executable, HERE / "compare_dict.py", WORK / "live_dict.json.gz", WORK / "dict" / "dictionary.json.gz",
+                                 WORK / "compare_details.txt"], stdout=f, stderr=subprocess.STDOUT).returncode
+        if (WORK / "compare_details.txt").exists():
+            store.put(WORK / "compare_details.txt", "private/compare_details.txt", "text/plain")  # private bucket, never the public log
+        if rc:
+            store.put(LOG, "private/last_run.log", "text/plain")
+            raise SystemExit("NOT PUBLISHED: grades of existing entries changed; details in private/compare_details.txt")
     tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
 
     # new private snapshot: the same layout, with the refreshed extracts
