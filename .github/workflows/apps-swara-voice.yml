@@ -35,3 +35,13 @@ jobs:
           name: swara-voice-samples
           path: apps/swara-shuddhi/out/*.wav
           retention-days: 3
+      - name: Keep the samples in the app repo
+        if: success()
+        env:
+          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "::warning::APPS_REPO_TOKEN not set, samples only in the artifact"; exit 0; }
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+          mkdir -p app/tools/voice/parler-samples && cp apps/swara-shuddhi/out/*.wav app/tools/voice/parler-samples/
+          cd app && git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add -A && git commit -qm "Parler voice samples (Gayatri) [skip ci]" && git push -q origin HEAD:main
