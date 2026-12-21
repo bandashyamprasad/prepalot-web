@@ -8,6 +8,10 @@ name: "Apps: Label Reader EU feed materials"
 on:
   workflow_dispatch:
     inputs:
+      allow_changes:
+        description: "Allow up to 100 removed entries or lost grades (after reading the diff report)"
+        type: boolean
+        default: false
       dry_run:
         description: "Build and check only, publish nothing"
         type: boolean
@@ -59,6 +63,7 @@ jobs:
           LR_WORK: ${{ runner.temp }}/label-reader
           LR_APP: app
           LR_ONLY_SOURCES: eu_feed
-          LR_EXPECT_SAME_GRADES: '1'
+          LR_MAX_REMOVED: ${{ inputs.allow_changes && '100' || '0' }}
+          LR_MAX_LOST: ${{ inputs.allow_changes && '100' || '0' }}
           LR_KEEP_PREVIOUS: '1'
         run: python apps/label-reader/run.py

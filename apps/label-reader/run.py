@@ -89,26 +89,25 @@ def main(store):
     low = {k: (v, now.get(k, 0)) for k, v in state.get("counts", {}).items() if now.get(k, 0) < DROP * v}
     if low:
         raise SystemExit("NOT PUBLISHED: counts dropped (previous, now): %s" % json.dumps(low))
-    if os.environ.get("LR_EXPECT_SAME_GRADES") == "1":
-        # a data-only addition: every entry that is live now must come out with the same rules
-        probe = WORK / "probe.json"
-        store.get("manifest.json", probe)
-        lk = json.loads(probe.read_text(encoding="utf-8"))["dictionary"]["key"]
-        store.get(lk, WORK / "live_dict.json.gz")
-        say("compare with the live dictionary")
-        say("grades unchanged check")
-        with open(LOG, "a", encoding="utf-8") as f:
-            rc = subprocess.run([sys.executable, HERE / "compare_dict.py", WORK / "live_dict.json.gz", WORK / "dict" / "dictionary.json.gz",
-                                 WORK / "compare_details.txt"], stdout=f, stderr=subprocess.STDOUT).returncode
-        if (WORK / "compare_details.txt").exists():
-            store.put(WORK / "compare_details.txt", "private/compare_details.txt", "text/plain")  # private bucket, never the public log
-        if rc:
-            store.put(LOG, "private/last_run.log", "text/plain")
-            # entry names in the public dictionary are public data: a short sample helps find the cause
-            txt = (WORK / "compare_details.txt").read_text(encoding="utf-8")
-            sample = txt[txt.find("## removed"):].splitlines()[:90]
-            print("\n".join(x[:240] for x in sample))
-            raise SystemExit("NOT PUBLISHED: grades of existing entries changed; details in private/compare_details.txt")
+    # publish guard: entries that disappear, or region grades that no counterpart carries any more, hold the publish when they pass the limits.
+    # The diff report is always stored in private R2 (private/diff/<time>.txt) so every change can be checked afterwards.
+    probe = WORK / "probe.json"
+    store.get("manifest.json", probe)
+    lk = json.loads(probe.read_text(encoding="utf-8"))["dictionary"]["key"]
+    store.get(lk, WORK / "live_dict.json.gz")
+    say("publish guard: compare with the live dictionary")
+    max_removed, max_lost = os.environ.get("LR_MAX_REMOVED", "90"), os.environ.get("LR_MAX_LOST", "225")
+    with open(LOG, "a", encoding="utf-8") as f:
+        rc = subprocess.run([sys.executable, HERE / "compare_dict.py", WORK / "live_dict.json.gz", WORK / "dict" / "dictionary.json.gz",
+                             WORK / "compare_details.txt", max_removed, max_lost], stdout=f, stderr=subprocess.STDOUT).returncode
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
+    if (WORK / "compare_details.txt").exists():
+        store.put(WORK / "compare_details.txt", "private/diff/%s.txt" % stamp, "text/plain")
+    if rc:
+        store.put(LOG, "private/last_run.log", "text/plain")
+        txt = (WORK / "compare_details.txt").read_text(encoding="utf-8")  # entry names in the public dictionary are public data
+        print("\n".join(x[:240] for x in txt.splitlines()[:40]))
+        raise SystemExit("NOT PUBLISHED: more entries disappeared or lost a grade than allowed (%s removed, %s lost); report: private/diff/%s.txt" % (max_removed, max_lost, stamp))
     tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
 
     # new private snapshot: the same layout, with the refreshed extracts
