@@ -36,5 +36,22 @@ class Names(unittest.TestCase):
         self.assertEqual(c.names_us("Revocation of the Color Additive Listing for Use of Orange B on Casings"), ["orange b"])
 
 
+
+class India(unittest.TestCase):
+    def test_kinds(self):
+        self.assertEqual(c.classify_in("Gazette Notification: use of X is prohibited in Y"), "banned")
+        self.assertIsNone(c.classify_in("Final FSS (Prohibition and Restrictions on sales) amendment Regulation"))
+        self.assertEqual(c.classify_in("Gazette Notification regarding omission of entry of additive X"), "changed")
+        self.assertEqual(c.classify_in("Gazette Notification fixing the maximum limit of Y in Z"), "limit")
+        self.assertIsNone(c.classify_in("Gazette Notification of the Food Safety and Standards (Vegan Foods) Amendment Regulations, 2026"))
+
+    def test_parse(self):
+        js = 'x=[{title:"Gazette A",date:"05-11-2026",size:"",file:"f.pdf",href:"/docs/food-law/notice-comment/Notification dt 05.11.2026.pdf",commentsUrl:null},{title:"No date",date:"",size:"",file:"f",href:"/docs/a.pdf",commentsUrl:null}]'
+        got = c.parse_notices(js)
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["date"], "2026-11-05")
+        self.assertTrue(got[0]["url"].startswith("https://www.fssai.gov.in/docs/") and " " not in got[0]["url"])
+
+
 if __name__ == "__main__":
     unittest.main()

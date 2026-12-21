@@ -179,6 +179,63 @@ FSSAI_DOCS = {"Chapter 3, substances added to food": "https://fssai.gov.in/uploa
               "Appendix A, food additives": "https://fssai.gov.in/upload/uploadfiles/files/Appendix%20A(3).pdf"}
 
 
+FSSAI = "https://www.fssai.gov.in"
+NOTICE = re.compile(r'\{title:"((?:[^"\\]|\\.)*)",date:"(\d\d-\d\d-\d{4})?",size:"[^"]*",file:"[^"]*",href:"([^"]*)",commentsUrl:(?:null|"[^"]*")\}')
+ROUTINE = re.compile(r"NABL|food safety officer|food analyst|advisory committee|accredited|recogni[sz]ed (?:food )?(?:testing )?laborator|appointment|designat", re.I)
+
+
+def classify_in(title):
+    """None = the title does not clearly say. Only ban/prohibit, omission and limit are named as such; everything else stays for review."""
+    t = title.lower()  # a regulation that is merely NAMED "Prohibition and Restrictions on Sales" is not a ban by itself
+    if re.search(r"\b(ban|banned|prohibited|prohibits|prohibiting)\b", t):
+        return "banned"
+    if re.search(r"\bomi(?:t|ssion|tted)\b", t):
+        return "changed"
+    if re.search(r"\blimits?\b", t):
+        return "limit"
+    return None
+
+
+def parse_notices(js):
+    out = []
+    for title, date, href in NOTICE.findall(js):
+        if not date or not href.startswith("/docs/"):
+            continue
+        d = datetime.datetime.strptime(date, "%d-%m-%Y").date()
+        out.append({"title": clean(title), "date": d.isoformat(), "url": FSSAI + urllib.parse.quote(href, safe="/%")})
+    return out
+
+
+def in_items(since):
+    """FSSAI's notifications page is a script-driven page whose list is inside its page script, so it is read from there (3 gentle requests,
+    robots.txt allows it). Draft notices (for comment) are not rules and are skipped."""
+    html = get(FSSAI + "/notifications.php").decode("utf-8", "replace")
+    main = re.search(r'src="(/assets/index-[\w-]+\.js)"', html)
+    if not main:
+        raise IOError("fssai: page layout changed")
+    time.sleep(2)
+    chunk = re.search(r"assets/(Notifications-[\w-]+\.js)", get(FSSAI + main.group(1)).decode("utf-8", "replace"))
+    if not chunk:
+        raise IOError("fssai: notices script not found")
+    time.sleep(2)
+    notices = parse_notices(get(FSSAI + "/assets/" + chunk.group(1)).decode("utf-8", "replace"))
+    if len(notices) < 100:
+        raise IOError("fssai: list looks wrong (%d notices)" % len(notices))
+    items, review = [], []
+    for n in notices:
+        if n["date"] < since.isoformat() or re.match(r"(proposed )?draft", n["title"], re.I):
+            continue
+        nid = "in-" + hashlib.sha1(n["url"].encode()).hexdigest()[:10]
+        kind = classify_in(n["title"])
+        if kind:
+            items.append({"id": nid, "kind": kind, "region": "IN", "date": n["date"], "title": short(n["title"]), "names": [], "ins": ins_codes(n["title"]),
+                          "url": n["url"], "source": "FSSAI", "ref": "FSSAI notification", "effective": ""})
+        elif not ROUTINE.search(n["title"]):
+            review.append({"id": nid, "reason": "FSSAI notice: the title does not clearly say ban, omission or limit. Read it and add it by hand if it matters",
+                           "title": short(n["title"]), "url": n["url"], "date": n["date"]})
+    return items, review
+
+
 def fssai_watch(state):
     seen, review, now = state.get("fssai", {}), [], {}
     for name, url in FSSAI_DOCS.items():
@@ -232,7 +289,7 @@ def main():
     first = not feed.get("items")
     since = TODAY - datetime.timedelta(days=WINDOW_DAYS if first else 45)  # a later run only looks back 45 days; older items are already kept
     new, review, errors = [], [], {}
-    for name, fn in (("US", us_items), ("EU", eu_items)):
+    for name, fn in (("US", us_items), ("EU", eu_items), ("IN", in_items)):
         try:
             got, rev = fn(since)
             new += got
@@ -245,12 +302,11 @@ def main():
         sig, rev = fssai_watch(state)
         state["fssai"] = {**state.get("fssai", {}), **sig}
         review += rev
-        print("IN: documents checked, %d changed" % len(rev))
+        print("IN: compendium documents checked, %d changed" % len(rev))
     except Exception as e:
-        errors["IN"] = str(e)[:120]
-        print("IN: documents could not be checked")
-    if len(errors) >= 2:
-        raise SystemExit("two or more sources failed; nothing published")
+        print("IN: compendium documents could not be checked")
+    if "US" in errors and "EU" in errors:
+        raise SystemExit("both main sources failed; nothing published")
 
     by_id = {i["id"]: i for i in feed.get("items", [])}
     added = 0
@@ -272,7 +328,7 @@ def main():
     items.sort(key=lambda i: (i["date"], i["id"]), reverse=True)
     out = {"version": 1, "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "sources": {"US": "Federal Register (FDA final rules)", "EU": "EUR-Lex (acts amending Regulations 1333/2008, 1334/2008, 1223/2009)",
-                       "IN": "Not covered automatically: FSSAI posts its notices on a page this job cannot read"},
+                       "IN": "FSSAI gazette notifications (only titles that clearly say ban, omission or limit are listed; the rest go to a review file)"},
            "stale": sorted(errors), "items": items}
     old_items = json.dumps(feed.get("items"), sort_keys=True)
     seen_review = {r["id"] for r in store.read(REVIEW, {"items": []})["items"]}
