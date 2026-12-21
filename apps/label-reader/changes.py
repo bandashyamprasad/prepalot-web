@@ -26,12 +26,12 @@ SKIP_TITLE = re.compile(r"change of address|request for comments|information col
                         r"reopening of|notice of availability", re.I)
 
 
-def get(url, headers=None, method="GET", tries=3):
+def get(url, headers=None, method="GET", tries=3, timeout=90):
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, method=method, headers={"User-Agent": UA, **(headers or {})})
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read() if method == "GET" else dict(r.headers)
         except Exception as e:
             last = e
@@ -232,16 +232,16 @@ def parse_notices(js):
 def in_items(since):
     """FSSAI's notifications page is a script-driven page whose list is inside its page script, so it is read from there (3 gentle requests,
     robots.txt allows it). Draft notices (for comment) are not rules and are skipped."""
-    html = get(FSSAI + "/notifications.php").decode("utf-8", "replace")
+    html = get(FSSAI + "/notifications.php", tries=2, timeout=25).decode("utf-8", "replace")
     main = re.search(r'src="(/assets/index-[\w-]+\.js)"', html)
     if not main:
         raise IOError("fssai: page layout changed")
     time.sleep(2)
-    chunk = re.search(r"assets/(Notifications-[\w-]+\.js)", get(FSSAI + main.group(1)).decode("utf-8", "replace"))
+    chunk = re.search(r"assets/(Notifications-[\w-]+\.js)", get(FSSAI + main.group(1), tries=2, timeout=25).decode("utf-8", "replace"))
     if not chunk:
         raise IOError("fssai: notices script not found")
     time.sleep(2)
-    notices = parse_notices(get(FSSAI + "/assets/" + chunk.group(1)).decode("utf-8", "replace"))
+    notices = parse_notices(get(FSSAI + "/assets/" + chunk.group(1), tries=2, timeout=40).decode("utf-8", "replace"))
     if len(notices) < 100:
         raise IOError("fssai: list looks wrong (%d notices)" % len(notices))
     items, review = [], []
@@ -263,7 +263,7 @@ def in_items(since):
 def fssai_watch(state):
     seen, review, now = state.get("fssai", {}), [], {}
     for name, url in FSSAI_DOCS.items():
-        h = get(url, method="HEAD")
+        h = get(url, method="HEAD", tries=2, timeout=25)
         sig = "|".join(str(h.get(k, "")) for k in ("Content-Length", "Last-Modified", "ETag"))
         now[name] = sig
         if name in seen and seen[name] != sig:
