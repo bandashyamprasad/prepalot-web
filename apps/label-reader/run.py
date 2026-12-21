@@ -105,7 +105,8 @@ def main(store):
         if rc:
             store.put(LOG, "private/last_run.log", "text/plain")
             # entry names in the public dictionary are public data: a short sample helps find the cause
-            sample = (WORK / "compare_details.txt").read_text(encoding="utf-8").splitlines()[:60]
+            txt = (WORK / "compare_details.txt").read_text(encoding="utf-8")
+            sample = txt[txt.find("## removed"):].splitlines()[:90]
             print("\n".join(x[:240] for x in sample))
             raise SystemExit("NOT PUBLISHED: grades of existing entries changed; details in private/compare_details.txt")
     tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
