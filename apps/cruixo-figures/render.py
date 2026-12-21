@@ -19,15 +19,17 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "test"
 bpy.utils.extension_path_user = lambda package, *a, **k: HOME
 sys.path.insert(0, os.path.join(WORK, "mpfb2", "src"))
 import mpfb  # noqa
+mpfb.MPFB_CONTEXTUAL_INFORMATION = {"__package__": "mpfb", "__package_short__": "mpfb", "__file__": mpfb.__file__}
 try:
-    mpfb.register()
+    from mpfb._preferences import MpfbPreferences
+    bpy.utils.register_class(MpfbPreferences)
+    _a = bpy.context.preferences.addons.new()
+    _a.module = "mpfb"
+    print("addon pref entry:", "mpfb" in bpy.context.preferences.addons, flush=True)
 except Exception:
     traceback.print_exc()
 try:
-    _a = bpy.context.preferences.addons.new()
-    _a.module = "mpfb"
-    P_ok = "mpfb" in bpy.context.preferences.addons
-    print("addon pref entry:", P_ok, flush=True)
+    mpfb.register()
 except Exception:
     traceback.print_exc()
 from mpfb.services.humanservice import HumanService  # noqa
