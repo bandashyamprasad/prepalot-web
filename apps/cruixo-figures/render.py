@@ -158,6 +158,11 @@ def build_human(gender, cloth_names):
     HumanObjectProperties.set_value("gender", 1.0 if gender == "male" else 0.0, entity_reference=base)
     HumanObjectProperties.set_value("weight", WEIGHT[gender], entity_reference=base)
     TargetService.reapply_macro_details(base)
+    if gender == "female":
+        try:  # keep the tummy flat, so the t-shirt does not read as a belly bulge
+            TargetService.load_target(base, TargetService.target_full_path("stomach-pregnant-decr"), weight=0.9)
+        except Exception:
+            traceback.print_exc()
     rig = HumanService.add_builtin_rig(base, "default")
     clothes = []
     for n in cloth_names:
