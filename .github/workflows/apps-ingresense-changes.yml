@@ -25,6 +25,8 @@ jobs:
         run: |
           pip install --quiet boto3
           npm install --silent -g wrangler@4
+      - name: Self-check (no network)
+        run: python apps/label-reader/test_changes.py
       - name: Check the sources and publish the feed
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}

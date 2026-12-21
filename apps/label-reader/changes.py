@@ -79,6 +79,34 @@ def names_us(title):
     return [clean(c).lower() for c in cand if 2 < len(c) < 70 and not BAD_NAME.search(c)][:2]
 
 
+# ---------- what kind of change a title announces (words only; unclear titles stay "changed") ----------
+def classify_us(title):
+    t = title.lower()
+    if re.search(r"\b(revocation|revoking|revoke|removal|removing|delisting|withdrawal|prohibit\w*|banning)\b", t) and \
+            re.search(r"listing|authorization|approval|use of|additive|substance|provision|permitted", t):
+        return "banned"
+    if re.search(r"listing of color additives|safe use of|to provide for|approval of|authoriz", t):
+        return "permitted"
+    if re.search(r"\b(level|limit|maximum|tolerance|increase|reduc\w+|lower\w*|specification|concentration)\b", t):
+        return "limit"
+    return "changed"
+
+
+def classify_eu(title, base):
+    """base is the CELEX number of the regulation the act amends: 32008R1333 additives, 32008R1334 flavourings, 32009R1223 cosmetics"""
+    t = title.lower()
+    annexes = re.findall(r"annex(?:es)? ([ivx]+(?:(?:,| and) [ivx]+)*)", t)
+    if re.search(r"withdraw|no longer|phas(?:e|ing) out|prohibit|\bban(?:ning)?\b|remov(?:e|al|ing)|delet(?:e|ion|ing)", t):
+        return "banned"
+    if base == "32008R1334" and "inclusion of" in t:
+        return "permitted"
+    if base == "32009R1223" and annexes and set(re.findall(r"[ivx]+", annexes[0])) == {"iii"}:
+        return "limit"
+    if base == "32008R1333" and "as regards the use of" in t:
+        return "limit"
+    return "changed"
+
+
 # ---------- sources ----------
 def us_items(since):
     out, review = {}, []
@@ -108,17 +136,7 @@ def us_items(since):
             if re.search(r"additive|GRAS|cosmetic", title, re.I) and not parts & {str(x) for x in range(101, 170)} and not parts & {str(x) for x in range(500, 600)}:
                 review.append({"id": "fr-" + n, "reason": "FDA rule with no food or cosmetic part in its CFR references", "title": short(title), "url": d["html_url"], "date": d["publication_date"]})
             continue
-        t = title.lower()
-        banned = re.search(r"\b(revocation|revoking|revoke|removal|removing|delisting|withdrawal|prohibit\w*|banning)\b", t) and \
-            re.search(r"listing|authorization|approval|use of|additive|substance|provision|permitted", t)
-        if banned:
-            kind = "banned"
-        elif re.search(r"listing of color additives|safe use of|to provide for|approval of|authoriz", t):
-            kind = "permitted"
-        elif re.search(r"\b(level|limit|maximum|tolerance|increase|reduc\w+|lower\w*|specification|concentration)\b", t):
-            kind = "limit"
-        else:
-            kind = "changed"
+        kind = classify_us(title)
         items.append({"id": "fr-" + n, "kind": kind, "region": "US", "date": d["publication_date"], "title": short(title),
                       "names": names_us(title), "ins": [], "url": d["html_url"], "source": "Federal Register", "ref": d.get("citation") or "",
                       "effective": d.get("effective_on") or ""})
@@ -144,19 +162,9 @@ SELECT ?c ?d ?t ?base WHERE {
             continue
         seen.add(celex)
         t = title.lower()
+        kind = classify_eu(title, base)
         m = re.match(r"commission (?:implementing |delegated )?regulation \(eu\) (\d{4}/\d+)", t)
         ref = "Regulation (EU) " + m.group(1) if m else "EU act " + celex
-        annexes = re.findall(r"annex(?:es)? ([ivx]+(?:(?:,| and) [ivx]+)*)", t)
-        if re.search(r"withdraw|no longer|phas(?:e|ing) out|prohibit|\bban(?:ning)?\b|remov(?:e|al|ing)|delet(?:e|ion|ing)", t):
-            kind = "banned"
-        elif base == "32008R1334" and "inclusion of" in t:
-            kind = "permitted"
-        elif base == "32009R1223" and annexes and set(re.findall(r"[ivx]+", annexes[0])) == {"iii"}:
-            kind = "limit"
-        elif base == "32008R1333" and "as regards the use of" in t:
-            kind = "limit"
-        else:
-            kind = "changed"
         nm = names_eu(title)
         if re.search(r"correct(?:ing)? (?:the )?(?:german|french|\w+ language version)", t) and not nm:
             review.append({"id": "eu-" + celex, "reason": "EU act is a language correction", "title": short(title), "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex, "date": date})
