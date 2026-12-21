@@ -100,7 +100,7 @@ def mhclo_header(path):
     return keep
 
 
-SUITS = {"male": ("male_casualsuit06", "shoes01"), "female": ("female_casualsuit01", "shoes04")}
+SUITS = {"male": ("male_casualsuit06", "shoes02"), "female": ("female_casualsuit01", "shoes05")}
 WEIGHT = {"male": 0.42, "female": 0.35}
 SHIRT = (0.91, 0.40, 0.17)
 PANTS = (0.16, 0.21, 0.30)
@@ -108,8 +108,8 @@ SHOES = (0.94, 0.94, 0.94)
 TONES = ["light", "medium", "tan", "dark"]
 
 
-def split_suit(o):
-    """Give the shirt and the trousers of a one-piece suit mesh different material slots (islands, else a z split)."""
+def suit_labels(o):
+    """Per polygon: 0 = shirt, 1 = trousers. Uses the separate islands of the suit mesh (else a z split)."""
     me = o.data
     n = len(me.vertices)
     parent = list(range(n))
@@ -131,21 +131,23 @@ def split_suit(o):
     P("ISLANDS", o.name, len(zs), sorted(((round(sum(z) / len(z), 2), len(z)) for z in zs.values()), reverse=True)[:6])
     if len(zs) >= 2:
         top = max(zs, key=lambda r: sum(zs[r]) / len(zs[r]))
-        for p in me.polygons:
-            p.material_index = 0 if find(p.vertices[0]) == top else 1
-    else:
-        split = G['hip_rest_z'] - 0.03
-        for p in me.polygons:
-            zc = sum(me.vertices[v].co.z for v in p.vertices) / len(p.vertices)
-            p.material_index = 0 if zc > split else 1
+        return [0 if find(p.vertices[0]) == top else 1 for p in me.polygons]
+    split = G['hip_rest_z'] - 0.03
+    out = []
+    for p in me.polygons:
+        zc = sum(me.vertices[v].co.z for v in p.vertices) / len(p.vertices)
+        out.append(0 if zc > split else 1)
+    return out
 
 
 def style_outfit():
     suit, shoes = G['clothes'][0], G['clothes'][1]
-    split_suit(suit)
+    labels = suit_labels(suit)
     suit.data.materials.clear()
     suit.data.materials.append(flat_mat("shirt", SHIRT, 0.75))
     suit.data.materials.append(flat_mat("pants", PANTS, 0.7))
+    for p, l in zip(suit.data.polygons, labels):
+        p.material_index = l
     shoes.data.materials.clear()
     shoes.data.materials.append(flat_mat("shoes", SHOES, 0.6))
 
@@ -451,7 +453,7 @@ def p_cat():
 
 
 def p_cow():
-    return quadruped([118, 105, 90, 72, 55], [42, 30, 20], 12)
+    return quadruped([125, 108, 90, 70, 52], [42, 30, 20], 12)
 
 
 def p_child():
@@ -728,7 +730,7 @@ runner. Every 3D asset used is CC0 (public domain). The poses, props, colours an
 | MakeHuman base mesh (hm08), shape targets, default skeleton and weights, as shipped in MPFB2 `src/mpfb/data` | the human body | MakeHuman community | CC0 1.0 (`LICENSE.ASSETS.md` of the repo) | https://github.com/makehumancommunity/mpfb2 |
 | `male_casualsuit06` (t-shirt and trousers) | male outfit | MakeHuman community (system assets) | CC0 | pack `hm08-mh_system_CC0.zip`, https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/tag/CC0 |
 | `female_casualsuit01` (t-shirt and leggings) | female outfit | MakeHuman community (system assets) | CC0 | same pack |
-| `shoes01` (male) and `shoes04` (female), sports shoes | shoes | MakeHuman community (system assets) | CC0 | same pack |
+| `shoes02` (male) and `shoes05` (female), sports shoes | shoes | MakeHuman community (system assets) | CC0 | same pack |
 
 The licence of each clothing item is listed as CC0 on https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
 (columns "Source: makehuman_system asset repo", "License: CC0"). The clothing files carry no author names; the page lists none either.
@@ -808,8 +810,37 @@ def mode_test():
                     P("  ", f, [l.strip() for l in fh.read().splitlines()[:12]])
 
 
+def mode_test2():
+    td = os.path.join(OUT, "test")
+    os.makedirs(td, exist_ok=True)
+    setup_scene(480)
+    imgs, labels = [], []
+    for tag, suit, shoes, w in (("A_cs01_sh05_w30", "female_casualsuit01", "shoes05", 0.30),
+                                ("B_cs02_sh06_w30", "female_casualsuit02", "shoes06", 0.30),
+                                ("C_cs01_sh06_w15", "female_casualsuit01", "shoes06", 0.15),
+                                ("D_cs01_sh05_w50", "female_casualsuit01", "shoes05", 0.50)):
+        WEIGHT["female"] = w
+        build_human("female", [suit, shoes])
+        measure()
+        style_outfit()
+        for pose in ("stand", "quad"):
+            pp = render_pose(pose, ["medium"], td, "f" + tag, res=480, final=360, webp=False)
+            imgs.append(pp["medium"]); labels.append(tag + " " + pose)
+    contact_sheet(imgs, os.path.join(td, "female-variants.png"), cols=4, cell=360, labels=labels)
+    build_human("male", list(SUITS["male"]))
+    measure()
+    style_outfit()
+    outs, labs = [], []
+    for pose in POSES:
+        pp = render_pose(pose, ["medium"], td, "male", res=480, final=360, webp=False)
+        outs.append(pp["medium"]); labs.append(pose)
+    contact_sheet(outs, os.path.join(td, "poses-male.png"), cols=4, cell=360, labels=labs)
+
+
 if __name__ == "__main__":
-    if MODE == "test":
+    if MODE == "test2":
+        mode_test2()
+    elif MODE == "test":
         mode_test()
     else:
         mode_full()
