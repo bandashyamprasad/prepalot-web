@@ -1,0 +1,38 @@
+# Apps job (not part of the website): compares every Swara Shuddhi chant text with two other published sources
+# and keeps a report of the differences. Reads only; nothing is deployed. See docs/APPS_JOBS.md.
+# Needs secret APPS_REPO_TOKEN (read mantra-helper).
+name: "Apps: Swara Shuddhi text check"
+on:
+  workflow_dispatch:
+permissions:
+  contents: write   # only to keep the report on the apps-swara-out branch
+concurrency:
+  group: apps-swara-textcheck
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check secret
+        run: '[ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Get the chant text
+        env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
+        run: git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+      - name: Compare
+        run: |
+          mkdir -p /tmp/tc && set -o pipefail
+          python apps/swara-shuddhi/textcheck.py app/site/data /tmp/tc 2>&1 | tee /tmp/tc/run.log
+      - name: Keep the report on the apps-swara-out branch
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          for try in 1 2 3; do
+            if git ls-remote --exit-code --heads origin apps-swara-out >/dev/null; then git fetch -q --depth 1 origin apps-swara-out && git checkout -q -f -B apps-swara-out FETCH_HEAD; else git checkout -q --orphan apps-swara-out && git rm -rqf . ; fi
+            mkdir -p textcheck && cp /tmp/tc/run.log /tmp/tc/textcheck.json textcheck/ 2>/dev/null
+            git add textcheck && git commit -qm "Swara text check report [skip ci]" || true
+            git push -q origin apps-swara-out && break || sleep $((RANDOM % 20 + 5))
+          done
