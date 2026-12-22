@@ -28,7 +28,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip
-          pip install --quiet "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "torch>=2.6,<2.9" "torchaudio>=2.6,<2.9" --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet numpy boto3 "git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git"
       - name: Get the chant text
         env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
