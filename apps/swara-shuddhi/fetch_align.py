@@ -112,6 +112,9 @@ if ok and len(rep)>2:
         except Exception as ex:r["audit_error"]=str(ex)[:80]
     if dr:audit={"lines_checked":len(dr),"drift_max_s":max(dr),"drift_p95_s":round(float(np.percentile(dr,95)),2),"drift_median_s":round(float(np.median(dr)),2),
         "drift_over_half_s":[r["line"] for r in rep if r.get("drift",0)>0.5][:60],"words_not_clearly_right":wrong[:60]}
+# "clip": [from, to] seconds, a short piece for a person to listen to where the check cannot decide
+if rec.get("clip"):
+    ca,cb=rec["clip"];subprocess.run(["ffmpeg","-v","error","-y","-ss",str(ca),"-t",str(cb-ca),"-i",f"{out}/{cid}.mp3","-b:a","64k",f"{out}/clip.mp3"],check=False)
 scores=[r["score"] for r in rep if r.get("score") is not None]
 summary={"id":cid,"source":url,"duration_s":round(dur,1),"gate":gate,"pitch":pitch,"aligned":ok,"lines":len(lines),
  "first_line_start":rep[0]["start"] if rep else None,"last_line_end":rep[-1]["end"] if rep else None,
