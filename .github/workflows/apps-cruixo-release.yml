@@ -1,6 +1,6 @@
 # Apps jobs (not part of the website). Cruixo (private repo ride-tracker): signed Play bundle, test APKs, emulator check.
 # Runs here because this repository is public, so the minutes are free. Nothing is published as a GitHub artifact:
-# the files go straight to the private R2 bucket prepalot-store under apps/cruixo/builds/<version>/.
+# the files go straight to the private R2 bucket prepalot-store under builds/cruixo/vc<code>-run<n>/.
 # This log is public until export-logs.yml moves it to R2, so no step may print a key or private data.
 name: "Apps: Cruixo release build"
 on:
@@ -61,10 +61,10 @@ jobs:
       - name: Signing key
         id: ks
         env:
-          B64: ${{ secrets.CRUIXO_ANDROID_KEYSTORE_BASE64 }}
-          KP: ${{ secrets.CRUIXO_ANDROID_KEYSTORE_PASSWORD }}
-          KA: ${{ secrets.CRUIXO_ANDROID_KEY_ALIAS }}
-          KK: ${{ secrets.CRUIXO_ANDROID_KEY_PASSWORD }}
+          B64: ${{ secrets.CRUIXO_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.CRUIXO_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.CRUIXO_KEY_ALIAS }}
+          KK: ${{ secrets.CRUIXO_KEY_PASSWORD }}
         run: |
           if [ -n "$B64" ] && [ -n "$KP" ] && [ -n "$KA" ] && [ -n "$KK" ]; then
             echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"; echo "real=1" >> $GITHUB_OUTPUT; echo "Using the real upload key."
@@ -72,15 +72,15 @@ jobs:
           else
             keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname "CN=TEST ONLY" 2>/dev/null
             echo "real=0" >> $GITHUB_OUTPUT
-            echo "::warning::CRUIXO_ANDROID_* signing secrets are not set. Built with a throwaway TEST key. Do NOT upload this bundle to Play."
+            echo "::warning::CRUIXO_KEYSTORE_* signing secrets are not set. Built with a throwaway TEST key. Do NOT upload this bundle to Play."
           fi
       - name: Build the release bundle and the test APK
         working-directory: android-app/android
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEYSTORE_PASSWORD || 'testtest' }}
-          ANDROID_KEY_ALIAS: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_ALIAS || 'test' }}
-          ANDROID_KEY_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_PASSWORD || 'testtest' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_KEYSTORE_PASSWORD || 'testtest' }}
+          ANDROID_KEY_ALIAS: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_KEY_ALIAS || 'test' }}
+          ANDROID_KEY_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_KEY_PASSWORD || 'testtest' }}
           VERSION_CODE: ${{ steps.meta.outputs.vcode }}
           VERSION_NAME: ${{ steps.meta.outputs.vname }}
         run: |
@@ -90,9 +90,9 @@ jobs:
       - name: Check the bundle
         working-directory: android-app
         env:
-          KSP: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEYSTORE_PASSWORD || 'testtest' }}
-          KSA: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_ALIAS || 'test' }}
-          KKP: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_PASSWORD || 'testtest' }}
+          KSP: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_KEYSTORE_PASSWORD || 'testtest' }}
+          KSA: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_KEY_ALIAS || 'test' }}
+          KKP: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_KEY_PASSWORD || 'testtest' }}
         run: |
           set -e
           AAB=$(ls android/app/build/outputs/bundle/release/*.aab); echo "Bundle size: $(du -h $AAB | cut -f1)"
@@ -156,12 +156,12 @@ jobs:
           VERIFIED: ${{ (steps.emu.outcome == 'success' || steps.emu2.outcome == 'success') && 'passed' || 'FAILED' }}
         run: |
           [ -d out ] || { echo "Nothing was built."; exit 0; }
-          V=${{ steps.meta.outputs.vname }}; D="s3://prepalot-store/apps/cruixo/builds/$V"
+          V=${{ steps.meta.outputs.vname }}; F="builds/cruixo/vc${{ steps.meta.outputs.vcode }}-run${{ github.run_number }}"; D="s3://prepalot-store/$F"
           printf 'version %s\ncode %s\ncommit %s\nsigned with %s\nemulator check %s\nrun %s\n' "$V" "${{ steps.meta.outputs.vcode }}" "${{ steps.meta.outputs.sha }}" "$([ "${{ steps.ks.outputs.real }}" = 1 ] && echo 'the real upload key' || echo 'a TEST key')" "$VERIFIED" "${{ github.run_id }}" > out/BUILD.txt
           mkdir -p out/apks out/verify; cp apks/*.apk out/apks/ 2>/dev/null || true; cp -r verify-out/. out/verify/ 2>/dev/null || true
           aws s3 cp out "$D/" --recursive --only-show-errors --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          echo "Uploaded to prepalot-store/apps/cruixo/builds/$V/"; cat out/BUILD.txt
+          echo "Stored under $F/ in the bucket prepalot-store."; cat out/BUILD.txt
           {
             echo "### Cruixo $V"; echo; echo '```'; cat out/BUILD.txt; echo '```'
-            echo "Files: R2 bucket prepalot-store, folder apps/cruixo/builds/$V/"
+            echo "Files: R2 bucket prepalot-store, folder $F/"
           } >> "$GITHUB_STEP_SUMMARY"
