@@ -37,11 +37,26 @@ for m in idx:
 src={"vignanam":{},"sanskritdocuments":{}}
 h=get("https://vignanam.org/samskritam.htm");links=sorted(set(re.findall(r'href="(?:https://vignanam\.org)?/?(samskritam/[^"#]+\.html)"',h)))
 print("vignanam pages",len(links),flush=True)
-for i,l in enumerate(links):
-    t=norm(text_of(get("https://vignanam.org/"+l)));
+# The site stops answering after about 140 pages in a row, so read only the likely pages for each chant
+# (by name), the recorded chants first, plus the pages that hold the short daily verses.
+def key(s):
+    s=s.lower();s=re.sub(r"(stotram?|stotra|shrii|shri|sri|sree|\.html|-|_|\s)","",s)
+    for x,y in(("aa","a"),("ii","i"),("uu","u"),("sh","s"),("ee","i"),("oo","u"),("th","t"),("w","v"),("ch","c"),("x","ks"),("hru","hri"),("ru","ri")):s=s.replace(x,y)
+    return s
+lk=[(l,key(os.path.basename(l))) for l in links]
+FIRST=["narayana-suktam","purusha-suktam","ganapati-atharvashirsha","ramaraksha-stotram","lalita-sahasranama","vishnu-sahasranama","subramanya-ashtakam","ganesha-pancharatnam","hanuman-chalisa","aditya-hridayam","venkateshwara-suprabhatam"]
+order=FIRST+[c for c in ours if c not in FIRST];want=[l for l in links if re.search(r"nitya|shanti-mantra|sandhya|daily",l)][:6]
+for rank in range(2):
+    for cid in order:
+        k1,k2=key(cid),key(ours[cid]["title"])
+        sc=sorted(((max(difflib.SequenceMatcher(None,k1,k).ratio(),difflib.SequenceMatcher(None,k2,k).ratio()),l) for l,k in lk),reverse=True)
+        if len(sc)>rank and sc[rank][0]>=0.6 and sc[rank][1] not in want:want.append(sc[rank][1])
+want=want[:132];print("vignanam pages to read",len(want),flush=True)
+for i,l in enumerate(want):
+    t=norm(text_of(get("https://vignanam.org/"+l)))
     if len(t)>40:src["vignanam"]["https://vignanam.org/"+l]=t
-    time.sleep(0.5)
-    if i%100==0:print(" vignanam",i,"with text",len(src["vignanam"]),"errors",ERR,flush=True)
+    time.sleep(1.5)
+print("vignanam pages with text",len(src["vignanam"]),"errors",ERR,flush=True)
 # ---------- source 2: sanskritdocuments (category lists, candidates by title, confirmed by content)
 cats=["doc_ganesha","doc_shiva","doc_vishnu","doc_devii","doc_veda","doc_hanumaana","doc_raama","doc_subrahmanya","doc_deities_misc","doc_z_misc_shankara","doc_upanishhat","doc_krishna","doc_z_misc_major_works","doc_giitaa"]
 cand=[]
@@ -58,10 +73,6 @@ for c in cats:
         cand.append((u,os.path.basename(href)))
     time.sleep(0.3)
 cand=list({u:(u,n) for u,n in cand if "/doc_" in u}.values());print("sanskritdocuments candidates",len(cand),flush=True)
-def key(s):
-    s=s.lower();s=re.sub(r"(stotram?|stotra|shrii|shri|sri|sree|\.html|-|_|\s)","",s)
-    for a,b in(("aa","a"),("ii","i"),("uu","u"),("sh","s"),("ee","i"),("oo","u"),("th","t"),("w","v"),("ch","c"),("x","ks")):s=s.replace(a,b)
-    return s
 ck=[(u,key(n),key(os.path.basename(u))) for u,n in cand];fetched={}
 for cid,o in ours.items():
     k1,k2=key(cid),key(o["title"]);sc=[]
