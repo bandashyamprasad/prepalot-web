@@ -6,7 +6,8 @@ accent marks and the two ways of writing a nasal, so only real letter difference
 import sys,os,re,json,time,html,unicodedata,difflib,urllib.request
 data,out=sys.argv[1],sys.argv[2];os.makedirs(out,exist_ok=True)
 UA={"User-Agent":"Mozilla/5.0 (compatible; text-compare/1.0)"}
-def get(u,tries=3):
+ERR={}
+def get(u,tries=4):
     for i in range(tries):
         try:
             b=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
@@ -14,7 +15,7 @@ def get(u,tries=3):
                 try:return b.decode(enc)
                 except Exception:pass
         except Exception as ex:
-            time.sleep(2+3*i);err=ex
+            k=str(getattr(ex,"code",type(ex).__name__));ERR[k]=ERR.get(k,0)+1;time.sleep(4+6*i)
     return ""
 def text_of(h):
     h=re.sub(r"(?is)<(script|style|head|nav|footer)[^>]*>.*?</\1>"," ",h);h=re.sub(r"(?s)<[^>]+>"," ",h);return html.unescape(h)
@@ -39,13 +40,14 @@ print("vignanam pages",len(links),flush=True)
 for i,l in enumerate(links):
     t=norm(text_of(get("https://vignanam.org/"+l)));
     if len(t)>40:src["vignanam"]["https://vignanam.org/"+l]=t
-    time.sleep(0.15)
-    if i%100==0:print(" vignanam",i,flush=True)
+    time.sleep(0.5)
+    if i%100==0:print(" vignanam",i,"with text",len(src["vignanam"]),"errors",ERR,flush=True)
 # ---------- source 2: sanskritdocuments (category lists, candidates by title, confirmed by content)
 cats=["doc_ganesha","doc_shiva","doc_vishnu","doc_devii","doc_veda","doc_hanumaana","doc_raama","doc_subrahmanya","doc_deities_misc","doc_z_misc_shankara","doc_upanishhat","doc_krishna","doc_z_misc_major_works","doc_giitaa"]
 cand=[]
 for c in cats:
     h=get(f"https://sanskritdocuments.org/{c}/")
+    print(" index",c,len(h),"errors",ERR,re.sub(r"\s+"," ",h[:160]),flush=True)
     for href,name in re.findall(r'href="([^"]+\.html)"[^>]*>([^<]{2,80})<',h):
         if href.startswith("http"):u=href
         elif href.startswith("/"):u="https://sanskritdocuments.org"+href
