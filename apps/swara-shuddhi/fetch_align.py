@@ -16,7 +16,7 @@ SRC={
 }
 cid,data=sys.argv[1],sys.argv[2];ident,fn=SRC[cid];out=f"out/{cid}";os.makedirs(out,exist_ok=True)
 # full source page from Sanskrit Wikisource, kept beside the report so opening and closing parts can be added as text
-PAGE={"vishnu-sahasranama":269,"lalita-sahasranama":5369}
+PAGE={"narayana-suktam":2197,"vishnu-sahasranama":269,"lalita-sahasranama":5369}
 if cid in PAGE:
     try:
         rq=urllib.request.Request(f"https://sa.wikisource.org/w/index.php?curid={PAGE[cid]}&action=raw",headers={"User-Agent":"swarashuddhi-text-check/1.0"})
