@@ -41,7 +41,12 @@ subprocess.run(["ffmpeg","-v","error","-y","-i",raw,"-af","highpass=f=70,loudnor
 chant=json.load(open(f"{data}/{cid}.json"))
 def clean(t):
     t=re.sub(r"[॥।|]+\s*[०-९0-9]*\s*[॥।|]*"," ",t.replace("\n"," "));t=re.sub(r"[^\u0900-\u097F\s]"," ",t);t=re.sub(r"[०-९]"," ",t);return re.sub(r"\s+"," ",t).strip()
-lines=[clean(l["dev"]) for l in chant["lines"]];counts=[len(l.split()) for l in lines];text=" ".join(lines)
+# optional notes on how this reciter's version differs from our text: content/recension/<id>.json in the app repo
+# {"drop":[line numbers he does not recite], "before":["extra lines he recites first"], "after":["extra lines at the end"]}
+rp=os.path.join(os.path.dirname(os.path.dirname(data.rstrip("/"))),"content","recension",cid+".json")
+rec=json.load(open(rp)) if os.path.exists(rp) else {}
+seq=[("before-%d"%(i+1),t) for i,t in enumerate(rec.get("before",[]))]+[(n,l["dev"]) for n,l in enumerate(chant["lines"],1) if n not in rec.get("drop",[])]+[("after-%d"%(i+1),t) for i,t in enumerate(rec.get("after",[]))]
+ids=[k for k,_ in seq];lines=[clean(re.sub(r"\([^)]*\)"," ",t)) for _,t in seq];counts=[len(l.split()) for l in lines];text=" ".join(lines)
 from ctc_forced_aligner import load_audio,load_alignment_model,generate_emissions,preprocess_text,get_alignments,get_spans,postprocess_results
 model,tok=load_alignment_model("cpu",dtype=torch.float32)
 wav=load_audio(f"{out}/{cid}.mp3",model.dtype,model.device)
@@ -52,10 +57,17 @@ words=[r for r in res if r.get("text") and r["text"]!="<star>"]
 print("words in text",sum(counts),"words aligned",len(words),flush=True)
 rep=[];i=0;ok=len(words)==sum(counts)
 if ok:
-    for n,(l,c) in enumerate(zip(lines,counts),1):
+    for n,(l,c) in zip(ids,zip(lines,counts)):
         ws=words[i:i+c];i+=c
         if not ws:rep.append({"line":n,"start":None,"end":None,"score":None});continue
         rep.append({"line":n,"start":round(ws[0]["start"],2),"end":round(ws[-1]["end"],2),"score":round(float(np.mean([w.get("score",0) for w in ws])),2),"words":c})
+good=[r for r in rep if r.get("start") is not None]
+if good:
+    pace=float(np.median([(r["end"]-r["start"])/r["words"] for r in good]))
+    for r in good:
+        if (r["end"]-r["start"])/r["words"]>2.5*pace:r["end_raw"]=r["end"];r["end"]=round(r["start"]+1.3*pace*r["words"],2)
+    a0=max(0,good[0]["start"]-0.3);b0=min(good[min(3,len(good)-1)]["end"]+0.4,a0+45)
+    subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a0),"-t",str(b0-a0),"-i",f"{out}/{cid}.mp3","-af","afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.3"%(b0-a0-0.3),"-b:a","64k",f"{out}/sample.mp3"],check=True)
 scores=[r["score"] for r in rep if r.get("score") is not None]
 summary={"id":cid,"source":url,"duration_s":round(dur,1),"gate":gate,"pitch":pitch,"aligned":ok,"lines":len(lines),
  "first_line_start":rep[0]["start"] if rep else None,"last_line_end":rep[-1]["end"] if rep else None,
