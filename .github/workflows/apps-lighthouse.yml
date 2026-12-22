@@ -28,7 +28,7 @@ jobs:
       - name: Summary
         run: |
           for f in out/*.report.json; do
-            node -e 'const r=require("./"+process.argv[1]);const c=r.categories;console.log(r.finalUrl,Object.values(c).map(x=>x.id+"="+Math.round(x.score*100)).join(" "),"LCP="+r.audits["largest-contentful-paint"].displayValue,"CLS="+r.audits["cumulative-layout-shift"].displayValue,"TBT="+r.audits["total-blocking-time"].displayValue);Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="notApplicable").slice(0,40).forEach(a=>console.log("  -",a.id,a.score,a.displayValue||""))' "$f"
+            node -e 'const r=require("./"+process.argv[1]);const c=r.categories;console.log(r.finalUrl,Object.values(c).map(x=>x.id+"="+Math.round(x.score*100)).join(" "),"LCP="+r.audits["largest-contentful-paint"].displayValue,"CLS="+r.audits["cumulative-layout-shift"].displayValue,"TBT="+r.audits["total-blocking-time"].displayValue);Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="notApplicable").slice(0,40).forEach(a=>{console.log("  -",a.id,a.score,a.displayValue||"");if(["errors-in-console","deprecations","is-crawlable","unsized-images","third-party-cookies","redirects"].includes(a.id))((a.details||{}).items||[]).slice(0,6).forEach(i=>console.log("      ",JSON.stringify(i).slice(0,260)))})' "$f"
           done | tee out/summary.txt
       - name: Keep the summary in the repo (public performance numbers only)
         run: |
