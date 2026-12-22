@@ -1,0 +1,113 @@
+# Apps job (not part of the website). Builds, signs and checks the Prepalot Android app here, because this repository's Actions minutes are free.
+# Nothing is published as a GitHub artifact: the finished files go to the private R2 bucket prepalot-store under builds/prepalot/<version>/.
+# Secrets used (set in this repository): APPS_REPO_TOKEN, PREPALOT_KEYSTORE_BASE64, PREPALOT_KEYSTORE_PASSWORD, PREPALOT_KEY_ALIAS, PREPALOT_KEY_PASSWORD,
+# R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY_STORE_MEDIA. Without the four PREPALOT_ secrets it still builds, with a throwaway test key, and names the files so.
+name: "Apps: Prepalot release"
+on:
+  workflow_dispatch:
+    inputs:
+      emulator: { description: "Also install the APK in an emulator and take a screenshot", type: boolean, default: true }
+permissions:
+  contents: read
+concurrency:
+  group: apps-prepalot-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VERSION_CODE: ${{ github.run_number + 100 }}   # Play needs a code above every earlier upload (the last one from the app repo was 12)
+    steps:
+      - name: Check secret
+        run: |
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot-app
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install > /dev/null 2>&1
+      - run: npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx capacitor-assets generate --android > /dev/null && npx cap sync android > /dev/null
+      - name: Signing key
+        id: ks
+        env:
+          B64: ${{ secrets.PREPALOT_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.PREPALOT_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.PREPALOT_KEY_ALIAS }}
+          KK: ${{ secrets.PREPALOT_KEY_PASSWORD }}
+        run: |
+          if [ -n "$B64" ] && [ -n "$KP" ] && [ -n "$KA" ]; then
+            echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "KEYSTORE_PASSWORD=$KP" >> "$GITHUB_ENV"; echo "KEY_PASSWORD=${KK:-$KP}" >> "$GITHUB_ENV"; echo "KEY_ALIAS=$KA" >> "$GITHUB_ENV"
+            echo "real=1" >> "$GITHUB_OUTPUT"; echo "Using the real upload key."
+          else
+            keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname "CN=TEST ONLY" 2>/dev/null
+            echo "KEYSTORE_PASSWORD=testtest" >> "$GITHUB_ENV"; echo "KEY_PASSWORD=testtest" >> "$GITHUB_ENV"; echo "KEY_ALIAS=test" >> "$GITHUB_ENV"
+            echo "real=0" >> "$GITHUB_OUTPUT"
+            echo "::warning::PREPALOT_ signing secrets are not set. Building with a throwaway TEST key. Do NOT upload this AAB to Play."
+          fi
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: Show which key signs this build (public fingerprint only)
+        run: keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "Alias name|SHA1"
+      - run: bash patch-release.sh > /dev/null
+      - run: cd android && ./gradlew --no-daemon -q bundleRelease assembleRelease
+      - run: bash check-manifest.sh release
+      - name: Check the APK and collect the files
+        id: pack
+        run: |
+          set -e
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1); AAB=android/app/build/outputs/bundle/release/app-release.aab
+          "$BT/apksigner" verify --verbose --print-certs "$APK" | grep -E "Verifies|SHA-1"
+          "$BT/aapt" dump badging "$APK" > badging.txt
+          grep -q "name='in.prepalot.app'" badging.txt
+          T=$(grep -oP "targetSdkVersion:'\K[0-9]+" badging.txt); [ "$T" -ge 36 ]
+          VC=$(grep -oP "versionCode='\K[0-9]+" badging.txt | head -1); echo "vcode=$VC" >> "$GITHUB_OUTPUT"
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          mkdir -p out
+          if [ "${{ steps.ks.outputs.real }}" = "1" ]; then N=prepalot-vc$VC-release; else N=prepalot-vc$VC-TEST-KEY-NOT-FOR-PLAY; fi
+          cp "$AAB" "out/$N.aab"; cp "$APK" "out/$N.apk"
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          echo "version code $VC; real upload key: ${{ steps.ks.outputs.real }}; source $(git rev-parse --short HEAD)" > out/BUILD.txt
+      - name: Enable KVM
+        if: inputs.emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator install, launch and look
+        id: emu
+        if: inputs.emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r "$APK"
+            adb shell monkey -p in.prepalot.app -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb exec-out screencap -p > out/screenshot.png
+            adb shell pidof in.prepalot.app
+            adb shell dumpsys window | grep -i mCurrentFocus | tee focus.txt
+            grep -q "in.prepalot.app" focus.txt
+            test $(stat -c%s out/screenshot.png) -gt 20000
+      - name: Upload to R2 (private bucket, builds/prepalot/)
+        if: always() && hashFiles('out/*.aab') != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          set -e
+          echo "emulator check: ${{ steps.emu.outcome }}" >> out/BUILD.txt
+          EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; P="s3://prepalot-store/builds/prepalot"
+          aws s3 cp out "$P/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/" --recursive --endpoint-url "$EP" --only-show-errors
+          echo "Stored under builds/prepalot/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/ in the bucket prepalot-store."
