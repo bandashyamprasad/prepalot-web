@@ -14,6 +14,8 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-market-replay.yml` | Downloads stock data and uploads it to R2. Code in `apps/market-replay/` and the private repo | weekdays 23:30 | `market-replay` |
 | `apps-label-reader.yml` | Refreshes the ingredient data (IngreSense). Code in `apps/label-reader/` | 4th of each month 03:23 | `label-reader` |
 | `apps-ingresense-changes.yml` | Checks official sources for bans, new permissions and limit changes and publishes a small dated feed (IngreSense, "Recent changes"). Code in `apps/label-reader/changes.py` | daily 03:40 | Federal Register, EUR-Lex (no keys needed) |
+| `apps-cruixo-release.yml` | Builds the signed Cruixo bundle for Play and the test APKs, checks them in an emulator, and puts the files in R2 (`prepalot-store`, `apps/cruixo/builds/<version>/`). No GitHub artifacts | only when you start it | `ride-tracker` |
+| `apps-cruixo-deploy.yml` | Publishes the Cruixo site (cruixo.pinakl.in) | only when you start it | `ride-tracker` |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
 The Play Store release build for the Prepalot app stays in the private `prepalot-app` repo, because it uses the signing key.
@@ -29,6 +31,8 @@ In this repository: **Settings > Secrets and variables > Actions**.
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | secret | publishing the sites (shared with the website) |
 | `APPS_CLOUDFLARE_API_TOKEN` | secret, optional | only if you want the apps to use their own Cloudflare token |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_SECRET_ACCESS_KEY_STORE_MEDIA` | secret | uploading files to R2 (shared with the website) |
+| `CRUIXO_ESRI_API_KEY` | secret | Cruixo's satellite map key (same value as `ESRI_API_KEY` in `ride-tracker`). The site deploy stops without it |
+| `CRUIXO_ANDROID_KEYSTORE_BASE64`, `CRUIXO_ANDROID_KEYSTORE_PASSWORD`, `CRUIXO_ANDROID_KEY_ALIAS`, `CRUIXO_ANDROID_KEY_PASSWORD` | secret | Cruixo's Play upload key (same values as the `ANDROID_*` secrets in `ride-tracker`). Without them the build uses a test key and names the file TEST-KEY-NOT-FOR-PLAY |
 | `APPS_JOBS_ENABLED` | variable | `true` turns the timers on |
 
 `MR_UPLOAD_TOKEN` is no longer used and can be deleted.
@@ -41,7 +45,7 @@ The R2 key can write to every bucket, including the website's. A new job should 
 |---|---|
 | `label-reader-data` | ingredient data the app downloads. `private/` holds the data snapshot and the detailed job log, and the app doesn't serve it |
 | `market-replay-data` | stock data under `iex/` |
-| `prepalot-store` | run logs under `logs/<workflow file>/<date>/`. App runs start with `logs/apps-` |
+| `prepalot-store` | run logs under `logs/<workflow file>/<date>/`. App runs start with `logs/apps-`. Cruixo builds under `apps/cruixo/builds/<version>/` (the `.aab` for Play, `apks/` for phone tests, `BUILD.txt`, `SHA256.txt`, `verify/` screenshots) |
 | `prepalot-media` | website audio. Not used by the apps |
 
 ## Logs

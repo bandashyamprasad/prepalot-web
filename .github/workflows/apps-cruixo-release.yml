@@ -1,0 +1,167 @@
+# Apps jobs (not part of the website). Cruixo (private repo ride-tracker): signed Play bundle, test APKs, emulator check.
+# Runs here because this repository is public, so the minutes are free. Nothing is published as a GitHub artifact:
+# the files go straight to the private R2 bucket prepalot-store under apps/cruixo/builds/<version>/.
+# This log is public until export-logs.yml moves it to R2, so no step may print a key or private data.
+name: "Apps: Cruixo release build"
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: 'Branch, tag or commit of ride-tracker to build', required: false, default: 'main' }
+permissions:
+  contents: read
+concurrency:
+  group: apps-cruixo-release
+env:
+  BUNDLETOOL_VERSION: '1.18.1'
+  VERSION_OFFSET: '100'   # builds in the private repo used version codes 1 to 49; this keeps the numbers going up
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check secrets
+        env:
+          T: ${{ secrets.APPS_REPO_TOKEN }}
+          R: ${{ secrets.R2_ACCESS_KEY_ID }}
+        run: |
+          [ -n "$T" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+          [ -n "$R" ] || { echo "::error::R2 keys are not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/ride-tracker
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Version
+        id: meta
+        working-directory: android-app
+        run: |
+          VC=$(( ${{ github.run_number }} + VERSION_OFFSET )); SHA=$(git rev-parse --short=7 HEAD)
+          echo "vcode=$VC" >> $GITHUB_OUTPUT; echo "vname=1.0.$VC" >> $GITHUB_OUTPUT; echo "sha=$SHA" >> $GITHUB_OUTPUT
+          echo "appid=$(node -p "require('./capacitor.config.json').appId")" >> $GITHUB_OUTPUT
+          echo "Version 1.0.$VC (code $VC) from $SHA"
+      - name: Install packages
+        working-directory: android-app
+        run: (npm ci || npm install) > /dev/null 2>&1 || { echo "::error::npm install failed"; exit 1; }
+      - name: Put the map key and build tag into the app
+        env:
+          ESRI: ${{ secrets.CRUIXO_ESRI_API_KEY }}
+        run: |
+          if [ -n "$ESRI" ]; then sed -i "s/ESRI_KEY: ''/ESRI_KEY: '$ESRI'/" site/config.js; else echo "::warning::CRUIXO_ESRI_API_KEY is not set, satellite uses the keyless source"; fi
+          sed -i "s/BUILD: 'dev'/BUILD: '${{ steps.meta.outputs.vname }} ${{ steps.meta.outputs.sha }}'/" site/config.js
+      - name: Build the web files and the Android project
+        working-directory: android-app
+        run: |
+          bash tools/build-app.sh > /dev/null
+          npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx cap sync android > /dev/null
+      - name: Signing key
+        id: ks
+        env:
+          B64: ${{ secrets.CRUIXO_ANDROID_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.CRUIXO_ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.CRUIXO_ANDROID_KEY_ALIAS }}
+          KK: ${{ secrets.CRUIXO_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$B64" ] && [ -n "$KP" ] && [ -n "$KA" ] && [ -n "$KK" ]; then
+            echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"; echo "real=1" >> $GITHUB_OUTPUT; echo "Using the real upload key."
+            keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KP" -alias "$KA" 2>/dev/null | grep -E "SHA256:" | sed 's/^ *//'
+          else
+            keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname "CN=TEST ONLY" 2>/dev/null
+            echo "real=0" >> $GITHUB_OUTPUT
+            echo "::warning::CRUIXO_ANDROID_* signing secrets are not set. Built with a throwaway TEST key. Do NOT upload this bundle to Play."
+          fi
+      - name: Build the release bundle and the test APK
+        working-directory: android-app/android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEYSTORE_PASSWORD || 'testtest' }}
+          ANDROID_KEY_ALIAS: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_ALIAS || 'test' }}
+          ANDROID_KEY_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_PASSWORD || 'testtest' }}
+          VERSION_CODE: ${{ steps.meta.outputs.vcode }}
+          VERSION_NAME: ${{ steps.meta.outputs.vname }}
+        run: |
+          ./gradlew --no-daemon -q bundleRelease
+          mkdir -p ~/.android && keytool -genkeypair -noprompt -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" 2>/dev/null
+          ./gradlew --no-daemon -q assembleDebug
+      - name: Check the bundle
+        working-directory: android-app
+        env:
+          KSP: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEYSTORE_PASSWORD || 'testtest' }}
+          KSA: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_ALIAS || 'test' }}
+          KKP: ${{ steps.ks.outputs.real == '1' && secrets.CRUIXO_ANDROID_KEY_PASSWORD || 'testtest' }}
+        run: |
+          set -e
+          AAB=$(ls android/app/build/outputs/bundle/release/*.aab); echo "Bundle size: $(du -h $AAB | cut -f1)"
+          curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
+          java -jar bundletool.jar validate --bundle="$AAB" > /dev/null
+          java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.txt
+          grep -q "package=\"${{ steps.meta.outputs.appid }}\"" manifest.txt
+          grep -o 'uses-permission[^>]*name="[^"]*"' manifest.txt | sed 's/.*name=//' | sort -u | tee perms.txt
+          grep -v -E 'android.permission.(INTERNET|ACCESS_COARSE_LOCATION|ACCESS_FINE_LOCATION|FOREGROUND_SERVICE|FOREGROUND_SERVICE_LOCATION|POST_NOTIFICATIONS|WAKE_LOCK|CAMERA|ACCESS_NETWORK_STATE)"|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' perms.txt && { echo "::error::Unexpected permission"; exit 1; } || true
+          grep -q 'foregroundServiceType' manifest.txt || { echo "::error::location foreground service type missing"; exit 1; }
+          grep -q 'autoVerify' manifest.txt || { echo "::error::autoVerify missing"; exit 1; }
+          grep -q 'targetSdkVersion.*"\?\(3[6-9]\|[4-9][0-9]\)' manifest.txt || { echo "::error::targetSdk below 36"; exit 1; }
+          java -jar bundletool.jar build-apks --bundle="$AAB" --mode=universal --output=universal.apks --ks="$RUNNER_TEMP/upload.jks" --ks-pass=pass:"$KSP" --ks-key-alias="$KSA" --key-pass=pass:"$KKP" > /dev/null
+          unzip -o -q universal.apks -d uni
+          if unzip -l uni/universal.apk | grep -q '\.so$'; then ZA=$(ls $ANDROID_HOME/build-tools/*/zipalign | sort -V | tail -1); $ZA -c -P 16 4 uni/universal.apk && echo "16 KB alignment ok"; fi
+          V=${{ steps.meta.outputs.vname }}; mkdir -p "$GITHUB_WORKSPACE/apks" "$GITHUB_WORKSPACE/out"
+          if [ "${{ steps.ks.outputs.real }}" = "1" ]; then N=cruixo-$V-release.aab; else N=cruixo-$V-TEST-KEY-NOT-FOR-PLAY.aab; fi
+          cp "$AAB" "$GITHUB_WORKSPACE/out/$N"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apks/cruixo-$V-debug-phone-test.apk"
+          cp uni/universal.apk "$GITHUB_WORKSPACE/apks/cruixo-$V-universal-from-aab.apk"
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs "$GITHUB_WORKSPACE/apks/cruixo-$V-universal-from-aab.apk" | grep "certificate SHA-256" | head -1
+          $BT/aapt2 dump badging "$GITHUB_WORKSPACE/apks/cruixo-$V-universal-from-aab.apk" > badging.txt
+          grep -m1 "^package:" badging.txt; grep -q "name='in.cruixo.app'" badging.txt
+          if grep -q "debuggable" badging.txt; then echo "::error::release APK is debuggable"; exit 1; fi
+          (cd "$GITHUB_WORKSPACE" && sha256sum out/* apks/* | sed 's#  .*/#  #' | tee out/SHA256.txt)
+      - name: Enable hardware acceleration for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start the emulator, install, launch, check the start screen
+        id: emu
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/verify/emulator.sh
+      - name: Second try if the emulator check was flaky
+        id: emu2
+        if: steps.emu.outcome == 'failure'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/verify/emulator.sh
+      - name: Upload the files to R2 (private)
+        if: always()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+          VERIFIED: ${{ (steps.emu.outcome == 'success' || steps.emu2.outcome == 'success') && 'passed' || 'FAILED' }}
+        run: |
+          [ -d out ] || { echo "Nothing was built."; exit 0; }
+          V=${{ steps.meta.outputs.vname }}; D="s3://prepalot-store/apps/cruixo/builds/$V"
+          printf 'version %s\ncode %s\ncommit %s\nsigned with %s\nemulator check %s\nrun %s\n' "$V" "${{ steps.meta.outputs.vcode }}" "${{ steps.meta.outputs.sha }}" "$([ "${{ steps.ks.outputs.real }}" = 1 ] && echo 'the real upload key' || echo 'a TEST key')" "$VERIFIED" "${{ github.run_id }}" > out/BUILD.txt
+          mkdir -p out/apks out/verify; cp apks/*.apk out/apks/ 2>/dev/null || true; cp -r verify-out/. out/verify/ 2>/dev/null || true
+          aws s3 cp out "$D/" --recursive --only-show-errors --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          echo "Uploaded to prepalot-store/apps/cruixo/builds/$V/"; cat out/BUILD.txt
+          {
+            echo "### Cruixo $V"; echo; echo '```'; cat out/BUILD.txt; echo '```'
+            echo "Files: R2 bucket prepalot-store, folder apps/cruixo/builds/$V/"
+          } >> "$GITHUB_STEP_SUMMARY"
