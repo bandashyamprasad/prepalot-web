@@ -1,0 +1,162 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 22 Dec 2026. See apps/README.md.
+# Builds, signs and checks the Swara Shuddhi Android app here, because this repository's Actions minutes are free.
+# Nothing is published as a GitHub artifact. The finished files go to the private R2 bucket prepalot-store under builds/swara/<version>/.
+# Secrets used (set in this repository): APPS_REPO_TOKEN, SWARA_KEYSTORE_BASE64, SWARA_KEYSTORE_PASSWORD, SWARA_KEY_ALIAS, SWARA_KEY_PASSWORD,
+# R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY_STORE_MEDIA. Without the four SWARA_ secrets it still builds, with a throwaway test key, and names the files so.
+name: "Apps: Swara Shuddhi release"
+on:
+  workflow_dispatch:
+    inputs:
+      version_name: { description: "Version name shown to users (empty = 1.0.<run number + 100>)", required: false, default: "" }
+      emulator: { description: "Also open the app in an emulator and check the home screen loads", type: boolean, default: true }
+permissions:
+  contents: read
+concurrency:
+  group: apps-swara-release
+  cancel-in-progress: false
+env:
+  BUNDLETOOL_VERSION: "1.18.1"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check secret
+        run: |
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/mantra-helper
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Version
+        id: meta
+        run: |
+          echo "appid=$(node -p "require('./capacitor.config.json').appId")" >> $GITHUB_OUTPUT
+          CODE=$(( ${{ github.run_number }} + 100 ))
+          V="${{ inputs.version_name }}"; [ -n "$V" ] || V="1.0.$CODE"
+          echo "vname=$V" >> $GITHUB_OUTPUT; echo "vcode=$CODE" >> $GITHUB_OUTPUT
+          echo "sha=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "Version name $V, version code $CODE"
+      - name: Install and prepare the Android project
+        run: |
+          (npm ci || npm install) > /dev/null 2>&1 || { echo "::error::npm install failed"; exit 1; }
+          bash tools/build-app.sh > /dev/null
+          npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx cap sync android > /dev/null
+      - name: Signing key
+        id: ks
+        env:
+          B64: ${{ secrets.SWARA_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.SWARA_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.SWARA_KEY_ALIAS }}
+          KK: ${{ secrets.SWARA_KEY_PASSWORD }}
+        run: |
+          if [ -n "$B64" ] && [ -n "$KP" ] && [ -n "$KA" ] && [ -n "$KK" ]; then
+            echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"; echo "real=1" >> $GITHUB_OUTPUT; echo "Using the real upload key."
+          else
+            keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname "CN=TEST ONLY" 2>/dev/null
+            echo "real=0" >> $GITHUB_OUTPUT
+            echo "::warning::SWARA_ signing secrets are not set. Building with a throwaway TEST key. Do NOT upload this AAB to Play."
+          fi
+      - name: Build release AAB and a debug APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEYSTORE_PASSWORD || 'testtest' }}
+          ANDROID_KEY_ALIAS: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEY_ALIAS || 'test' }}
+          ANDROID_KEY_PASSWORD: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEY_PASSWORD || 'testtest' }}
+          VERSION_CODE: ${{ steps.meta.outputs.vcode }}
+          VERSION_NAME: ${{ steps.meta.outputs.vname }}
+        run: |
+          mkdir -p ~/.android && cp ../ci-debug.keystore ~/.android/debug.keystore
+          ./gradlew --no-daemon -q bundleRelease assembleDebug
+      - name: Check the AAB
+        env:
+          KSP: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEYSTORE_PASSWORD || 'testtest' }}
+          KSA: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEY_ALIAS || 'test' }}
+          KKP: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEY_PASSWORD || 'testtest' }}
+        run: |
+          set -e
+          AAB=$(ls android/app/build/outputs/bundle/release/*.aab); echo "AAB size: $(du -h $AAB | cut -f1)"
+          curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
+          java -jar bundletool.jar validate --bundle="$AAB" > /dev/null
+          java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.txt
+          grep -q "package=\"${{ steps.meta.outputs.appid }}\"" manifest.txt
+          echo "Permissions in the AAB:"; grep -o 'uses-permission[^>]*name="[^"]*"' manifest.txt | sed 's/.*name=//' | sort -u | tee perms.txt
+          # listed for the record; this app uses the microphone and camera for its recorder
+          grep -q 'targetSdkVersion.*"\?\(3[6-9]\|[4-9][0-9]\)' manifest.txt || { echo "::error::targetSdk below 36"; exit 1; }
+          java -jar bundletool.jar build-apks --bundle="$AAB" --mode=universal --output=universal.apks --ks="$RUNNER_TEMP/upload.jks" --ks-pass=pass:"$KSP" --ks-key-alias="$KSA" --key-pass=pass:"$KKP" > /dev/null
+          unzip -o -q universal.apks -d uni
+          V=${{ steps.meta.outputs.vname }}; mkdir -p "$GITHUB_WORKSPACE/out" "$GITHUB_WORKSPACE/apks"
+          if [ "${{ steps.ks.outputs.real }}" = "1" ]; then N=swarashuddhi-$V-release.aab; else N=swarashuddhi-$V-TEST-KEY-NOT-FOR-PLAY.aab; fi
+          cp "$AAB" "$GITHUB_WORKSPACE/out/$N"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/swarashuddhi-$V-debug-phone-test.apk"
+          cp uni/universal.apk "$GITHUB_WORKSPACE/out/swarashuddhi-$V-universal-from-aab.apk"
+          cp uni/universal.apk "$GITHUB_WORKSPACE/apks/swarashuddhi-$V-universal-from-aab.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apks/swarashuddhi-$V-debug-phone-test.apk"
+      - name: Check the APK (signature, package, version, addresses)
+        run: |
+          set -e
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          APK=$(ls apks/*universal-from-aab.apk)
+          $BT/apksigner verify --verbose --print-certs "$APK" > sign.txt
+          grep -q "Verifies" sign.txt
+          grep -q "v2 scheme.*true\|v3 scheme.*true" sign.txt
+          if grep -q "CN=TEST ONLY" sign.txt; then echo "::warning::Signed with the throwaway TEST key. Not for Play."; fi
+          $BT/aapt2 dump badging "$APK" > badging.txt
+          grep -E "^package:|targetSdkVersion|application-label:" badging.txt
+          grep -q "name='in.swarashuddhi.app'" badging.txt
+          mkdir x && unzip -q "$APK" -d x
+          if grep -rIl "pages\.dev" x/assets 2>/dev/null; then echo "::error::A pages.dev address is inside the app files"; exit 1; fi
+          (cd out && sha256sum * | tee SHA256SUMS.txt)
+          { echo "version ${{ steps.meta.outputs.vname }} (code ${{ steps.meta.outputs.vcode }})"; echo "source commit ${{ steps.meta.outputs.sha }}"; echo "real upload key: ${{ steps.ks.outputs.real }}"; echo "built $(date -u +%FT%TZ)"; } > out/BUILD.txt
+      - name: Enable KVM
+        if: inputs.emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator install, launch and look
+        id: emu
+        if: inputs.emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: sh tools/ci/emu.sh
+      - name: Judge the emulator result
+        id: judge
+        if: inputs.emulator
+        run: |
+          set -e
+          test -s pid.txt || { echo "::error::the app is not running (crashed)"; exit 1; }
+          if grep -q "Process: in.swarashuddhi.app" logcat.txt; then echo "::error::the app crashed"; exit 1; fi
+          if grep -oE "https?://[a-z0-9.-]*pages\.dev" logcat.txt | head -3 | grep .; then echo "::error::the app talked to pages.dev"; exit 1; fi
+          cat web.txt
+          grep -q '"cards":[1-9]' web.txt || { echo "::error::the home screen did not load"; exit 1; }
+          grep -q 'swarashuddhi.pinakl.in' web.txt || { echo "::error::data is not coming from swarashuddhi.pinakl.in"; exit 1; }
+          mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
+          echo "Emulator check passed"
+      - name: Upload to R2 (private bucket, builds/swara/)
+        if: always() && hashFiles('out/*.aab') != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          set -e
+          echo "emulator check: ${{ steps.judge.outcome }}" >> out/BUILD.txt
+          mkdir -p out/evidence && cp evidence/*.png out/evidence/ 2>/dev/null || true
+          EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; P="s3://prepalot-store/builds/swara"
+          aws s3 cp out "$P/${{ steps.meta.outputs.vname }}/" --recursive --endpoint-url "$EP" --only-show-errors
+          # keep the five newest versions
+          aws s3 ls "$P/" --endpoint-url "$EP" | awk '{print $2}' | sed 's#/##' | sort -V | head -n -5 | while read old; do [ -n "$old" ] && aws s3 rm "$P/$old/" --recursive --endpoint-url "$EP" --only-show-errors; done
+          echo "Stored under builds/swara/${{ steps.meta.outputs.vname }}/ in the bucket prepalot-store."
