@@ -105,6 +105,7 @@ jobs:
           APK=$(ls apks/*universal-from-aab.apk)
           $BT/apksigner verify --verbose --print-certs "$APK" > sign.txt
           grep -q "Verifies" sign.txt
+          grep "certificate SHA-256" sign.txt | head -1
           grep -q "v2 scheme.*true\|v3 scheme.*true" sign.txt
           if grep -q "CN=TEST ONLY" sign.txt; then echo "::warning::Signed with the throwaway TEST key. Not for Play."; fi
           $BT/aapt2 dump badging "$APK" > badging.txt
