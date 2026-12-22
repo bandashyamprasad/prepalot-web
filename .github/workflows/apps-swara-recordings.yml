@@ -35,7 +35,10 @@ jobs:
         run: git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
       - name: Fetch, check and time
         working-directory: apps/swara-shuddhi
-        run: python fetch_align.py "${{ inputs.chant }}" ../../app/site/data
+        run: |
+          mkdir -p "out/${{ inputs.chant }}"
+          set -o pipefail
+          python fetch_align.py "${{ inputs.chant }}" ../../app/site/data 2>&1 | tee "out/${{ inputs.chant }}/run.log"
       - name: Zip to R2 at a fixed key
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
