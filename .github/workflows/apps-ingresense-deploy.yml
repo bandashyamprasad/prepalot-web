@@ -1,0 +1,39 @@
+# IngreSense website deploy (ingresense.pinakl.in, Cloudflare Pages project label-reader). Moved here from the private repository so it
+# uses this public repository's free minutes. Manual runs only; the source is read with a read-only deploy key. The log shows no source.
+name: "Apps: IngreSense site deploy"
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or commit of label-reader to deploy"
+        default: main
+permissions:
+  contents: read
+concurrency:
+  group: apps-ingresense-deploy
+jobs:
+  deploy:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.INGRESENSE_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check secrets
+        env:
+          K1: ${{ secrets.INGRESENSE_CHECKOUT_KEY }}
+        run: |
+          [ -n "$K1" ] && [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::A required secret is not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/label-reader
+          ssh-key: ${{ secrets.INGRESENSE_CHECKOUT_KEY }}
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - run: npm ci --no-audit --no-fund --loglevel=error
+      - run: npm run build --silent
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler pages deploy dist --project-name label-reader --branch main --commit-dirty=true 2>&1 | grep -E "Success|Deployment complete|ERROR|error" | head -5
