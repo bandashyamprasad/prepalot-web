@@ -16,9 +16,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      VERSION_CODE: ${{ github.run_number + 100 }}   # Play needs a code above every earlier upload (the last one from the app repo was 12)
     steps:
+      - name: Version code (Play needs a number above every earlier upload; the last one from the app repo was 12)
+        run: echo "VERSION_CODE=$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
       - name: Check secret
         run: |
           [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
