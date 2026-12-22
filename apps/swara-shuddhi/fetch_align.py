@@ -81,10 +81,31 @@ if good:
             f.setdefault("start_raw",f["start"]);f["end"]=round(g["start"]-0.2,2);f["start"]=round(max(0,f["end"]-span),2);f["placed"]="by pace"
     a0=max(0,good[0]["start"]-0.3);b0=min(good[min(3,len(good)-1)]["end"]+0.4,a0+45)
     subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a0),"-t",str(b0-a0),"-i",f"{out}/{cid}.mp3","-af","afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.3"%(b0-a0-0.3),"-b:a","64k",f"{out}/sample.mp3"],check=True)
+# sync audit, every line: (1) match it again inside a small window of its neighbours and see how far its start moves,
+# (2) match the NEXT line's words onto this line's sound; the right words must score clearly better than the wrong ones
+audit={}
+if ok and len(rep)>2:
+    fr=lambda t:int(max(0,t)*1000/stride)
+    def fit(txt,t0,t1):
+        e=em[fr(t0):fr(t1)];a,b=preprocess_text(txt,romanize=True,language="san");sg,s2,bl=get_alignments(e,a,tok)
+        return [x for x in postprocess_results(b,get_spans(a,sg,bl),stride,s2) if x.get("text") and x["text"]!="<star>"]
+    dr=[];wrong=[]
+    for i,r in enumerate(rep):
+        try:
+            a=max(0,i-1);b=min(len(rep)-1,i+1);t0=max(0,rep[a]["start"]-1.5)
+            w=fit(" ".join(lines[a:b+1]),t0,rep[b]["end"]+1.5);k=sum(counts[a:i])
+            r["drift"]=round(abs(t0+w[k]["start"]-r["start"]),2);dr.append(r["drift"])
+            if i+1<len(rep) and lines[i+1]!=lines[i]:
+                t0=max(0,r["start"]-0.3);own=fit(lines[i],t0,r["end"]+0.3);oth=fit(lines[i+1],t0,r["end"]+0.3)
+                r["own"]=round(float(np.mean([x.get("score",0) for x in own])),2);r["other"]=round(float(np.mean([x.get("score",0) for x in oth])),2)
+                if r["own"]<=r["other"]+0.15:wrong.append(r["line"])
+        except Exception as ex:r["audit_error"]=str(ex)[:80]
+    if dr:audit={"lines_checked":len(dr),"drift_max_s":max(dr),"drift_p95_s":round(float(np.percentile(dr,95)),2),"drift_median_s":round(float(np.median(dr)),2),
+        "drift_over_half_s":[r["line"] for r in rep if r.get("drift",0)>0.5][:60],"words_not_clearly_right":wrong[:60]}
 scores=[r["score"] for r in rep if r.get("score") is not None]
 summary={"id":cid,"source":url,"duration_s":round(dur,1),"gate":gate,"pitch":pitch,"aligned":ok,"lines":len(lines),
  "first_line_start":rep[0]["start"] if rep else None,"last_line_end":rep[-1]["end"] if rep else None,
- "score_median":round(float(np.median(scores)),2) if scores else None,"score_p10":round(float(np.percentile(scores,10)),2) if scores else None,
+ "audit":audit,"score_median":round(float(np.median(scores)),2) if scores else None,"score_p10":round(float(np.percentile(scores,10)),2) if scores else None,
  "weak_lines":[r["line"] for r in rep if r.get("score") is not None and r["score"]<(np.median(scores)-3*np.std(scores))][:60]}
 json.dump({"summary":summary,"lines":rep},open(f"{out}/report.json","w"),ensure_ascii=False,indent=1)
 print("SUMMARY",json.dumps(summary,ensure_ascii=False),flush=True)
