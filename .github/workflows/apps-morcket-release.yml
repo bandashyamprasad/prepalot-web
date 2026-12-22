@@ -1,6 +1,6 @@
 # Apps jobs (not part of the website). Added by Claude for Shyam, 22 Dec 2026. See apps/README.md.
 # Builds, signs and checks the Morcket Android app here, because this repository's Actions minutes are free.
-# Nothing is published as a GitHub artifact. The finished files go to the private R2 bucket market-replay-data under builds/morcket/<version>/.
+# Nothing is published as a GitHub artifact. The finished files go to the private R2 bucket prepalot-store under builds/morcket/<version>/.
 # Secrets used (set in this repository): APPS_REPO_TOKEN, MORCKET_KEYSTORE_BASE64, MORCKET_KEYSTORE_PASSWORD, MORCKET_KEY_ALIAS, MORCKET_KEY_PASSWORD,
 # R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY_STORE_MEDIA. Without the four MORCKET_ secrets it still builds, with a throwaway test key, and names the files so.
 name: "Apps: Morcket release"
@@ -144,8 +144,10 @@ jobs:
           set -e
           echo "emulator check: ${{ steps.emu.outcome }}" >> out/BUILD.txt
           mkdir -p out/evidence && cp evidence/*.png out/evidence/ 2>/dev/null || true
-          EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; P="s3://market-replay-data/builds/morcket"
+          EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; P="s3://prepalot-store/builds/morcket"
           aws s3 cp out "$P/${{ steps.meta.outputs.vname }}/" --recursive --endpoint-url "$EP" --only-show-errors
           # keep the five newest versions
           aws s3 ls "$P/" --endpoint-url "$EP" | awk '{print $2}' | sed 's#/##' | sort -V | head -n -5 | while read old; do [ -n "$old" ] && aws s3 rm "$P/$old/" --recursive --endpoint-url "$EP" --only-show-errors; done
-          echo "Stored under builds/morcket/${{ steps.meta.outputs.vname }}/ in the bucket market-replay-data."
+          echo "Stored under builds/morcket/${{ steps.meta.outputs.vname }}/ in the bucket prepalot-store."
+          # one-time tidy: the first test run of this workflow wrote to the stock data bucket
+          aws s3 rm "s3://market-replay-data/builds/morcket/" --recursive --endpoint-url "$EP" --only-show-errors || true

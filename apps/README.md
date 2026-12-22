@@ -16,7 +16,7 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-ingresense-changes.yml` | Checks official sources for bans, new permissions and limit changes and publishes a small dated feed (IngreSense, "Recent changes"). Code in `apps/label-reader/changes.py` | daily 03:40 | Federal Register, EUR-Lex (no keys needed) |
 | `apps-cruixo-release.yml` | Builds the signed Cruixo bundle for Play and the test APKs, checks them in an emulator, and puts the files in R2 (`prepalot-store`, `apps/cruixo/builds/<version>/`). No GitHub artifacts | only when you start it | `ride-tracker` |
 | `apps-cruixo-deploy.yml` | Publishes the Cruixo site (cruixo.pinakl.in) | only when you start it | `ride-tracker` |
-| `apps-morcket-release.yml` | Builds, signs and checks the Morcket Android app. Files go to R2 `market-replay-data` under `builds/morcket/<version>/`, not to GitHub. Needs the four `MORCKET_...` signing secrets | only when you start it | `market-replay` |
+| `apps-morcket-release.yml` | Builds, signs and checks the Morcket Android app. Files go to R2 `prepalot-store` under `builds/morcket/<version>/`, not to GitHub. Needs the four `MORCKET_...` signing secrets | only when you start it | `market-replay` |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
 The Play Store release build for the Prepalot app stays in the private `prepalot-app` repo, because it uses the signing key.
@@ -45,7 +45,7 @@ The R2 key can write to every bucket, including the website's. A new job should 
 | Bucket | What's in it |
 |---|---|
 | `label-reader-data` | ingredient data the app downloads. `private/` holds the data snapshot and the detailed job log, and the app doesn't serve it |
-| `market-replay-data` | stock data under `iex/`, Morcket app builds under `builds/morcket/` (five newest kept) |
+| `market-replay-data` | stock data under `iex/` |
 | `prepalot-store` | run logs under `logs/<workflow file>/<date>/`. App runs start with `logs/apps-`. Cruixo builds under `apps/cruixo/builds/<version>/` (the `.aab` for Play, `apks/` for phone tests, `BUILD.txt`, `SHA256.txt`, `verify/` screenshots) |
 | `prepalot-media` | website audio. Not used by the apps |
 
