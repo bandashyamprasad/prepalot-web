@@ -56,10 +56,16 @@ for n,l in enumerate(chant["lines"],1):
             pen=cer+(0.3 if cps>11 else 0)+(0.3 if cps<2.5 else 0)
             cands.append({"desc":di,"seed":seed,"cer":round(cer,3),"seconds":round(secs,2),"chars_per_s":round(cps,1),"heard":heard,"score":round(pen,3),"f0":round(f0(w))})
             sf.write(f"out/{cid}/_{n:03d}_{di}_{s}.wav",w,sr);print(n,di,s,"cer",round(cer,2),round(secs,1),"s",int(time.time()-t0),"s to make",flush=True)
-    best=min(cands,key=lambda c:c["score"]);bi=cands.index(best)
-    src=f"out/{cid}/_{n:03d}_{best['desc']}_{bi%K}.wav"
+    rep.append({"line":n,"text":txt,"all":cands})
+# one voice for the whole chant: the description whose best takes are closest to the text on average
+D=min(range(len(DESC)),key=lambda di:np.mean([min(c["score"] for c in r["all"] if c["desc"]==di) for r in rep]))
+print("voice description chosen for every line:",D,flush=True)
+for r in rep:
+    n=r["line"];mine=[c for c in r["all"] if c["desc"]==D];best=min(mine,key=lambda c:c["score"]);si=mine.index(best)
+    src=f"out/{cid}/_{n:03d}_{D}_{si}.wav"
     subprocess.run(["ffmpeg","-v","error","-y","-i",src,"-af","afade=t=in:d=0.03,loudnorm=I=-18:TP=-2,aresample=44100","-ac","1","-b:a","96k",f"out/{cid}/{n:03d}.mp3"],check=True)
-    rep.append({"line":n,"text":txt,"pick":best,"flag":best["cer"]>0.5,"all":cands})
+    r["pick"]=best;r["flag"]=best["cer"]>0.5
+    print("line",n,"cer",best["cer"],"f0",best["f0"],"heard:",best["heard"],flush=True)
 for f in os.listdir(f"out/{cid}"):
     if f.startswith("_"):os.remove(f"out/{cid}/"+f)
 fl=[r["line"] for r in rep if r["flag"]]

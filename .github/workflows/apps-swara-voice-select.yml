@@ -11,7 +11,7 @@ on:
       from_line: { description: "First line (1 = first)", required: true, default: "1", type: string }
       to_line: { description: "Last line", required: true, default: "3", type: string }
       family: { description: "Voice family", type: choice, default: female, options: [female, male] }
-      per_voice: { description: "Candidates per voice description (2 = four per line)", type: string, default: "2" }
+      per_voice: { description: "Candidates per voice description (3 = six per line)", type: string, default: "3" }
 permissions:
   contents: read
 concurrency:
