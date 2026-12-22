@@ -10,6 +10,8 @@ SRC={
  "ganapati-atharvashirsha":("GanapatiAtharvashirsha","GanapatiAtharvashirsha.mp3"),
  "narayana-suktam":("NarayanaSuktam","NarayanaSuktam.mp3"),
  "purusha-suktam":("PurushaSukta","PurushaSukta.mp3"),
+ "ganesha-pancharatnam":("GaneshaPancharathnam","GaneshaPancharatnamFromAdiSankara.mp3"),
+ "subramanya-ashtakam":("SubramanyaAshtakam","SubramanyaAshtakam.mp3"),
 }
 cid,data=sys.argv[1],sys.argv[2];ident,fn=SRC[cid];out=f"out/{cid}";os.makedirs(out,exist_ok=True)
 url=f"https://archive.org/download/{ident}/{fn}";raw=f"{out}/raw.mp3"

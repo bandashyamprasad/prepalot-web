@@ -10,7 +10,7 @@ on:
         description: "Chant id"
         type: choice
         default: narayana-suktam
-        options: [narayana-suktam, purusha-suktam, ganapati-atharvashirsha, ramaraksha-stotram, lalita-sahasranama, vishnu-sahasranama]
+        options: [narayana-suktam, purusha-suktam, ganapati-atharvashirsha, ramaraksha-stotram, lalita-sahasranama, vishnu-sahasranama, ganesha-pancharatnam, subramanya-ashtakam]
 permissions:
   contents: write   # only to keep the small text report on the apps-swara-out branch
 concurrency:
