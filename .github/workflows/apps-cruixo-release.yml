@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       ref: { description: 'Branch, tag or commit of ride-tracker to build', required: false, default: 'main' }
+      test_build: { description: 'Allow a build without the signing key or the map key (for testing the job only, never for Play)', type: boolean, default: false }
 permissions:
   contents: read
 concurrency:
@@ -51,7 +52,7 @@ jobs:
         env:
           ESRI: ${{ secrets.CRUIXO_ESRI_API_KEY }}
         run: |
-          if [ -n "$ESRI" ]; then sed -i "s/ESRI_KEY: ''/ESRI_KEY: '$ESRI'/" site/config.js; else echo "::warning::CRUIXO_ESRI_API_KEY is not set, satellite uses the keyless source"; fi
+          if [ -n "$ESRI" ]; then sed -i "s/ESRI_KEY: ''/ESRI_KEY: '$ESRI'/" site/config.js; elif [ "${{ inputs.test_build }}" = "true" ]; then echo "::warning::CRUIXO_ESRI_API_KEY is not set, satellite uses the keyless source"; else echo "::error::CRUIXO_ESRI_API_KEY is not set"; exit 1; fi
           sed -i "s/BUILD: 'dev'/BUILD: '${{ steps.meta.outputs.vname }} ${{ steps.meta.outputs.sha }}'/" site/config.js
       - name: Build the web files and the Android project
         working-directory: android-app
@@ -68,10 +69,13 @@ jobs:
         run: |
           if [ -n "$B64" ] && [ -n "$KP" ] && [ -n "$KA" ] && [ -n "$KK" ]; then
             echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"; echo "real=1" >> $GITHUB_OUTPUT; echo "Using the real upload key."
-            keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KP" -alias "$KA" 2>/dev/null | grep -E "SHA256:" | sed 's/^ *//'
+            FP=$(keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KP" -alias "$KA" 2>/dev/null | grep -E "SHA256:" | sed 's/.*SHA256: *//'); echo "Upload key SHA-256: $FP"
+            # must be the key that site/.well-known/assetlinks.json names, or ride links stop opening the app
+            grep -q "$FP" site/.well-known/assetlinks.json || { echo "::error::The signing key does not match the fingerprint in assetlinks.json"; exit 1; }
           else
             keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname "CN=TEST ONLY" 2>/dev/null
             echo "real=0" >> $GITHUB_OUTPUT
+            if [ "${{ inputs.test_build }}" != "true" ]; then echo "::error::CRUIXO_KEYSTORE_* signing secrets are not set"; exit 1; fi
             echo "::warning::CRUIXO_KEYSTORE_* signing secrets are not set. Built with a throwaway TEST key. Do NOT upload this bundle to Play."
           fi
       - name: Build the release bundle and the test APK
@@ -165,3 +169,6 @@ jobs:
             echo "### Cruixo $V"; echo; echo '```'; cat out/BUILD.txt; echo '```'
             echo "Files: R2 bucket prepalot-store, folder $F/"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail if the emulator check failed twice
+        if: steps.emu.outcome == 'failure' && steps.emu2.outcome != 'success'
+        run: echo "::error::The app did not pass the emulator check"; exit 1
