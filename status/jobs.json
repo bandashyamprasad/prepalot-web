@@ -109,10 +109,10 @@
    "name": "Apps: Prepalot release"
   },
   "apps-swara-recordings.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-22T03:46:54Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-22T03:57:13Z",
    "last_result": "failed",
-   "last_run": "2026-12-22T03:46:54Z",
+   "last_run": "2026-12-22T03:57:13Z",
    "name": "Apps: Swara Shuddhi recordings"
   },
   "apps-swara-voice-lines.yml": {
@@ -245,8 +245,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T03:52:27Z",
-   "last_success": "2026-12-22T03:52:27Z",
+   "last_run": "2026-12-22T03:54:56Z",
+   "last_success": "2026-12-22T03:54:56Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -367,5 +367,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-22T03:54:51Z"
+ "written_at": "2026-12-22T03:57:30Z"
 }
