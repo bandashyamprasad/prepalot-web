@@ -1,0 +1,66 @@
+"""Fetches a free recitation, checks its sound, and times every subtitle line to it with real forced alignment.
+Usage: python fetch_align.py <chant id> <path to mantra-helper/site/data>
+Source: Vedamantram.org recitations by Sri Venkata Sastry, copies on archive.org (free to share with credit, religious use).
+Writes out/<id>/<id>.mp3 (mono), out/<id>/report.json (sound checks, voice steadiness, start/end and a confidence score per line)."""
+import os,sys,re,json,subprocess,urllib.request,numpy as np,torch
+SRC={
+ "lalita-sahasranama":("LalitaSahasranam","lalitasahasranama.mp3"),
+ "vishnu-sahasranama":("VishnuSahasranam","VishnuSahasranam.mp3"),
+ "ramaraksha-stotram":("RamaRakshaStotra","RamaRakshaStotra.mp3"),
+ "ganapati-atharvashirsha":("GanapatiAtharvashirsha","GanapatiAtharvashirsha.mp3"),
+ "narayana-suktam":("NarayanaSuktam","NarayanaSuktam.mp3"),
+ "purusha-suktam":("PurushaSukta","PurushaSukta.mp3"),
+}
+cid,data=sys.argv[1],sys.argv[2];ident,fn=SRC[cid];out=f"out/{cid}";os.makedirs(out,exist_ok=True)
+url=f"https://archive.org/download/{ident}/{fn}";raw=f"{out}/raw.mp3"
+urllib.request.urlretrieve(url,raw);print("downloaded",os.path.getsize(raw),"bytes",flush=True)
+def pcm(f,sr=16000):
+    return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar",str(sr),"-f","f32le","-"],capture_output=True,check=True).stdout,dtype=np.float32)
+x=pcm(raw);dur=len(x)/16000
+# sound checks (same bars as tools/audio_gate.py in the app repo)
+n=1<<int(np.log2(len(x)));n=min(n,1<<24);sp=np.abs(np.fft.rfft(x[:n]*np.hanning(n)));fr=np.fft.rfftfreq(n,1/16000);e=sp**2
+low=100*e[fr<100].sum()/e.sum();voice=100*e[(fr>=200)&(fr<=3000)].sum()/e.sum()
+med=np.median(sp[(fr>=100)&(fr<=2000)]);b=(fr>=40)&(fr<=90);tone=20*np.log10(sp[b].max()/med)
+w=800;rms=np.sqrt(np.convolve(x**2,np.ones(w)/w,"valid")[::w]);floor=20*np.log10(np.percentile(rms,10)+1e-9);pk=20*np.log10(np.abs(x).max()+1e-9)
+gate={"under100_pct":round(float(low),1),"tone40_90_db":round(float(tone)),"floor_db":round(float(floor)),"voice_pct":round(float(voice)),"peak_db":round(float(pk),1)}
+gate["pass"]=bool(low<5 and tone<=30 and floor<-35 and voice>15)
+# voice steadiness: median pitch in 20 s windows
+def f0(s):
+    fs=[];m=640
+    for i in range(0,len(s)-m*2,1600):
+        q=s[i:i+m*2]
+        if np.sqrt((q**2).mean())<0.02:continue
+        q=q-q.mean();ac=np.correlate(q,q,"full")[len(q)-1:];k=40+np.argmax(ac[40:230])
+        if ac[k]/ac[0]>0.5:fs.append(16000/k)
+    return float(np.median(fs)) if len(fs)>5 else 0
+win=[f0(x[i:i+320000]) for i in range(0,len(x)-160000,320000)];vw=[v for v in win if v]
+gm=float(np.median(vw)) if vw else 0;odd=[(i*20,round(v)) for i,v in enumerate(win) if v and abs(v-gm)/gm>0.25]
+pitch={"median_hz":round(gm),"windows":len(vw),"odd_windows":odd[:40],"odd_count":len(odd)}
+subprocess.run(["ffmpeg","-v","error","-y","-i",raw,"-af","highpass=f=70,loudnorm=I=-18:TP=-2","-ac","1","-ar","44100","-b:a","64k",f"{out}/{cid}.mp3"],check=True);os.remove(raw)
+# forced alignment of our text
+chant=json.load(open(f"{data}/{cid}.json"))
+def clean(t):
+    t=re.sub(r"[॥।|]+\s*[०-९0-9]*\s*[॥।|]*"," ",t.replace("\n"," "));t=re.sub(r"[^\u0900-\u097F\s]"," ",t);t=re.sub(r"[०-९]"," ",t);return re.sub(r"\s+"," ",t).strip()
+lines=[clean(l["dev"]) for l in chant["lines"]];counts=[len(l.split()) for l in lines];text=" ".join(lines)
+from ctc_forced_aligner import load_audio,load_alignment_model,generate_emissions,preprocess_text,get_alignments,get_spans,postprocess_results
+model,tok=load_alignment_model("cpu",dtype=torch.float32)
+wav=load_audio(f"{out}/{cid}.mp3",model.dtype,model.device)
+em,stride=generate_emissions(model,wav,batch_size=4)
+ts,tx=preprocess_text(text,romanize=True,language="san")
+seg,sc,blank=get_alignments(em,ts,tok);spans=get_spans(ts,seg,blank);res=postprocess_results(tx,spans,stride,sc)
+words=[r for r in res if r.get("text") and r["text"]!="<star>"]
+print("words in text",sum(counts),"words aligned",len(words),flush=True)
+rep=[];i=0;ok=len(words)==sum(counts)
+if ok:
+    for n,(l,c) in enumerate(zip(lines,counts),1):
+        ws=words[i:i+c];i+=c
+        if not ws:rep.append({"line":n,"start":None,"end":None,"score":None});continue
+        rep.append({"line":n,"start":round(ws[0]["start"],2),"end":round(ws[-1]["end"],2),"score":round(float(np.mean([w.get("score",0) for w in ws])),2),"words":c})
+scores=[r["score"] for r in rep if r.get("score") is not None]
+summary={"id":cid,"source":url,"duration_s":round(dur,1),"gate":gate,"pitch":pitch,"aligned":ok,"lines":len(lines),
+ "first_line_start":rep[0]["start"] if rep else None,"last_line_end":rep[-1]["end"] if rep else None,
+ "score_median":round(float(np.median(scores)),2) if scores else None,"score_p10":round(float(np.percentile(scores,10)),2) if scores else None,
+ "weak_lines":[r["line"] for r in rep if r.get("score") is not None and r["score"]<(np.median(scores)-3*np.std(scores))][:60]}
+json.dump({"summary":summary,"lines":rep},open(f"{out}/report.json","w"),ensure_ascii=False,indent=1)
+print("SUMMARY",json.dumps(summary,ensure_ascii=False),flush=True)
+for r in rep[:6]+rep[-4:]:print("LINE",json.dumps(r),flush=True)

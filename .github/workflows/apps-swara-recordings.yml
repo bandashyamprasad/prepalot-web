@@ -1,0 +1,64 @@
+# Apps job (not part of the website): fetches a free Sanskrit recitation for Swara Shuddhi, checks the sound,
+# and times every subtitle line to the audio with forced alignment. Output goes to R2 only (prepalot-store,
+# apps/swara/recordings/<chant>.zip); the run log is exported by export-logs.yml. See docs/APPS_JOBS.md.
+# Needs secrets APPS_REPO_TOKEN (read mantra-helper), R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (or ..._STORE_MEDIA).
+name: "Apps: Swara Shuddhi recordings"
+on:
+  workflow_dispatch:
+    inputs:
+      chant:
+        description: "Chant id"
+        type: choice
+        default: narayana-suktam
+        options: [narayana-suktam, purusha-suktam, ganapati-atharvashirsha, ramaraksha-stotram, lalita-sahasranama, vishnu-sahasranama]
+permissions:
+  contents: read
+concurrency:
+  group: apps-swara-recordings-${{ inputs.chant }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check secret
+        run: '[ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip
+          pip install --quiet "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet numpy boto3 "git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git"
+      - name: Get the chant text
+        env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
+        run: git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+      - name: Fetch, check and time
+        working-directory: apps/swara-shuddhi
+        run: python fetch_align.py "${{ inputs.chant }}" ../../app/site/data
+      - name: Zip to R2 at a fixed key
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          cd apps/swara-shuddhi/out && zip -qr "../${{ inputs.chant }}.zip" "${{ inputs.chant }}" && cd ..
+          python - <<'PY'
+          import os,boto3,glob
+          s3=boto3.client("s3",endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
+          for p in glob.glob("*.zip"):
+              k="apps/swara/recordings/"+os.path.basename(p);s3.put_object(Bucket="prepalot-store",Key=k,Body=open(p,"rb").read(),ContentType="application/zip");print("uploaded prepalot-store/"+k)
+          PY
+      - name: Copy to the app repo's voice-samples branch (optional)
+        if: always()
+        continue-on-error: true
+        env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" keep && cd keep
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          for try in 1 2 3; do
+            if git ls-remote --exit-code --heads origin voice-samples >/dev/null; then git fetch -q --depth 1 origin voice-samples && git checkout -q -B voice-samples FETCH_HEAD; else git checkout -q -B voice-samples; fi
+            mkdir -p tools/voice/recordings && cp -r ../apps/swara-shuddhi/out/* tools/voice/recordings/
+            git add -A && git commit -qm "Recording and timings: ${{ inputs.chant }} [skip ci]" || true
+            git push -q origin voice-samples && break || sleep $((RANDOM % 20 + 5))
+          done
