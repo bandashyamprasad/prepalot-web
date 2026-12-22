@@ -1,0 +1,65 @@
+# Apps job (not part of the website): makes ONE AI voice, line by line, for a Swara Shuddhi chant.
+# Each subtitle line becomes its own audio file, so the timing always matches the text. Model: AI4Bharat Indic Parler-TTS (Apache 2.0).
+# Files go out as a run artifact; export-logs.yml copies artifacts to R2 (prepalot-store, logs/apps-swara-voice-lines.yml/<date>/<run>-artifacts/).
+# Needs secrets HF_TOKEN (read) and APPS_REPO_TOKEN (read access to bandashyamprasad/mantra-helper). Add the workflow name below to export-logs.yml's list.
+name: "Apps: Swara Shuddhi voice lines"
+on:
+  workflow_dispatch:
+    inputs:
+      chant:
+        description: "Chant id, like hanuman-chalisa"
+        required: true
+        type: string
+      from_line:
+        description: "First line number (1 = first line)"
+        required: true
+        default: "1"
+        type: string
+      to_line:
+        description: "Last line number (leave 9999 for the end)"
+        required: true
+        default: "9999"
+        type: string
+      voice:
+        description: "Voice (all = three sweet sample voices; use one voice for a whole chant)"
+        type: choice
+        default: all
+        options: [all, sweet-female, warm-female, gentle-male, sa-male, sa-female, hi-male, hi-female]
+permissions:
+  contents: read
+concurrency:
+  group: apps-swara-voice-lines-${{ inputs.chant }}
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Check secrets
+        run: |
+          [ -n "${{ secrets.HF_TOKEN }}" ] || { echo "::error::HF_TOKEN is not set"; exit 1; }
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install --quiet "git+https://github.com/huggingface/parler-tts.git" soundfile
+          pip install --quiet --force-reinstall "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet --upgrade "protobuf>=5.28" sentencepiece
+      - name: Get the chant text
+        env:
+          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+          test -f "app/site/data/${{ inputs.chant }}.json" || { echo "::error::no such chant"; exit 1; }
+      - name: Make the lines
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        working-directory: apps/swara-shuddhi
+        run: python parler_lines.py "../../app/site/data/${{ inputs.chant }}.json" "${{ inputs.from_line }}" "${{ inputs.to_line }}" "${{ inputs.voice }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swara-voice-${{ inputs.chant }}-${{ inputs.from_line }}-${{ inputs.to_line }}
+          path: apps/swara-shuddhi/out/
+          retention-days: 3
