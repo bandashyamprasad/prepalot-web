@@ -68,7 +68,10 @@ good=[r for r in rep if r.get("start") is not None]
 if good:
     pace=float(np.median([(r["end"]-r["start"])/r["words"] for r in good]))
     for r in good:
-        if (r["end"]-r["start"])/r["words"]>2.5*pace:r["end_raw"]=r["end"];r["end"]=round(r["start"]+1.3*pace*r["words"],2)
+        if (r["end"]-r["start"])/r["words"]>2.5*pace:
+            # an over-long first line means a word was matched inside an opening we do not have, so keep its end; elsewhere keep the start
+            if r is good[0]:r["start_raw"]=r["start"];r["start"]=round(r["end"]-1.3*pace*r["words"],2)
+            else:r["end_raw"]=r["end"];r["end"]=round(r["start"]+1.3*pace*r["words"],2)
     a0=max(0,good[0]["start"]-0.3);b0=min(good[min(3,len(good)-1)]["end"]+0.4,a0+45)
     subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a0),"-t",str(b0-a0),"-i",f"{out}/{cid}.mp3","-af","afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.3"%(b0-a0-0.3),"-b:a","64k",f"{out}/sample.mp3"],check=True)
 scores=[r["score"] for r in rep if r.get("score") is not None]
