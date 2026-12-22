@@ -1,119 +1,63 @@
-https://prepalot.in/ performance=87 accessibility=100 best-practices=77 seo=100 LCP=2.7 s CLS=0.018 TBT=280 ms
-  - first-contentful-paint 0.62 2.7 s
-  - largest-contentful-paint 0.86 2.7 s
-  - total-blocking-time 0.81 280 ms
-  - max-potential-fid 0.86 140 ms
+https://prepalot.in/ performance=85 accessibility=100 best-practices=77 seo=100 LCP=2.6 s CLS=0 TBT=350 ms
+  - first-contentful-paint 0.64 2.6 s
+  - largest-contentful-paint 0.88 2.6 s
+  - total-blocking-time 0.73 350 ms
+  - max-potential-fid 0.72 180 ms
   - errors-in-console 0 
+       {"source":"network","description":"A bad HTTP response code (403) was received when fetching the script."}
   - interactive 0.54 6.9 s
   - deprecations 0 2 warnings found
-  - label-content-name-mismatch 0 
-  - unminified-css 0.5 Est savings of 10 KiB
-  - unminified-javascript 0 Est savings of 54 KiB
-  - unused-css-rules 0 Est savings of 34 KiB
-  - unused-javascript 0 Est savings of 141 KiB
-  - cache-insight 0 Est savings of 9 KiB
-  - image-delivery-insight 0.5 Est savings of 46 KiB
-  - legacy-javascript-insight 0 Est savings of 10 KiB
-  - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 890 ms
-https://prepalot.in/ap-polycet/previous-papers/2024/ performance=94 accessibility=100 best-practices=77 seo=100 LCP=2.2 s CLS=0.078 TBT=120 ms
-  - first-contentful-paint 0.77 2.2 s
-  - errors-in-console 0 
-  - interactive 0.6 6.3 s
-  - deprecations 0 2 warnings found
-  - unsized-images 0.5 
-  - label-content-name-mismatch 0 
-  - unminified-css 0 Est savings of 10 KiB
-  - unminified-javascript 0 Est savings of 46 KiB
-  - unused-css-rules 0 Est savings of 36 KiB
-  - unused-javascript 0 Est savings of 141 KiB
-  - cache-insight 0.5 Est savings of 9 KiB
-  - image-delivery-insight 0.5 Est savings of 44 KiB
-  - legacy-javascript-insight 0.5 Est savings of 10 KiB
-  - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 1,380 ms
-https://prepalot.in/dashboard/ performance=96 accessibility=100 best-practices=77 seo=66 LCP=2.2 s CLS=0.034 TBT=110 ms
-  - first-contentful-paint 0.79 2.2 s
-  - errors-in-console 0 
-  - interactive 0.61 6.3 s
-  - deprecations 0 2 warnings found
-  - label-content-name-mismatch 0 
-  - unminified-css 0 Est savings of 10 KiB
-  - unminified-javascript 0 Est savings of 40 KiB
-  - unused-css-rules 0 Est savings of 38 KiB
-  - unused-javascript 0 Est savings of 142 KiB
-  - is-crawlable 0 
-  - cache-insight 0.5 Est savings of 9 KiB
-  - image-delivery-insight 0.5 Est savings of 44 KiB
-  - legacy-javascript-insight 0.5 Est savings of 10 KiB
-  - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 1,360 ms
-https://prepalot.in/ performance=93 accessibility=100 best-practices=77 seo=100 LCP=2.3 s CLS=0.073 TBT=150 ms
-  - first-contentful-paint 0.73 2.3 s
-  - errors-in-console 0 
-  - interactive 0.54 6.9 s
-  - redirects 0 Est savings of 810 ms
-  - deprecations 0 2 warnings found
-  - label-content-name-mismatch 0 
+       {"value":"Fenced Frame API is deprecated and scheduled for removal.","source":{"type":"source-location","url":"https://prepalot.in/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dbe5bbac9f4642","urlProvider":"network","line":0,"column":8698},"subItems":{
+       {"value":"StorageType.persistent is deprecated. Please use standardized navigator.storage instead.","source":{"type":"source-location","url":"https://prepalot.in/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dbe5bbac9f4642","urlProvider":"network","line
+  - mainthread-work-breakdown 0 2.3 s
   - unminified-css 0 Est savings of 10 KiB
   - unminified-javascript 0 Est savings of 55 KiB
   - unused-css-rules 0 Est savings of 34 KiB
   - unused-javascript 0 Est savings of 141 KiB
   - cache-insight 0.5 Est savings of 9 KiB
-  - document-latency-insight 0 Est savings of 60 ms
-  - image-delivery-insight 0.5 Est savings of 46 KiB
-  - legacy-javascript-insight 0.5 Est savings of 10 KiB
-  - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 1,240 ms
-https://prepalot.in/mock-tests/ performance=92 accessibility=100 best-practices=77 seo=100 LCP=2.4 s CLS=0 TBT=190 ms
-  - first-contentful-paint 0.72 2.4 s
-  - max-potential-fid 0.86 140 ms
-  - errors-in-console 0 
-  - interactive 0.52 7.0 s
-  - deprecations 0 2 warnings found
-  - label-content-name-mismatch 0 
-  - unminified-css 0.5 Est savings of 10 KiB
-  - unminified-javascript 0 Est savings of 51 KiB
-  - unused-css-rules 0 Est savings of 37 KiB
-  - unused-javascript 0 Est savings of 142 KiB
-  - cache-insight 0.5 Est savings of 9 KiB
-  - image-delivery-insight 0.5 Est savings of 46 KiB
-  - legacy-javascript-insight 0.5 Est savings of 10 KiB
-  - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 1,360 ms
-https://prepalot.in/practice/ performance=72 accessibility=100 best-practices=77 seo=100 LCP=2.2 s CLS=0.594 TBT=130 ms
-  - first-contentful-paint 0.76 2.2 s
-  - cumulative-layout-shift 0.11 0.594
-  - errors-in-console 0 
-  - interactive 0.53 6.9 s
-  - deprecations 0 2 warnings found
-  - layout-shifts 0 4 layout shifts found
-  - label-content-name-mismatch 0 
-  - unminified-css 0.5 Est savings of 10 KiB
-  - unminified-javascript 0 Est savings of 50 KiB
-  - unused-css-rules 0 Est savings of 37 KiB
-  - unused-javascript 0 Est savings of 142 KiB
-  - cache-insight 0.5 Est savings of 9 KiB
-  - cls-culprits-insight 0 
   - image-delivery-insight 0.5 Est savings of 44 KiB
   - legacy-javascript-insight 0.5 Est savings of 10 KiB
   - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 1,400 ms
-https://prepalot.in/study-materials/ performance=69 accessibility=100 best-practices=77 seo=100 LCP=2.4 s CLS=0.731 TBT=190 ms
-  - first-contentful-paint 0.71 2.4 s
-  - cumulative-layout-shift 0.06 0.731
+  - render-blocking-insight 0 Est savings of 610 ms
+https://prepalot.in/dashboard/ performance=96 accessibility=100 best-practices=77 seo=66 LCP=2.1 s CLS=0.027 TBT=140 ms
+  - first-contentful-paint 0.81 2.1 s
   - errors-in-console 0 
-  - interactive 0.52 7.0 s
+       {"source":"network","description":"A bad HTTP response code (403) was received when fetching the script."}
+  - interactive 0.58 6.6 s
   - deprecations 0 2 warnings found
-  - layout-shifts 0 3 layout shifts found
-  - label-content-name-mismatch 0 
+       {"value":"Fenced Frame API is deprecated and scheduled for removal.","source":{"type":"source-location","url":"https://prepalot.in/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dbe639c957dd6b","urlProvider":"network","line":0,"column":10796},"subItems":
+       {"value":"StorageType.persistent is deprecated. Please use standardized navigator.storage instead.","source":{"type":"source-location","url":"https://prepalot.in/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dbe639c957dd6b","urlProvider":"network","line
   - unminified-css 0.5 Est savings of 10 KiB
-  - unminified-javascript 0 Est savings of 51 KiB
-  - unused-css-rules 0 Est savings of 37 KiB
+  - unminified-javascript 0 Est savings of 40 KiB
+  - unused-css-rules 0 Est savings of 38 KiB
   - unused-javascript 0 Est savings of 142 KiB
+  - is-crawlable 0 
+       {"source":{"type":"node","lhId":"2-119-META","path":"1,HTML,0,HEAD,3,META","selector":"head > meta","boundingRect":{"top":0,"bottom":0,"left":0,"right":0,"width":0,"height":0},"snippet":"<meta name=\"robots\" content=\"noindex,follow\" />","nodeLabel":"head > 
+  - cache-insight 0.5 Est savings of 9 KiB
+  - image-delivery-insight 0.5 Est savings of 44 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,220 ms
+https://prepalot.in/mock-tests/ performance=81 accessibility=100 best-practices=77 seo=100 LCP=2.4 s CLS=0.12 TBT=390 ms
+  - first-contentful-paint 0.7 2.4 s
+  - total-blocking-time 0.69 390 ms
+  - max-potential-fid 0.61 210 ms
+  - cumulative-layout-shift 0.84 0.12
+  - errors-in-console 0 
+       {"source":"network","description":"A bad HTTP response code (403) was received when fetching the script."}
+  - interactive 0.53 7.0 s
+  - deprecations 0 2 warnings found
+       {"value":"Fenced Frame API is deprecated and scheduled for removal.","source":{"type":"source-location","url":"https://prepalot.in/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dbe5f98f272ff0","urlProvider":"network","line":0,"column":9722},"subItems":{
+       {"value":"StorageType.persistent is deprecated. Please use standardized navigator.storage instead.","source":{"type":"source-location","url":"https://prepalot.in/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dbe5f98f272ff0","urlProvider":"network","line
+  - mainthread-work-breakdown 0 2.5 s
+  - layout-shifts 0 1 layout shift found
+  - unminified-css 0.5 Est savings of 10 KiB
+  - unminified-javascript 0.5 Est savings of 50 KiB
+  - unused-css-rules 0 Est savings of 37 KiB
+  - unused-javascript 0.5 Est savings of 142 KiB
   - cache-insight 0.5 Est savings of 9 KiB
   - cls-culprits-insight 0 
   - image-delivery-insight 0.5 Est savings of 46 KiB
   - legacy-javascript-insight 0.5 Est savings of 10 KiB
   - network-dependency-tree-insight 0 
-  - render-blocking-insight 0 Est savings of 1,360 ms
+  - render-blocking-insight 0 Est savings of 1,350 ms
