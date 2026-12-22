@@ -63,6 +63,7 @@ jobs:
           name: swara-voice-${{ inputs.chant }}-${{ inputs.from_line }}-${{ inputs.to_line }}
           path: apps/swara-shuddhi/out/
           retention-days: 3
+<<<<<<< HEAD
       - name: Make small MP3 copies and one zip
         run: |
           cd apps/swara-shuddhi/out
@@ -89,6 +90,16 @@ jobs:
         env:
           TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
         run: |
+=======
+      - name: Keep small MP3 copies on a samples branch of the app repo
+        if: success()
+        env:
+          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+        run: |
+          cd apps/swara-shuddhi/out
+          for f in */*/[0-9][0-9][0-9].wav; do ffmpeg -loglevel error -y -i "$f" -ac 1 -b:a 64k "${f%.wav}.mp3" && rm "$f"; done
+          cd ../../..
+>>>>>>> 8f966d6 (Job status)
           git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" keep
           cd keep
           if git ls-remote --exit-code --heads origin voice-samples >/dev/null; then git fetch -q --depth 1 origin voice-samples && git checkout -q -B voice-samples FETCH_HEAD; else git checkout -q -b voice-samples; fi

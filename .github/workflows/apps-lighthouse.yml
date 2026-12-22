@@ -7,7 +7,7 @@ on:
         description: "Space-separated paths"
         default: "/ /mock-tests/ /practice/ /exams/ /study-materials/ /dashboard/ /ap-polycet/previous-papers/2024/"
 permissions:
-  contents: read
+  contents: write
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
@@ -29,6 +29,11 @@ jobs:
           for f in out/*.report.json; do
             node -e 'const r=require("./"+process.argv[1]);const c=r.categories;console.log(r.finalUrl,Object.values(c).map(x=>x.id+"="+Math.round(x.score*100)).join(" "),"LCP="+r.audits["largest-contentful-paint"].displayValue,"CLS="+r.audits["cumulative-layout-shift"].displayValue,"TBT="+r.audits["total-blocking-time"].displayValue);Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="notApplicable").slice(0,40).forEach(a=>console.log("  -",a.id,a.score,a.displayValue||""))' "$f"
           done | tee out/summary.txt
+      - name: Keep the summary in the repo (public performance numbers only)
+        run: |
+          mkdir -p status && cp out/summary.txt status/lighthouse.txt
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status/lighthouse.txt && git commit -qm "Lighthouse summary [skip ci]" && git push -q origin HEAD:main || true
       - uses: actions/upload-artifact@v4
         with:
           name: lighthouse
