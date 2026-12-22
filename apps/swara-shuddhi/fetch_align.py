@@ -46,7 +46,9 @@ def f0(s):
 win=[f0(x[i:i+320000]) for i in range(0,len(x)-160000,320000)];vw=[v for v in win if v]
 gm=float(np.median(vw)) if vw else 0;odd=[(i*20,round(v)) for i,v in enumerate(win) if v and abs(v-gm)/gm>0.25]
 pitch={"median_hz":round(gm),"windows":len(vw),"odd_windows":odd[:40],"odd_count":len(odd)}
-subprocess.run(["ffmpeg","-v","error","-y","-i",raw,"-af","highpass=f=70,loudnorm=I=-18:TP=-2","-ac","1","-ar","44100","-b:a","64k",f"{out}/{cid}.mp3"],check=True);os.remove(raw)
+subprocess.run(["ffmpeg","-v","error","-y","-i",raw,"-af","highpass=f=70,loudnorm=I=-18:TP=-2","-ac","1","-ar","44100","-b:a","64k",f"{out}/{cid}.mp3"],check=True)
+# SHIP=1 keeps the file exactly as published, for the app (the reciter asked that it stays unchanged)
+os.replace(raw,f"{out}/{cid}-orig.mp3") if os.environ.get("SHIP")=="1" else os.remove(raw)
 # forced alignment of our text
 chant=json.load(open(f"{data}/{cid}.json"))
 def clean(t):
