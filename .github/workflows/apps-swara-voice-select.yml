@@ -1,0 +1,62 @@
+# Apps job (not part of the website): makes the best AI reading of each subtitle line for a Swara Shuddhi chant.
+# For every line it makes several candidate readings with AI4Bharat Indic Parler-TTS (Apache 2.0), listens to each with faster-whisper (MIT),
+# scores them against the subtitle text (extra words, missing words, garbling), and keeps the best. Report and MP3s go out as a run artifact
+# (export-logs.yml copies it to R2) and as a zip at the fixed R2 key apps/swara/voice-samples/<chant>-<from>-<to>-select.zip.
+# Needs secrets HF_TOKEN, APPS_REPO_TOKEN (read), R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (or ..._STORE_MEDIA). Add the workflow name to export-logs.yml.
+name: "Apps: Swara Shuddhi voice select"
+on:
+  workflow_dispatch:
+    inputs:
+      chant: { description: "Chant id, like hanuman-chalisa", required: true, type: string }
+      from_line: { description: "First line (1 = first)", required: true, default: "1", type: string }
+      to_line: { description: "Last line", required: true, default: "3", type: string }
+      family: { description: "Voice family", type: choice, default: female, options: [female, male] }
+      per_voice: { description: "Candidates per voice description (2 = four per line)", type: string, default: "2" }
+permissions:
+  contents: read
+concurrency:
+  group: apps-swara-voice-select-${{ inputs.chant }}
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Check secrets
+        run: |
+          [ -n "${{ secrets.HF_TOKEN }}" ] || { echo "::error::HF_TOKEN is not set"; exit 1; }
+          [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          pip install --quiet "git+https://github.com/huggingface/parler-tts.git" soundfile faster-whisper boto3
+          pip install --quiet --force-reinstall "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet --upgrade "protobuf>=5.28" sentencepiece
+      - name: Get the chant text
+        env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+          test -f "app/site/data/${{ inputs.chant }}.json" || { echo "::error::no such chant"; exit 1; }
+      - name: Choose the best reading of each line
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        working-directory: apps/swara-shuddhi
+        run: python parler_select.py "../../app/site/data/${{ inputs.chant }}.json" "${{ inputs.from_line }}" "${{ inputs.to_line }}" "${{ inputs.family }}" "${{ inputs.per_voice }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swara-select-${{ inputs.chant }}-${{ inputs.from_line }}-${{ inputs.to_line }}
+          path: apps/swara-shuddhi/out/
+          retention-days: 3
+      - name: Zip to R2 at a fixed key
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          cd apps/swara-shuddhi/out && zip -qr "../${{ inputs.chant }}-${{ inputs.from_line }}-${{ inputs.to_line }}-select.zip" . && cd ..
+          python - <<'PY'
+          import os,boto3,glob
+          s3=boto3.client("s3",endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
+          for p in glob.glob("*.zip"):
+              k="apps/swara/voice-samples/"+os.path.basename(p);s3.put_object(Bucket="prepalot-store",Key=k,Body=open(p,"rb").read(),ContentType="application/zip");print("uploaded prepalot-store/"+k)
+          PY
