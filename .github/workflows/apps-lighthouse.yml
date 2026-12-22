@@ -1,0 +1,36 @@
+# Lighthouse (mobile) on key prepalot.in pages. Reports are kept as a run artifact and copied to R2 by export-logs.yml.
+name: "Site: Lighthouse mobile"
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Space-separated paths"
+        default: "/ /mock-tests/ /practice/ /exams/ /study-materials/ /dashboard/ /ap-polycet/previous-papers/2024/"
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Lighthouse
+        run: |
+          mkdir -p out
+          for p in ${{ inputs.pages }}; do
+            n=$(echo "$p" | tr -c 'a-zA-Z0-9\n' '_')
+            npx --yes lighthouse "https://prepalot.in$p" --form-factor=mobile --only-categories=performance,seo,accessibility,best-practices \
+              --chrome-flags="--headless=new --no-sandbox" --output=json --output=html --output-path="out/lh$n" --quiet || echo "failed $p"
+          done
+      - name: Summary
+        run: |
+          for f in out/*.report.json; do
+            node -e 'const r=require("./"+process.argv[1]);const c=r.categories;console.log(r.finalUrl,Object.values(c).map(x=>x.id+"="+Math.round(x.score*100)).join(" "),"LCP="+r.audits["largest-contentful-paint"].displayValue,"CLS="+r.audits["cumulative-layout-shift"].displayValue,"TBT="+r.audits["total-blocking-time"].displayValue);Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="notApplicable").slice(0,40).forEach(a=>console.log("  -",a.id,a.score,a.displayValue||""))' "$f"
+          done | tee out/summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: out/
+          retention-days: 3
