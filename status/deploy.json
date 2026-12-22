@@ -4,14 +4,22 @@
  "files_compared": 8,
  "behind": [],
  "last_deploy": {
-  "sha": "6e24eed7a89ae92d90f77bf5a4c3d8a48f598ab3",
-  "time": "2026-12-21T20:24:11Z",
+  "sha": "4e888dc642e45bbd38ea296aa52105e0356022a5",
+  "time": "2026-12-22T00:46:19Z",
   "job": "Current affairs",
-  "previous_deploy": "aaf4e30",
+  "previous_deploy": "59e8a70",
   "commits_since_previous": 0,
   "commits": []
  },
  "deploys": [
+  {
+   "sha": "4e888dc642e45bbd38ea296aa52105e0356022a5",
+   "time": "2026-12-22T00:46:19Z",
+   "job": "Current affairs",
+   "previous_deploy": "59e8a70",
+   "commits_since_previous": 0,
+   "commits": []
+  },
   {
    "sha": "6e24eed7a89ae92d90f77bf5a4c3d8a48f598ab3",
    "time": "2026-12-21T20:24:11Z",
@@ -83,19 +91,11 @@
    "previous_deploy": "ce4dac2",
    "commits_since_previous": 0,
    "commits": []
-  },
-  {
-   "sha": "c1796a40a458a7374a2cfe5bb29c08de5539b097",
-   "time": "2026-12-12T20:19:01Z",
-   "job": "Current affairs",
-   "previous_deploy": "bd30def",
-   "commits_since_previous": 0,
-   "commits": []
   }
  ],
  "deploys_today": {
   "day": "2026-12-22",
-  "n": 1,
+  "n": 7,
   "cap": 18
  }
 }
