@@ -67,13 +67,8 @@
   "apps-market-deploy.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-<<<<<<< HEAD
    "last_run": "2026-12-22T02:12:08Z",
    "last_success": "2026-12-22T02:12:08Z",
-=======
-   "last_run": "2026-12-22T01:18:26Z",
-   "last_success": "2026-12-22T01:18:26Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Apps: Market Replay deploy"
   },
   "apps-market-replay.yml": {
@@ -85,19 +80,11 @@
    "name": "Apps: Market Replay daily data"
   },
   "apps-swara-voice-lines.yml": {
-<<<<<<< HEAD
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T02:05:57Z",
    "last_result": "ok",
    "last_run": "2026-12-22T02:22:44Z",
    "last_success": "2026-12-22T02:22:44Z",
-=======
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-22T01:59:04Z",
-   "last_result": "failed",
-   "last_run": "2026-12-22T01:59:04Z",
-   "last_success": "2026-12-22T01:26:55Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Apps: Swara Shuddhi voice lines"
   },
   "apps-swara-voice.yml": {
@@ -165,13 +152,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-<<<<<<< HEAD
    "last_run": "2026-12-22T02:02:20Z",
    "last_success": "2026-12-22T02:02:20Z",
-=======
-   "last_run": "2026-12-22T01:41:14Z",
-   "last_success": "2026-12-22T01:41:14Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -179,26 +161,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-<<<<<<< HEAD
    "last_run": "2026-12-22T02:23:36Z",
    "last_success": "2026-12-22T02:23:36Z",
-=======
-   "last_run": "2026-12-22T00:59:38Z",
-   "last_success": "2026-12-22T00:59:38Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Current affairs"
   },
   "deploy-site.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T18:19:20Z",
    "last_result": "ok",
-<<<<<<< HEAD
    "last_run": "2026-12-22T02:13:38Z",
    "last_success": "2026-12-22T02:13:38Z",
-=======
-   "last_run": "2026-12-22T01:59:03Z",
-   "last_success": "2026-12-22T01:59:03Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Deploy site"
   },
   "deploy-support-function.yml": {
@@ -229,13 +201,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-<<<<<<< HEAD
    "last_run": "2026-12-22T02:23:08Z",
    "last_success": "2026-12-22T02:23:08Z",
-=======
-   "last_run": "2026-12-22T01:59:36Z",
-   "last_success": "2026-12-22T01:59:36Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -336,13 +303,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:15Z",
    "last_result": "ok",
-<<<<<<< HEAD
    "last_run": "2026-12-22T02:21:56Z",
    "last_success": "2026-12-22T02:21:56Z",
-=======
-   "last_run": "2026-12-21T08:59:32Z",
-   "last_success": "2026-12-21T08:59:32Z",
->>>>>>> 8f966d6 (Job status)
    "name": "Site health check"
   },
   "study-chapters.yml": {
@@ -361,9 +323,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
-<<<<<<< HEAD
  "written_at": "2026-12-22T02:23:57Z"
-=======
- "written_at": "2026-12-22T02:00:02Z"
->>>>>>> 8f966d6 (Job status)
 }
