@@ -8,7 +8,7 @@ on:
     inputs:
       emulator: { description: "Also install the APK in an emulator and take a screenshot", type: boolean, default: true }
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: apps-prepalot-release
   cancel-in-progress: false
@@ -97,6 +97,17 @@ jobs:
             adb shell dumpsys window | grep -i mCurrentFocus | tee focus.txt
             grep -q "in.prepalot.app" focus.txt
             test $(stat -c%s out/screenshot.png) -gt 20000
+      - name: Keep the public fingerprint and version in the repo (no secrets)
+        if: always() && steps.pack.outcome == 'success'
+        run: |
+          mkdir -p "$RUNNER_TEMP/note"
+          { echo "run ${{ github.run_number }}  version code ${{ steps.pack.outputs.vcode }}  real upload key: ${{ steps.ks.outputs.real }}"
+            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "SHA1|SHA-1" | head -1; } > "$RUNNER_TEMP/note/prepalot-build.txt"
+          cat "$RUNNER_TEMP/note/prepalot-build.txt"
+          git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw" && mkdir -p status && cp "$RUNNER_TEMP/note/prepalot-build.txt" status/prepalot-build.txt
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status/prepalot-build.txt && git commit -qm "Prepalot build note [skip ci]" && git pull -q --rebase origin main && git push -q origin HEAD:main || true
       - name: Upload to R2 (private bucket, builds/prepalot/)
         if: always() && hashFiles('out/*.aab') != ''
         env:
