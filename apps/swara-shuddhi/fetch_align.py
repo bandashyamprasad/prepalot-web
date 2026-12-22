@@ -1,3 +1,4 @@
+import urllib.request
 """Fetches a free recitation, checks its sound, and times every subtitle line to it with real forced alignment.
 Usage: python fetch_align.py <chant id> <path to mantra-helper/site/data>
 Source: Vedamantram.org recitations by Sri Venkata Sastry, copies on archive.org (free to share with credit, religious use).
@@ -14,6 +15,13 @@ SRC={
  "subramanya-ashtakam":("SubramanyaAshtakam","SubramanyaAshtakam.mp3"),
 }
 cid,data=sys.argv[1],sys.argv[2];ident,fn=SRC[cid];out=f"out/{cid}";os.makedirs(out,exist_ok=True)
+# full source page from Sanskrit Wikisource, kept beside the report so opening and closing parts can be added as text
+PAGE={"vishnu-sahasranama":269,"lalita-sahasranama":5369}
+if cid in PAGE:
+    try:
+        rq=urllib.request.Request(f"https://sa.wikisource.org/w/index.php?curid={PAGE[cid]}&action=raw",headers={"User-Agent":"swarashuddhi-text-check/1.0"})
+        open(f"{out}/source.txt","wb").write(urllib.request.urlopen(rq,timeout=60).read())
+    except Exception as ex:print("source page not fetched",ex,flush=True)
 url=f"https://archive.org/download/{ident}/{fn}";raw=f"{out}/raw.mp3"
 urllib.request.urlretrieve(url,raw);print("downloaded",os.path.getsize(raw),"bytes",flush=True)
 def pcm(f,sr=16000):
