@@ -49,6 +49,8 @@ seq=[("before-%d"%(i+1),t) for i,t in enumerate(rec.get("before",[]))]+[(n,l["de
 # "order": the full recited sequence, each item one of our line numbers or a line of extra text
 if rec.get("order"):
     seq=[(x,chant["lines"][x-1]["dev"]) if isinstance(x,int) else ("extra-%d"%(k+1),x) for k,x in enumerate(rec["order"])]
+# "alt": the same words written pada by pada, used only for matching where a long joined word blurs a line boundary
+seq=[(k,rec.get("alt",{}).get(str(k),t)) for k,t in seq]
 ids=[k for k,_ in seq];lines=[clean(re.sub(r"\([^)]*\)"," ",t)) for _,t in seq];counts=[len(l.split()) for l in lines];text=" ".join(lines)
 from ctc_forced_aligner import load_audio,load_alignment_model,generate_emissions,preprocess_text,get_alignments,get_spans,postprocess_results
 model,tok=load_alignment_model("cpu",dtype=torch.float32)
