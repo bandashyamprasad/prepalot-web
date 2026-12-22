@@ -161,8 +161,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T00:59:38Z",
-   "last_success": "2026-12-22T00:59:38Z",
+   "last_run": "2026-12-22T02:23:36Z",
+   "last_success": "2026-12-22T02:23:36Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -201,8 +201,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T02:22:30Z",
-   "last_success": "2026-12-22T02:22:30Z",
+   "last_run": "2026-12-22T02:23:08Z",
+   "last_success": "2026-12-22T02:23:08Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -323,5 +323,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-22T02:23:04Z"
+ "written_at": "2026-12-22T02:23:57Z"
 }
