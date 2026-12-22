@@ -63,14 +63,32 @@ jobs:
           name: swara-voice-${{ inputs.chant }}-${{ inputs.from_line }}-${{ inputs.to_line }}
           path: apps/swara-shuddhi/out/
           retention-days: 3
-      - name: Keep small MP3 copies on a samples branch of the app repo
-        if: success()
-        env:
-          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+      - name: Make small MP3 copies and one zip
         run: |
           cd apps/swara-shuddhi/out
           for f in */*/[0-9][0-9][0-9].wav; do ffmpeg -loglevel error -y -i "$f" -ac 1 -b:a 64k "${f%.wav}.mp3" && rm "$f"; done
-          cd ../../..
+          zip -qr "../${{ inputs.chant }}-${{ inputs.from_line }}-${{ inputs.to_line }}.zip" .
+          ls -la ..
+      - name: Upload the zip to R2 at a fixed key
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python - <<'PY'
+          import os,boto3,glob
+          s3=boto3.client("s3",endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"])
+          for p in glob.glob("apps/swara-shuddhi/*.zip"):
+              k="apps/swara/voice-samples/"+os.path.basename(p)
+              s3.put_object(Bucket="prepalot-store",Key=k,Body=open(p,"rb").read(),ContentType="application/zip");print("uploaded prepalot-store/"+k,os.path.getsize(p),"bytes")
+          PY
+      - name: Keep the MP3 copies on a samples branch of the app repo (optional)
+        if: always()
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+        run: |
           git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" keep
           cd keep
           if git ls-remote --exit-code --heads origin voice-samples >/dev/null; then git fetch -q --depth 1 origin voice-samples && git checkout -q -B voice-samples FETCH_HEAD; else git checkout -q -b voice-samples; fi
