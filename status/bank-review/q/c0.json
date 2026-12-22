@@ -1,1 +1,1 @@
-{"dnx2_box_0173_q3":{"at":"2026-12-20T16:46:23Z","c":"ambiguous","e":"cat","m":[["glm-latest","ambiguous",0.3]],"n":"1 of 1 models: IQRs are 13, 18, 10, 12; difference 8, not among options"}}
+{"dnx2_box_0173_q3":{"at":"2026-12-20T16:46:23Z","c":"repaired_waiting","e":"cat","m":[["glm-latest","ambiguous",0.3]],"n":"Changed after this result (The model found the question ambiguous or flawed: 1 of 1 models: IQRs are 13, 18, 10, 12; difference 8, not among options). Waiting for its re-review."}}
