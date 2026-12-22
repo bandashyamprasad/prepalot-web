@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T20:04:31Z",
-   "last_success": "2026-12-22T20:04:31Z",
+   "last_run": "2026-12-22T20:36:11Z",
+   "last_success": "2026-12-22T20:36:11Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -306,8 +306,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T20:27:29Z",
-   "last_success": "2026-12-22T20:27:29Z",
+   "last_run": "2026-12-22T20:33:20Z",
+   "last_success": "2026-12-22T20:33:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -344,8 +344,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-22T16:40:15Z",
-   "last_success": "2026-12-22T16:40:15Z",
+   "last_run": "2026-12-22T20:40:15Z",
+   "last_success": "2026-12-22T20:40:15Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -428,5 +428,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-22T20:31:58Z"
+ "written_at": "2026-12-22T20:40:36Z"
 }
