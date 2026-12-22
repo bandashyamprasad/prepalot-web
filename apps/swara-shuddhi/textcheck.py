@@ -90,7 +90,8 @@ def cmp_line(s,t):
     sm=difflib.SequenceMatcher(None,s,w,autojunk=False);r=sm.ratio()
     if r<0.6:return {"found":False}
     ops=[(s[a:b] or "∅",w[c:d] or "∅") for tag,a,b,c,d in sm.get_opcodes() if tag!="equal" and not (a==0 and tag=="insert") and not (b==len(s) and tag=="insert")]
-    return {"same":not ops,"ratio":round(r,3),"diff":ops[:6]} if ops else {"same":True}
+    at=[[a,b,w[c:d]] for tag,a,b,c,d in sm.get_opcodes() if tag!="equal" and not (a==0 and tag=="insert") and not (b==len(s) and tag=="insert")]
+    return {"same":not ops,"ratio":round(r,3),"diff":ops[:6],"at":at[:6],"theirs":w} if ops else {"same":True}
 rep={}
 for cid,o in ours.items():
     ls=[norm(x) for x in o["lines"]];full="".join(ls);row={"lines":len(ls),"sources":{}}
@@ -107,7 +108,7 @@ for cid,o in ours.items():
         if not d:continue
         dl=[json.dumps(r["diff"],ensure_ascii=False) for r in d.values() if r.get("diff")]
         agree=any(dl.count(x)>=2 for x in dl)
-        flagged.append({"line":i+1,"ours":o["lines"][i][:160],"both_sources_agree_on_change":agree,"sources":d,"clean_in":[sn for sn,r in p.items() if r.get("same")]})
+        flagged.append({"line":i+1,"ours":o["lines"][i][:400],"ours_norm":ls[i],"both_sources_agree_on_change":agree,"sources":d,"clean_in":[sn for sn,r in p.items() if r.get("same")]})
     row["flagged"]=flagged;rep[cid]=row
     print(cid,json.dumps(row["sources"],ensure_ascii=False),"flagged",len(flagged),flush=True)
 json.dump(rep,open(f"{out}/textcheck.json","w"),ensure_ascii=False,indent=1)
