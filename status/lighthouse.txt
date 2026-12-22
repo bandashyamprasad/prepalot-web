@@ -1,0 +1,119 @@
+https://prepalot.in/ performance=87 accessibility=100 best-practices=77 seo=100 LCP=2.7 s CLS=0.018 TBT=280 ms
+  - first-contentful-paint 0.62 2.7 s
+  - largest-contentful-paint 0.86 2.7 s
+  - total-blocking-time 0.81 280 ms
+  - max-potential-fid 0.86 140 ms
+  - errors-in-console 0 
+  - interactive 0.54 6.9 s
+  - deprecations 0 2 warnings found
+  - label-content-name-mismatch 0 
+  - unminified-css 0.5 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 54 KiB
+  - unused-css-rules 0 Est savings of 34 KiB
+  - unused-javascript 0 Est savings of 141 KiB
+  - cache-insight 0 Est savings of 9 KiB
+  - image-delivery-insight 0.5 Est savings of 46 KiB
+  - legacy-javascript-insight 0 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 890 ms
+https://prepalot.in/ap-polycet/previous-papers/2024/ performance=94 accessibility=100 best-practices=77 seo=100 LCP=2.2 s CLS=0.078 TBT=120 ms
+  - first-contentful-paint 0.77 2.2 s
+  - errors-in-console 0 
+  - interactive 0.6 6.3 s
+  - deprecations 0 2 warnings found
+  - unsized-images 0.5 
+  - label-content-name-mismatch 0 
+  - unminified-css 0 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 46 KiB
+  - unused-css-rules 0 Est savings of 36 KiB
+  - unused-javascript 0 Est savings of 141 KiB
+  - cache-insight 0.5 Est savings of 9 KiB
+  - image-delivery-insight 0.5 Est savings of 44 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,380 ms
+https://prepalot.in/dashboard/ performance=96 accessibility=100 best-practices=77 seo=66 LCP=2.2 s CLS=0.034 TBT=110 ms
+  - first-contentful-paint 0.79 2.2 s
+  - errors-in-console 0 
+  - interactive 0.61 6.3 s
+  - deprecations 0 2 warnings found
+  - label-content-name-mismatch 0 
+  - unminified-css 0 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 40 KiB
+  - unused-css-rules 0 Est savings of 38 KiB
+  - unused-javascript 0 Est savings of 142 KiB
+  - is-crawlable 0 
+  - cache-insight 0.5 Est savings of 9 KiB
+  - image-delivery-insight 0.5 Est savings of 44 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,360 ms
+https://prepalot.in/ performance=93 accessibility=100 best-practices=77 seo=100 LCP=2.3 s CLS=0.073 TBT=150 ms
+  - first-contentful-paint 0.73 2.3 s
+  - errors-in-console 0 
+  - interactive 0.54 6.9 s
+  - redirects 0 Est savings of 810 ms
+  - deprecations 0 2 warnings found
+  - label-content-name-mismatch 0 
+  - unminified-css 0 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 55 KiB
+  - unused-css-rules 0 Est savings of 34 KiB
+  - unused-javascript 0 Est savings of 141 KiB
+  - cache-insight 0.5 Est savings of 9 KiB
+  - document-latency-insight 0 Est savings of 60 ms
+  - image-delivery-insight 0.5 Est savings of 46 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,240 ms
+https://prepalot.in/mock-tests/ performance=92 accessibility=100 best-practices=77 seo=100 LCP=2.4 s CLS=0 TBT=190 ms
+  - first-contentful-paint 0.72 2.4 s
+  - max-potential-fid 0.86 140 ms
+  - errors-in-console 0 
+  - interactive 0.52 7.0 s
+  - deprecations 0 2 warnings found
+  - label-content-name-mismatch 0 
+  - unminified-css 0.5 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 51 KiB
+  - unused-css-rules 0 Est savings of 37 KiB
+  - unused-javascript 0 Est savings of 142 KiB
+  - cache-insight 0.5 Est savings of 9 KiB
+  - image-delivery-insight 0.5 Est savings of 46 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,360 ms
+https://prepalot.in/practice/ performance=72 accessibility=100 best-practices=77 seo=100 LCP=2.2 s CLS=0.594 TBT=130 ms
+  - first-contentful-paint 0.76 2.2 s
+  - cumulative-layout-shift 0.11 0.594
+  - errors-in-console 0 
+  - interactive 0.53 6.9 s
+  - deprecations 0 2 warnings found
+  - layout-shifts 0 4 layout shifts found
+  - label-content-name-mismatch 0 
+  - unminified-css 0.5 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 50 KiB
+  - unused-css-rules 0 Est savings of 37 KiB
+  - unused-javascript 0 Est savings of 142 KiB
+  - cache-insight 0.5 Est savings of 9 KiB
+  - cls-culprits-insight 0 
+  - image-delivery-insight 0.5 Est savings of 44 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,400 ms
+https://prepalot.in/study-materials/ performance=69 accessibility=100 best-practices=77 seo=100 LCP=2.4 s CLS=0.731 TBT=190 ms
+  - first-contentful-paint 0.71 2.4 s
+  - cumulative-layout-shift 0.06 0.731
+  - errors-in-console 0 
+  - interactive 0.52 7.0 s
+  - deprecations 0 2 warnings found
+  - layout-shifts 0 3 layout shifts found
+  - label-content-name-mismatch 0 
+  - unminified-css 0.5 Est savings of 10 KiB
+  - unminified-javascript 0 Est savings of 51 KiB
+  - unused-css-rules 0 Est savings of 37 KiB
+  - unused-javascript 0 Est savings of 142 KiB
+  - cache-insight 0.5 Est savings of 9 KiB
+  - cls-culprits-insight 0 
+  - image-delivery-insight 0.5 Est savings of 46 KiB
+  - legacy-javascript-insight 0.5 Est savings of 10 KiB
+  - network-dependency-tree-insight 0 
+  - render-blocking-insight 0 Est savings of 1,360 ms
