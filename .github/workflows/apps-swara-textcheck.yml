@@ -21,6 +21,12 @@ jobs:
       - name: Get the chant text
         env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
         run: git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+      - name: Get the open text collections
+        run: |
+          mkdir -p /tmp/tc/gh && cd /tmp/tc/gh
+          git clone -q --depth 1 https://github.com/stotrasamhita/stotrasamhita.github.io stotrasamhita || true
+          git clone -q --depth 1 https://github.com/modhare88/sanskrit-stotras sanskrit-stotras || true
+          du -sh * || true
       - name: Compare
         run: |
           mkdir -p /tmp/tc && set -o pipefail
