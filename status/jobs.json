@@ -27,10 +27,10 @@
    "name": "Apps: Cruixo stretch figures"
   },
   "apps-cruixo-release.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-22T03:31:25Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-22T03:36:01Z",
    "last_result": "failed",
-   "last_run": "2026-12-22T03:31:25Z",
+   "last_run": "2026-12-22T03:36:01Z",
    "last_success": "2026-12-22T03:26:56Z",
    "name": "Apps: Cruixo release build"
   },
@@ -238,8 +238,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T23:06:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T03:30:05Z",
-   "last_success": "2026-12-22T03:30:05Z",
+   "last_run": "2026-12-22T03:33:25Z",
+   "last_success": "2026-12-22T03:33:25Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -276,8 +276,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-22T02:40:13Z",
-   "last_success": "2026-12-22T02:40:13Z",
+   "last_run": "2026-12-22T03:40:17Z",
+   "last_success": "2026-12-22T03:40:17Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -360,5 +360,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-22T03:31:59Z"
+ "written_at": "2026-12-22T03:40:39Z"
 }
