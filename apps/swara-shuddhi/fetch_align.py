@@ -46,6 +46,9 @@ def clean(t):
 rp=os.path.join(os.path.dirname(os.path.dirname(data.rstrip("/"))),"content","recension",cid+".json")
 rec=json.load(open(rp)) if os.path.exists(rp) else {}
 seq=[("before-%d"%(i+1),t) for i,t in enumerate(rec.get("before",[]))]+[(n,l["dev"]) for n,l in enumerate(chant["lines"],1) if n not in rec.get("drop",[])]+[("after-%d"%(i+1),t) for i,t in enumerate(rec.get("after",[]))]
+# "order": the full recited sequence, each item one of our line numbers or a line of extra text
+if rec.get("order"):
+    seq=[(x,chant["lines"][x-1]["dev"]) if isinstance(x,int) else ("extra-%d"%(k+1),x) for k,x in enumerate(rec["order"])]
 ids=[k for k,_ in seq];lines=[clean(re.sub(r"\([^)]*\)"," ",t)) for _,t in seq];counts=[len(l.split()) for l in lines];text=" ".join(lines)
 from ctc_forced_aligner import load_audio,load_alignment_model,generate_emissions,preprocess_text,get_alignments,get_spans,postprocess_results
 model,tok=load_alignment_model("cpu",dtype=torch.float32)
