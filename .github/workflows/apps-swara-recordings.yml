@@ -12,7 +12,7 @@ on:
         default: narayana-suktam
         options: [narayana-suktam, purusha-suktam, ganapati-atharvashirsha, ramaraksha-stotram, lalita-sahasranama, vishnu-sahasranama]
 permissions:
-  contents: read
+  contents: write   # only to keep the small text report on the apps-swara-out branch
 concurrency:
   group: apps-swara-recordings-${{ inputs.chant }}
 jobs:
@@ -52,16 +52,15 @@ jobs:
           for p in glob.glob("*.zip"):
               k="apps/swara/recordings/"+os.path.basename(p);s3.put_object(Bucket="prepalot-store",Key=k,Body=open(p,"rb").read(),ContentType="application/zip");print("uploaded prepalot-store/"+k)
           PY
-      - name: Copy to the app repo's voice-samples branch (optional)
+      - name: Keep the text report on the apps-swara-out branch (no audio)
         if: always()
         continue-on-error: true
-        env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
         run: |
-          git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" keep && cd keep
+          mkdir -p /tmp/rep && cp apps/swara-shuddhi/out/${{ inputs.chant }}/run.log apps/swara-shuddhi/out/${{ inputs.chant }}/report.json /tmp/rep/ 2>/dev/null || true
           git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
           for try in 1 2 3; do
-            if git ls-remote --exit-code --heads origin voice-samples >/dev/null; then git fetch -q --depth 1 origin voice-samples && git checkout -q -B voice-samples FETCH_HEAD; else git checkout -q -B voice-samples; fi
-            mkdir -p tools/voice/recordings && cp -r ../apps/swara-shuddhi/out/* tools/voice/recordings/
-            git add -A && git commit -qm "Recording and timings: ${{ inputs.chant }} [skip ci]" || true
-            git push -q origin voice-samples && break || sleep $((RANDOM % 20 + 5))
+            if git ls-remote --exit-code --heads origin apps-swara-out >/dev/null; then git fetch -q --depth 1 origin apps-swara-out && git checkout -q -f -B apps-swara-out FETCH_HEAD; else git checkout -q --orphan apps-swara-out && git rm -rqf . ; fi
+            mkdir -p "${{ inputs.chant }}" && cp /tmp/rep/* "${{ inputs.chant }}/" 2>/dev/null
+            git add "${{ inputs.chant }}" && git commit -qm "Swara recording report: ${{ inputs.chant }} [skip ci]" || true
+            git push -q origin apps-swara-out && break || sleep $((RANDOM % 20 + 5))
           done
