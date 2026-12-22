@@ -149,5 +149,3 @@ jobs:
           # keep the five newest versions
           aws s3 ls "$P/" --endpoint-url "$EP" | awk '{print $2}' | sed 's#/##' | sort -V | head -n -5 | while read old; do [ -n "$old" ] && aws s3 rm "$P/$old/" --recursive --endpoint-url "$EP" --only-show-errors; done
           echo "Stored under builds/morcket/${{ steps.meta.outputs.vname }}/ in the bucket prepalot-store."
-          # one-time tidy: the first test run of this workflow wrote to the stock data bucket
-          aws s3 rm "s3://market-replay-data/builds/morcket/" --recursive --endpoint-url "$EP" --only-show-errors || true
