@@ -17,6 +17,9 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-cruixo-release.yml` | Builds the signed Cruixo bundle for Play and the test APKs, checks them in an emulator, and puts the files in R2 (`prepalot-store`, `builds/cruixo/vc<code>-run<n>/`). No GitHub artifacts | only when you start it | `ride-tracker` |
 | `apps-cruixo-deploy.yml` | Publishes the Cruixo site (cruixo.pinakl.in) | only when you start it | `ride-tracker` |
 | `apps-morcket-release.yml` | Builds, signs and checks the Morcket Android app. Files go to R2 `prepalot-store` under `builds/morcket/<version>/`, not to GitHub. Needs the four `MORCKET_...` signing secrets | only when you start it | `market-replay` |
+| `apps-pinakl-deploy.yml` | Publishes pinakl.in, if it changed. Started by hand it can also publish the `hosts` or `notify` Worker | daily 02:37 | `pinakl.in` |
+| `apps-downloads-publish.yml` | Puts a finished test APK on pinakl.in/downloads: copies it from `prepalot-store` `builds/...` to the bucket `pinakl-apks` and removes the older one | only when you start it | R2 |
+| `apps-keepalive.yml` | Asks each app's Supabase project one small question so a quiet week does not pause it (Cruixo, Cruixo spill-over, shared pinakl) | Monday and Thursday 05:11 | nothing |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
 The Play Store release build for the Prepalot app stays in the private `prepalot-app` repo, because it uses the signing key.
@@ -34,6 +37,7 @@ In this repository: **Settings > Secrets and variables > Actions**.
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_SECRET_ACCESS_KEY_STORE_MEDIA` | secret | uploading files to R2 (shared with the website) |
 | `CRUIXO_ESRI_API_KEY` | secret | Cruixo's satellite map key (same value as `ESRI_API_KEY` in `ride-tracker`). The site deploy stops without it |
 | `CRUIXO_KEYSTORE_BASE64`, `CRUIXO_KEYSTORE_PASSWORD`, `CRUIXO_KEY_ALIAS`, `CRUIXO_KEY_PASSWORD` | secret | Cruixo's Play upload key (same values as the `ANDROID_*` secrets in `ride-tracker`). Without them the build uses a test key and names the file TEST-KEY-NOT-FOR-PLAY |
+| `CRUIXO_SUPABASE_ACCESS_TOKEN` | secret | lets `apps-cruixo-deploy.yml` publish Cruixo's server functions (ride, reviews, resolve). It is an access token of the Pinakl Supabase account. Until it is set that step is skipped and the server can only be published from the PC |
 | `APPS_JOBS_ENABLED` | variable | `true` turns the timers on |
 
 `MR_UPLOAD_TOKEN` is no longer used and can be deleted.

@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ref: { description: 'Branch, tag or commit of ride-tracker to publish', required: false, default: 'main' }
+      functions: { description: 'Server functions to publish too: ride, reviews, resolve, several with spaces, all, or none', required: false, default: 'ride' }
 permissions:
   contents: read
 concurrency:
@@ -38,11 +39,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 pages deploy site --project-name ride-tracker --branch main --commit-dirty=true > deploy.log 2>&1 && { grep -E "Uploaded|Deployment complete|Success" deploy.log | sed -E 's#https://[^ ]+#(address hidden)#g' | tail -3; } || { tail -5 deploy.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
-      # The server part (Supabase function "ride"), so a server change needs no PC. Skipped until the secret CRUIXO_SUPABASE_ACCESS_TOKEN is set.
-      - name: Deploy the ride function to Supabase
+      # The server part (Supabase functions), so a server change needs no PC. Skipped until the secret CRUIXO_SUPABASE_ACCESS_TOKEN is set.
+      - name: Deploy the server functions to Supabase
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.CRUIXO_SUPABASE_ACCESS_TOKEN }}
+          FNS: ${{ inputs.functions }}
         run: |
-          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::notice::CRUIXO_SUPABASE_ACCESS_TOKEN is not set, so the server function was not deployed."; exit 0; fi
-          mkdir -p supabase/functions && rm -rf supabase/functions/ride && cp -r backend/functions/ride supabase/functions/ride
-          npx --yes supabase@2 functions deploy ride --project-ref mwmmhqzjowdpvguohgea --no-verify-jwt --use-api --yes > fn.log 2>&1 && echo "ride function deployed: $(grep -o "ride-20[0-9a-z-]*" backend/functions/ride/index.ts | head -1)" || { tail -5 fn.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::notice::CRUIXO_SUPABASE_ACCESS_TOKEN is not set, so the server functions were not deployed."; exit 0; fi
+          [ "$FNS" = none ] && exit 0
+          [ "$FNS" = all ] && FNS="$(ls backend/functions | tr '\n' ' ')"
+          mkdir -p supabase/functions
+          for f in $FNS; do
+            echo "$f" | grep -Eq '^[a-z0-9_-]+$' && [ -d "backend/functions/$f" ] || { echo "::error::No function called $f in backend/functions"; exit 1; }
+            rm -rf "supabase/functions/$f" && cp -r "backend/functions/$f" "supabase/functions/$f"
+            npx --yes supabase@2 functions deploy "$f" --project-ref mwmmhqzjowdpvguohgea --no-verify-jwt --use-api --yes > fn.log 2>&1 && echo "$f function deployed $(grep -o "ride-20[0-9a-z-]*" "backend/functions/$f/index.ts" | head -1)" || { tail -5 fn.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
+          done

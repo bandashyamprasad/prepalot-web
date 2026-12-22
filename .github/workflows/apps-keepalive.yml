@@ -1,0 +1,31 @@
+# Apps jobs (not part of the website). Free Supabase projects are paused after about a week with no use.
+# This asks each app project one small question twice a week so none of them goes to sleep while few people use the apps.
+# It stores nothing: the Cruixo calls try to join a ride code that does not exist, the pinakl call reads one row id that the public key is not allowed to see.
+name: "Apps: keep Supabase projects awake"
+on:
+  schedule:
+    - cron: "11 5 * * 1,4"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask each project a small question
+        run: |
+          bad=0
+          ask() { # name, then curl arguments. A 5xx answer or no answer means the project is asleep or down.
+            n="$1"; shift
+            code=$(curl -s -o /dev/null -m 40 --retry 2 --retry-delay 20 -w '%{http_code}' "$@" || true)
+            echo "$n: $code"
+            case "$code" in 000|5*) bad=1; echo "::error::$n did not answer ($code). Open the Supabase dashboard and press Restore if it says Paused.";; esac
+          }
+          J='{"action":"join","code":"KEEPAWAKE0","name":"keep-awake"}'
+          ask "cruixo"            -X POST -H 'content-type: application/json' -d "$J" https://mwmmhqzjowdpvguohgea.supabase.co/functions/v1/ride
+          ask "cruixo spill-over" -X POST -H 'content-type: application/json' -d "$J" https://spmzsdvdtxmfklzdcmuz.supabase.co/functions/v1/ride
+          K='sb_publishable_l_0_tVvg64NRBlS6P4p-8A_cH99ZClS' # public key, the same one the Swara Shuddhi site ships
+          ask "pinakl (shared)"   -H "apikey: $K" "https://zerrijyyrxqhovkxnocs.supabase.co/rest/v1/ss_submissions?select=id&limit=1"
+          exit $bad

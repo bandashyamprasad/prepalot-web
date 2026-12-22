@@ -1,0 +1,55 @@
+# Apps jobs (not part of the website). Publishes pinakl.in (private repo pinakl.in, folder public/ plus functions/) to Cloudflare Pages.
+# Added 22 Dec 2026 so the site no longer needs the PC. Runs here because this repository is public, so the minutes are free.
+# This log is public until export-logs.yml moves it to R2, so no step may print a key or private data.
+name: "Apps: pinakl.in deploy"
+on:
+  schedule:
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Also publish a Worker (only after changing files in workers/)"
+        type: choice
+        options: [none, hosts, notify, both]
+        default: none
+permissions:
+  contents: read
+concurrency:
+  group: apps-pinakl-deploy
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check secret
+        env: { T: '${{ secrets.APPS_REPO_TOKEN }}' }
+        run: |
+          [ -n "$T" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/pinakl.in
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Skip if nothing changed
+        id: chg
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$(git log --since='30 hours ago' --format=%h -- public functions wrangler.toml)" ]; then echo skip=1 >> "$GITHUB_OUTPUT"; echo "No changes"; fi
+      - name: Deploy the site to Cloudflare Pages
+        if: steps.chg.outputs.skip != '1'
+        run: |
+          sh scripts/stamp.sh
+          npx --yes wrangler@4 pages deploy public --project-name pinakl --branch main --commit-dirty=true > deploy.log 2>&1 && { grep -E "Uploaded|Deployment complete|Success" deploy.log | sed -E 's#https://[^ ]+#(address hidden)#g' | tail -3; } || { tail -5 deploy.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
+      - name: Publish the Workers that were asked for
+        if: github.event_name == 'workflow_dispatch' && inputs.workers != 'none'
+        run: |
+          case "${{ inputs.workers }}" in both) list="hosts notify";; *) list="${{ inputs.workers }}";; esac
+          for w in $list; do
+            npx --yes wrangler@4 deploy --config "workers/$w/wrangler.toml" > "w-$w.log" 2>&1 && echo "Worker $w published" || { tail -5 "w-$w.log" | sed -E 's#https://[^ ]+#(address hidden)#g'; echo "::error::Worker $w was not published. The Cloudflare token may lack the Workers Scripts: Edit permission."; exit 1; }
+          done
