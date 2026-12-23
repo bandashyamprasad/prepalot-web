@@ -72,10 +72,10 @@
    "name": "Apps: Cruixo SOS check"
   },
   "apps-ingresense-build.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-23T07:40:27Z",
-   "last_result": "ok",
-   "last_run": "2026-12-23T07:57:58Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T10:54:11Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T10:54:11Z",
    "last_success": "2026-12-23T07:57:58Z",
    "name": "Apps: IngreSense build"
   },
@@ -191,11 +191,11 @@
    "name": "Apps: Prepalot key fingerprint"
   },
   "apps-prepalot-release.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-23T10:44:28Z",
-   "last_result": "failed",
-   "last_run": "2026-12-23T10:44:28Z",
-   "last_success": "2026-12-22T03:29:39Z",
+   "last_result": "ok",
+   "last_run": "2026-12-23T10:54:40Z",
+   "last_success": "2026-12-23T10:54:40Z",
    "name": "Apps: Prepalot release"
   },
   "apps-r2-cleanup.yml": {
@@ -324,8 +324,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T09:55:52Z",
-   "last_success": "2026-12-23T09:55:52Z",
+   "last_run": "2026-12-23T10:53:02Z",
+   "last_success": "2026-12-23T10:53:02Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -373,8 +373,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T10:47:34Z",
-   "last_success": "2026-12-23T10:47:34Z",
+   "last_run": "2026-12-23T10:53:58Z",
+   "last_success": "2026-12-23T10:53:58Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -495,5 +495,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T10:48:58Z"
+ "written_at": "2026-12-23T10:54:48Z"
 }
