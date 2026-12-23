@@ -1,0 +1,8 @@
+# Builds that must never be deleted by the monthly clean-up (apps-r2-cleanup.yml). One per line: app/version.
+# Put here any version uploaded to Play or kept for another reason. The newest 3 of each app are always kept anyway.
+# A version matches by prefix, so prepalot/vc103 also covers vc103-run9. Apps: prepalot, cruixo, swara, morcket, ingresense.
+prepalot/vc101
+prepalot/vc103
+prepalot/vc105
+swara/1.0.118
+morcket/1.0.116

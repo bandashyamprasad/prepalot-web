@@ -4,6 +4,8 @@
 # "keep", and anything written in the last 6 hours. Dry run only lists; the plan is saved to prepalot-store cleanup/.
 name: "Apps: clean old builds in R2"
 on:
+  schedule:
+    - cron: "30 3 1 * *"   # monthly, runs in delete mode
   workflow_dispatch:
     inputs:
       mode:
@@ -12,20 +14,25 @@ on:
         default: dry-run
         options: [dry-run, delete]
       keep:
-        description: "Versions to keep as well, app/version, comma separated (for example prepalot/vc101,prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116)"
-        default: "prepalot/vc101,prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116"
+        description: "Extra versions to keep, app/version, comma separated. The standing list is apps/r2-keep.txt (for example prepalot/vc101,prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116)"
+        default: ""
 permissions:
   contents: read
 concurrency:
   group: apps-r2-cleanup
 jobs:
   clean:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/r2-keep.txt
+          persist-credentials: false
       - name: List, decide, and delete only in delete mode
         env:
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ github.event_name == 'schedule' && 'delete' || inputs.mode }}
           KEEP: ${{ inputs.keep }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -36,6 +43,10 @@ jobs:
           import os, re, json, datetime as dt, boto3
           mode = os.environ["MODE"]
           keep_extra = [k.strip() for k in os.environ["KEEP"].split(",") if k.strip()]
+          keep_extra += [l.split("#")[0].strip() for l in open("apps/r2-keep.txt") if l.split("#")[0].strip()]
+          APPS = {"prepalot", "cruixo", "swara", "morcket", "ingresense"}
+          VER = re.compile(r"^(vc\d+(-run\d+)?|\d+(\.\d+)+(-.+)?)$")
+          problems = []
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           now = dt.datetime.now(dt.timezone.utc)
@@ -54,6 +65,9 @@ jobs:
               for (app, ver) in groups:
                   apps.setdefault(app, []).append(ver)
               for app, vers in sorted(apps.items()):
+                  if app not in APPS: problems.append("unknown app folder %s/%s" % (bucket, app))
+                  for v in vers:
+                      if not VER.match(v): problems.append("unknown version folder %s/%s/%s" % (bucket, app, v))
                   order = sorted(vers, key=lambda v: [int(x) for x in re.findall(r"\d+", v)], reverse=True)
                   for i, ver in enumerate(order):
                       g = groups[(app, ver)]
@@ -65,10 +79,16 @@ jobs:
                       if not why: total_del += g["bytes"]
                       plan.append({"bucket": bucket, "app": app, "version": ver, "files": len(g["keys"]), "mb": round(g["bytes"] / 1e6, 1), "keep": why or "", "keys": [] if why else g["keys"]})
                       print("%-18s %-10s %-22s %4d files %8.1f MB  %s" % (bucket, app, ver, len(g["keys"]), g["bytes"] / 1e6, ("KEEP: " + why) if why else "DELETE"))
+          for a in sorted({(p["bucket"], p["app"]) for p in plan}):
+              rows = [p for p in plan if (p["bucket"], p["app"]) == a]
+              if any(not p["keep"] for p in rows) and sum(1 for p in rows if p["keep"]) < 3: problems.append("would leave fewer than 3 builds for %s/%s" % a)
           print("builds total %.2f GB, would remove %.2f GB" % (total_before / 1e9, total_del / 1e9))
           name = "cleanup/%s-%s.json" % (now.strftime("%Y%m%d-%H%M"), mode)
           s3.put_object(Bucket="prepalot-store", Key=name, Body=json.dumps(plan).encode(), ContentType="application/json")
           print("plan saved to prepalot-store/" + name)
+          if problems:
+              print("STOPPED, nothing deleted:"); [print(" -", x) for x in problems]
+              if mode == "delete": raise SystemExit(1)
           if mode == "delete":
               n = 0
               for p in plan:
