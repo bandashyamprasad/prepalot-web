@@ -55,14 +55,21 @@ jobs:
       - name: Show which key signs this build (public fingerprint only)
         run: keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "Alias name|SHA1"
       - run: bash patch-release.sh > /dev/null
-      - run: cd android && ./gradlew --no-daemon -q bundleRelease assembleRelease
+      - run: cd android && ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug
       - run: bash check-manifest.sh release
+      - name: Universal APK from the AAB (what a phone would get from it)
+        run: |
+          set -e
+          curl -sSfL -o "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --bundle=android/app/build/outputs/bundle/release/app-release.aab --output="$RUNNER_TEMP/u.apks" --mode=universal \
+            --ks="$KEYSTORE_PATH" --ks-pass="pass:$KEYSTORE_PASSWORD" --ks-key-alias="$KEY_ALIAS" --key-pass="pass:$KEY_PASSWORD"
+          unzip -oq "$RUNNER_TEMP/u.apks" universal.apk -d "$RUNNER_TEMP/uni"
       - name: Check the APK and collect the files
         id: pack
         run: |
           set -e
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1); AAB=android/app/build/outputs/bundle/release/app-release.aab
+          APK="$RUNNER_TEMP/uni/universal.apk"; AAB=android/app/build/outputs/bundle/release/app-release.aab
           "$BT/apksigner" verify --verbose --print-certs "$APK" | grep -E "Verifies|SHA-1"
           "$BT/aapt" dump badging "$APK" > badging.txt
           grep -q "name='in.prepalot.app'" badging.txt
@@ -71,7 +78,7 @@ jobs:
           echo "APK=$APK" >> "$GITHUB_ENV"
           mkdir -p out
           if [ "${{ steps.ks.outputs.real }}" = "1" ]; then N=prepalot-vc$VC-release; else N=prepalot-vc$VC-TEST-KEY-NOT-FOR-PLAY; fi
-          cp "$AAB" "out/$N.aab"; cp "$APK" "out/$N.apk"
+          cp "$AAB" "out/$N.aab"; cp "$APK" "out/$N-universal.apk"
           (cd out && sha256sum * > SHA256SUMS.txt)
           echo "version code $VC; real upload key: ${{ steps.ks.outputs.real }}; source $(git rev-parse --short HEAD)" > out/BUILD.txt
       - name: Enable KVM
@@ -88,21 +95,14 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: |
-            adb install -r "$APK"
-            adb shell monkey -p in.prepalot.app -c android.intent.category.LAUNCHER 1
-            sleep 25
-            adb exec-out screencap -p > out/screenshot.png
-            adb shell pidof in.prepalot.app
-            adb shell dumpsys window | grep -i mCurrentFocus | tee focus.txt
-            grep -q "in.prepalot.app" focus.txt
-            test $(stat -c%s out/screenshot.png) -gt 20000
+          profile: pixel_6
+          script: node tools/emulator-check.mjs "$APK" android/app/build/outputs/apk/debug/app-debug.apk out
       - name: Keep the public fingerprint and version in the repo (no secrets)
         if: always() && steps.pack.outcome == 'success'
         run: |
           mkdir -p "$RUNNER_TEMP/note"
           { echo "run ${{ github.run_number }}  version code ${{ steps.pack.outputs.vcode }}  real upload key: ${{ steps.ks.outputs.real }}"
-            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "SHA1|SHA-1" | head -1; echo "R2: builds/prepalot/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/"; cat out/SHA256SUMS.txt; } > "$RUNNER_TEMP/note/prepalot-build.txt"
+            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "SHA1|SHA-1" | head -1; echo "R2: builds/prepalot/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/"; cat out/SHA256SUMS.txt; grep -E "^(PASS|FAIL|3D|website|test|after|[0-9]+ failed)" out/results.txt 2>/dev/null; } > "$RUNNER_TEMP/note/prepalot-build.txt"
           cat "$RUNNER_TEMP/note/prepalot-build.txt"
           git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
           cd "$RUNNER_TEMP/pw" && mkdir -p status && cp "$RUNNER_TEMP/note/prepalot-build.txt" status/prepalot-build.txt
@@ -119,6 +119,7 @@ jobs:
         run: |
           set -e
           echo "emulator check: ${{ steps.emu.outcome }}" >> out/BUILD.txt
+          cat out/results.txt 2>/dev/null >> out/BUILD.txt || true
           EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; P="s3://prepalot-store/builds/prepalot"
           aws s3 cp out "$P/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/" --recursive --endpoint-url "$EP" --only-show-errors
           echo "Stored under builds/prepalot/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/ in the bucket prepalot-store."
