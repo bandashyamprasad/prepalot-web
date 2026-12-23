@@ -1,0 +1,195 @@
+# Kaalavartha Android build, signing and emulator check. It runs in this public repository because its minutes are free. By hand only,
+# owner only. The game's source is private: it is read from one file in the private R2 bucket label-reader-data, under
+# private/source/kaalavartha/ (made by tools/android/make-source.sh in the game's own folder). No key to the game's repository is needed.
+# The finished files (APK, AAB, pictures, logs) are never attached to the run. They go to private/builds/kaalavartha/<version>/ in that bucket.
+# This log is public, so nothing here prints source, file names from the game, secrets or environment.
+name: "Apps: Kaalavartha build"
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Name of the source file, as make-source.sh printed it (kaalavartha-src-....tar.gz)"
+        required: true
+      sha256:
+        description: "Its sha256, as make-source.sh printed it"
+        required: true
+      verify:
+        description: "Also start the app on an emulator and check it (about 15 minutes more)"
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: apps-kaalavartha-build
+env:
+  BUNDLETOOL_VERSION: "1.18.1"
+  BUCKET: label-reader-data
+jobs:
+  build:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check secrets and input
+        env:
+          K1: ${{ secrets.KAALAVARTHA_KEYSTORE_BASE64 }}
+          K2: ${{ secrets.KAALAVARTHA_KEYSTORE_PASSWORD }}
+          K3: ${{ secrets.KAALAVARTHA_KEY_ALIAS }}
+          K4: ${{ secrets.KAALAVARTHA_KEY_PASSWORD }}
+          K5: ${{ secrets.R2_ACCESS_KEY_ID }}
+          K6: ${{ secrets.R2_ACCOUNT_ID }}
+          SRC: ${{ inputs.source }}
+          SUM: ${{ inputs.sha256 }}
+        run: |
+          for v in K1 K2 K3 K4 K5 K6; do [ -n "${!v}" ] || { echo "::error::A required secret is not set ($v)"; exit 1; }; done
+          [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
+          [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Version
+        id: meta
+        run: |
+          CODE=$((100 + GITHUB_RUN_NUMBER))
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "vname=1.0.$CODE" >> "$GITHUB_OUTPUT"
+          echo "Version 1.0.$CODE (code $CODE)"
+      - name: Get the source from private storage and check it
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          SRC: ${{ inputs.source }}
+          SUM: ${{ inputs.sha256 }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          s3.download_file(os.environ["BUCKET"], "private/source/kaalavartha/" + os.environ["SRC"], os.environ["RUNNER_TEMP"] + "/src.tar.gz")
+          PY
+          echo "$SUM  $RUNNER_TEMP/src.tar.gz" | sha256sum -c - > /dev/null || { echo "::error::The source file is not the one you named"; exit 1; }
+          mkdir game && tar xzf "$RUNNER_TEMP/src.tar.gz" -C game
+          echo "Source is the right file"
+      - name: Build the files that go inside the app
+        working-directory: game
+        run: |
+          bash tools/build-app.sh > "$RUNNER_TEMP/web.log" 2>&1 || { echo "::error::The app's files could not be built. Run tools/build-app.sh on the PC to see why"; exit 1; }
+          tail -1 "$RUNNER_TEMP/web.log"
+      - name: Add the Android project
+        working-directory: game
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
+          npx cap add android > /dev/null
+          bash patch-android.sh > /dev/null
+          npx cap sync android > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-kaalavartha-${{ runner.os }}-${{ hashFiles('game/package-lock.json', 'game/patch-android.sh') }}
+          restore-keys: gradle-kaalavartha-${{ runner.os }}-
+      - name: Upload key
+        env:
+          B64: ${{ secrets.KAALAVARTHA_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.KAALAVARTHA_KEYSTORE_PASSWORD }}
+          KKP: ${{ secrets.KAALAVARTHA_KEY_PASSWORD }}
+        run: |
+          umask 077
+          echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf '%s' "$KSP" > "$RUNNER_TEMP/ks.txt"; printf '%s' "$KKP" > "$RUNNER_TEMP/key.txt"
+      - name: Build the AAB (and the debug APK for the emulator)
+        working-directory: game/android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KAALAVARTHA_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KAALAVARTHA_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KAALAVARTHA_KEY_PASSWORD }}
+          VERSION_CODE: ${{ steps.meta.outputs.code }}
+          VERSION_NAME: ${{ steps.meta.outputs.vname }}
+        # Gradle's messages can quote source lines and file names, so they go to private storage, never to this public log.
+        run: |
+          ./gradlew --no-daemon -q bundleRelease ${{ inputs.verify && 'assembleDebug' || '' }} > "$RUNNER_TEMP/gradle.log" 2>&1 || {
+            mkdir -p "$GITHUB_WORKSPACE/out" && cp "$RUNNER_TEMP/gradle.log" "$GITHUB_WORKSPACE/out/gradle.log"
+            echo "::error::The Android build failed. The full messages are in gradle.log in private storage"; exit 1; }
+      - name: Check the AAB and make the test APK from it
+        env:
+          KSA: ${{ secrets.KAALAVARTHA_KEY_ALIAS }}
+          V: ${{ steps.meta.outputs.vname }}
+          CODE: ${{ steps.meta.outputs.code }}
+        run: |
+          set -euo pipefail
+          AAB=$(ls game/android/app/build/outputs/bundle/release/*.aab)
+          curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
+          java -jar bundletool.jar validate --bundle="$AAB" > /dev/null
+          java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.txt
+          grep -q 'package="in.kaalavartha.app"' manifest.txt
+          grep -q "versionCode=\"$CODE\"" manifest.txt
+          grep -q 'targetSdkVersion="36"' manifest.txt || { echo "::error::The target SDK is not 36"; exit 1; }
+          if grep -q 'debuggable="true"' manifest.txt; then echo "::error::The release app is debuggable"; exit 1; fi
+          # exactly these permissions, and AndroidX's own private one that every app has
+          grep -o '<uses-permission[^>]*name="[^"]*"' manifest.txt | sed 's/.*name="//;s/"$//' | sort -u > perms.txt
+          printf '%s\n' android.permission.INTERNET android.permission.MODIFY_AUDIO_SETTINGS android.permission.RECORD_AUDIO in.kaalavartha.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | sort > want.txt
+          diff want.txt perms.txt || { echo "::error::The permissions are not the ones agreed (< agreed, > found)"; exit 1; }
+          java -jar bundletool.jar build-apks --bundle="$AAB" --mode=universal --output=universal.apks --ks="$RUNNER_TEMP/upload.jks" --ks-pass="file:$RUNNER_TEMP/ks.txt" --ks-key-alias="$KSA" --key-pass="file:$RUNNER_TEMP/key.txt" > /dev/null
+          unzip -o -q universal.apks -d uni
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          # the Google entry for the phone sign-in only knows this key. The fingerprint is public: it is in every copy of the app.
+          "$BT/apksigner" verify --print-certs uni/universal.apk > sign.txt
+          grep -qi '64ba9ba50e6987f5355f1027146012a9e7808f80' sign.txt || { echo "::error::Signed with another key than the Kaalavartha upload key"; exit 1; }
+          if unzip -l uni/universal.apk | grep -q '\.so$'; then "$BT/zipalign" -c -P 16 4 uni/universal.apk || { echo "::error::Not aligned for 16 KB pages"; exit 1; }; fi
+          unzip -l uni/universal.apk > list.txt
+          grep -q 'assets/public/js/app_shell.js' list.txt
+          if grep -qE 'assets/public/(dev/|sw\.js)' list.txt; then echo "::error::Test pages or the service worker are inside the app"; exit 1; fi
+          MB=$(( $(stat -c %s uni/universal.apk) / 1048576 )); echo "APK $MB MB, AAB $(( $(stat -c %s "$AAB") / 1048576 )) MB"
+          [ "$MB" -lt 190 ] || { echo "::error::Over 190 MB: Google Play starts to warn people on mobile data at 200"; exit 1; }
+          mkdir out; cp "$AAB" "out/kaalavartha-$V-release.aab"; cp uni/universal.apk "out/kaalavartha-$V-test.apk"
+          (cd out && sha256sum * > SHA256.txt)
+          echo "Checks passed: valid bundle, permissions, target SDK, upload key, 16 KB pages, size"
+      - name: Remove the key from the machine
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" "$RUNNER_TEMP/ks.txt" "$RUNNER_TEMP/key.txt"
+      - name: Enable KVM for the emulator
+        if: ${{ inputs.verify }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start the emulator and check the app
+        if: ${{ inputs.verify }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          working-directory: game
+          script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk android/app/build/outputs/apk/debug/app-debug.apk ../emu-out
+      - name: Copy the files to private storage (R2)
+        if: ${{ always() && steps.meta.outputs.vname != '' }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          PREFIX: private/builds/kaalavartha/${{ steps.meta.outputs.vname }}/
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, glob, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          n = 0
+          for pat, sub in (("out/*", ""), ("emu-out/*", "emu/")):
+              for f in glob.glob(pat):
+                  if os.path.isfile(f) and (f.endswith((".aab", ".apk")) or os.path.getsize(f) < 20_000_000):
+                      s3.upload_file(f, os.environ["BUCKET"], os.environ["PREFIX"] + sub + os.path.basename(f)); n += 1
+          print("copied", n, "files to", os.environ["PREFIX"])
+          PY
