@@ -168,10 +168,10 @@
    "name": "Apps: Market Replay daily data"
   },
   "apps-morcket-release.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-23T12:17:11Z",
-   "last_result": "ok",
-   "last_run": "2026-12-23T12:23:14Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T14:28:47Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T14:28:47Z",
    "last_success": "2026-12-23T12:23:14Z",
    "name": "Apps: Morcket release"
   },
@@ -387,8 +387,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T14:21:53Z",
-   "last_success": "2026-12-23T14:21:53Z",
+   "last_run": "2026-12-23T14:24:12Z",
+   "last_success": "2026-12-23T14:24:12Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -509,5 +509,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T14:24:07Z"
+ "written_at": "2026-12-23T14:29:13Z"
 }
