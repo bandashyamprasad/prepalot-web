@@ -5,10 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       api: { description: "Android API level", required: false, default: "36" }
+      ref: { description: "Branch of the app repository", required: false, default: "main" }
+      script: { description: "Check to run (a script in tools/ci)", required: false, default: "focus.sh" }
 permissions:
   contents: read
 concurrency:
-  group: apps-swara-audio-check
+  group: apps-swara-audio-check-${{ inputs.ref }}-${{ inputs.script }}-${{ inputs.api }}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: bandashyamprasad/mantra-helper
+          ref: ${{ inputs.ref }}
           token: ${{ secrets.APPS_REPO_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -54,6 +57,9 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: sh tools/ci/focus.sh
+          script: sh tools/ci/${{ inputs.script }}
       - name: Result
-        run: cat focus.txt
+        if: always()
+        run: |
+          cat *.txt | grep -aE '^(ok|FAIL) |TEST (PASSED|FAILED)' || true
+          ! grep -aE 'TEST FAILED' *.txt && grep -aq 'TEST PASSED' *.txt
