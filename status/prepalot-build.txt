@@ -1,35 +1,35 @@
-run 7  version code 107  real upload key: 1
+run 8  version code 108  real upload key: 1
 	 SHA1: DA:D0:95:8D:85:FE:1D:F2:C6:DD:CA:85:5B:5D:5E:31:62:77:2E:82
-R2: builds/prepalot/vc107-run7/
-03c5be61f885ff237eeaf1df1dbac634587ad88a16a946ba3b4f702871f7a6b8  prepalot-vc107-release-universal.apk
-ca1563009b66512cfb38734e494af3821f1daf815a032e029cb1aadbdbf24c40  prepalot-vc107-release.aab
+R2: builds/prepalot/vc108-run8/
+56d959d85b25c974335422d7328edf9e6ac47c5f3fe259aa6da0f01940d4a2ab  prepalot-vc108-release-universal.apk
+67a30ba85b1a3130b5977e0247786cb21fd6917bcc94c5d0ef0d992646648bde  prepalot-vc108-release.aab
 PASS release APK installs
-FAIL app is in front after start
+PASS app is in front after start
 PASS website reachable from the app
-FAIL Back on the home page asks before closing
+PASS Back on the home page asks before closing
 PASS prepalot.in App Link is verified (verified)
-before the link: mCurrentFocus=Window{906bd4d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+before the link: mCurrentFocus=Window{81505f8 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
-after the link: mCurrentFocus=Window{906bd4d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-FAIL the sign-in return link opens the app
+after the link: mCurrentFocus=Window{81505f8 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
+PASS the sign-in return link opens the app
 PASS debug APK installs
 PASS no Cloudflare block on the home page
+test: native Google plugin present: true
 website's Pinakl switch: 200 {"on":false}
-test page: Free ACT Mock Test 2026 | Prepalot (1770 ms)
+test page: Free ACT Mock Test 2026 | Prepalot (1508 ms)
 test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
-test screen text: The check did not finish Check your connection. If you use an ad blocker or a private DNS, allow challenges.cloudflare.com, then try again. Try againGo back
+test screen text: One quick check Tick the box to go on.
 history entries: 4
-3D engine: loaded in 2764 ms, longest freeze 62 ms (emulator graphics, slower than a phone)
-FAIL 3D engine: Back leaves the page (40119 ms)
-test: after Back on engine: exit dialog false, history 5, PrepalotBack false
-history entries: 6
-3D transformer: loaded in 1593 ms, longest freeze 18 ms (emulator graphics, slower than a phone)
-FAIL 3D transformer: Back leaves the page (40099 ms)
-test: after Back on transformer: exit dialog false, history 7, PrepalotBack false
-history entries: 8
-3D dc-motor: loaded in 1609 ms, longest freeze 7 ms (emulator graphics, slower than a phone)
-FAIL 3D dc-motor: Back leaves the page (40103 ms)
-test: after Back on dc-motor: exit dialog false, history 9, PrepalotBack false
-after pressing Log in: in front com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
-after pressing Log in: page https://accounts.google.com/v3/signin/identifier
-6 failed
+3D engine: loaded in 1541 ms, longest freeze 201 ms (emulator graphics, slower than a phone)
+PASS 3D engine: Back leaves the page (280 ms)
+history entries: 5
+3D transformer: loaded in 1507 ms, longest freeze 13 ms (emulator graphics, slower than a phone)
+PASS 3D transformer: Back leaves the page (304 ms)
+history entries: 5
+3D dc-motor: loaded in 1507 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
+PASS 3D dc-motor: Back leaves the page (286 ms)
+after pressing Log in: in front in.prepalot.app/in.prepalot.app.MainActivity
+test: after Log in, screen: 
+after pressing Log in: page https://prepalot.in/
+0 failed
