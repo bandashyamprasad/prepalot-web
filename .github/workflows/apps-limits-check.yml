@@ -1,0 +1,88 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 23 Dec 2026.
+# Once a day: measures what it can read against the free limits and opens a GitHub issue when something reaches 70%.
+# This repository is public, so the log and the issues show only names and percentages, never keys or exact figures.
+name: "Apps: free limits check"
+on:
+  schedule:
+    - cron: "40 4 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: apps-limits-check
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Measure and warn
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PINAKL_TOKEN: ${{ secrets.CRUIXO_SUPABASE_ACCESS_TOKEN }}
+          OLD_TOKEN: ${{ secrets.SUPABASE_OLD_READ_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, datetime as dt, boto3
+          WARN = 70
+          rows = []   # (name, percent or None, note)
+          def api(method, url, token, body=None):
+              r = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json", "User-Agent": "limits-check"})
+              try:
+                  return json.load(urllib.request.urlopen(r, timeout=90))
+              except Exception as e:
+                  return {"error": str(e)[:60]}
+          def sql(token, ref, q):
+              d = api("POST", "https://api.supabase.com/v1/projects/%s/database/query" % ref, token, {"query": q})
+              return d[0] if isinstance(d, list) and d else {}
+          def lines_per_day(token, ref):
+              now = dt.datetime.now(dt.timezone.utc); st = (now - dt.timedelta(hours=23)).strftime("%Y-%m-%dT%H:%M:%SZ")
+              q = urllib.parse.quote("select count() c from logs")
+              d = api("GET", "https://api.supabase.com/v1/projects/%s/analytics/endpoints/logs?sql=%s&iso_timestamp_start=%s&iso_timestamp_end=%s" % (ref, q, st, now.strftime("%Y-%m-%dT%H:%M:%SZ")), token)
+              try: return int(d["result"][0]["c"])
+              except Exception: return None
+          KB_PER_LINE = 1.9   # measured by the Cruixo work from real log lines
+          # Supabase accounts: name -> (token, projects). Log quota and function calls are counted per account.
+          accounts = {"Pinakl account": (os.environ.get("PINAKL_TOKEN"), [("cruixo", "mwmmhqzjowdpvguohgea"), ("pinakl", "zerrijyyrxqhovkxnocs")]),
+                      "Old account": (os.environ.get("OLD_TOKEN"), [("prepalot", "atpelambkmpakdlkqefg"), ("ride-tracker", "spmzsdvdtxmfklzdcmuz")])}
+          for acc, (tok, projects) in accounts.items():
+              if not tok:
+                  rows.append((acc, None, "not measured, no read token yet")); continue
+              lines = 0; ok = True
+              for name, ref in projects:
+                  r = sql(tok, ref, "select pg_database_size(current_database()) b")
+                  if r.get("b") is not None: rows.append(("Supabase database " + name, round(int(r["b"]) / 500e6 * 100), ""))
+                  n = lines_per_day(tok, ref)
+                  if n is None: ok = False
+                  else: lines += n
+              if ok: rows.append(("Supabase logs " + acc + " (per month, projected)", round(lines * KB_PER_LINE * 30 / 1e6 / 1000 * 100), "estimate"))
+              else: rows.append(("Supabase logs " + acc, None, "not measured"))
+              if acc == "Pinakl account":
+                  r = sql(tok, "mwmmhqzjowdpvguohgea", "select coalesce(sum(calls),0) c from usage_daily where day >= date_trunc('month', now())::date")
+                  if r.get("c") is not None: rows.append(("Cruixo function calls this month (of 500,000)", round(int(r["c"]) / 5000), ""))
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          total = 0
+          for b in [x["Name"] for x in s3.list_buckets()["Buckets"]]:
+              for page in s3.get_paginator("list_objects_v2").paginate(Bucket=b):
+                  total += sum(o["Size"] for o in page.get("Contents", []))
+          rows.append(("Cloudflare R2 storage (of 10 GB)", round(total / 10e9 * 100), ""))
+          open_issues = api("GET", "https://api.github.com/repos/%s/issues?state=open&labels=limits-check&per_page=100" % os.environ["REPO"], os.environ["GH_TOKEN"])
+          open_issues = open_issues if isinstance(open_issues, list) else []
+          for name, pct, note in rows:
+              print("%-62s %s" % (name, ("%d%%" % pct) if pct is not None else note))
+              title = "Free limit warning: " + name
+              mine = [i for i in open_issues if i["title"] == title]
+              if pct is not None and pct >= WARN and not mine:
+                  api("POST", "https://api.github.com/repos/%s/issues" % os.environ["REPO"], os.environ["GH_TOKEN"],
+                      {"title": title, "body": "This is at about %d%% of its free limit (the warning level is %d%%). Checked by apps-limits-check.yml. Details are in the apps README." % (pct, WARN), "labels": ["limits-check"], "assignees": ["bandashyamprasad"]})
+              if pct is not None and pct < WARN - 10 and mine:
+                  api("PATCH", mine[0]["url"], os.environ["GH_TOKEN"], {"state": "closed"})
+          PY
