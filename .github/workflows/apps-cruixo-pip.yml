@@ -1,5 +1,5 @@
 # Apps jobs (not part of the website). Cruixo: debug APK on an emulator, pictures of the real floating (picture-in-picture) window.
-# No signing key or other secret goes into the build. The pictures show a made-up test ride that is ended by the check; kept one day.
+# No signing key or other secret goes into the build. The pictures show a made-up test ride that is ended by the check.
 name: "Apps: Cruixo floating window check"
 on:
   workflow_dispatch:
@@ -52,10 +52,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash .github/verify/pip.sh
-      - uses: actions/upload-artifact@v4
+      # The pictures go into the log as small JPEGs (export-logs moves the log to R2 soon after).
+      - name: Pictures
         if: always()
-        with:
-          name: pip-pictures
-          path: pip-out
-          retention-days: 1
-          if-no-files-found: ignore
+        run: |
+          cd pip-out 2>/dev/null || exit 0
+          for f in *.png; do convert "$f" -resize 360x -quality 78 /tmp/p.jpg; echo "PIC ${f%.png} $(base64 -w0 /tmp/p.jpg)"; done
