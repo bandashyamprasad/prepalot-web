@@ -1,7 +1,7 @@
 # Apps jobs (not part of the website). Added by Claude for Shyam, 23 Dec 2026.
 # Removes OLD app builds from R2 and nothing else. Looks only under builds/<app>/<version>/ in prepalot-store and
 # private/builds/<app>/<version>/ in label-reader-data. Keeps the newest 3 versions of each app, anything named in
-# "keep", and anything written in the last 3 days. Dry run only lists; the plan is saved to prepalot-store cleanup/.
+# "keep", and anything written in the last 6 hours. Dry run only lists; the plan is saved to prepalot-store cleanup/.
 name: "Apps: clean old builds in R2"
 on:
   workflow_dispatch:
@@ -60,7 +60,7 @@ jobs:
                       why = None
                       if i < 3: why = "newest 3"
                       elif any(k.split("/", 1)[0] == app and ver.startswith(k.split("/", 1)[1]) for k in keep_extra if "/" in k): why = "named in keep"
-                      elif (now - g["newest"]).days < 3: why = "written in the last 3 days"
+                      elif (now - g["newest"]).total_seconds() < 6 * 3600: why = "written in the last 6 hours (build in progress)"
                       total_before += g["bytes"]
                       if not why: total_del += g["bytes"]
                       plan.append({"bucket": bucket, "app": app, "version": ver, "files": len(g["keys"]), "mb": round(g["bytes"] / 1e6, 1), "keep": why or "", "keys": [] if why else g["keys"]})
