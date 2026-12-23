@@ -7,7 +7,7 @@ This repository is public: tool output goes to a log file that is stored in priv
 import base64, concurrent.futures, datetime, gzip, json, os, shutil, sqlite3, subprocess, sys, tarfile, time
 from pathlib import Path
 
-from r2 import R2
+from r2 import BUCKET, R2
 
 HERE = Path(__file__).resolve().parent
 APP = Path(os.environ["LR_APP"]).resolve()  # checkout of the private app repository
@@ -100,8 +100,24 @@ def reuse(store):
     return state, state.get("sources", {})
 
 
+def tidy(store):
+    """delete the merged database that keep_db stored, and show how much each folder of the bucket holds"""
+    store.delete(DB_COPY)
+    say("deleted", DB_COPY)
+    sizes = {}
+    for page in store.s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET):
+        for o in page.get("Contents", []):
+            k = "/".join(o["Key"].split("/")[:2 if o["Key"].startswith("private/") else 1])
+            n, b = sizes.get(k, (0, 0))
+            sizes[k] = (n + 1, b + o["Size"])
+    for k, (n, b) in sorted(sizes.items(), key=lambda x: -x[1][1]):
+        say("  %8.1f MB %5d  %s" % (b / 1e6, n, k))
+
+
 def main(store):
     say("R2 access through", store.how)
+    if os.environ.get("LR_TIDY") == "1":
+        return tidy(store)
     again = os.environ.get("LR_REUSE_DB") == "1"
     state, sources = reuse(store) if again else prepare(store)
     if os.environ.get("LR_KEEP_DB") == "1" and not again:
