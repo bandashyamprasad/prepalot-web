@@ -66,10 +66,10 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            ~/.gradle/caches
+            ~/.gradle/caches/modules-2
             ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('android-app/package.json', 'android-app/patch.py') }}
-          restore-keys: gradle-${{ runner.os }}-
+          key: gradle-ingresense-${{ runner.os }}-${{ hashFiles('android-app/package.json', 'android-app/patch.py') }}
+          restore-keys: gradle-ingresense-${{ runner.os }}-
       - name: Upload keystore
         env:
           B64: ${{ secrets.INGRESENSE_KEYSTORE_BASE64 }}
