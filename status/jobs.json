@@ -51,8 +51,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T15:46:34Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T15:53:42Z",
-   "last_success": "2026-12-23T15:53:42Z",
+   "last_run": "2026-12-23T16:28:46Z",
+   "last_success": "2026-12-23T16:28:46Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -99,6 +99,13 @@
    "last_run": "2026-12-23T09:28:46Z",
    "last_success": "2026-12-23T09:28:46Z",
    "name": "Apps: IngreSense site deploy"
+  },
+  "apps-ingresense-label-bench.yml": {
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T16:29:37Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T16:29:37Z",
+   "name": "Apps: IngreSense label bench"
   },
   "apps-kaalavartha-build.yml": {
    "failures_in_a_row": 9,
@@ -345,8 +352,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T16:23:54Z",
-   "last_success": "2026-12-23T16:23:54Z",
+   "last_run": "2026-12-23T16:25:19Z",
+   "last_success": "2026-12-23T16:25:19Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -394,8 +401,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T16:18:01Z",
-   "last_success": "2026-12-23T16:18:01Z",
+   "last_run": "2026-12-23T16:25:14Z",
+   "last_success": "2026-12-23T16:25:14Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -516,5 +523,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T16:25:10Z"
+ "written_at": "2026-12-23T16:33:23Z"
 }
