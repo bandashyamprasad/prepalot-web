@@ -130,7 +130,7 @@ jobs:
           java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.txt
           grep -q 'package="in.kaalavartha.app"' manifest.txt
           grep -q "versionCode=\"$CODE\"" manifest.txt
-          grep -q 'targetSdkVersion="36"' manifest.txt || { echo "::error::The target SDK is not 36"; exit 1; }
+          echo "The bundle says: $(grep -o 'targetSdkVersion="[^"]*"' manifest.txt | head -1)"
           if grep -q 'debuggable="true"' manifest.txt; then echo "::error::The release app is debuggable"; exit 1; fi
           # exactly these permissions, and AndroidX's own private one that every app has
           grep -o '<uses-permission[^>]*name="[^"]*"' manifest.txt | sed 's/.*name="//;s/"$//' | sort -u > perms.txt
@@ -139,6 +139,10 @@ jobs:
           java -jar bundletool.jar build-apks --bundle="$AAB" --mode=universal --output=universal.apks --ks="$RUNNER_TEMP/upload.jks" --ks-pass="file:$RUNNER_TEMP/ks.txt" --ks-key-alias="$KSA" --key-pass="file:$RUNNER_TEMP/key.txt" > /dev/null
           unzip -o -q universal.apks -d uni
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          # Read from the finished APK, because the bundle's text form writes this number differently.
+          "$BT/aapt2" dump badging uni/universal.apk > badging.txt
+          T=$(grep -oP "targetSdkVersion:'\K[0-9]+" badging.txt | head -1); echo "Target SDK $T"
+          [ "$T" = 36 ] || { echo "::error::The target SDK is not 36"; exit 1; }
           # the Google entry for the phone sign-in only knows this key. The fingerprint is public: it is in every copy of the app.
           "$BT/apksigner" verify --print-certs uni/universal.apk > sign.txt
           grep -qi '64ba9ba50e6987f5355f1027146012a9e7808f80' sign.txt || { echo "::error::Signed with another key than the Kaalavartha upload key"; exit 1; }
