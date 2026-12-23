@@ -79,10 +79,10 @@
    "name": "Apps: Cruixo SOS check"
   },
   "apps-cruixo-video.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-23T23:00:27Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-23T23:05:29Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T23:00:27Z",
+   "last_run": "2026-12-23T23:05:29Z",
    "name": "Apps - Cruixo Play video"
   },
   "apps-ingresense-build.yml": {
@@ -426,8 +426,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T22:59:12Z",
-   "last_success": "2026-12-23T22:59:12Z",
+   "last_run": "2026-12-23T23:03:26Z",
+   "last_success": "2026-12-23T23:03:26Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -442,8 +442,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-23T13:50:38Z",
-   "last_success": "2026-12-23T13:50:38Z",
+   "last_run": "2026-12-23T23:05:51Z",
+   "last_success": "2026-12-23T23:05:51Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -548,5 +548,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T23:03:21Z"
+ "written_at": "2026-12-23T23:06:12Z"
 }
