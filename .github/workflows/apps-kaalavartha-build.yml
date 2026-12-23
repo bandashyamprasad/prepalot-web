@@ -188,7 +188,7 @@ jobs:
           ram-size: 6144M
           cores: 4
           force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
           working-directory: game
           script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk android/app/build/outputs/apk/debug/app-debug.apk ../emu-out
