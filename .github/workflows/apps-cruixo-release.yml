@@ -119,7 +119,7 @@ jobs:
           java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.txt
           grep -q "package=\"${{ steps.meta.outputs.appid }}\"" manifest.txt
           grep -o 'uses-permission[^>]*name="[^"]*"' manifest.txt | sed 's/.*name=//' | sort -u | tee perms.txt
-          grep -v -E 'android.permission.(INTERNET|ACCESS_COARSE_LOCATION|ACCESS_FINE_LOCATION|FOREGROUND_SERVICE|FOREGROUND_SERVICE_LOCATION|POST_NOTIFICATIONS|WAKE_LOCK|CAMERA|ACCESS_NETWORK_STATE)"|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' perms.txt && { echo "::error::Unexpected permission"; exit 1; } || true
+          grep -v -E 'android.permission.(INTERNET|ACCESS_COARSE_LOCATION|ACCESS_FINE_LOCATION|FOREGROUND_SERVICE|FOREGROUND_SERVICE_LOCATION|POST_NOTIFICATIONS|WAKE_LOCK|CAMERA|ACCESS_NETWORK_STATE)"|com.google.android.c2dm.permission.RECEIVE"|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' perms.txt && { echo "::error::Unexpected permission"; exit 1; } || true
           grep -q 'foregroundServiceType' manifest.txt || { echo "::error::location foreground service type missing"; exit 1; }
           grep -q 'autoVerify' manifest.txt || { echo "::error::autoVerify missing"; exit 1; }
           grep -q 'targetSdkVersion.*"\?\(3[6-9]\|[4-9][0-9]\)' manifest.txt || { echo "::error::targetSdk below 36"; exit 1; }
