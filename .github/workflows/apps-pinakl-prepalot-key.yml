@@ -1,0 +1,40 @@
+# Apps job (23 Dec 2026): makes the shared key PINAKL_PREPALOT_KEY that Prepalot's Worker sends to pinakl.in/api/prepalot/verify,
+# and stores the same key on both sides without showing it: the Cloudflare Pages project "pinakl" and the Worker "prepalot".
+# Setting a Worker secret publishes the Worker again with the code it already runs. Then pinakl.in is published, so Pages uses the key.
+# Run by hand only. Running it again makes a new key and replaces it on both sides. This log is public until export-logs.yml moves it,
+# so no step prints the key.
+name: "Apps: Pinakl and Prepalot shared key"
+on: { workflow_dispatch: {} }
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: apps-pinakl-prepalot-key
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Make the key and store it on both sides
+        env:
+          PAGES_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          WORKER_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -e
+          cd "$RUNNER_TEMP"
+          KEY=$(openssl rand -hex 32)
+          echo "::add-mask::$KEY"
+          printf '%s' "$KEY" | CLOUDFLARE_API_TOKEN="$PAGES_TOKEN" npx --yes wrangler@4 pages secret put PINAKL_PREPALOT_KEY --project-name pinakl > pages.log 2>&1 \
+            && echo "Key stored on the pinakl Pages project" \
+            || { sed -E 's#https://[^ ]+#(address hidden)#g' pages.log | tail -5; echo "::error::Could not store the key on Pages"; exit 1; }
+          printf '%s' "$KEY" | CLOUDFLARE_API_TOKEN="$WORKER_TOKEN" npx --yes wrangler@4 secret put PINAKL_PREPALOT_KEY --name prepalot > worker.log 2>&1 \
+            && echo "Key stored on the prepalot Worker (published again with its current code)" \
+            || { sed -E 's#https://[^ ]+#(address hidden)#g' worker.log | tail -5; echo "::error::Could not store the key on the Worker. The Pages key was already changed: run this job again."; exit 1; }
+          KEY=""
+      - name: Publish pinakl.in so the key takes effect
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run apps-pinakl-deploy.yml -R "$GITHUB_REPOSITORY" --ref main -f workers=none && echo "pinakl.in deploy started"
