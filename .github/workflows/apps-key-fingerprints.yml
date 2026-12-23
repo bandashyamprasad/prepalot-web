@@ -1,0 +1,36 @@
+# Apps job: writes the PUBLIC fingerprints (SHA-1 and SHA-256) of the app upload keys into status/app-fingerprints.txt.
+# Google sign-in needs the SHA-1 and assetlinks.json needs the SHA-256. Both can be read from any copy of the app, so they are not secret. No key or password is written.
+name: "Apps: key fingerprints"
+on: { workflow_dispatch: {} }
+permissions:
+  contents: write
+jobs:
+  fp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fingerprints
+        env:
+          MORCKET_B: ${{ secrets.MORCKET_KEYSTORE_BASE64 }}
+          MORCKET_P: ${{ secrets.MORCKET_KEYSTORE_PASSWORD }}
+          CRUIXO_B: ${{ secrets.CRUIXO_KEYSTORE_BASE64 }}
+          CRUIXO_P: ${{ secrets.CRUIXO_KEYSTORE_PASSWORD }}
+          INGRESENSE_B: ${{ secrets.INGRESENSE_KEYSTORE_BASE64 }}
+          INGRESENSE_P: ${{ secrets.INGRESENSE_KEYSTORE_PASSWORD }}
+          SWARA_B: ${{ secrets.SWARA_KEYSTORE_BASE64 }}
+          SWARA_P: ${{ secrets.SWARA_KEYSTORE_PASSWORD }}
+          KAALAVARTHA_B: ${{ secrets.KAALAVARTHA_KEYSTORE_BASE64 }}
+          KAALAVARTHA_P: ${{ secrets.KAALAVARTHA_KEYSTORE_PASSWORD }}
+        run: |
+          : > status/app-fingerprints.txt
+          for a in MORCKET:in.morcket.app CRUIXO:in.cruixo.app INGRESENSE:in.ingresense.app SWARA:in.swarashuddhi.app KAALAVARTHA:in.kaalavartha.app; do
+            n=${a%%:*}; b=${n}_B; p=${n}_P; echo "${a#*:}" >> status/app-fingerprints.txt
+            if [ -z "${!b}" ]; then echo "  key not set" >> status/app-fingerprints.txt; continue; fi
+            echo "${!b}" | base64 -d > "$RUNNER_TEMP/k.jks"
+            keytool -list -v -keystore "$RUNNER_TEMP/k.jks" -storepass "${!p}" 2>/dev/null | grep -E "SHA1:|SHA256:" | head -2 >> status/app-fingerprints.txt || echo "  could not read" >> status/app-fingerprints.txt
+            rm -f "$RUNNER_TEMP/k.jks"
+          done
+          cat status/app-fingerprints.txt
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status/app-fingerprints.txt && git commit -qm "App key fingerprints [skip ci]" && git pull -q --rebase origin main && git push -q origin HEAD:main
