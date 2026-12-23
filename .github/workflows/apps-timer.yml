@@ -1,0 +1,62 @@
+# Apps jobs (not part of the website). A second clock for the timed apps jobs, added 23 Dec 2026.
+# GitHub's own cron is often hours late in this repository and sometimes does not fire. The website's PIB trigger is started
+# every hour by a Supabase timer, so this runs after it and starts any apps job that is more than 2 hours late.
+# It only presses "Run workflow" on jobs in this repository. It reads no secrets.
+name: "Apps: timer"
+on:
+  workflow_run:
+    workflows: ["PIB trigger (starts the PIB job on the Oracle runner)"]
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: apps-timer
+jobs:
+  start-late-jobs:
+    if: vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "status\n.github/workflows" }
+      - name: Start the jobs that are late
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, re, subprocess
+          # job file -> its own cron line is read from the file, so changing a time there is enough
+          JOBS = ["apps-mantra-deploy", "apps-pinakl-deploy", "apps-market-deploy", "apps-market-replay",
+                  "apps-ingresense-changes", "apps-label-reader", "apps-keepalive"]
+          now = dt.datetime.now(dt.timezone.utc)
+          done = json.load(open("status/jobs.json"))["jobs"]
+          def nums(field):
+              if field == "*": return None
+              out = set()
+              for part in field.split(","):
+                  a, _, b = part.partition("-"); out.update(range(int(a), int(b or a) + 1))
+              return out
+          def last_slot(cron):
+              mi, hh, dom, _, dow = cron.split()
+              for back in range(40):
+                  d = (now - dt.timedelta(days=back)).replace(hour=int(hh), minute=int(mi), second=0, microsecond=0)
+                  if d <= now and (nums(dom) is None or d.day in nums(dom)) and (nums(dow) is None or d.isoweekday() % 7 in nums(dow)):
+                      return d
+          bad = 0
+          for job in JOBS:
+              f = job + ".yml"
+              cron = re.search(r'cron:\s*"([^"]+)"', open(".github/workflows/" + f).read()).group(1)
+              slot = last_slot(cron)
+              # later than 10 hours is left for the next slot, so a job that keeps being cancelled cannot loop all day
+              if not slot or not dt.timedelta(hours=2) <= now - slot <= dt.timedelta(hours=10): continue
+              stamp = slot.strftime("%Y-%m-%dT%H:%M:%SZ")
+              if (done.get(f) or {}).get("last_run", "") >= stamp: continue
+              r = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/workflows/%s/runs?per_page=1&created=>=%s" % (f, stamp), "--jq", ".total_count"], capture_output=True, text=True)
+              if r.stdout.strip() not in ("", "0"): continue
+              ok = subprocess.run(["gh", "workflow", "run", f, "--ref", "main"]).returncode == 0
+              print(("started " if ok else "could not start ") + job + " (was due " + stamp + ")"); bad |= not ok
+          raise SystemExit(bad)
+          PY
