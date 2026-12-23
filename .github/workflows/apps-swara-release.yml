@@ -144,6 +144,8 @@ jobs:
           grep -q 'swarashuddhi.pinakl.in' web.txt || { echo "::error::data is not coming from swarashuddhi.pinakl.in"; exit 1; }
           cat lock.txt
           grep -q 'LOCK TEST PASSED' lock.txt || { echo "::error::the sound does not keep playing with the screen locked or in the background"; exit 1; }
+          cat close.txt
+          grep -q 'CLOSE TEST PASSED' close.txt || { echo "::error::chanting does not carry on after the app is closed"; exit 1; }
           mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
           echo "Emulator check passed"
       - name: Upload to R2 (private bucket, builds/swara/)
