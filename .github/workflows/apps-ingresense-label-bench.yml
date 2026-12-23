@@ -1,0 +1,56 @@
+# Measures how well IngreSense reads public label photos, with the phone's own reader (ML Kit) running in an Android emulator.
+# Manual runs only. The code is read from the private label-reader repository with a read-only key. The log holds only what public labels say.
+name: "Apps: IngreSense label bench"
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Branch or commit of label-reader", default: label-accuracy }
+      jobs: { description: "none | glare:2,blur:1 | video", default: none }
+      only: { description: "Photo numbers, comma separated (empty = all)", default: "" }
+      reader: { description: "Limit to one reader (native, paddle); empty = what the app does", default: "" }
+      list: { description: "Photo list file", default: tests/labels/photos.txt }
+permissions:
+  contents: read
+jobs:
+  bench:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/label-reader
+          ssh-key: ${{ secrets.INGRESENSE_CHECKOUT_KEY }}
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: npm ci --no-audit --no-fund --loglevel=error && npm run build --silent
+      - run: npm i --no-save --no-audit --no-fund --loglevel=error playwright && npx playwright install --with-deps chromium > /dev/null
+      - name: Build the small reader app
+        working-directory: scripts/label_bench/reader-app
+        run: gradle --no-daemon -q assembleDebug
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Read the photos
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          JOBS: ${{ inputs.jobs }}
+          ONLY: ${{ inputs.only }}
+          READER: ${{ inputs.reader }}
+          LIST: ${{ inputs.list }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 3072M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: sh scripts/label_bench/emulator.sh
+      - name: Results
+        if: always()
+        run: test -f result.jsonl && gzip -9c result.jsonl | base64 -w 4000 | sed 's/^/@@/'
