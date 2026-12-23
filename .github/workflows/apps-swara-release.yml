@@ -148,6 +148,8 @@ jobs:
           grep -q 'CLOSE TEST PASSED' close.txt || { echo "::error::chanting does not carry on after the app is closed"; exit 1; }
           cat gap.txt
           grep -q 'GAP TEST PASSED' gap.txt || { echo "::error::the sound stops for a moment when the app is closed or opened again"; exit 1; }
+          cat stall.txt
+          grep -q 'STALL TEST PASSED' stall.txt || { echo "::error::a chant that gets stuck while loading does not start again by itself"; exit 1; }
           cat focus.txt
           grep -q 'FOCUS TEST PASSED' focus.txt || { echo "::error::the sound is lost or muted in the background after an interruption"; exit 1; }
           mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
