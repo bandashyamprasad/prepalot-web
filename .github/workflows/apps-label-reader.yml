@@ -79,3 +79,11 @@ jobs:
           LR_WORK: ${{ runner.temp }}/label-reader
           LR_APP: app
         run: python apps/label-reader/run.py
+      - name: Dictionary for the app's tests (the same file the site serves to everyone)
+        if: github.event_name == 'workflow_dispatch' && !inputs.report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dictionary
+          path: ${{ runner.temp }}/label-reader/passed
+          retention-days: 1
+          if-no-files-found: ignore

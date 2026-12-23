@@ -142,6 +142,13 @@ def main(store):
         raise SystemExit("NOT PUBLISHED: more entries disappeared or lost a grade than allowed (%s removed, %s lost); report: private/diff/%s.txt" % (max_removed, max_lost, stamp))
     tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
 
+    check = APP / "pipeline" / "scripts" / "segment_check.py"
+    if check.exists():  # published names and rules only
+        subprocess.run([sys.executable, check, WORK / "dict" / "dictionary.json.gz"], check=True)
+    (WORK / "passed").mkdir(exist_ok=True)  # the scanned dictionary, picked up by the workflow for the app's own tests
+    for name in ("dictionary.json.gz", "version.json"):
+        shutil.copy(WORK / "dict" / name, WORK / "passed" / name)
+
     # new private snapshot: the same layout, with the refreshed extracts
     snap = WORK / "baseline.tar.gz"
     with tarfile.open(snap, "w:gz") as t:
