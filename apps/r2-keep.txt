@@ -4,5 +4,6 @@
 prepalot/vc101
 prepalot/vc103
 prepalot/vc105
-swara/1.0.118
-morcket/1.0.116
+swara/1.0.121
+morcket/1.0.117
+cruixo/vc145
