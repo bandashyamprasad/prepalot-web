@@ -1,0 +1,44 @@
+# Apps job: builds a branch of an app's Android project without signing it, to see that it compiles and asks for no new permission.
+# Nothing is published and no key is used. Added 23 Dec 2026 for the phone sign-in work. Releases are made by the apps-<app>-release.yml jobs.
+name: "Apps: Android compile check"
+on:
+  workflow_dispatch:
+    inputs:
+      repo: { description: "App repository", type: choice, options: [market-replay, ride-tracker, label-reader, mantra-helper] }
+      ref: { description: "Branch", required: true, default: main }
+permissions:
+  contents: read
+concurrency:
+  group: apps-compile-${{ inputs.repo }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/${{ inputs.repo }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Prepare
+        run: |
+          [ -d android-app ] && cd android-app
+          (npm ci || npm install) > /dev/null 2>&1 || { echo "::error::npm install failed"; exit 1; }
+          [ -f tools/build-app.sh ] && bash tools/build-app.sh > /dev/null
+          npx cap add android > /dev/null && bash patch-android.sh | tail -3 && npx cap sync android > /dev/null
+      - name: Compile
+        run: |
+          [ -d android-app ] && cd android-app; cd android
+          ./gradlew --no-daemon -q assembleRelease 2>&1 | tail -40; [ "${PIPESTATUS[0]}" = 0 ]
+      - name: Permissions and sign-in parts
+        run: |
+          [ -d android-app ] && cd android-app
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1); BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          ls -l "$APK" | awk '{print $5}'; $BT/aapt2 dump permissions "$APK"
+          mkdir x && unzip -q "$APK" 'classes*.dex' -d x
+          for c in PhoneSignIn CredentialProviderPlayServicesImpl; do grep -lq "$c" x/*.dex && echo "$c is in the app" || { echo "::error::$c is missing"; exit 1; }; done
