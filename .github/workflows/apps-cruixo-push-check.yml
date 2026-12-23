@@ -1,0 +1,34 @@
+# Apps job (not part of the website). Says whether the two push secrets for Cruixo are the right files. This log is public: only yes or no is printed.
+name: "Apps: Cruixo push secrets check"
+on: { workflow_dispatch: {} }
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GS: ${{ secrets.CRUIXO_FCM_GOOGLE_SERVICES }}
+          SA: ${{ secrets.CRUIXO_FCM_SERVICE_ACCOUNT }}
+        run: |
+          python3 - <<'P'
+          import json, os
+          def load(n):
+              try: return json.loads(os.environ.get(n) or '')
+              except Exception: return None
+          g, a = load('GS'), load('SA')
+          def yes(label, ok): print(label + ': ' + ('yes' if ok else 'no'))
+          yes('CRUIXO_FCM_GOOGLE_SERVICES is set', bool(os.environ.get('GS')))
+          yes('it is valid JSON', isinstance(g, dict))
+          try: app = any(c['client_info']['android_client_info']['package_name'] == 'in.cruixo.app' and c['api_key'][0]['current_key'] for c in g['client'])
+          except Exception: app = False
+          yes('it is for in.cruixo.app', app)
+          try: pid = g['project_info']['project_id']
+          except Exception: pid = None
+          yes('it is from the Cruixo project', bool(pid) and pid.startswith('cruixo'))
+          yes('CRUIXO_FCM_SERVICE_ACCOUNT is set', bool(os.environ.get('SA')))
+          yes('it is valid JSON', isinstance(a, dict))
+          key = isinstance(a, dict) and a.get('type') == 'service_account' and 'PRIVATE KEY' in str(a.get('private_key', '')) and bool(a.get('client_email'))
+          yes('it is a service account key', key)
+          yes('it is from the same project', bool(key) and bool(pid) and a.get('project_id') == pid)
+          P
