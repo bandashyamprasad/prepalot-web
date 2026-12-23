@@ -79,11 +79,11 @@
    "name": "Apps: Cruixo SOS check"
   },
   "apps-ingresense-build.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-23T22:07:14Z",
-   "last_result": "failed",
-   "last_run": "2026-12-23T22:07:14Z",
-   "last_success": "2026-12-23T19:05:09Z",
+   "last_result": "ok",
+   "last_run": "2026-12-23T22:37:10Z",
+   "last_success": "2026-12-23T22:37:10Z",
    "name": "Apps: IngreSense build"
   },
   "apps-ingresense-changes.yml": {
@@ -419,8 +419,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T22:33:20Z",
-   "last_success": "2026-12-23T22:33:20Z",
+   "last_run": "2026-12-23T22:35:12Z",
+   "last_success": "2026-12-23T22:35:12Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -541,5 +541,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T22:35:08Z"
+ "written_at": "2026-12-23T22:37:28Z"
 }
