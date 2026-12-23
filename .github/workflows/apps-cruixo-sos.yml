@@ -33,8 +33,12 @@ jobs:
           FOLDER: ${{ inputs.folder }}
         run: |
           echo "$FOLDER" | grep -Eq '^vc[0-9]+-run[0-9]+$' || { echo "::error::folder must look like vc145-run45"; exit 1; }
-          mkdir -p apks && aws s3 cp "s3://prepalot-store/builds/cruixo/$FOLDER/apks/" apks/ --recursive --exclude '*' --include '*debug-phone-test.apk' --only-show-errors --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          mkdir -p apks && aws s3 cp "s3://prepalot-store/builds/cruixo/$FOLDER/apks/" apks/ --recursive --exclude '*' --include '*.apk' --only-show-errors --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
           ls apks
+          # The release APK is made smaller by the build, so make sure the alarm sound and the code that uses it are still inside.
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); A=$(ls apks/*universal-from-aab.apk)
+          $BT/aapt2 dump resources "$A" | grep -A2 'raw/sos' || { echo "::error::alarm sound missing from the release APK"; exit 1; }
+          unzip -l "$A" | grep -i '\.wav'; mkdir dex && unzip -q -o "$A" 'classes*.dex' -d dex && grep -l CruixoSos dex/*.dex
       - name: Enable hardware acceleration for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
