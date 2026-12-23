@@ -1,8 +1,18 @@
 {
- "checked_at": "2026-12-22T02:21:45Z",
- "state": "current",
+ "checked_at": "2026-12-23T02:21:41Z",
+ "state": "behind",
  "files_compared": 8,
- "behind": [],
+ "behind": [
+  "/resources/exams/bob-lbo/study-materials/notes-ca.json",
+  "/resources/exams/ibps-clerk-mains/study-materials/notes-ca.json",
+  "/resources/exams/ibps-po-mains/study-materials/notes-ca.json",
+  "/resources/exams/indian-bank-lbo/study-materials/notes-ca.json",
+  "/resources/exams/iob-lbo/study-materials/notes-ca.json",
+  "/resources/exams/pnb-lbo/study-materials/notes-ca.json",
+  "/resources/exams/punjab-sind-bank-lbo/study-materials/notes-ca.json",
+  "/resources/exams/rrb-ntpc-graduate-cbt-1/study-materials/notes-ca.json"
+ ],
+ "action": "deploy started",
  "last_deploy": {
   "sha": "4e888dc642e45bbd38ea296aa52105e0356022a5",
   "time": "2026-12-22T00:46:19Z",

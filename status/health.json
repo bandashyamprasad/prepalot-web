@@ -1,323 +1,316 @@
 {
- "checked_at": "2026-12-22T02:21:44Z",
- "pages_ok": 241,
- "pages_checked": 241,
- "slowest_ms": 858,
- "sitemap_addresses": 12816,
+ "checked_at": "2026-12-23T02:21:41Z",
+ "pages_ok": 242,
+ "pages_checked": 242,
+ "slowest_ms": 720,
+ "sitemap_addresses": 12807,
  "summary": {
-  "checked_ok": 241,
-  "checked_total": 241,
+  "checked_ok": 242,
+  "checked_total": 242,
   "sitemap_sample": 150,
   "sitemap_sample_ok": 150,
-  "sitemap_addresses": 12816,
-  "slowest_ms": 858,
+  "sitemap_addresses": 12807,
+  "slowest_ms": 720,
   "failures": [],
   "failures_total": 0
  },
- "key_pages_checked": 78,
- "certificate_days_left": 69,
+ "key_pages_checked": 79,
+ "certificate_days_left": 68,
  "next_exams": [
   {
    "exam": "IBPS Clerk Mains",
    "date": "2026-12-27",
-   "days": 5
+   "days": 4
   },
   {
    "exam": "XAT 2027",
    "date": "2027-01-03",
-   "days": 12
+   "days": 11
   },
   {
    "exam": "FMGE December 2026",
    "date": "2027-01-09",
-   "days": 18
+   "days": 17
   },
   {
    "exam": "Integrated CCE 72nd 2027",
    "date": "2027-01-17",
-   "days": 26
+   "days": 25
   },
   {
    "exam": "JEE Main 2027 Session 1",
    "date": "2027-01-20",
-   "days": 29
+   "days": 28
   },
   {
    "exam": "IBPS PO/MT 2027",
    "date": "2027-01-30",
-   "days": 39
+   "days": 38
   }
  ],
  "database": {
   "ok": true,
   "status": 200,
-  "ms": 858
+  "ms": 720
  },
  "checks": [
   {
    "page": "Home",
    "path": "/",
    "status": 200,
-   "ms": 75,
+   "ms": 108,
    "ok": true
   },
   {
    "page": "Exams",
    "path": "/exams/",
    "status": 200,
-   "ms": 245,
+   "ms": 195,
    "ok": true
   },
   {
    "page": "CAT",
    "path": "/cat/",
    "status": 200,
-   "ms": 73,
+   "ms": 66,
    "ok": true
   },
   {
    "page": "CAT mock",
    "path": "/mock/cat/",
    "status": 200,
-   "ms": 58,
+   "ms": 82,
    "ok": true
   },
   {
    "page": "CLAT guide",
    "path": "/exam-information/clat/",
    "status": 200,
-   "ms": 108,
+   "ms": 83,
    "ok": true
   },
   {
    "page": "Study materials",
    "path": "/learn/",
    "status": 200,
-   "ms": 72,
+   "ms": 90,
    "ok": true
   },
   {
    "page": "Code practice",
    "path": "/code/",
    "status": 200,
-   "ms": 57,
+   "ms": 93,
    "ok": true
   },
   {
    "page": "Jobs",
    "path": "/jobs/",
    "status": 200,
-   "ms": 115,
+   "ms": 103,
    "ok": true
   },
   {
    "page": "Sitemap",
    "path": "/sitemap.xml",
    "status": 200,
-   "ms": 52,
+   "ms": 108,
    "ok": true
   },
   {
    "page": "Exam home: ap-polycet (Andhra Pradesh state exams)",
    "path": "/ap-polycet/",
    "status": 200,
-   "ms": 90,
+   "ms": 95,
    "ok": true
   },
   {
    "page": "Mock start page: ap-polycet (Andhra Pradesh state exams)",
    "path": "/mock/?exam=ap-polycet",
    "status": 200,
-   "ms": 74,
+   "ms": 172,
    "ok": true
   },
   {
    "page": "Practice: ap-polycet (Andhra Pradesh state exams)",
    "path": "/practice/ap-polycet/",
    "status": 200,
-   "ms": 188,
+   "ms": 70,
    "ok": true
   },
   {
    "page": "Study: ap-polycet (Andhra Pradesh state exams)",
    "path": "/learn/?for=ap-polycet",
    "status": 200,
-   "ms": 98,
-   "ok": true
-  },
-  {
-   "page": "Previous papers: ap-polycet (Andhra Pradesh state exams)",
-   "path": "/ap-polycet/previous-papers/",
-   "status": 200,
-   "ms": 62,
-   "ok": true
-  },
-  {
-   "page": "Exam home: cuet-general-test (CUET)",
-   "path": "/cuet-general-test/",
-   "status": 200,
-   "ms": 55,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: cuet-general-test (CUET)",
-   "path": "/mock/?exam=cuet-general-test",
-   "status": 200,
-   "ms": 83,
-   "ok": true
-  },
-  {
-   "page": "Practice: cuet-general-test (CUET)",
-   "path": "/practice/cuet-general-test/",
-   "status": 200,
-   "ms": 308,
-   "ok": true
-  },
-  {
-   "page": "Study: cuet-general-test (CUET)",
-   "path": "/learn/?for=cuet-general-test",
-   "status": 200,
-   "ms": 77,
-   "ok": true
-  },
-  {
-   "page": "Previous papers: cuet-general-test (CUET)",
-   "path": "/cuet-general-test/previous-papers/",
-   "status": 200,
-   "ms": 85,
-   "ok": true
-  },
-  {
-   "page": "Exam home: gate-ee (Engineering)",
-   "path": "/gate-ee/",
-   "status": 200,
-   "ms": 56,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: gate-ee (Engineering)",
-   "path": "/mock/?exam=gate-ee",
-   "status": 200,
-   "ms": 83,
-   "ok": true
-  },
-  {
-   "page": "Practice: gate-ee (Engineering)",
-   "path": "/practice/gate-ee/",
-   "status": 200,
-   "ms": 210,
-   "ok": true
-  },
-  {
-   "page": "Study: gate-ee (Engineering)",
-   "path": "/study-materials/gate-ee/",
-   "status": 200,
-   "ms": 87,
-   "ok": true
-  },
-  {
-   "page": "Previous papers: gate-ee (Engineering)",
-   "path": "/gate-ee/previous-papers/",
-   "status": 200,
-   "ms": 61,
-   "ok": true
-  },
-  {
-   "page": "Exam home: clat (Law)",
-   "path": "/clat/",
-   "status": 200,
-   "ms": 93,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: clat (Law)",
-   "path": "/mock/?exam=clat",
-   "status": 200,
-   "ms": 87,
-   "ok": true
-  },
-  {
-   "page": "Practice: clat (Law)",
-   "path": "/practice/clat/",
-   "status": 200,
-   "ms": 265,
-   "ok": true
-  },
-  {
-   "page": "Study: clat (Law)",
-   "path": "/learn/?for=clat",
-   "status": 200,
-   "ms": 110,
-   "ok": true
-  },
-  {
-   "page": "Previous papers: clat (Law)",
-   "path": "/clat/previous-papers/",
-   "status": 200,
-   "ms": 58,
-   "ok": true
-  },
-  {
-   "page": "Exam home: gmat (Management entrance)",
-   "path": "/gmat/",
-   "status": 200,
-   "ms": 108,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: gmat (Management entrance)",
-   "path": "/mock/?exam=gmat",
-   "status": 200,
-   "ms": 108,
-   "ok": true
-  },
-  {
-   "page": "Practice: gmat (Management entrance)",
-   "path": "/practice/gmat/",
-   "status": 200,
-   "ms": 350,
-   "ok": true
-  },
-  {
-   "page": "Study: gmat (Management entrance)",
-   "path": "/study-materials/gmat/",
-   "status": 200,
-   "ms": 32,
-   "ok": true
-  },
-  {
-   "page": "Exam home: fmge (Medical)",
-   "path": "/fmge/",
-   "status": 200,
    "ms": 90,
    "ok": true
   },
   {
-   "page": "Mock start page: fmge (Medical)",
-   "path": "/mock/?exam=fmge",
+   "page": "Previous papers: ap-polycet (Andhra Pradesh state exams)",
+   "path": "/mock/?exam=ap-polycet#previous-papers",
+   "status": 200,
+   "ms": 83,
+   "ok": true
+  },
+  {
+   "page": "Exam home: cuet-geography (CUET)",
+   "path": "/cuet-geography/",
+   "status": 200,
+   "ms": 87,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: cuet-geography (CUET)",
+   "path": "/mock/?exam=cuet-geography",
+   "status": 200,
+   "ms": 38,
+   "ok": true
+  },
+  {
+   "page": "Practice: cuet-geography (CUET)",
+   "path": "/practice/cuet-geography/",
+   "status": 200,
+   "ms": 143,
+   "ok": true
+  },
+  {
+   "page": "Study: cuet-geography (CUET)",
+   "path": "/learn/?for=cuet-geography",
+   "status": 200,
+   "ms": 54,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: cuet-geography (CUET)",
+   "path": "/mock/?exam=cuet-geography#previous-papers",
+   "status": 200,
+   "ms": 64,
+   "ok": true
+  },
+  {
+   "page": "Exam home: gate-ec (Engineering)",
+   "path": "/gate-ec/",
+   "status": 200,
+   "ms": 106,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: gate-ec (Engineering)",
+   "path": "/mock/?exam=gate-ec",
+   "status": 200,
+   "ms": 128,
+   "ok": true
+  },
+  {
+   "page": "Practice: gate-ec (Engineering)",
+   "path": "/practice/gate-ec/",
+   "status": 200,
+   "ms": 198,
+   "ok": true
+  },
+  {
+   "page": "Study: gate-ec (Engineering)",
+   "path": "/study-materials/gate-ec/",
+   "status": 200,
+   "ms": 67,
+   "ok": true
+  },
+  {
+   "page": "Previous papers: gate-ec (Engineering)",
+   "path": "/mock/?exam=gate-ec#previous-papers",
+   "status": 200,
+   "ms": 129,
+   "ok": true
+  },
+  {
+   "page": "Exam home: lsat (Law)",
+   "path": "/lsat/",
    "status": 200,
    "ms": 102,
    "ok": true
   },
   {
-   "page": "Practice: fmge (Medical)",
-   "path": "/practice/library/?exam=fmge",
+   "page": "Mock start page: lsat (Law)",
+   "path": "/mock/?exam=lsat",
    "status": 200,
-   "ms": 135,
+   "ms": 118,
    "ok": true
   },
   {
-   "page": "Study: fmge (Medical)",
-   "path": "/study-materials/library/?exam=fmge",
+   "page": "Practice: lsat (Law)",
+   "path": "/practice/lsat/",
    "status": 200,
-   "ms": 65,
+   "ms": 73,
+   "ok": true
+  },
+  {
+   "page": "Study: lsat (Law)",
+   "path": "/learn/?for=lsat",
+   "status": 200,
+   "ms": 60,
+   "ok": true
+  },
+  {
+   "page": "Exam home: mat (Management entrance)",
+   "path": "/mat/",
+   "status": 200,
+   "ms": 109,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: mat (Management entrance)",
+   "path": "/mock/?exam=mat",
+   "status": 200,
+   "ms": 117,
+   "ok": true
+  },
+  {
+   "page": "Practice: mat (Management entrance)",
+   "path": "/practice/mat/",
+   "status": 200,
+   "ms": 71,
+   "ok": true
+  },
+  {
+   "page": "Study: mat (Management entrance)",
+   "path": "/study-materials/library/?exam=mat",
+   "status": 200,
+   "ms": 58,
+   "ok": true
+  },
+  {
+   "page": "Exam home: neet-mds (Medical)",
+   "path": "/neet-mds/",
+   "status": 200,
+   "ms": 115,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: neet-mds (Medical)",
+   "path": "/mock/?exam=neet-mds",
+   "status": 200,
+   "ms": 47,
+   "ok": true
+  },
+  {
+   "page": "Practice: neet-mds (Medical)",
+   "path": "/practice/neet-mds/",
+   "status": 200,
+   "ms": 86,
+   "ok": true
+  },
+  {
+   "page": "Study: neet-mds (Medical)",
+   "path": "/learn/?for=neet-mds",
+   "status": 200,
+   "ms": 77,
    "ok": true
   },
   {
    "page": "Exam home: tg-polycet (Telangana state exams)",
    "path": "/tg-polycet/",
    "status": 200,
-   "ms": 63,
+   "ms": 79,
    "ok": true
   },
   {
@@ -331,372 +324,387 @@
    "page": "Practice: tg-polycet (Telangana state exams)",
    "path": "/practice/tg-polycet/",
    "status": 200,
-   "ms": 171,
+   "ms": 169,
    "ok": true
   },
   {
    "page": "Study: tg-polycet (Telangana state exams)",
    "path": "/learn/?for=tg-polycet",
    "status": 200,
-   "ms": 128,
+   "ms": 86,
    "ok": true
   },
   {
    "page": "Previous papers: tg-polycet (Telangana state exams)",
-   "path": "/tg-polycet/previous-papers/",
+   "path": "/mock/?exam=tg-polycet#previous-papers",
    "status": 200,
-   "ms": 96,
+   "ms": 66,
    "ok": true
   },
   {
-   "page": "Exam home: sbi-clerk-prelims (Banking)",
-   "path": "/sbi-clerk-prelims/",
+   "page": "Exam home: sbi-clerk-mains (Banking)",
+   "path": "/sbi-clerk-mains/",
    "status": 200,
-   "ms": 61,
+   "ms": 92,
    "ok": true
   },
   {
-   "page": "Mock start page: sbi-clerk-prelims (Banking)",
-   "path": "/mock/?exam=sbi-clerk-prelims",
+   "page": "Mock start page: sbi-clerk-mains (Banking)",
+   "path": "/mock/?exam=sbi-clerk-mains",
    "status": 200,
-   "ms": 217,
+   "ms": 80,
    "ok": true
   },
   {
-   "page": "Practice: sbi-clerk-prelims (Banking)",
-   "path": "/practice/library/?exam=sbi-clerk-prelims",
+   "page": "Practice: sbi-clerk-mains (Banking)",
+   "path": "/practice/library/?exam=sbi-clerk-mains",
    "status": 200,
-   "ms": 145,
+   "ms": 78,
    "ok": true
   },
   {
-   "page": "Study: sbi-clerk-prelims (Banking)",
-   "path": "/study-materials/library/?exam=sbi-clerk-prelims",
+   "page": "Study: sbi-clerk-mains (Banking)",
+   "path": "/study-materials/library/?exam=sbi-clerk-mains",
    "status": 200,
-   "ms": 117,
+   "ms": 74,
    "ok": true
   },
   {
-   "page": "Exam home: tgpsc-group-2-paper-2 (Civil services and state PSC)",
+   "page": "Exam home: tgpsc-group-2-paper-3 (Civil services and state PSC)",
    "path": "/tgpsc-group-2/",
    "status": 200,
-   "ms": 125,
+   "ms": 64,
    "ok": true
   },
   {
-   "page": "Mock start page: tgpsc-group-2-paper-2 (Civil services and state PSC)",
-   "path": "/mock/?exam=tgpsc-group-2-paper-2",
+   "page": "Mock start page: tgpsc-group-2-paper-3 (Civil services and state PSC)",
+   "path": "/mock/?exam=tgpsc-group-2-paper-3",
    "status": 200,
-   "ms": 68,
+   "ms": 51,
    "ok": true
   },
   {
-   "page": "Practice: tgpsc-group-2-paper-2 (Civil services and state PSC)",
-   "path": "/practice/tgpsc-group-2-paper-2/",
+   "page": "Practice: tgpsc-group-2-paper-3 (Civil services and state PSC)",
+   "path": "/practice/tgpsc-group-2-paper-3/",
    "status": 200,
-   "ms": 224,
+   "ms": 115,
    "ok": true
   },
   {
-   "page": "Study: tgpsc-group-2-paper-2 (Civil services and state PSC)",
-   "path": "/learn/?for=tgpsc-group-2-paper-2",
+   "page": "Study: tgpsc-group-2-paper-3 (Civil services and state PSC)",
+   "path": "/learn/?for=tgpsc-group-2-paper-3",
    "status": 200,
-   "ms": 205,
+   "ms": 69,
    "ok": true
   },
   {
    "page": "Exam home: icg-navik-db (Defence and Coast Guard)",
    "path": "/icg-navik-db/",
    "status": 200,
-   "ms": 84,
+   "ms": 193,
    "ok": true
   },
   {
    "page": "Mock start page: icg-navik-db (Defence and Coast Guard)",
    "path": "/mock/?exam=icg-navik-db",
    "status": 200,
-   "ms": 98,
+   "ms": 47,
    "ok": true
   },
   {
    "page": "Practice: icg-navik-db (Defence and Coast Guard)",
    "path": "/practice/icg-navik-db/",
    "status": 200,
-   "ms": 224,
+   "ms": 98,
    "ok": true
   },
   {
    "page": "Study: icg-navik-db (Defence and Coast Guard)",
    "path": "/learn/?for=icg-navik-db",
    "status": 200,
-   "ms": 75,
+   "ms": 88,
    "ok": true
   },
   {
-   "page": "Exam home: lic-ado-prelims (Insurance)",
-   "path": "/lic-ado-prelims/",
+   "page": "Exam home: niacl-assistant-prelims (Insurance)",
+   "path": "/niacl-assistant-prelims/",
    "status": 200,
-   "ms": 114,
+   "ms": 54,
    "ok": true
   },
   {
-   "page": "Mock start page: lic-ado-prelims (Insurance)",
-   "path": "/mock/?exam=lic-ado-prelims",
+   "page": "Mock start page: niacl-assistant-prelims (Insurance)",
+   "path": "/mock/?exam=niacl-assistant-prelims",
    "status": 200,
-   "ms": 90,
+   "ms": 66,
    "ok": true
   },
   {
-   "page": "Practice: lic-ado-prelims (Insurance)",
-   "path": "/practice/library/?exam=lic-ado-prelims",
+   "page": "Practice: niacl-assistant-prelims (Insurance)",
+   "path": "/practice/library/?exam=niacl-assistant-prelims",
    "status": 200,
-   "ms": 69,
+   "ms": 58,
    "ok": true
   },
   {
-   "page": "Study: lic-ado-prelims (Insurance)",
-   "path": "/study-materials/library/?exam=lic-ado-prelims",
+   "page": "Study: niacl-assistant-prelims (Insurance)",
+   "path": "/learn/?for=niacl-assistant-prelims",
    "status": 200,
-   "ms": 82,
+   "ms": 54,
    "ok": true
   },
   {
-   "page": "Exam home: rbi-am-rajbhasha (RBI, SEBI and regulators)",
-   "path": "/rbi-am-rajbhasha/",
+   "page": "Exam home: rbi-grade-a (RBI, SEBI and regulators)",
+   "path": "/rbi-grade-a/",
    "status": 200,
-   "ms": 74,
+   "ms": 61,
    "ok": true
   },
   {
-   "page": "Mock start page: rbi-am-rajbhasha (RBI, SEBI and regulators)",
-   "path": "/mock/?exam=rbi-am-rajbhasha",
+   "page": "Mock start page: rbi-grade-a (RBI, SEBI and regulators)",
+   "path": "/mock/?exam=rbi-grade-a",
    "status": 200,
-   "ms": 37,
+   "ms": 41,
    "ok": true
   },
   {
-   "page": "Practice: rbi-am-rajbhasha (RBI, SEBI and regulators)",
-   "path": "/practice/rbi-am-rajbhasha/",
+   "page": "Practice: rbi-grade-a (RBI, SEBI and regulators)",
+   "path": "/practice/rbi-grade-a/",
    "status": 200,
-   "ms": 315,
+   "ms": 99,
    "ok": true
   },
   {
-   "page": "Study: rbi-am-rajbhasha (RBI, SEBI and regulators)",
-   "path": "/learn/?for=rbi-am-rajbhasha",
+   "page": "Study: rbi-grade-a (RBI, SEBI and regulators)",
+   "path": "/learn/?for=rbi-grade-a",
    "status": 200,
-   "ms": 70,
+   "ms": 93,
    "ok": true
   },
   {
-   "page": "Exam home: ssc-chsl-tier-2 (SSC and Railways)",
-   "path": "/ssc-chsl-tier-2/",
+   "page": "Exam home: ssc-cpo-paper-1 (SSC and Railways)",
+   "path": "/ssc-cpo-paper-1/",
+   "status": 200,
+   "ms": 80,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: ssc-cpo-paper-1 (SSC and Railways)",
+   "path": "/mock/?exam=ssc-cpo-paper-1",
    "status": 200,
    "ms": 77,
    "ok": true
   },
   {
-   "page": "Mock start page: ssc-chsl-tier-2 (SSC and Railways)",
-   "path": "/mock/?exam=ssc-chsl-tier-2",
+   "page": "Practice: ssc-cpo-paper-1 (SSC and Railways)",
+   "path": "/practice/library/?exam=ssc-cpo-paper-1",
    "status": 200,
-   "ms": 112,
+   "ms": 69,
    "ok": true
   },
   {
-   "page": "Practice: ssc-chsl-tier-2 (SSC and Railways)",
-   "path": "/practice/library/?exam=ssc-chsl-tier-2",
+   "page": "Study: ssc-cpo-paper-1 (SSC and Railways)",
+   "path": "/study-materials/library/?exam=ssc-cpo-paper-1",
    "status": 200,
-   "ms": 86,
+   "ms": 43,
    "ok": true
   },
   {
-   "page": "Study: ssc-chsl-tier-2 (SSC and Railways)",
-   "path": "/study-materials/library/?exam=ssc-chsl-tier-2",
+   "page": "Exam home: ap-dsc-pgt-social-studies (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/ap-dsc-pgt-social-studies/",
    "status": 200,
-   "ms": 101,
+   "ms": 99,
    "ok": true
   },
   {
-   "page": "Exam home: ap-dsc-pgt-sanskrit (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/ap-dsc-pgt-sanskrit/",
-   "status": 200,
-   "ms": 30,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: ap-dsc-pgt-sanskrit (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/mock/?exam=ap-dsc-pgt-sanskrit",
+   "page": "Mock start page: ap-dsc-pgt-social-studies (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/mock/?exam=ap-dsc-pgt-social-studies",
    "status": 200,
    "ms": 63,
    "ok": true
   },
   {
-   "page": "Practice: ap-dsc-pgt-sanskrit (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/practice/ap-dsc-pgt-sanskrit/",
+   "page": "Practice: ap-dsc-pgt-social-studies (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/practice/ap-dsc-pgt-social-studies/",
    "status": 200,
-   "ms": 247,
+   "ms": 97,
    "ok": true
   },
   {
-   "page": "Study: ap-dsc-pgt-sanskrit (Andhra Pradesh teacher recruitment (DSC))",
-   "path": "/learn/?for=ap-dsc-pgt-sanskrit",
+   "page": "Study: ap-dsc-pgt-social-studies (Andhra Pradesh teacher recruitment (DSC))",
+   "path": "/learn/?for=ap-dsc-pgt-social-studies",
    "status": 200,
-   "ms": 53,
+   "ms": 164,
    "ok": true
   },
   {
-   "page": "Exam home: ugc-net-archaeology (Research and lectureship)",
-   "path": "/ugc-net-archaeology/",
+   "page": "Exam home: ugc-net-indian-culture (Research and lectureship)",
+   "path": "/ugc-net-indian-culture/",
    "status": 200,
-   "ms": 57,
+   "ms": 87,
    "ok": true
   },
   {
-   "page": "Mock start page: ugc-net-archaeology (Research and lectureship)",
-   "path": "/mock/?exam=ugc-net-archaeology",
+   "page": "Mock start page: ugc-net-indian-culture (Research and lectureship)",
+   "path": "/mock/?exam=ugc-net-indian-culture",
    "status": 200,
-   "ms": 101,
+   "ms": 62,
    "ok": true
   },
   {
-   "page": "Previous papers: ugc-net-archaeology (Research and lectureship)",
-   "path": "/ugc-net-archaeology/previous-papers/",
+   "page": "Previous papers: ugc-net-indian-culture (Research and lectureship)",
+   "path": "/mock/?exam=ugc-net-indian-culture#previous-papers",
    "status": 200,
-   "ms": 70,
+   "ms": 66,
    "ok": true
   },
   {
-   "page": "Exam home: gre (Study abroad and English)",
-   "path": "/gre/",
+   "page": "Exam home: ielts (Study abroad and English)",
+   "path": "/ielts/",
    "status": 200,
-   "ms": 94,
+   "ms": 93,
    "ok": true
   },
   {
-   "page": "Mock start page: gre (Study abroad and English)",
-   "path": "/mock/?exam=gre",
+   "page": "Mock start page: ielts (Study abroad and English)",
+   "path": "/mock-tests/ielts/",
    "status": 200,
-   "ms": 56,
+   "ms": 80,
    "ok": true
   },
   {
-   "page": "Practice: gre (Study abroad and English)",
-   "path": "/practice/gre/",
-   "status": 200,
-   "ms": 241,
-   "ok": true
-  },
-  {
-   "page": "Study: gre (Study abroad and English)",
-   "path": "/study-materials/gre/",
-   "status": 200,
-   "ms": 81,
-   "ok": true
-  },
-  {
-   "page": "Exam home: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
-   "path": "/api-653-aboveground-storage-tank-inspector/",
-   "status": 200,
-   "ms": 60,
-   "ok": true
-  },
-  {
-   "page": "Mock start page: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
-   "path": "/mock/?exam=api-653-aboveground-storage-tank-inspector",
-   "status": 200,
-   "ms": 76,
-   "ok": true
-  },
-  {
-   "page": "Practice: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
-   "path": "/practice/api-653-aboveground-storage-tank-inspector/",
-   "status": 200,
-   "ms": 178,
-   "ok": true
-  },
-  {
-   "page": "Study: api-653-aboveground-storage-tank-inspector (Aramco, Gulf and inspection certifications)",
-   "path": "/learn/?for=api-653-aboveground-storage-tank-inspector",
+   "page": "Practice: ielts (Study abroad and English)",
+   "path": "/practice/ielts/",
    "status": 200,
    "ms": 65,
    "ok": true
   },
   {
-   "page": "Exam home: interview (Placement and jobs)",
-   "path": "/interview/",
+   "page": "Study: ielts (Study abroad and English)",
+   "path": "/study-materials/ielts/",
    "status": 200,
-   "ms": 91,
+   "ms": 87,
    "ok": true
   },
   {
-   "page": "Study: interview (Placement and jobs)",
-   "path": "/learn/?for=interview",
+   "page": "Exam home: aramco-fire-watch (Aramco, Gulf and inspection certifications)",
+   "path": "/aramco-fire-watch/",
+   "status": 200,
+   "ms": 78,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: aramco-fire-watch (Aramco, Gulf and inspection certifications)",
+   "path": "/mock/?exam=aramco-fire-watch",
+   "status": 200,
+   "ms": 75,
+   "ok": true
+  },
+  {
+   "page": "Practice: aramco-fire-watch (Aramco, Gulf and inspection certifications)",
+   "path": "/practice/aramco-fire-watch/",
+   "status": 200,
+   "ms": 178,
+   "ok": true
+  },
+  {
+   "page": "Study: aramco-fire-watch (Aramco, Gulf and inspection certifications)",
+   "path": "/learn/?for=aramco-fire-watch",
    "status": 200,
    "ms": 63,
    "ok": true
   },
   {
-   "page": "Exam home: aws-solutions-architect-saa-c03 (Professional certifications)",
-   "path": "/aws-solutions-architect-saa-c03/",
+   "page": "Exam home: corporate-test (Placement and jobs)",
+   "path": "/corporate-test/",
    "status": 200,
-   "ms": 130,
+   "ms": 74,
    "ok": true
   },
   {
-   "page": "Mock start page: aws-solutions-architect-saa-c03 (Professional certifications)",
-   "path": "/mock/?exam=aws-solutions-architect-saa-c03",
+   "page": "Mock start page: corporate-test (Placement and jobs)",
+   "path": "/mock-tests/corporate-test/",
    "status": 200,
-   "ms": 128,
+   "ms": 24,
    "ok": true
   },
   {
-   "page": "Practice: aws-solutions-architect-saa-c03 (Professional certifications)",
-   "path": "/practice/aws-solutions-architect-saa-c03/",
+   "page": "Practice: corporate-test (Placement and jobs)",
+   "path": "/practice/corporate-test/",
    "status": 200,
-   "ms": 175,
+   "ms": 59,
    "ok": true
   },
   {
-   "page": "Study: aws-solutions-architect-saa-c03 (Professional certifications)",
-   "path": "/learn/?for=aws-solutions-architect-saa-c03",
+   "page": "Study: corporate-test (Placement and jobs)",
+   "path": "/study-materials/corporate-test/",
    "status": 200,
-   "ms": 121,
+   "ms": 120,
+   "ok": true
+  },
+  {
+   "page": "Exam home: cfa-level-1 (Professional certifications)",
+   "path": "/cfa-level-1/",
+   "status": 200,
+   "ms": 80,
+   "ok": true
+  },
+  {
+   "page": "Mock start page: cfa-level-1 (Professional certifications)",
+   "path": "/mock/?exam=cfa-level-1",
+   "status": 200,
+   "ms": 134,
+   "ok": true
+  },
+  {
+   "page": "Practice: cfa-level-1 (Professional certifications)",
+   "path": "/practice/cfa-level-1/",
+   "status": 200,
+   "ms": 58,
+   "ok": true
+  },
+  {
+   "page": "Study: cfa-level-1 (Professional certifications)",
+   "path": "/learn/?for=cfa-level-1",
+   "status": 200,
+   "ms": 85,
    "ok": true
   },
   {
    "page": "API: health (database)",
    "path": "/api/health",
    "status": 200,
-   "ms": 858,
+   "ms": 720,
    "ok": true
   },
   {
    "page": "API: Bank index",
    "path": "/bank/v1/index.json",
    "status": 200,
-   "ms": 51,
+   "ms": 87,
    "ok": true
   },
   {
    "page": "API: Practice index",
    "path": "/bank/v1/practice/index.json",
    "status": 200,
-   "ms": 112,
+   "ms": 84,
    "ok": true
   },
   {
    "page": "API: Practice summary",
    "path": "/bank/v1/practice/summary.json",
    "status": 200,
-   "ms": 112,
+   "ms": 257,
    "ok": true
   }
  ],
  "surprise": {
-  "kind": "On this day",
-  "text": "1885: It\u014d Hirobumi, a samurai from Ch\u014dsh\u016b, became the first prime minister of Japan.",
-  "source": "Wikipedia",
-  "date": "2026-12-22"
+  "kind": "Quote",
+  "text": "You are not only responsible for what you say, but also for what you do not say.",
+  "by": "Martin Luther",
+  "source": "zenquotes.io",
+  "date": "2026-12-23"
  },
- "surprises_kept": 30
+ "surprises_kept": 31
 }
