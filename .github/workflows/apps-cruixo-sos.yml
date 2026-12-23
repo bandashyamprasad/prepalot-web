@@ -1,0 +1,50 @@
+# Apps jobs (not part of the website). Cruixo: times an SOS from one rider to another on the emulator, with the screen on and off.
+# Uses the test APK of a build that is already in R2. This log is public, so the check prints no ride code or token.
+name: "Apps: Cruixo SOS check"
+on:
+  workflow_dispatch:
+    inputs:
+      folder: { description: 'Build folder in R2, such as vc145-run45', required: true }
+      ref: { description: 'Branch or commit of ride-tracker that holds the check', required: false, default: 'main' }
+permissions:
+  contents: read
+concurrency:
+  group: apps-cruixo-sos
+jobs:
+  sos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/ride-tracker
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Get the test APK
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          echo "$FOLDER" | grep -Eq '^vc[0-9]+-run[0-9]+$' || { echo "::error::folder must look like vc145-run45"; exit 1; }
+          mkdir -p apks && aws s3 cp "s3://prepalot-store/builds/cruixo/$FOLDER/apks/" apks/ --recursive --exclude '*' --include '*debug-phone-test.apk' --only-show-errors --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          ls apks
+      - name: Enable hardware acceleration for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Time the SOS
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/verify/sos.sh
