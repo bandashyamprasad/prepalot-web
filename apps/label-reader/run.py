@@ -4,7 +4,7 @@ The merge and dictionary code is taken from the private app repository (LR_APP),
 one the app reads now. private snapshot (R2) -> refresh official sources -> PubChem -> merge + acceptance checks -> dictionary and lookup
 shards -> drop check and privacy scan -> publish. Anything that fails stops the run before the live data is touched.
 This repository is public: tool output goes to a log file that is stored in private R2; only counts are printed."""
-import concurrent.futures, datetime, json, os, shutil, sqlite3, subprocess, sys, tarfile, time
+import concurrent.futures, datetime, gzip, json, os, shutil, sqlite3, subprocess, sys, tarfile, time
 from pathlib import Path
 
 from r2 import R2
@@ -16,6 +16,7 @@ BASE, ARCHIVE = WORK / "OCR DB", WORK / "ocr archive"  # the folder layout merge
 OUT = BASE / "merged"
 STAGING, CONFIG = BASE / "staging", BASE / "config"
 LOG = WORK / "run.log"
+DB_COPY = "private/work/compounds.db.gz"
 SNAPSHOT, STATE = "private/baseline.tar.gz", "private/state.json"
 APP_CAP = 1_000_000_000  # this app's share of R2
 SNAPSHOT_CAP = 300_000_000
@@ -54,8 +55,8 @@ def counts(shards):
     return meta, d, c
 
 
-def main(store):
-    say("R2 access through", store.how)
+def prepare(store):
+    """private snapshot -> refreshed sources -> merged database; returns the state of the last publish"""
     store.get(SNAPSHOT, WORK / "baseline.tar.gz")
     with tarfile.open(WORK / "baseline.tar.gz") as t:
         t.extractall(WORK, filter="data")
@@ -80,6 +81,37 @@ def main(store):
     if os.environ.get("GITHUB_ACTIONS"):
         shutil.rmtree(STAGING / "pubchem", ignore_errors=True)
         shutil.rmtree(OUT / "work", ignore_errors=True)
+    return state, sources
+
+
+def reuse(store):
+    """the merged database an earlier run stored, so a change to the dictionary builder can be tried without the long merge"""
+    OUT.mkdir(parents=True, exist_ok=True)
+    store.get(SNAPSHOT, WORK / "baseline.tar.gz")
+    with tarfile.open(WORK / "baseline.tar.gz") as t:
+        t.extractall(WORK, filter="data")
+    (WORK / "baseline.tar.gz").unlink()
+    store.get(STATE, WORK / "state.json")
+    state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
+    store.get(DB_COPY, WORK / "compounds.db.gz")
+    with gzip.open(WORK / "compounds.db.gz", "rb") as i, open(OUT / "compounds.db", "wb") as o:
+        shutil.copyfileobj(i, o)
+    say("using the stored merged database")
+    return state, state.get("sources", {})
+
+
+def main(store):
+    say("R2 access through", store.how)
+    again = os.environ.get("LR_REUSE_DB") == "1"
+    state, sources = reuse(store) if again else prepare(store)
+    if os.environ.get("LR_KEEP_DB") == "1" and not again:
+        with open(OUT / "compounds.db", "rb") as i, gzip.open(WORK / "compounds.db.gz", "wb", 6) as o:
+            shutil.copyfileobj(i, o)
+        store.put(WORK / "compounds.db.gz", DB_COPY, "application/gzip")
+        say("stored the merged database: %.0f MB" % ((WORK / "compounds.db.gz").stat().st_size / 1e6))
+    if os.environ.get("LR_REPORT"):  # public rows only, see the script
+        subprocess.run([sys.executable, APP / "pipeline" / "scripts" / "segment_report.py", OUT / "compounds.db", *os.environ["LR_REPORT"].split(",")], check=True)
+        return
 
     shards = APP / "pipeline" / "work" / "lookup"
     tool("build dictionary and lookup shards", [APP / "scripts" / "make_dictionary.py", OUT / "compounds.db"],

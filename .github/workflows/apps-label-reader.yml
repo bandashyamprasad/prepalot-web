@@ -13,6 +13,21 @@ on:
         description: "Build and check only, publish nothing"
         type: boolean
         default: false
+      report:
+        description: "Only print what the database holds for these names (comma separated)"
+        default: ""
+      skip_refresh:
+        description: "Use the stored sources instead of fetching them again"
+        type: boolean
+        default: false
+      reuse_db:
+        description: "Use the merged database kept by an earlier run"
+        type: boolean
+        default: false
+      keep_db:
+        description: "Keep the merged database in private R2 for reuse_db"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -57,6 +72,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           LR_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          LR_REPORT: ${{ inputs.report }}
+          LR_SKIP_REFRESH: ${{ inputs.skip_refresh && '1' || '0' }}
+          LR_REUSE_DB: ${{ inputs.reuse_db && '1' || '0' }}
+          LR_KEEP_DB: ${{ inputs.keep_db && '1' || '0' }}
           LR_WORK: ${{ runner.temp }}/label-reader
           LR_APP: app
         run: python apps/label-reader/run.py
