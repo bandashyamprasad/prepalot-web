@@ -286,8 +286,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T05:44:23Z",
-   "last_success": "2026-12-23T05:44:23Z",
+   "last_run": "2026-12-23T06:29:39Z",
+   "last_success": "2026-12-23T06:29:39Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -335,8 +335,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T06:25:53Z",
-   "last_success": "2026-12-23T06:25:53Z",
+   "last_run": "2026-12-23T06:33:18Z",
+   "last_success": "2026-12-23T06:33:18Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -428,8 +428,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T06:20:29Z",
-   "last_success": "2026-12-23T06:20:29Z",
+   "last_run": "2026-12-23T06:34:07Z",
+   "last_success": "2026-12-23T06:34:07Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -457,5 +457,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T06:27:09Z"
+ "written_at": "2026-12-23T06:34:26Z"
 }
