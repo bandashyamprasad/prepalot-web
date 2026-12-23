@@ -28,6 +28,10 @@ on:
         description: "Keep the merged database in private R2 for reuse_db"
         type: boolean
         default: false
+      show_dict:
+        description: "Print the finished dictionary (the public file the site serves) for the app's tests"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -76,14 +80,7 @@ jobs:
           LR_SKIP_REFRESH: ${{ inputs.skip_refresh && '1' || '0' }}
           LR_REUSE_DB: ${{ inputs.reuse_db && '1' || '0' }}
           LR_KEEP_DB: ${{ inputs.keep_db && '1' || '0' }}
+          LR_SHOW_DICT: ${{ inputs.show_dict && '1' || '0' }}
           LR_WORK: ${{ runner.temp }}/label-reader
           LR_APP: app
         run: python apps/label-reader/run.py
-      - name: Dictionary for the app's tests (the same file the site serves to everyone)
-        if: github.event_name == 'workflow_dispatch' && !inputs.report
-        uses: actions/upload-artifact@v4
-        with:
-          name: dictionary
-          path: ${{ runner.temp }}/label-reader/passed
-          retention-days: 1
-          if-no-files-found: ignore

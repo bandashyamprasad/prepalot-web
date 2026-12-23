@@ -4,7 +4,7 @@ The merge and dictionary code is taken from the private app repository (LR_APP),
 one the app reads now. private snapshot (R2) -> refresh official sources -> PubChem -> merge + acceptance checks -> dictionary and lookup
 shards -> drop check and privacy scan -> publish. Anything that fails stops the run before the live data is touched.
 This repository is public: tool output goes to a log file that is stored in private R2; only counts are printed."""
-import concurrent.futures, datetime, gzip, json, os, shutil, sqlite3, subprocess, sys, tarfile, time
+import base64, concurrent.futures, datetime, gzip, json, os, shutil, sqlite3, subprocess, sys, tarfile, time
 from pathlib import Path
 
 from r2 import R2
@@ -144,10 +144,10 @@ def main(store):
 
     check = APP / "pipeline" / "scripts" / "segment_check.py"
     if check.exists():  # published names and rules only
-        subprocess.run([sys.executable, check, WORK / "dict" / "dictionary.json.gz"], check=True)
-    (WORK / "passed").mkdir(exist_ok=True)  # the scanned dictionary, picked up by the workflow for the app's own tests
-    for name in ("dictionary.json.gz", "version.json"):
-        shutil.copy(WORK / "dict" / name, WORK / "passed" / name)
+        subprocess.run([sys.executable, check, WORK / "dict" / "dictionary.json.gz", shards], check=True)
+    if os.environ.get("LR_SHOW_DICT") == "1":  # the scanned dictionary, the file the site serves to everyone, for the app's own tests
+        packed = base64.b64encode((WORK / "dict" / "dictionary.json.gz").read_bytes()).decode()
+        print("\n".join("@@" + packed[n:n + 30000] for n in range(0, len(packed), 30000)), flush=True)
 
     # new private snapshot: the same layout, with the refreshed extracts
     snap = WORK / "baseline.tar.gz"
