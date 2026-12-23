@@ -13,7 +13,7 @@ on:
         description: "Its sha256"
         required: true
       tests:
-        description: "Test names with spaces between, for example: merge names story"
+        description: "Test names with spaces between, for example: merge names way:layout"
         required: true
       draw:
         description: "How the browser draws: d3d11 (as the tests ask) or swiftshader (the game takes its lightest picture)"
@@ -40,7 +40,7 @@ jobs:
           [[ "$DRAW" =~ ^(d3d11|swiftshader)$ ]] || { echo "::error::draw is d3d11 or swiftshader"; exit 1; }
           [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
-          [[ "$TESTS" =~ ^[a-z0-9_\ ]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
+          [[ "$TESTS" =~ ^[A-Za-z0-9_:\ -]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
           echo "tests=$(echo "$TESTS" | jq -Rc 'split(" ") | map(select(length > 0)) | unique')" >> "$GITHUB_OUTPUT"
   test:
     needs: plan
