@@ -48,10 +48,10 @@
    "name": "Apps: Cruixo stretch figures"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-23T17:38:32Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-23T17:48:51Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T17:38:32Z",
+   "last_run": "2026-12-23T17:48:51Z",
    "last_success": "2026-12-23T17:37:55Z",
    "name": "Apps: Cruixo floating window check"
   },
@@ -63,11 +63,11 @@
    "name": "Apps: Cruixo push secrets check"
   },
   "apps-cruixo-release.yml": {
-   "failures_in_a_row": 3,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-23T17:44:10Z",
-   "last_result": "failed",
-   "last_run": "2026-12-23T17:44:10Z",
-   "last_success": "2026-12-23T10:27:22Z",
+   "last_result": "ok",
+   "last_run": "2026-12-23T17:53:45Z",
+   "last_success": "2026-12-23T17:53:45Z",
    "name": "Apps: Cruixo release build"
   },
   "apps-cruixo-sos.yml": {
@@ -104,8 +104,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T16:29:37Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T17:35:26Z",
-   "last_success": "2026-12-23T17:35:26Z",
+   "last_run": "2026-12-23T17:49:21Z",
+   "last_success": "2026-12-23T17:49:21Z",
    "name": "Apps: IngreSense label bench"
   },
   "apps-kaalavartha-build.yml": {
@@ -403,8 +403,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T17:40:45Z",
-   "last_success": "2026-12-23T17:40:45Z",
+   "last_run": "2026-12-23T17:44:40Z",
+   "last_success": "2026-12-23T17:44:40Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -525,5 +525,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T17:44:35Z"
+ "written_at": "2026-12-23T17:54:16Z"
 }
