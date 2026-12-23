@@ -26,7 +26,7 @@ on:
         default: ""
       gpu:
         description: "Emulator graphics (-gpu)"
-        default: "swiftshader"
+        default: "swangle_indirect"
       emulator_build:
         description: "Emulator build number (empty = the newest stable one)"
         default: ""
