@@ -35,8 +35,8 @@
   "apps-cruixo-deploy.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-23T18:24:48Z",
-   "last_success": "2026-12-23T18:24:48Z",
+   "last_run": "2026-12-23T18:45:21Z",
+   "last_success": "2026-12-23T18:45:21Z",
    "name": "Apps: Cruixo site deploy"
   },
   "apps-cruixo-figures.yml": {
@@ -48,10 +48,10 @@
    "name": "Apps: Cruixo stretch figures"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-23T18:26:33Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-23T18:43:43Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T18:26:33Z",
+   "last_run": "2026-12-23T18:43:43Z",
    "last_success": "2026-12-23T18:16:40Z",
    "name": "Apps: Cruixo floating window check"
   },
@@ -362,8 +362,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T17:41:21Z",
-   "last_success": "2026-12-23T17:41:21Z",
+   "last_run": "2026-12-23T18:41:18Z",
+   "last_success": "2026-12-23T18:41:18Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -411,8 +411,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T18:27:26Z",
-   "last_success": "2026-12-23T18:27:26Z",
+   "last_run": "2026-12-23T18:40:48Z",
+   "last_success": "2026-12-23T18:40:48Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -533,5 +533,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T18:34:18Z"
+ "written_at": "2026-12-23T18:45:49Z"
 }
