@@ -1,34 +1,35 @@
-run 9  version code 109  real upload key: 1
+run 10  version code 110  real upload key: 1
 	 SHA1: DA:D0:95:8D:85:FE:1D:F2:C6:DD:CA:85:5B:5D:5E:31:62:77:2E:82
-R2: builds/prepalot/vc109-run9/
-5ca619a9adb8751f23d9e3a399d96185ec69c47e55bcbed81770f20ed3c157b9  prepalot-vc109-release-universal.apk
-c693d1e550046cb8bd42d2e54b0af5686c0bd604a6d5431bce10ea5131da5ff7  prepalot-vc109-release.aab
+R2: builds/prepalot/vc110-run10/
+71fcfaf16b3b3094af432883000480317d16c64c90185351d8c6b1c566165faa  prepalot-vc110-release-universal.apk
+443cafb265c48b1ec7a8dd9142dcc5a56c2e8d80d064f8a46308e7558fd2b434  prepalot-vc110-release.aab
 PASS release APK installs
 PASS app is in front after start
 PASS website reachable from the app
 PASS Back on the home page asks before closing
 PASS prepalot.in App Link is verified (verified)
-before the link: mCurrentFocus=Window{3dac4b5 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+before the link: mCurrentFocus=Window{63d909a u0 in.prepalot.app/in.prepalot.app.MainActivity}
 am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
-after the link: mCurrentFocus=Window{3dac4b5 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+after the link: mCurrentFocus=Window{63d909a u0 in.prepalot.app/in.prepalot.app.MainActivity}
 test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
 PASS the sign-in return link opens the app
 PASS debug APK installs
 PASS no Cloudflare block on the home page
 test: native Google plugin present: true
+PASS the page can see the phone-account sign-in
 website's Pinakl switch: 200 {"on":false}
-test page: Free ACT Mock Test 2026 | Prepalot (1517 ms)
+test page: Free ACT Mock Test 2026 | Prepalot (1791 ms)
 test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
 test screen text: One quick check Tick the box to go on.
 history entries: 4
-3D engine: loaded in 1910 ms, longest freeze 288 ms (emulator graphics, slower than a phone)
-PASS 3D engine: Back leaves the page (306 ms)
+3D engine: loaded in 2477 ms, longest freeze 30 ms (emulator graphics, slower than a phone)
+PASS 3D engine: Back leaves the page (362 ms)
 history entries: 5
-3D transformer: loaded in 1508 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
-PASS 3D transformer: Back leaves the page (270 ms)
+3D transformer: loaded in 1527 ms, longest freeze 20 ms (emulator graphics, slower than a phone)
+PASS 3D transformer: Back leaves the page (362 ms)
 history entries: 5
-3D dc-motor: loaded in 1509 ms, longest freeze 9 ms (emulator graphics, slower than a phone)
-PASS 3D dc-motor: Back leaves the page (293 ms)
+3D dc-motor: loaded in 1511 ms, longest freeze 7 ms (emulator graphics, slower than a phone)
+PASS 3D dc-motor: Back leaves the page (396 ms)
 after pressing Log in: in front in.prepalot.app/in.prepalot.app.MainActivity
 test: after Log in, screen: 
 after pressing Log in: page https://prepalot.in/
