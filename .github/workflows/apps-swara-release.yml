@@ -146,6 +146,10 @@ jobs:
           grep -q 'LOCK TEST PASSED' lock.txt || { echo "::error::the sound does not keep playing with the screen locked or in the background"; exit 1; }
           cat close.txt
           grep -q 'CLOSE TEST PASSED' close.txt || { echo "::error::chanting does not carry on after the app is closed"; exit 1; }
+          cat gap.txt
+          grep -q 'GAP TEST PASSED' gap.txt || { echo "::error::the sound stops for a moment when the app is closed or opened again"; exit 1; }
+          cat focus.txt
+          grep -q 'FOCUS TEST PASSED' focus.txt || { echo "::error::the sound is lost or muted in the background after an interruption"; exit 1; }
           mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
           echo "Emulator check passed"
       - name: Upload to R2 (private bucket, builds/swara/)
