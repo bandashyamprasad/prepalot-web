@@ -48,10 +48,10 @@
    "name": "Apps: Cruixo stretch figures"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2026-12-23T18:48:58Z",
+   "failures_in_a_row": 5,
+   "last_failure": "2026-12-23T19:21:01Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T18:48:58Z",
+   "last_run": "2026-12-23T19:21:01Z",
    "last_success": "2026-12-23T18:16:40Z",
    "name": "Apps: Cruixo floating window check"
   },
@@ -118,10 +118,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 5,
-   "last_failure": "2026-12-23T19:04:32Z",
+   "failures_in_a_row": 6,
+   "last_failure": "2026-12-23T19:13:24Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T19:04:32Z",
+   "last_run": "2026-12-23T19:13:24Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -418,8 +418,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T18:55:52Z",
-   "last_success": "2026-12-23T18:55:52Z",
+   "last_run": "2026-12-23T19:07:53Z",
+   "last_success": "2026-12-23T19:07:53Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -511,8 +511,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T18:32:10Z",
-   "last_success": "2026-12-23T18:32:10Z",
+   "last_run": "2026-12-23T19:25:42Z",
+   "last_success": "2026-12-23T19:25:42Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -540,5 +540,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T19:06:01Z"
+ "written_at": "2026-12-23T19:26:10Z"
 }
