@@ -6,6 +6,7 @@ on:
     inputs:
       folder: { description: 'Build folder, e.g. vc159-run59', required: true }
       ref: { description: 'ride-tracker ref for the script', default: main }
+      script: { description: 'video (record it) or perm (permissions from a fresh install)', default: video }
 
 permissions:
   contents: read
@@ -47,7 +48,7 @@ jobs:
           target: default
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash .github/verify/video.sh
+          script: bash .github/verify/${{ inputs.script == 'perm' && 'perm' || 'video' }}.sh
       - name: Video and pictures into the log
         if: always()
         run: |
@@ -56,7 +57,7 @@ jobs:
           cd video-out || exit 0
           shopt -s nullglob
           for f in *.png; do python3 -c "import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert('RGB');i.thumbnail((360,900));i.save('/tmp/p.jpg',quality=75)" "$f"; echo "PIC ${f%.png} $(base64 -w0 /tmp/p.jpg)"; done
-          [ -f ride.mp4 ] || { echo "::error::no video"; exit 1; }
+          [ -f ride.mp4 ] || exit 0
           ffmpeg -loglevel error -i ride.mp4 -vf fps=15 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an small.mp4
           ls -l ride.mp4 small.mp4; sha256sum small.mp4
           base64 -w0 small.mp4 | fold -w 8000 | awk '{printf "VID %05d %s\n", NR, $0}'
