@@ -15,6 +15,9 @@ on:
       tests:
         description: "Test names with spaces between, for example: merge names story"
         required: true
+      draw:
+        description: "How the browser draws: d3d11 (as the tests ask) or swiftshader (the game takes its lightest picture)"
+        default: "d3d11"
 permissions: {}
 env:
   BUCKET: label-reader-data
@@ -32,7 +35,9 @@ jobs:
           SRC: ${{ inputs.source }}
           SUM: ${{ inputs.sha256 }}
           TESTS: ${{ inputs.tests }}
+          DRAW: ${{ inputs.draw }}
         run: |
+          [[ "$DRAW" =~ ^(d3d11|swiftshader)$ ]] || { echo "::error::draw is d3d11 or swiftshader"; exit 1; }
           [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
           [[ "$TESTS" =~ ^[a-z0-9_\ ]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
@@ -85,6 +90,7 @@ jobs:
         working-directory: game
         env:
           TEST: ${{ matrix.test }}
+          KV_ANGLE: ${{ inputs.draw }}
         run: python tools/ci/cloud_job.py run "$TEST"
       - name: Keep the output in private storage
         if: always()
