@@ -54,6 +54,11 @@ jobs:
         run: |
           if [ -n "$ESRI" ]; then sed -i "s/ESRI_KEY: ''/ESRI_KEY: '$ESRI'/" site/config.js; elif [ "${{ inputs.test_build }}" = "true" ]; then echo "::warning::CRUIXO_ESRI_API_KEY is not set, satellite uses the keyless source"; else echo "::error::CRUIXO_ESRI_API_KEY is not set"; exit 1; fi
           sed -i "s/BUILD: 'dev'/BUILD: '${{ steps.meta.outputs.vname }} ${{ steps.meta.outputs.sha }}'/" site/config.js
+      - name: Settings for the push alerts
+        env:
+          GS: ${{ secrets.CRUIXO_FCM_GOOGLE_SERVICES }}
+        run: |
+          if [ -n "$GS" ]; then printf '%s' "$GS" > android-app/google-services.json; python3 -c "import json;g=json.load(open('android-app/google-services.json'));assert any(c['client_info']['android_client_info']['package_name']=='in.cruixo.app' for c in g['client'])" > /dev/null 2>&1 || { echo "::error::CRUIXO_FCM_GOOGLE_SERVICES is not the google-services.json for in.cruixo.app"; exit 1; }; echo "push alerts: on"; else echo "::warning::CRUIXO_FCM_GOOGLE_SERVICES is not set, this build has no alerts for followers"; fi
       - name: Build the web files and the Android project
         working-directory: android-app
         run: |

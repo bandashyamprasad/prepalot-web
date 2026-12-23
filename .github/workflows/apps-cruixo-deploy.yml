@@ -36,6 +36,17 @@ jobs:
           sed -i "s/BUILD: 'dev'/BUILD: 'web $(git rev-parse --short=7 HEAD)'/" site/config.js
       - name: Write the guides and tips as plain text for the review page
         run: if [ -f tools/review-texts.mjs ]; then node tools/review-texts.mjs; fi
+      # The private key that lets the website ask Google to wake a follower's phone. Never printed.
+      - name: Put the push key on the website
+        env:
+          SA: ${{ secrets.CRUIXO_FCM_SERVICE_ACCOUNT }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$SA" ]; then echo "CRUIXO_FCM_SERVICE_ACCOUNT is not set, no push alerts yet"; exit 0; fi
+          printf '%s' "$SA" | python3 -c "import json,sys;a=json.load(sys.stdin);assert a['private_key'] and a['client_email'] and a['project_id']" > /dev/null 2>&1 || { echo "::error::CRUIXO_FCM_SERVICE_ACCOUNT is not a service account key file"; exit 1; }
+          printf '%s' "$SA" | npx --yes wrangler@4 pages secret put FCM_SA --project-name ride-tracker > /dev/null 2>&1 || { echo "::error::could not put the push key on the website"; exit 1; }
+          echo "push key set"
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
