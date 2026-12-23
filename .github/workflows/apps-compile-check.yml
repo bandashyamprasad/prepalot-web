@@ -4,7 +4,7 @@ name: "Apps: Android compile check"
 on:
   workflow_dispatch:
     inputs:
-      repo: { description: "App repository", type: choice, options: [market-replay, ride-tracker, label-reader, mantra-helper] }
+      repo: { description: "App repository", type: choice, options: [market-replay, ride-tracker, label-reader, mantra-helper, prepalot-app] }
       ref: { description: "Branch", required: true, default: main }
 permissions:
   contents: read
@@ -39,6 +39,12 @@ jobs:
         run: |
           [ -d android-app ] && cd android-app; cd android
           ./gradlew --no-daemon -q assembleRelease 2>&1 | tail -40; [ "${PIPESTATUS[0]}" = 0 ]
+      - name: Prepalot's own permission list, and the old sign-in still there
+        if: inputs.repo == 'prepalot-app'
+        run: |
+          bash check-manifest.sh release
+          mkdir y && unzip -q "$(ls android/app/build/outputs/apk/release/*.apk | head -1)" 'classes*.dex' -d y
+          grep -lq SocialLoginPlugin y/*.dex && echo "SocialLogin is in the app" || { echo "::error::SocialLogin is missing"; exit 1; }
       - name: Permissions and sign-in parts
         run: |
           [ -d android-app ] && cd android-app
