@@ -12,8 +12,8 @@ on:
         default: dry-run
         options: [dry-run, delete]
       keep:
-        description: "Versions to keep as well, app/version, comma separated (for example prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116)"
-        default: "prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116"
+        description: "Versions to keep as well, app/version, comma separated (for example prepalot/vc101,prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116)"
+        default: "prepalot/vc101,prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116"
 permissions:
   contents: read
 concurrency:
