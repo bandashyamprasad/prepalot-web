@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T09:28:54Z",
-   "last_success": "2026-12-23T09:28:54Z",
+   "last_run": "2026-12-23T10:06:24Z",
+   "last_success": "2026-12-23T10:06:24Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -92,6 +92,13 @@
    "last_run": "2026-12-23T09:28:46Z",
    "last_success": "2026-12-23T09:28:46Z",
    "name": "Apps: IngreSense site deploy"
+  },
+  "apps-kaalavartha-build.yml": {
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T10:04:07Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T10:04:07Z",
+   "name": "Apps: Kaalavartha build"
   },
   "apps-keepalive.yml": {
    "failures_in_a_row": 0,
@@ -198,11 +205,11 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-23T09:52:34Z",
-   "last_result": "failed",
-   "last_run": "2026-12-23T09:52:34Z",
-   "last_success": "2026-12-23T09:31:35Z",
+   "last_result": "ok",
+   "last_run": "2026-12-23T10:03:31Z",
+   "last_success": "2026-12-23T10:03:31Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
   "apps-swara-build.yml": {
@@ -221,10 +228,10 @@
    "name": "Apps: Swara Shuddhi recordings"
   },
   "apps-swara-release.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-23T03:21:54Z",
-   "last_result": "ok",
-   "last_run": "2026-12-23T03:31:47Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T10:08:39Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T10:08:39Z",
    "last_success": "2026-12-23T03:31:47Z",
    "name": "Apps: Swara Shuddhi release"
   },
@@ -365,8 +372,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T09:52:28Z",
-   "last_success": "2026-12-23T09:52:28Z",
+   "last_run": "2026-12-23T10:03:23Z",
+   "last_success": "2026-12-23T10:03:23Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -487,5 +494,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T09:57:07Z"
+ "written_at": "2026-12-23T10:09:04Z"
 }
