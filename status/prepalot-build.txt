@@ -1,5 +1,35 @@
-run 5  version code 105  real upload key: 1
+run 7  version code 107  real upload key: 1
 	 SHA1: DA:D0:95:8D:85:FE:1D:F2:C6:DD:CA:85:5B:5D:5E:31:62:77:2E:82
-R2: builds/prepalot/vc105-run5/
-ebf13107d2115347a56abf7ff4d6b2089bcc1b787ac05c2d6b41428c5089eebe  prepalot-vc105-release.aab
-fa2eb655fdf26a7af23493e4b45d375f478513acc93a2f4dc0013aaed066e7eb  prepalot-vc105-release.apk
+R2: builds/prepalot/vc107-run7/
+03c5be61f885ff237eeaf1df1dbac634587ad88a16a946ba3b4f702871f7a6b8  prepalot-vc107-release-universal.apk
+ca1563009b66512cfb38734e494af3821f1daf815a032e029cb1aadbdbf24c40  prepalot-vc107-release.aab
+PASS release APK installs
+FAIL app is in front after start
+PASS website reachable from the app
+FAIL Back on the home page asks before closing
+PASS prepalot.in App Link is verified (verified)
+before the link: mCurrentFocus=Window{906bd4d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
+after the link: mCurrentFocus=Window{906bd4d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+FAIL the sign-in return link opens the app
+PASS debug APK installs
+PASS no Cloudflare block on the home page
+website's Pinakl switch: 200 {"on":false}
+test page: Free ACT Mock Test 2026 | Prepalot (1770 ms)
+test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
+test screen text: The check did not finish Check your connection. If you use an ad blocker or a private DNS, allow challenges.cloudflare.com, then try again. Try againGo back
+history entries: 4
+3D engine: loaded in 2764 ms, longest freeze 62 ms (emulator graphics, slower than a phone)
+FAIL 3D engine: Back leaves the page (40119 ms)
+test: after Back on engine: exit dialog false, history 5, PrepalotBack false
+history entries: 6
+3D transformer: loaded in 1593 ms, longest freeze 18 ms (emulator graphics, slower than a phone)
+FAIL 3D transformer: Back leaves the page (40099 ms)
+test: after Back on transformer: exit dialog false, history 7, PrepalotBack false
+history entries: 8
+3D dc-motor: loaded in 1609 ms, longest freeze 7 ms (emulator graphics, slower than a phone)
+FAIL 3D dc-motor: Back leaves the page (40103 ms)
+test: after Back on dc-motor: exit dialog false, history 9, PrepalotBack false
+after pressing Log in: in front com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+after pressing Log in: page https://accounts.google.com/v3/signin/identifier
+6 failed
