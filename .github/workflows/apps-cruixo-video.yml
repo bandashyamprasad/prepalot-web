@@ -1,0 +1,62 @@
+name: Apps - Cruixo Play video
+
+# Records the video Play asks for, from a finished build, on an emulator with made-up names. The log can be public: the video shows nothing real.
+on:
+  workflow_dispatch:
+    inputs:
+      folder: { description: 'Build folder, e.g. vc159-run59', required: true }
+      ref: { description: 'ride-tracker ref for the script', default: main }
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/ride-tracker
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Get the test APK
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          echo "$FOLDER" | grep -Eq '^vc[0-9]+-run[0-9]+$' || { echo "::error::folder must look like vc145-run45"; exit 1; }
+          mkdir -p apks && aws s3 cp "s3://prepalot-store/builds/cruixo/$FOLDER/apks/" apks/ --recursive --exclude '*' --include '*.apk' --only-show-errors --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          ls apks
+      - name: Enable hardware acceleration for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Record the video
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/verify/video.sh
+      - name: Video and pictures into the log
+        if: always()
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          pip install -q pillow 2>/dev/null || true
+          cd video-out || exit 0
+          shopt -s nullglob
+          for f in *.png; do python3 -c "import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert('RGB');i.thumbnail((360,900));i.save('/tmp/p.jpg',quality=75)" "$f"; echo "PIC ${f%.png} $(base64 -w0 /tmp/p.jpg)"; done
+          [ -f ride.mp4 ] || { echo "::error::no video"; exit 1; }
+          ffmpeg -loglevel error -i ride.mp4 -vf fps=15 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an small.mp4
+          ls -l ride.mp4 small.mp4; sha256sum small.mp4
+          base64 -w0 small.mp4 | fold -w 8000 | awk '{printf "VID %05d %s\n", NR, $0}'
