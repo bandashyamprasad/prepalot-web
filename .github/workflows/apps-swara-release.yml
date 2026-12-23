@@ -19,7 +19,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - name: Check secret
         run: |
@@ -152,6 +152,7 @@ jobs:
           grep -q 'STALL TEST PASSED' stall.txt || { echo "::error::a chant that gets stuck while loading does not start again by itself"; exit 1; }
           cat focus.txt
           grep -q 'FOCUS TEST PASSED' focus.txt || { echo "::error::the sound is lost or muted in the background after an interruption"; exit 1; }
+          grep -q 'SLEEP TEST PASSED' sleep.txt || { echo "::error::the sleep timer does not stop the sound"; exit 1; }
           mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
           echo "Emulator check passed"
       - name: Upload to R2 (private bucket, builds/swara/)
