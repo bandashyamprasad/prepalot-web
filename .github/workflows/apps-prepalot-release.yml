@@ -102,12 +102,13 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/note"
           { echo "run ${{ github.run_number }}  version code ${{ steps.pack.outputs.vcode }}  real upload key: ${{ steps.ks.outputs.real }}"
-            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "SHA1|SHA-1" | head -1; echo "R2: builds/prepalot/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/"; cat out/SHA256SUMS.txt; grep -E "^(PASS|FAIL|3D|website|test|after|[0-9]+ failed)" out/results.txt 2>/dev/null; } > "$RUNNER_TEMP/note/prepalot-build.txt"
+            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E "SHA1|SHA-1" | head -1; echo "R2: builds/prepalot/vc${{ steps.pack.outputs.vcode }}-run${{ github.run_number }}/"; cat out/SHA256SUMS.txt; grep -E "^(PASS|FAIL|3D|website|test|after|before|am start|history|[0-9]+ failed)" out/results.txt 2>/dev/null; } > "$RUNNER_TEMP/note/prepalot-build.txt"
           cat "$RUNNER_TEMP/note/prepalot-build.txt"
           git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
           cd "$RUNNER_TEMP/pw" && mkdir -p status && cp "$RUNNER_TEMP/note/prepalot-build.txt" status/prepalot-build.txt
           git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
-          git add status/prepalot-build.txt && git commit -qm "Prepalot build note [skip ci]" && git pull -q --rebase origin main && git push -q origin HEAD:main || true
+          git add status/prepalot-build.txt && git commit -qm "Prepalot build note [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
       - name: Upload to R2 (private bucket, builds/prepalot/)
         if: always() && hashFiles('out/*.aab') != ''
         env:
