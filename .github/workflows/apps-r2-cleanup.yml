@@ -1,0 +1,79 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 23 Dec 2026.
+# Removes OLD app builds from R2 and nothing else. Looks only under builds/<app>/<version>/ in prepalot-store and
+# private/builds/<app>/<version>/ in label-reader-data. Keeps the newest 3 versions of each app, anything named in
+# "keep", and anything written in the last 3 days. Dry run only lists; the plan is saved to prepalot-store cleanup/.
+name: "Apps: clean old builds in R2"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run lists only. delete removes the old builds"
+        type: choice
+        default: dry-run
+        options: [dry-run, delete]
+      keep:
+        description: "Versions to keep as well, app/version, comma separated (for example prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116)"
+        default: "prepalot/vc103,prepalot/vc105,swara/1.0.118,morcket/1.0.116"
+permissions:
+  contents: read
+concurrency:
+  group: apps-r2-cleanup
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: List, decide, and delete only in delete mode
+        env:
+          MODE: ${{ inputs.mode }}
+          KEEP: ${{ inputs.keep }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, re, json, datetime as dt, boto3
+          mode = os.environ["MODE"]
+          keep_extra = [k.strip() for k in os.environ["KEEP"].split(",") if k.strip()]
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          now = dt.datetime.now(dt.timezone.utc)
+          SPECS = [("prepalot-store", "builds/"), ("label-reader-data", "private/builds/")]
+          plan, total_before, total_del = [], 0, 0
+          for bucket, prefix in SPECS:
+              groups = {}
+              for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
+                  for o in page.get("Contents", []):
+                      parts = o["Key"][len(prefix):].split("/")
+                      if len(parts) < 3:
+                          continue   # a loose file, not a version folder: never touched
+                      g = groups.setdefault((parts[0], parts[1]), {"keys": [], "bytes": 0, "newest": o["LastModified"]})
+                      g["keys"].append(o["Key"]); g["bytes"] += o["Size"]; g["newest"] = max(g["newest"], o["LastModified"])
+              apps = {}
+              for (app, ver) in groups:
+                  apps.setdefault(app, []).append(ver)
+              for app, vers in sorted(apps.items()):
+                  order = sorted(vers, key=lambda v: [int(x) for x in re.findall(r"\d+", v)], reverse=True)
+                  for i, ver in enumerate(order):
+                      g = groups[(app, ver)]
+                      why = None
+                      if i < 3: why = "newest 3"
+                      elif any(k.split("/", 1)[0] == app and ver.startswith(k.split("/", 1)[1]) for k in keep_extra if "/" in k): why = "named in keep"
+                      elif (now - g["newest"]).days < 3: why = "written in the last 3 days"
+                      total_before += g["bytes"]
+                      if not why: total_del += g["bytes"]
+                      plan.append({"bucket": bucket, "app": app, "version": ver, "files": len(g["keys"]), "mb": round(g["bytes"] / 1e6, 1), "keep": why or "", "keys": [] if why else g["keys"]})
+                      print("%-18s %-10s %-22s %4d files %8.1f MB  %s" % (bucket, app, ver, len(g["keys"]), g["bytes"] / 1e6, ("KEEP: " + why) if why else "DELETE"))
+          print("builds total %.2f GB, would remove %.2f GB" % (total_before / 1e9, total_del / 1e9))
+          name = "cleanup/%s-%s.json" % (now.strftime("%Y%m%d-%H%M"), mode)
+          s3.put_object(Bucket="prepalot-store", Key=name, Body=json.dumps(plan).encode(), ContentType="application/json")
+          print("plan saved to prepalot-store/" + name)
+          if mode == "delete":
+              n = 0
+              for p in plan:
+                  ks = [k for k in p["keys"] if k.startswith(("builds/", "private/builds/"))]
+                  for i in range(0, len(ks), 1000):
+                      s3.delete_objects(Bucket=p["bucket"], Delete={"Objects": [{"Key": k} for k in ks[i:i + 1000]], "Quiet": True}); n += len(ks[i:i + 1000])
+              print("deleted %d files, %.2f GB" % (n, total_del / 1e9))
+          PY
