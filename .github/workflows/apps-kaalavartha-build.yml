@@ -17,6 +17,10 @@ on:
         description: "Also start the app on an emulator and check it (about 15 minutes more)"
         type: boolean
         default: true
+      play:
+        description: "This build is for Google Play (takes the frame rate off the screen)"
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: apps-kaalavartha-build
@@ -27,7 +31,7 @@ jobs:
   build:
     if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -77,6 +81,8 @@ jobs:
           echo "Source is the right file"
       - name: Build the files that go inside the app
         working-directory: game
+        env:
+          KV_PLAY: ${{ inputs.play }}
         run: |
           bash tools/build-app.sh > "$RUNNER_TEMP/web.log" 2>&1 || { echo "::error::The app's files could not be built. Run tools/build-app.sh on the PC to see why"; exit 1; }
           tail -1 "$RUNNER_TEMP/web.log"
@@ -122,11 +128,13 @@ jobs:
           KSA: ${{ secrets.KAALAVARTHA_KEY_ALIAS }}
           V: ${{ steps.meta.outputs.vname }}
           CODE: ${{ steps.meta.outputs.code }}
+          PLAY: ${{ inputs.play }}
         run: |
           set -euo pipefail
           AAB=$(ls game/android/app/build/outputs/bundle/release/*.aab)
           curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
-          java -jar bundletool.jar validate --bundle="$AAB" > /dev/null
+          # its messages can name files of the game, so they never reach this public log
+          java -jar bundletool.jar validate --bundle="$AAB" > bundle.log 2>&1 || { echo "::error::The bundle is not valid"; exit 1; }
           java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.txt
           grep -q 'package="in.kaalavartha.app"' manifest.txt
           grep -q "versionCode=\"$CODE\"" manifest.txt
@@ -152,7 +160,11 @@ jobs:
           if grep -qE 'assets/public/(dev/|sw\.js)' list.txt; then echo "::error::Test pages or the service worker are inside the app"; exit 1; fi
           MB=$(( $(stat -c %s uni/universal.apk) / 1048576 )); echo "APK $MB MB, AAB $(( $(stat -c %s "$AAB") / 1048576 )) MB"
           [ "$MB" -lt 190 ] || { echo "::error::Over 190 MB: Google Play starts to warn people on mobile data at 200"; exit 1; }
-          mkdir out; cp "$AAB" "out/kaalavartha-$V-release.aab"; cp uni/universal.apk "out/kaalavartha-$V-test.apk"
+          # Only a bundle without the frame rate on the screen is called "release", so a test one cannot go to Google Play by mistake.
+          if unzip -p uni/universal.apk assets/public/js/app_shell.js | grep -q 'if (false) D.addEventListener'; then KIND=release
+          elif [ "$PLAY" = true ]; then echo "::error::The frame rate is still on in a build for Google Play"; exit 1
+          else KIND=testonly; echo "The bundle is for testing only: it shows the frame rate"; fi
+          mkdir out; cp "$AAB" "out/kaalavartha-$V-$KIND.aab"; cp uni/universal.apk "out/kaalavartha-$V-test.apk"
           (cd out && sha256sum * > SHA256.txt)
           echo "Checks passed: valid bundle, permissions, target SDK, upload key, 16 KB pages, size"
       - name: Remove the key from the machine
@@ -165,13 +177,16 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Start the emulator and check the app
         if: ${{ inputs.verify }}
-        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 28
+        # pinned to the exact code that ran in build 1.0.103: this job holds the signing key and storage keys
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 34
           arch: x86_64
           target: google_apis
           profile: pixel_6
-          ram-size: 4096M
+          ram-size: 6144M
+          cores: 4
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
