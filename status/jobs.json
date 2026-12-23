@@ -137,6 +137,13 @@
    "last_success": "2026-12-22T03:04:40Z",
    "name": "Site: Lighthouse mobile"
   },
+  "apps-limits-check.yml": {
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T11:47:33Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T11:47:33Z",
+   "name": "Apps: free limits check"
+  },
   "apps-mantra-deploy.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-21T02:03:00Z",
@@ -380,8 +387,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T11:33:24Z",
-   "last_success": "2026-12-23T11:33:24Z",
+   "last_run": "2026-12-23T11:40:55Z",
+   "last_success": "2026-12-23T11:40:55Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -502,5 +509,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T11:40:50Z"
+ "written_at": "2026-12-23T12:03:22Z"
 }
