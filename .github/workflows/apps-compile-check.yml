@@ -27,10 +27,14 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - name: Prepare
         run: |
+          # IngreSense is built with Vite first, and its Android patch is a Python file.
+          if [ -f android-app/patch.py ]; then
+            npm ci --no-audit --no-fund --loglevel=error && npm run build --silent > /dev/null && rm -rf dist/ocr/paddle dist/data || { echo "::error::web build failed"; exit 1; }
+          fi
           [ -d android-app ] && cd android-app
           (npm ci || npm install) > /dev/null 2>&1 || { echo "::error::npm install failed"; exit 1; }
           [ -f tools/build-app.sh ] && bash tools/build-app.sh > /dev/null
-          npx cap add android > /dev/null && bash patch-android.sh | tail -3 && npx cap sync android > /dev/null
+          npx cap add android > /dev/null && (if [ -f patch.py ]; then python3 patch.py; else bash patch-android.sh; fi) | tail -3 && npx cap sync android > /dev/null
       - name: Compile
         run: |
           [ -d android-app ] && cd android-app; cd android
