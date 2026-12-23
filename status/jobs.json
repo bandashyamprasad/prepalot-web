@@ -135,8 +135,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-22T16:20:23Z",
-   "last_success": "2026-12-22T16:20:23Z",
+   "last_run": "2026-12-23T03:02:02Z",
+   "last_success": "2026-12-23T03:02:02Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-prepalot-release.yml": {
@@ -145,6 +145,13 @@
    "last_run": "2026-12-22T03:29:39Z",
    "last_success": "2026-12-22T03:29:39Z",
    "name": "Apps: Prepalot release"
+  },
+  "apps-r2-cleanup.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-23T03:01:36Z",
+   "last_success": "2026-12-23T03:01:36Z",
+   "name": "Apps: clean old builds in R2"
   },
   "apps-swara-build.yml": {
    "failures_in_a_row": 0,
@@ -306,8 +313,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T02:44:51Z",
-   "last_success": "2026-12-23T02:44:51Z",
+   "last_run": "2026-12-23T03:01:31Z",
+   "last_success": "2026-12-23T03:01:31Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -428,5 +435,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T02:48:52Z"
+ "written_at": "2026-12-23T03:03:32Z"
 }
