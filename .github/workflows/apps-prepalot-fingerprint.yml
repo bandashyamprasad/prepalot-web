@@ -1,0 +1,23 @@
+# Apps job: prints the PUBLIC fingerprints (SHA-1 and SHA-256) of the Prepalot upload key into status/prepalot-fingerprint.txt, for assetlinks.json and Google sign-in. No secrets are written.
+name: "Apps: Prepalot key fingerprint"
+on: { workflow_dispatch: {} }
+permissions:
+  contents: write
+jobs:
+  fp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fingerprints
+        env:
+          B64: ${{ secrets.PREPALOT_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.PREPALOT_KEYSTORE_PASSWORD }}
+        run: |
+          [ -n "$B64" ] || { echo "::error::PREPALOT_KEYSTORE_BASE64 is not set"; exit 1; }
+          echo "$B64" | base64 -d > "$RUNNER_TEMP/k.jks"
+          keytool -list -v -keystore "$RUNNER_TEMP/k.jks" -storepass "$KP" 2>/dev/null | grep -E "SHA1:|SHA256:" | head -2 > status/prepalot-fingerprint.txt
+          rm -f "$RUNNER_TEMP/k.jks"
+          cat status/prepalot-fingerprint.txt
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status/prepalot-fingerprint.txt && git commit -qm "Prepalot key fingerprint [skip ci]" && git pull -q --rebase origin main && git push -q origin HEAD:main
