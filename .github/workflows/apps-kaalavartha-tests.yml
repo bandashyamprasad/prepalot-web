@@ -1,0 +1,99 @@
+# Kaalavartha's own tests, side by side, one job each. Public repository, so the minutes are free. By hand only, owner only.
+# The game is private: it is read from one file in the private R2 bucket label-reader-data, under private/source/kaalavartha/
+# (made by tools/ci/cloud_tests.sh in the game's folder). The log here shows only each test's name, passed or failed, how many
+# checks and how long. Full output and pictures go to private/tests/kaalavartha/<run>/ in that bucket, never to the run.
+name: "Apps: Kaalavartha tests"
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Name of the source file (kaalavartha-src-....tar.gz)"
+        required: true
+      sha256:
+        description: "Its sha256"
+        required: true
+      tests:
+        description: "Test names with spaces between, for example: merge names story"
+        required: true
+permissions: {}
+env:
+  BUCKET: label-reader-data
+jobs:
+  plan:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tests: ${{ steps.p.outputs.tests }}
+    steps:
+      - id: p
+        shell: bash
+        env:
+          SRC: ${{ inputs.source }}
+          SUM: ${{ inputs.sha256 }}
+          TESTS: ${{ inputs.tests }}
+        run: |
+          [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
+          [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
+          [[ "$TESTS" =~ ^[a-z0-9_\ ]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
+          echo "tests=$(echo "$TESTS" | jq -Rc 'split(" ") | map(select(length > 0)) | unique')" >> "$GITHUB_OUTPUT"
+  test:
+    needs: plan
+    name: ${{ matrix.test }}
+    # Windows, like the PC the tests were written on. No graphics chip: the browser draws with the processor.
+    runs-on: windows-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.plan.outputs.tests) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Get the game from private storage and check it
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          SRC: ${{ inputs.source }}
+          SUM: ${{ inputs.sha256 }}
+        run: |
+          pip install --quiet boto3
+          python - <<'PY'
+          import os, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          s3.download_file(os.environ["BUCKET"], "private/source/kaalavartha/" + os.environ["SRC"], "src.tar.gz")
+          PY
+          echo "$SUM *src.tar.gz" | sha256sum -c - > /dev/null || { echo "::error::The source file is not the one you named"; exit 1; }
+          mkdir game && tar xzf src.tar.gz -C game 2> /dev/null || { echo "::error::The source could not be unpacked"; exit 1; }
+      - uses: actions/cache@v4
+        with:
+          path: ~/AppData/Local/ms-playwright
+          key: kaalavartha-browser-${{ runner.os }}-1
+      - name: Set up
+        working-directory: game
+        env:
+          TEST: ${{ matrix.test }}
+        run: python tools/ci/cloud_job.py setup "$TEST"
+      - name: Run the test
+        working-directory: game
+        env:
+          TEST: ${{ matrix.test }}
+        run: python tools/ci/cloud_job.py run "$TEST"
+      - name: Keep the output in private storage
+        if: always()
+        working-directory: game
+        env:
+          TEST: ${{ matrix.test }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python tools/ci/cloud_job.py upload "$TEST" 2> /dev/null || echo "::warning::The output could not be kept"
