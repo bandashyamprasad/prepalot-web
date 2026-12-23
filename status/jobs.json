@@ -64,10 +64,10 @@
    "name": "Apps: Cruixo release build"
   },
   "apps-cruixo-sos.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-23T04:04:26Z",
-   "last_result": "ok",
-   "last_run": "2026-12-23T08:18:16Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-23T10:28:21Z",
+   "last_result": "failed",
+   "last_run": "2026-12-23T10:28:21Z",
    "last_success": "2026-12-23T08:18:16Z",
    "name": "Apps: Cruixo SOS check"
   },
@@ -372,8 +372,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T10:26:38Z",
-   "last_success": "2026-12-23T10:26:38Z",
+   "last_run": "2026-12-23T10:28:12Z",
+   "last_success": "2026-12-23T10:28:12Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -494,5 +494,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T10:28:07Z"
+ "written_at": "2026-12-23T10:28:31Z"
 }
