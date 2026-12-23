@@ -10,6 +10,10 @@ on:
         description: "Also start an Android emulator and check the signed app (about 12 minutes)"
         type: boolean
         default: false
+      debug_apk:
+        description: "Also build and keep the debug APK (about 100 MB of free storage per build; leave off)"
+        type: boolean
+        default: false
       ref:
         description: "Branch or commit of label-reader to build"
         default: main
@@ -70,7 +74,7 @@ jobs:
         env:
           B64: ${{ secrets.INGRESENSE_KEYSTORE_BASE64 }}
         run: echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-      - name: Build release AAB and debug APK
+      - name: Build release AAB (and the debug APK only if asked)
         working-directory: android-app/android
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
@@ -79,7 +83,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.INGRESENSE_KEY_PASSWORD }}
           VERSION_CODE: ${{ steps.meta.outputs.code }}
           VERSION_NAME: ${{ steps.meta.outputs.vname }}
-        run: ./gradlew --no-daemon -q bundleRelease assembleDebug
+        run: ./gradlew --no-daemon -q bundleRelease ${{ inputs.debug_apk && 'assembleDebug' || '' }}
       - name: Validate the AAB and make the universal APK
         env:
           KSP: ${{ secrets.INGRESENSE_KEYSTORE_PASSWORD }}
@@ -110,7 +114,7 @@ jobs:
           echo "Checks passed: valid bundle, permissions, target SDK, 16 KB alignment, no old addresses inside"
           mkdir out; V=${{ steps.meta.outputs.vname }}
           cp "$AAB" "out/ingresense-$V-release.aab"
-          cp android-app/android/app/build/outputs/apk/debug/app-debug.apk "out/ingresense-$V-debug-phone-test.apk"
+          if [ "${{ inputs.debug_apk }}" = "true" ]; then cp android-app/android/app/build/outputs/apk/debug/app-debug.apk "out/ingresense-$V-debug-phone-test.apk"; fi
           cp uni/universal.apk "out/ingresense-$V-universal-from-aab.apk"
           (cd out && sha256sum * > SHA256.txt && cat SHA256.txt)
       - name: Signature of the universal APK
@@ -157,7 +161,7 @@ jobs:
           n = 0
           for pat, sub in (("out/*", ""), ("emu-out/*", "emu/")):
               for f in glob.glob(pat):
-                  if os.path.isfile(f):
+                  if os.path.isfile(f) and os.path.getsize(f) < 3_000_000 or f.endswith((".aab", ".apk")):
                       s3.upload_file(f, "label-reader-data", os.environ["PREFIX"] + sub + os.path.basename(f)); n += 1
           print("copied", n, "files to", os.environ["PREFIX"])
           PY
