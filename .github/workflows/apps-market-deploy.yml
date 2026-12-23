@@ -28,6 +28,9 @@ jobs:
         id: chg
         run: |
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$(git log --since='30 hours ago' --format=%h -- public functions)" ]; then echo skip=1 >> "$GITHUB_OUTPUT"; echo "No changes"; fi
+      - name: Write the guides as plain text for the review page
+        if: steps.chg.outputs.skip != '1'
+        run: node tools/review-texts.mjs
       - name: Deploy to Cloudflare Pages
         if: steps.chg.outputs.skip != '1'
         env:

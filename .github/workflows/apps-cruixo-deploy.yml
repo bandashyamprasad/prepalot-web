@@ -34,6 +34,8 @@ jobs:
         run: |
           if [ -n "$ESRI" ]; then sed -i "s/ESRI_KEY: ''/ESRI_KEY: '$ESRI'/" site/config.js; else echo "::error::CRUIXO_ESRI_API_KEY is not set. Stopping so the live site does not lose its satellite key."; exit 1; fi
           sed -i "s/BUILD: 'dev'/BUILD: 'web $(git rev-parse --short=7 HEAD)'/" site/config.js
+      - name: Write the guides and tips as plain text for the review page
+        run: if [ -f tools/review-texts.mjs ]; then node tools/review-texts.mjs; fi
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}

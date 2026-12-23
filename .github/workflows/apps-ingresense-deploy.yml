@@ -35,5 +35,7 @@ jobs:
         with: { node-version: "24", cache: npm }
       - run: npm ci --no-audit --no-fund --loglevel=error
       - run: npm run build --silent
+      - name: Write the app's words as plain text for the review page
+        run: if [ -f scripts/make_review_texts.mjs ]; then node scripts/make_review_texts.mjs; fi
       - name: Deploy to Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name label-reader --branch main --commit-dirty=true 2>&1 | grep -E "Success|Deployment complete|ERROR|error" | head -5
