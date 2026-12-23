@@ -35,8 +35,8 @@
   "apps-cruixo-deploy.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-23T09:28:40Z",
-   "last_success": "2026-12-23T09:28:40Z",
+   "last_run": "2026-12-23T10:11:44Z",
+   "last_success": "2026-12-23T10:11:44Z",
    "name": "Apps: Cruixo site deploy"
   },
   "apps-cruixo-figures.yml": {
@@ -94,10 +94,10 @@
    "name": "Apps: IngreSense site deploy"
   },
   "apps-kaalavartha-build.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-23T10:04:07Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-23T10:10:23Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T10:04:07Z",
+   "last_run": "2026-12-23T10:10:23Z",
    "name": "Apps: Kaalavartha build"
   },
   "apps-keepalive.yml": {
@@ -372,8 +372,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T10:03:23Z",
-   "last_success": "2026-12-23T10:03:23Z",
+   "last_run": "2026-12-23T10:09:09Z",
+   "last_success": "2026-12-23T10:09:09Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -494,5 +494,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-23T10:09:04Z"
+ "written_at": "2026-12-23T10:12:07Z"
 }
