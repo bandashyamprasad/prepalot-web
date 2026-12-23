@@ -21,9 +21,25 @@ on:
         description: "This build is for Google Play (takes the frame rate off the screen)"
         type: boolean
         default: false
+      apk_version:
+        description: "Only check an app built earlier (for example 1.0.105): nothing is built, only the check scripts are taken from the source"
+        default: ""
+      gpu:
+        description: "Emulator graphics (-gpu)"
+        default: "swiftshader"
+      emulator_build:
+        description: "Emulator build number (empty = the newest stable one)"
+        default: ""
+      api_level:
+        description: "Android version of the test phone (API level)"
+        default: "34"
+      cores:
+        description: "Processor cores of the test phone"
+        default: "4"
 permissions: {}
+# Builds wait for each other. Checks of an earlier app with different settings may run side by side.
 concurrency:
-  group: apps-kaalavartha-build
+  group: apps-kaalavartha-build-${{ inputs.apk_version != '' && format('{0}-{1}-{2}-{3}', inputs.gpu, inputs.emulator_build, inputs.api_level, inputs.cores) || 'build' }}
 env:
   BUNDLETOOL_VERSION: "1.18.1"
   BUCKET: label-reader-data
@@ -46,7 +62,14 @@ jobs:
           K6: ${{ secrets.R2_ACCOUNT_ID }}
           SRC: ${{ inputs.source }}
           SUM: ${{ inputs.sha256 }}
+          OLD: ${{ inputs.apk_version }}
+          GPU: ${{ inputs.gpu }}
+          EMUB: ${{ inputs.emulator_build }}
+          API: ${{ inputs.api_level }}
+          CORES: ${{ inputs.cores }}
         run: |
+          [[ -z "$OLD" || "$OLD" =~ ^1\.0\.[0-9]+$ ]] || { echo "::error::The app version does not look right"; exit 1; }
+          [[ "$GPU" =~ ^[a-z_-]+$ && "$EMUB" =~ ^[0-9]*$ && "$API" =~ ^[0-9]{2}$ && "$CORES" =~ ^[1-4]$ ]] || { echo "::error::An emulator setting does not look right"; exit 1; }
           for v in K1 K2 K3 K4 K5 K6; do [ -n "${!v}" ] || { echo "::error::A required secret is not set ($v)"; exit 1; }; done
           [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
@@ -56,7 +79,14 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - name: Version
         id: meta
+        env:
+          OLD: ${{ inputs.apk_version }}
         run: |
+          if [ -n "$OLD" ]; then
+            echo "vname=$OLD" >> "$GITHUB_OUTPUT"; echo "sub=emu-check-$GITHUB_RUN_NUMBER/" >> "$GITHUB_OUTPUT"
+            echo "Checking the app built earlier, $OLD. Results go to emu-check-$GITHUB_RUN_NUMBER/"; exit 0
+          fi
+          echo "sub=emu/" >> "$GITHUB_OUTPUT"
           CODE=$((100 + GITHUB_RUN_NUMBER))
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           echo "vname=1.0.$CODE" >> "$GITHUB_OUTPUT"
@@ -79,7 +109,29 @@ jobs:
           echo "$SUM  $RUNNER_TEMP/src.tar.gz" | sha256sum -c - > /dev/null || { echo "::error::The source file is not the one you named"; exit 1; }
           mkdir game && tar xzf "$RUNNER_TEMP/src.tar.gz" -C game
           echo "Source is the right file"
+      - name: Get the app built earlier and check it is the same file
+        if: ${{ inputs.apk_version != '' }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          V: ${{ inputs.apk_version }}
+        run: |
+          pip install --quiet boto3
+          mkdir out
+          python3 - <<'PY'
+          import os, boto3, botocore
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          v = os.environ["V"]; p = "private/builds/kaalavartha/" + v + "/"
+          s3.download_file(os.environ["BUCKET"], p + "SHA256.txt", "out/SHA256.txt")
+          s3.download_file(os.environ["BUCKET"], p + "kaalavartha-" + v + "-test.apk", "out/kaalavartha-" + v + "-test.apk")
+          try: s3.download_file(os.environ["BUCKET"], p + "kaalavartha-" + v + "-debug.apk", "out/kaalavartha-" + v + "-debug.apk")
+          except botocore.exceptions.ClientError: print("No debug build of this app was kept: the page checks will not run")
+          PY
+          (cd out && sha256sum --ignore-missing -c SHA256.txt > /dev/null) || { echo "::error::The app is not the file that was built"; exit 1; }
       - name: Build the files that go inside the app
+        if: ${{ inputs.apk_version == '' }}
         working-directory: game
         env:
           KV_PLAY: ${{ inputs.play }}
@@ -87,6 +139,7 @@ jobs:
           bash tools/build-app.sh > "$RUNNER_TEMP/web.log" 2>&1 || { echo "::error::The app's files could not be built. Run tools/build-app.sh on the PC to see why"; exit 1; }
           tail -1 "$RUNNER_TEMP/web.log"
       - name: Add the Android project
+        if: ${{ inputs.apk_version == '' }}
         working-directory: game
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
@@ -94,6 +147,7 @@ jobs:
           bash patch-android.sh > /dev/null
           npx cap sync android > /dev/null
       - uses: actions/cache@v4
+        if: ${{ inputs.apk_version == '' }}
         with:
           path: |
             ~/.gradle/caches/modules-2
@@ -101,6 +155,7 @@ jobs:
           key: gradle-kaalavartha-${{ runner.os }}-${{ hashFiles('game/package-lock.json', 'game/patch-android.sh') }}
           restore-keys: gradle-kaalavartha-${{ runner.os }}-
       - name: Upload key
+        if: ${{ inputs.apk_version == '' }}
         env:
           B64: ${{ secrets.KAALAVARTHA_KEYSTORE_BASE64 }}
           KSP: ${{ secrets.KAALAVARTHA_KEYSTORE_PASSWORD }}
@@ -110,6 +165,7 @@ jobs:
           echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           printf '%s' "$KSP" > "$RUNNER_TEMP/ks.txt"; printf '%s' "$KKP" > "$RUNNER_TEMP/key.txt"
       - name: Build the AAB (and the debug APK for the emulator)
+        if: ${{ inputs.apk_version == '' }}
         working-directory: game/android
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
@@ -124,6 +180,7 @@ jobs:
             mkdir -p "$GITHUB_WORKSPACE/out" && cp "$RUNNER_TEMP/gradle.log" "$GITHUB_WORKSPACE/out/gradle.log"
             echo "::error::The Android build failed. The full messages are in gradle.log in private storage"; exit 1; }
       - name: Check the AAB and make the test APK from it
+        if: ${{ inputs.apk_version == '' }}
         env:
           KSA: ${{ secrets.KAALAVARTHA_KEY_ALIAS }}
           V: ${{ steps.meta.outputs.vname }}
@@ -165,6 +222,8 @@ jobs:
           elif [ "$PLAY" = true ]; then echo "::error::The frame rate is still on in a build for Google Play"; exit 1
           else KIND=testonly; echo "The bundle is for testing only: it shows the frame rate"; fi
           mkdir out; cp "$AAB" "out/kaalavartha-$V-$KIND.aab"; cp uni/universal.apk "out/kaalavartha-$V-test.apk"
+          # kept so that the emulator check can be run again without building (it never goes to a phone or to Google Play)
+          D=game/android/app/build/outputs/apk/debug/app-debug.apk; if [ -f "$D" ]; then cp "$D" "out/kaalavartha-$V-debug.apk"; fi
           (cd out && sha256sum * > SHA256.txt)
           echo "Checks passed: valid bundle, permissions, target SDK, upload key, 16 KB pages, size"
       - name: Remove the key from the machine
@@ -175,23 +234,28 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Make the folder for the results
+        if: ${{ inputs.verify }}
+        run: mkdir -p emu-out
       - name: Start the emulator and check the app
         if: ${{ inputs.verify }}
         timeout-minutes: 28
         # pinned to the exact code that ran in build 1.0.103: this job holds the signing key and storage keys
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
-          api-level: 34
+          api-level: ${{ inputs.api_level }}
           arch: x86_64
           target: google_apis
           profile: pixel_6
           ram-size: 6144M
-          cores: 4
+          cores: ${{ inputs.cores }}
+          emulator-build: ${{ inputs.emulator_build }}
           force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none
+          # the emulator's own words go to the results folder (private), so that its last ones can be read when it is lost
+          emulator-options: -no-window -gpu ${{ inputs.gpu }} -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none > ${{ github.workspace }}/emu-out/emulator.log 2>&1
           disable-animations: true
           working-directory: game
-          script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk android/app/build/outputs/apk/debug/app-debug.apk ../emu-out
+          script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk ../out/kaalavartha-${{ steps.meta.outputs.vname }}-debug.apk ../emu-out
       - name: Copy the files to private storage (R2)
         if: ${{ always() && steps.meta.outputs.vname != '' }}
         env:
@@ -199,6 +263,8 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
           PREFIX: private/builds/kaalavartha/${{ steps.meta.outputs.vname }}/
+          EMU: ${{ steps.meta.outputs.sub }}
+          OLD: ${{ inputs.apk_version }}
         run: |
           pip install --quiet boto3
           python3 - <<'PY'
@@ -206,7 +272,8 @@ jobs:
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           n = 0
-          for pat, sub in (("out/*", ""), ("emu-out/*", "emu/")):
+          for pat, sub in ((None if os.environ["OLD"] else "out/*", ""), ("emu-out/*", os.environ["EMU"])):
+              if not pat: continue
               for f in glob.glob(pat):
                   if os.path.isfile(f) and (f.endswith((".aab", ".apk")) or os.path.getsize(f) < 20_000_000):
                       s3.upload_file(f, os.environ["BUCKET"], os.environ["PREFIX"] + sub + os.path.basename(f)); n += 1
