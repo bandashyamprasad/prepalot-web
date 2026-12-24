@@ -1,0 +1,77 @@
+# Apps jobs (not part of the website). Added 24 Dec 2026: the owner asked for every APK to come off pinakl.in.
+# Empties the bucket pinakl-apks, which fed pinakl.in/downloads. "list" only reports. "delete" removes a file there
+# only after the same bytes are found (by SHA-256) in the private builds. A file with no private twin is first
+# copied to prepalot-store removed-apks/ and checked. The private builds are only read.
+name: "Apps: remove the public APK copies"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list only reports. delete empties pinakl-apks"
+        type: choice
+        default: list
+        options: [list, delete]
+permissions:
+  contents: read
+concurrency:
+  group: apps-downloads-remove
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: List, check the private copies, delete only in delete mode
+        env:
+          MODE: ${{ inputs.mode }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, hashlib, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          def objects(bucket, prefix=""):
+              for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
+                  yield from page.get("Contents", [])
+          def sha(bucket, key):
+              h = hashlib.sha256()
+              for block in s3.get_object(Bucket=bucket, Key=key)["Body"].iter_chunks(1 << 20):
+                  h.update(block)
+              return h.hexdigest()
+          private = {}  # size -> places
+          for bucket, prefix in [("prepalot-store", "builds/"), ("prepalot-store", "removed-apks/"), ("label-reader-data", "private/builds/")]:
+              for o in objects(bucket, prefix):
+                  if o["Key"].endswith(".apk"):
+                      private.setdefault(o["Size"], []).append((bucket, o["Key"]))
+          known = {}
+          public = list(objects("pinakl-apks"))
+          print("pinakl-apks holds %d files" % len(public))
+          safe = []
+          for o in public:
+              key, size = o["Key"], o["Size"]
+              if not key.endswith(".apk"):
+                  print("  %s  %d bytes" % (key, size)); safe.append(key); continue
+              want = sha("pinakl-apks", key)
+              twin = None
+              for place in private.get(size, []):
+                  known[place] = known.get(place) or sha(*place)
+                  if known[place] == want:
+                      twin = place; break
+              if not twin and os.environ["MODE"] == "delete":
+                  copy = "removed-apks/" + key
+                  s3.copy_object(Bucket="prepalot-store", Key=copy, CopySource={"Bucket": "pinakl-apks", "Key": key})
+                  if sha("prepalot-store", copy) == want:
+                      twin = ("prepalot-store", copy)
+              print("  %s  %d bytes  sha256 %s  private copy: %s" % (key, size, want[:16], "%s/%s" % twin if twin else "NONE"))
+              if twin:
+                  safe.append(key)
+          if os.environ["MODE"] == "delete":
+              for key in safe:
+                  s3.delete_object(Bucket="pinakl-apks", Key=key)
+              left = [o["Key"] for o in objects("pinakl-apks")]
+              print("deleted %d files, %d left" % (len(safe), len(left)))
+              if left:
+                  raise SystemExit("still there: " + ", ".join(left))
+          PY
