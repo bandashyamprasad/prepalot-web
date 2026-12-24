@@ -1,16 +1,16 @@
-run 11  version code 111  real upload key: 1
+run 12  version code 112  real upload key: 1
 	 SHA1: DA:D0:95:8D:85:FE:1D:F2:C6:DD:CA:85:5B:5D:5E:31:62:77:2E:82
-R2: builds/prepalot/vc111-run11/
-ac3bdf00a316d0473097ac3722db9b00ed07b17a8d3275cfb24b32412a4c130e  prepalot-vc111-release-universal.apk
-09683d282b19e031f0b2fd53b9486a2b72d2d0504a1eb501178fc7b0b16d83ef  prepalot-vc111-release.aab
+R2: builds/prepalot/vc112-run12/
+999100ffd252cfaa4eaaf1401606387ed7b6203e4351bbfc5223c1eac03aac7c  prepalot-vc112-release-universal.apk
+656144b5c9f967badebf8ff829648a0cba39a64e5221c198288deea733df228a  prepalot-vc112-release.aab
 PASS release APK installs
 PASS app is in front after start
 PASS website reachable from the app
 PASS Back on the home page asks before closing
 PASS prepalot.in App Link is verified (verified)
-before the link: mCurrentFocus=Window{26bd901 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+before the link: mCurrentFocus=Window{8682c16 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
-after the link: mCurrentFocus=Window{26bd901 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+after the link: mCurrentFocus=Window{8682c16 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
 PASS the sign-in return link opens the app
 PASS debug APK installs
@@ -18,31 +18,48 @@ PASS no Cloudflare block on the home page
 test: native Google plugin present: true
 PASS the page can see the phone-account sign-in
 website's Pinakl switch: 200 {"on":false}
-test page: Free ACT Mock Test 2026 | Prepalot (1512 ms)
+test page: Free ACT Mock Test 2026 | Prepalot (1510 ms)
 test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
 test screen text: One quick check Tick the box to go on.
 history entries: 4
-3D engine: loaded in 1890 ms, longest freeze 12 ms (emulator graphics, slower than a phone)
-PASS 3D engine: Back leaves the page (300 ms)
+3D engine: loaded in 1909 ms, longest freeze 69 ms (emulator graphics, slower than a phone)
+PASS 3D engine: Back leaves the page (303 ms)
 history entries: 5
-3D transformer: loaded in 1509 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
-PASS 3D transformer: Back leaves the page (303 ms)
+3D transformer: loaded in 1507 ms, longest freeze 2 ms (emulator graphics, slower than a phone)
+PASS 3D transformer: Back leaves the page (270 ms)
 history entries: 5
-3D dc-motor: loaded in 1509 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
-PASS 3D dc-motor: Back leaves the page (348 ms)
+3D dc-motor: loaded in 1507 ms, longest freeze 9 ms (emulator graphics, slower than a phone)
+PASS 3D dc-motor: Back leaves the page (294 ms)
 PASS download and print handling is on the page
-FAIL Resume PDF is saved to Downloads
-FAIL Resume PDF: the app says where it went
-FAIL Resume Word file is saved to Downloads
-FAIL Resume Word file: the app says where it went
-FAIL Resume data file is saved to Downloads
-FAIL Resume data file: the app says where it went
-FAIL Resume Print instead opens the print screen (in.prepalot.app/in.prepalot.app.MainActivity)
+PASS Resume PDF is saved to Downloads (Your-Name-Resume.pdf)
+PASS Resume PDF: the app says where it went
+PASS Resume PDF: Share opens Android's share sheet
+PASS Resume Word file is saved to Downloads (Your-Name-Resume.docx)
+PASS Resume Word file: the app says where it went
+test: Resume Word file: Open leads to in.prepalot.app/in.prepalot.app.MainActivity
+PASS Resume Word file: Open does not close the app
+PASS Resume data file is saved to Downloads (Your-Name-Resume.json)
+PASS Resume data file: the app says where it went
+PASS Resume Print instead opens the print screen (com.android.printspooler/com.android.printspooler.ui.PrintActivity)
 PASS window.print opens the print screen (com.android.printspooler/com.android.printspooler.ui.PrintActivity)
 PASS Score image is saved to Downloads (prepalot-score.png)
 PASS Score image: the app says where it went
+PASS Score card Share opens the share sheet (com.android.intentresolver/com.android.intentresolver.ChooserActivity)
+FAIL Open a PDF resume: picked, but the page did not read it
+test: Open a PDF resume: page says: Could not read that PDF. Open it, select all the text (Ctrl+A), copy it and paste it into the box. / Could not read that PDF. Open it, select all the text (Ctrl+A), copy it and paste it into the box.
+PASS Open a Word resume: the file is read
+PASS Open a text resume: the file is read
+PASS Read a resume from a picture: the file is read
+FAIL Copy a resume (PDF): picked, but the page did not read it
+test: Copy a resume (PDF): page says: Could not read that file. Try the PDF or the Word copy of the same resume. / Read prepalot-score.png on this device and filled the form. The text was read from the picture. Check each section. To fix 
+PASS Keyword check: open a resume: the file is read
+test: Add a photo: picker mCurrentFocus=Window{f6d8bf4 u0 com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerGetContentActivity} shows: This app can only access the photos you select | Recent | Photo taken on Dec 24, 2026, 2:49:11 AM | Cancel | Photos | Photos | Albums | Albums | More options
+FAIL Add a photo: could not pick the file
+test: Add a photo: page says: Read Your-Name-Resume.docx on this device. Check the text below. / Read prepalot-score.png on this device and filled the form. The text was read from the picture. Check each section. To fix a heading,
+PASS Open saved data: the file is read
+PASS Interview: open a resume: the file is read
 PASS A PDF link opens outside the app (com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity)
 after pressing Log in: in front in.prepalot.app/in.prepalot.app.MainActivity
 test: after Log in, screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 399,000+ questions with worked explanations, for
 after pressing Log in: page https://prepalot.in/
-7 failed
+3 failed
