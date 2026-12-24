@@ -134,11 +134,11 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-24T06:58:04Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T07:31:12Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T06:58:04Z",
-   "last_success": "2026-12-24T06:56:41Z",
+   "last_run": "2026-12-24T07:31:12Z",
+   "last_success": "2026-12-24T07:25:08Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -450,8 +450,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T06:57:06Z",
-   "last_success": "2026-12-24T06:57:06Z",
+   "last_run": "2026-12-24T07:03:23Z",
+   "last_success": "2026-12-24T07:03:23Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -572,5 +572,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T07:01:19Z"
+ "written_at": "2026-12-24T07:33:53Z"
 }
