@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T02:21:41Z",
+ "checked_at": "2026-12-24T02:21:45Z",
  "state": "behind",
  "files_compared": 8,
  "behind": [
@@ -102,10 +102,5 @@
    "commits_since_previous": 0,
    "commits": []
   }
- ],
- "deploys_today": {
-  "day": "2026-12-23",
-  "n": 2,
-  "cap": 18
- }
+ ]
 }
