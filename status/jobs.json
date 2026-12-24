@@ -33,9 +33,10 @@
    "name": "Apps: Android compile check"
   },
   "apps-cruixo-deploy.yml": {
-   "failures_in_a_row": 0,
-   "last_result": "ok",
-   "last_run": "2026-12-24T04:49:18Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-24T06:13:06Z",
+   "last_result": "failed",
+   "last_run": "2026-12-24T06:13:06Z",
    "last_success": "2026-12-24T04:49:18Z",
    "name": "Apps: Cruixo site deploy"
   },
@@ -133,10 +134,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-24T05:53:36Z",
-   "last_result": "ok",
-   "last_run": "2026-12-24T05:59:29Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T06:10:52Z",
+   "last_result": "failed",
+   "last_run": "2026-12-24T06:10:52Z",
    "last_success": "2026-12-24T05:59:29Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -216,10 +217,10 @@
    "name": "Apps: Morcket release"
   },
   "apps-morcket-test.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-24T03:38:22Z",
-   "last_result": "ok",
-   "last_run": "2026-12-24T05:23:20Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-24T06:10:00Z",
+   "last_result": "failed",
+   "last_run": "2026-12-24T06:10:00Z",
    "last_success": "2026-12-24T05:23:20Z",
    "name": "Apps: Morcket feature test"
   },
@@ -449,8 +450,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T06:06:37Z",
-   "last_success": "2026-12-24T06:06:37Z",
+   "last_run": "2026-12-24T06:07:36Z",
+   "last_success": "2026-12-24T06:07:36Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -571,5 +572,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T06:07:32Z"
+ "written_at": "2026-12-24T06:13:35Z"
 }
