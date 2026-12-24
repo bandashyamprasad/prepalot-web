@@ -37,7 +37,7 @@ jobs:
           bash tools/build-app.sh > /dev/null
           npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx cap sync android > /dev/null
           mkdir -p ~/.android && cp ci-debug.keystore ~/.android/debug.keystore
-          (cd android && ./gradlew --no-daemon -q assembleDebug)
+          (cd android && VERSION_NAME=1.0.999 VERSION_CODE=999 ./gradlew --no-daemon -q assembleDebug)
           mkdir -p ../apks && cp android/app/build/outputs/apk/debug/app-debug.apk ../apks/app.apk
       - name: Fetch the built APK
         if: inputs.ref == ''
