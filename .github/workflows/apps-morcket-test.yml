@@ -1,0 +1,59 @@
+# Apps jobs (not part of the website). Tests an already built Morcket release, feature by feature, in an emulator.
+# It builds nothing. Results and screenshots go to the branch apps-morcket-test-out of the private app repository, to be read and deleted.
+name: "Apps: Morcket feature test"
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Built version to test, for example 1.0.128", required: true }
+      sha256: { description: "Expected SHA-256 of the universal APK", required: true }
+permissions:
+  contents: read
+concurrency:
+  group: apps-morcket-test
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/market-replay
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch the built APK
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          V: ${{ inputs.version }}
+          SUM: ${{ inputs.sha256 }}
+        run: |
+          set -e
+          mkdir -p apks
+          aws s3 cp "s3://prepalot-store/builds/morcket/$V/morcket-$V-universal-from-aab.apk" apks/app.apk --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors
+          echo "$SUM  apks/app.apk" | sha256sum -c -
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash tools/emulator-features.sh
+      - name: Send results back
+        if: always()
+        run: |
+          [ -d evidence ] || exit 0
+          cp -r evidence "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
+          git init -q && git checkout -q -b apps-morcket-test-out && git config user.name apps && git config user.email apps@users.noreply.github.com
+          git add -A && git commit -qm "Feature test results [skip ci]"
+          AUTH=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)
+          git -c http.https://github.com/.extraheader="$AUTH" push -q -f https://github.com/bandashyamprasad/market-replay apps-morcket-test-out && echo "results pushed" || { echo "::error::could not push results"; node -e 'const d=require("./features.json");for(const r of d.results)if(r.result!="pass")console.log(r.result,"|",r.area,"|",r.name)'; exit 1; }
