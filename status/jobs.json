@@ -134,11 +134,11 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-24T16:50:13Z",
-   "last_result": "ok",
-   "last_run": "2026-12-24T16:56:33Z",
-   "last_success": "2026-12-24T16:56:33Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-24T16:58:12Z",
+   "last_result": "failed",
+   "last_run": "2026-12-24T16:58:12Z",
+   "last_success": "2026-12-24T16:57:59Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -315,11 +315,11 @@
    "name": "Apps: Swara Shuddhi release"
   },
   "apps-swara-textcheck.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-24T16:24:08Z",
-   "last_result": "failed",
-   "last_run": "2026-12-24T16:24:08Z",
-   "last_success": "2026-12-22T08:39:10Z",
+   "last_result": "ok",
+   "last_run": "2026-12-24T17:02:25Z",
+   "last_success": "2026-12-24T17:02:25Z",
    "name": "Apps: Swara Shuddhi text check"
   },
   "apps-swara-voice-lines.yml": {
@@ -459,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T16:55:24Z",
-   "last_success": "2026-12-24T16:55:24Z",
+   "last_run": "2026-12-24T16:57:17Z",
+   "last_success": "2026-12-24T16:57:17Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -581,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T16:57:13Z"
+ "written_at": "2026-12-24T17:03:01Z"
 }
