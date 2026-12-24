@@ -134,11 +134,11 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2026-12-24T20:24:48Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T20:32:05Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T20:24:48Z",
-   "last_success": "2026-12-24T20:11:51Z",
+   "last_run": "2026-12-24T20:32:05Z",
+   "last_success": "2026-12-24T20:29:42Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -189,8 +189,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T20:17:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T20:18:15Z",
-   "last_success": "2026-12-24T20:18:15Z",
+   "last_run": "2026-12-24T20:27:01Z",
+   "last_success": "2026-12-24T20:27:01Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -459,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T20:23:10Z",
-   "last_success": "2026-12-24T20:23:10Z",
+   "last_run": "2026-12-24T20:26:55Z",
+   "last_success": "2026-12-24T20:26:55Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -552,8 +552,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T20:15:56Z",
-   "last_success": "2026-12-24T20:15:56Z",
+   "last_run": "2026-12-24T20:33:32Z",
+   "last_success": "2026-12-24T20:33:32Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -581,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T20:25:31Z"
+ "written_at": "2026-12-24T20:33:53Z"
 }
