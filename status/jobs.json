@@ -48,10 +48,10 @@
    "name": "Apps: Cruixo stretch figures"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-24T01:43:54Z",
-   "last_result": "ok",
-   "last_run": "2026-12-24T02:10:20Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-24T02:29:16Z",
+   "last_result": "failed",
+   "last_run": "2026-12-24T02:29:16Z",
    "last_success": "2026-12-24T02:10:20Z",
    "name": "Apps: Cruixo floating window check"
   },
@@ -79,12 +79,19 @@
    "name": "Apps: Cruixo SOS check"
   },
   "apps-cruixo-video.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-24T01:21:37Z",
-   "last_result": "failed",
-   "last_run": "2026-12-24T01:21:37Z",
-   "last_success": "2026-12-24T01:18:28Z",
+   "last_result": "ok",
+   "last_run": "2026-12-24T02:27:44Z",
+   "last_success": "2026-12-24T02:27:44Z",
    "name": "Apps - Cruixo Play video"
+  },
+  "apps-downloads-remove.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-24T02:29:48Z",
+   "last_success": "2026-12-24T02:29:48Z",
+   "name": "Apps: remove the public APK copies"
   },
   "apps-ingresense-build.yml": {
    "failures_in_a_row": 2,
@@ -127,10 +134,10 @@
   },
   "apps-kaalavartha-tests.yml": {
    "failures_in_a_row": 1,
-   "last_failure": "2026-12-24T02:17:41Z",
+   "last_failure": "2026-12-24T02:27:23Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T02:17:41Z",
-   "last_success": "2026-12-24T02:12:00Z",
+   "last_run": "2026-12-24T02:27:23Z",
+   "last_success": "2026-12-24T02:26:08Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -188,8 +195,8 @@
   "apps-market-deploy.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-23T19:41:23Z",
-   "last_success": "2026-12-23T19:41:23Z",
+   "last_run": "2026-12-24T02:29:39Z",
+   "last_success": "2026-12-24T02:29:39Z",
    "name": "Apps: Market Replay deploy"
   },
   "apps-market-replay.yml": {
@@ -212,8 +219,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T11:34:40Z",
-   "last_success": "2026-12-23T11:34:40Z",
+   "last_run": "2026-12-24T02:25:33Z",
+   "last_success": "2026-12-24T02:25:33Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-pinakl-prepalot-key.yml": {
@@ -253,10 +260,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-23T20:27:39Z",
-   "last_result": "ok",
-   "last_run": "2026-12-23T20:33:03Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T02:29:22Z",
+   "last_result": "failed",
+   "last_run": "2026-12-24T02:29:22Z",
    "last_success": "2026-12-23T20:33:03Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
@@ -427,8 +434,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T02:21:59Z",
-   "last_success": "2026-12-24T02:21:59Z",
+   "last_run": "2026-12-24T02:24:55Z",
+   "last_success": "2026-12-24T02:24:55Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -549,5 +556,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T02:22:28Z"
+ "written_at": "2026-12-24T02:30:21Z"
 }
