@@ -46,13 +46,13 @@ def key(s):
     return s
 lk=[(l,key(os.path.basename(l))) for l in links]
 FIRST=["narayana-suktam","purusha-suktam","ganapati-atharvashirsha","ramaraksha-stotram","lalita-sahasranama","vishnu-sahasranama","subramanya-ashtakam","ganesha-pancharatnam","hanuman-chalisa","aditya-hridayam","venkateshwara-suprabhatam"]
-order=FIRST+[c for c in ours if c not in FIRST];want=[l for l in links if re.search(r"nitya|shanti-mantra|sandhya|daily",l)][:6]
+order=[c for c in FIRST if c in ours]+[c for c in ours if c not in FIRST];want=[l for l in links if re.search(r"nitya|shanti-mantra|sandhya|daily",l)][:6]
 for rank in range(2):
     for cid in order:
         k1,k2=key(cid),key(ours[cid]["title"])
         sc=sorted(((max(difflib.SequenceMatcher(None,k1,k).ratio(),difflib.SequenceMatcher(None,k2,k).ratio()),l) for l,k in lk),reverse=True)
         if len(sc)>rank and sc[rank][0]>=0.6 and sc[rank][1] not in want:want.append(sc[rank][1])
-want=want[:132];print("vignanam pages to read",len(want),flush=True)
+want=want[:200];print("vignanam pages to read",len(want),flush=True)
 for i,l in enumerate(want):
     t=norm(text_of(get("https://vignanam.org/"+l)))
     if len(t)>40:src["vignanam"]["https://vignanam.org/"+l]=t
