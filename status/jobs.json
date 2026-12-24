@@ -105,8 +105,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T18:17:08Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T18:18:03Z",
-   "last_success": "2026-12-23T18:18:03Z",
+   "last_run": "2026-12-24T01:47:29Z",
+   "last_success": "2026-12-24T01:47:29Z",
    "name": "Apps: IngreSense site deploy"
   },
   "apps-ingresense-label-bench.yml": {
@@ -126,10 +126,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-24T01:45:03Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T01:46:12Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T01:45:03Z",
+   "last_run": "2026-12-24T01:46:12Z",
    "last_success": "2026-12-24T01:24:23Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -427,8 +427,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T01:40:48Z",
-   "last_success": "2026-12-24T01:40:48Z",
+   "last_run": "2026-12-24T01:45:55Z",
+   "last_success": "2026-12-24T01:45:55Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -549,5 +549,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T01:45:51Z"
+ "written_at": "2026-12-24T01:47:54Z"
 }
