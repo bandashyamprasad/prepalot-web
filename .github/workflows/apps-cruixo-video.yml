@@ -6,7 +6,7 @@ on:
     inputs:
       folder: { description: 'Build folder, e.g. vc159-run59', required: true }
       ref: { description: 'ride-tracker ref for the script', default: main }
-      script: { description: 'video (record it) or perm (permissions from a fresh install)', default: video }
+      script: { description: 'video (record it) or perm (permissions from a fresh install) or link (shared link)', default: video }
 
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
           target: default
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash .github/verify/${{ inputs.script == 'perm' && 'perm' || 'video' }}.sh
+          script: bash .github/verify/${{ (inputs.script == 'perm' || inputs.script == 'link') && inputs.script || 'video' }}.sh
       - name: Video and pictures into the log
         if: always()
         run: |
