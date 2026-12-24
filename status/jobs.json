@@ -134,10 +134,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-24T22:40:16Z",
+   "failures_in_a_row": 6,
+   "last_failure": "2026-12-24T22:53:59Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T22:40:16Z",
+   "last_run": "2026-12-24T22:53:59Z",
    "last_success": "2026-12-24T22:26:11Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -349,8 +349,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-24T18:42:34Z",
-   "last_success": "2026-12-24T18:42:34Z",
+   "last_run": "2026-12-24T22:42:01Z",
+   "last_success": "2026-12-24T22:42:01Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -410,8 +410,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T22:13:37Z",
-   "last_success": "2026-12-24T22:13:37Z",
+   "last_run": "2026-12-24T22:41:43Z",
+   "last_success": "2026-12-24T22:41:43Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -459,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T22:38:39Z",
-   "last_success": "2026-12-24T22:38:39Z",
+   "last_run": "2026-12-24T22:41:56Z",
+   "last_success": "2026-12-24T22:41:56Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -581,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T22:40:36Z"
+ "written_at": "2026-12-24T22:54:41Z"
 }
