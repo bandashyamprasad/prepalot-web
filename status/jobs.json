@@ -35,8 +35,8 @@
   "apps-cruixo-deploy.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-24T02:15:35Z",
-   "last_success": "2026-12-24T02:15:35Z",
+   "last_run": "2026-12-24T04:49:18Z",
+   "last_success": "2026-12-24T04:49:18Z",
    "name": "Apps: Cruixo site deploy"
   },
   "apps-cruixo-figures.yml": {
@@ -136,8 +136,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T04:36:05Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T04:38:06Z",
-   "last_success": "2026-12-24T04:38:06Z",
+   "last_run": "2026-12-24T04:48:33Z",
+   "last_success": "2026-12-24T04:48:33Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -188,8 +188,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-21T02:03:00Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T20:22:47Z",
-   "last_success": "2026-12-23T20:22:47Z",
+   "last_run": "2026-12-24T04:41:09Z",
+   "last_success": "2026-12-24T04:41:09Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -227,8 +227,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T02:25:33Z",
-   "last_success": "2026-12-24T02:25:33Z",
+   "last_run": "2026-12-24T04:41:14Z",
+   "last_success": "2026-12-24T04:41:14Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-pinakl-prepalot-key.yml": {
@@ -268,10 +268,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-24T04:35:39Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T04:44:43Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T04:35:39Z",
+   "last_run": "2026-12-24T04:44:43Z",
    "last_success": "2026-12-24T03:48:05Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
@@ -393,8 +393,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T04:27:39Z",
-   "last_success": "2026-12-24T04:27:39Z",
+   "last_run": "2026-12-24T04:41:26Z",
+   "last_success": "2026-12-24T04:41:26Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -442,8 +442,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T04:36:49Z",
-   "last_success": "2026-12-24T04:36:49Z",
+   "last_run": "2026-12-24T04:40:54Z",
+   "last_success": "2026-12-24T04:40:54Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -564,5 +564,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T04:40:50Z"
+ "written_at": "2026-12-24T04:49:43Z"
 }
