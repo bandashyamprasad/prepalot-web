@@ -14,14 +14,22 @@
  ],
  "action": "deploy started",
  "last_deploy": {
-  "sha": "b43567ff8be2fef0169aa4b52e6792f0c6c74431",
-  "time": "2026-12-23T02:38:02Z",
+  "sha": "150cd0f60758e16245f041bdec7c4bb95bcd73a2",
+  "time": "2026-12-24T02:47:40Z",
   "job": "Exam dates and official sources",
-  "previous_deploy": "5703e17",
+  "previous_deploy": "6686110",
   "commits_since_previous": 0,
   "commits": []
  },
  "deploys": [
+  {
+   "sha": "150cd0f60758e16245f041bdec7c4bb95bcd73a2",
+   "time": "2026-12-24T02:47:40Z",
+   "job": "Exam dates and official sources",
+   "previous_deploy": "6686110",
+   "commits_since_previous": 0,
+   "commits": []
+  },
   {
    "sha": "b43567ff8be2fef0169aa4b52e6792f0c6c74431",
    "time": "2026-12-23T02:38:02Z",
@@ -93,14 +101,11 @@
    "previous_deploy": "b92d2f3",
    "commits_since_previous": 0,
    "commits": []
-  },
-  {
-   "sha": "89ca35ab5588ae2f001669e44247b6e85531d83b",
-   "time": "2026-12-13T10:16:16Z",
-   "job": "Current affairs",
-   "previous_deploy": "20d8982",
-   "commits_since_previous": 0,
-   "commits": []
   }
- ]
+ ],
+ "deploys_today": {
+  "day": "2026-12-24",
+  "n": 2,
+  "cap": 18
+ }
 }
