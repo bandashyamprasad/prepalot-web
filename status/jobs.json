@@ -134,10 +134,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2026-12-24T16:48:32Z",
+   "failures_in_a_row": 4,
+   "last_failure": "2026-12-24T16:50:13Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T16:48:32Z",
+   "last_run": "2026-12-24T16:50:13Z",
    "last_success": "2026-12-24T16:24:24Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -189,8 +189,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-21T02:03:00Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T16:37:02Z",
-   "last_success": "2026-12-24T16:37:02Z",
+   "last_run": "2026-12-24T16:54:55Z",
+   "last_success": "2026-12-24T16:54:55Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -290,6 +290,13 @@
    "last_run": "2026-12-22T15:41:34Z",
    "last_success": "2026-12-22T15:41:34Z",
    "name": "Apps: Swara Shuddhi build check"
+  },
+  "apps-swara-fetchtext.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-24T16:49:02Z",
+   "last_success": "2026-12-24T16:49:02Z",
+   "name": "Apps: Swara Shuddhi fetch text"
   },
   "apps-swara-recordings.yml": {
    "failures_in_a_row": 0,
@@ -403,8 +410,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T16:42:01Z",
-   "last_success": "2026-12-24T16:42:01Z",
+   "last_run": "2026-12-24T16:52:45Z",
+   "last_success": "2026-12-24T16:52:45Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -452,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T16:42:01Z",
-   "last_success": "2026-12-24T16:42:01Z",
+   "last_run": "2026-12-24T16:48:52Z",
+   "last_success": "2026-12-24T16:48:52Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -574,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T16:48:48Z"
+ "written_at": "2026-12-24T16:55:19Z"
 }
