@@ -1,0 +1,26 @@
+# One-time apps job approved by Shyam on 24 Dec 2026: reads public devotional text pages for Swara Shuddhi. Removed after its run.
+name: "Apps: Swara Shuddhi fetch text"
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: "page addresses separated by spaces", required: true }
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        env: { URLS: "${{ inputs.urls }}" }
+        run: python3 apps/swara-shuddhi/fetchtext.py /tmp/ft
+      - name: Keep on the apps-swara-out branch
+        run: |
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          for try in 1 2 3; do
+            if git ls-remote --exit-code --heads origin apps-swara-out >/dev/null; then git fetch -q --depth 1 origin apps-swara-out && git checkout -q -f -B apps-swara-out FETCH_HEAD; else git checkout -q --orphan apps-swara-out && git rm -rqf . ; fi
+            rm -rf fetch && mkdir -p fetch && cp /tmp/ft/*.txt fetch/
+            git add fetch && git commit -qm "Swara fetched text [skip ci]" || true
+            git push -q origin apps-swara-out && break || sleep $((RANDOM % 20 + 5))
+          done
