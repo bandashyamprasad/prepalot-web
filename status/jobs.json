@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T11:27:00Z",
-   "last_success": "2026-12-24T11:27:00Z",
+   "last_run": "2026-12-24T12:03:47Z",
+   "last_success": "2026-12-24T12:03:47Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -129,16 +129,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T16:24:21Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T16:48:32Z",
-   "last_success": "2026-12-23T16:48:32Z",
+   "last_run": "2026-12-24T11:56:05Z",
+   "last_success": "2026-12-24T11:56:05Z",
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-24T11:51:14Z",
-   "last_result": "failed",
-   "last_run": "2026-12-24T11:51:14Z",
-   "last_success": "2026-12-24T11:44:11Z",
+   "failures_in_a_row": 0,
+   "last_failure": "2026-12-24T11:54:37Z",
+   "last_result": "ok",
+   "last_run": "2026-12-24T11:59:36Z",
+   "last_success": "2026-12-24T11:59:36Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -179,10 +179,10 @@
    "name": "Site: Lighthouse mobile"
   },
   "apps-limits-check.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-23T11:47:33Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T11:55:11Z",
    "last_result": "failed",
-   "last_run": "2026-12-23T11:47:33Z",
+   "last_run": "2026-12-24T11:55:11Z",
    "name": "Apps: free limits check"
   },
   "apps-mantra-deploy.yml": {
@@ -402,8 +402,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T11:48:53Z",
-   "last_success": "2026-12-24T11:48:53Z",
+   "last_run": "2026-12-24T12:01:51Z",
+   "last_success": "2026-12-24T12:01:51Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -451,8 +451,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T11:41:02Z",
-   "last_success": "2026-12-24T11:41:02Z",
+   "last_run": "2026-12-24T11:52:44Z",
+   "last_success": "2026-12-24T11:52:44Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -573,5 +573,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T11:52:39Z"
+ "written_at": "2026-12-24T12:04:18Z"
 }
