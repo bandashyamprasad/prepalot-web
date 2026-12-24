@@ -267,10 +267,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 9,
-   "last_failure": "2026-12-24T03:32:05Z",
+   "failures_in_a_row": 10,
+   "last_failure": "2026-12-24T03:42:10Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T03:32:05Z",
+   "last_run": "2026-12-24T03:42:10Z",
    "last_success": "2026-12-23T20:33:03Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
@@ -392,8 +392,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T02:43:23Z",
-   "last_success": "2026-12-24T02:43:23Z",
+   "last_run": "2026-12-24T03:41:52Z",
+   "last_success": "2026-12-24T03:41:52Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -441,8 +441,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T03:33:33Z",
-   "last_success": "2026-12-24T03:33:33Z",
+   "last_run": "2026-12-24T03:40:47Z",
+   "last_success": "2026-12-24T03:40:47Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -563,5 +563,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T03:40:22Z"
+ "written_at": "2026-12-24T03:44:24Z"
 }
