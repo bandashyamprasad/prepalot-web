@@ -1,5 +1,5 @@
 # Apps jobs (not part of the website). Tests an already built Morcket release, feature by feature, in an emulator.
-# It builds nothing. Results and screenshots go to the branch apps-morcket-test-out of the private app repository, to be read and deleted.
+# It builds nothing. Failed checks and a small sheet of screen pictures are written to the job log.
 name: "Apps: Morcket feature test"
 on:
   workflow_dispatch:
@@ -48,12 +48,12 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash tools/emulator-features.sh
-      - name: Send results back
+      - name: Results, and small pictures of the screens (app screens with made-up data only)
         if: always()
         run: |
-          [ -d evidence ] || exit 0
-          cp -r evidence "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
-          git init -q && git checkout -q -b apps-morcket-test-out && git config user.name apps && git config user.email apps@users.noreply.github.com
-          git add -A && git commit -qm "Feature test results [skip ci]"
-          AUTH=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)
-          git -c http.https://github.com/.extraheader="$AUTH" push -q -f https://github.com/bandashyamprasad/market-replay apps-morcket-test-out && echo "results pushed" || { echo "::error::could not push results"; node -e 'const d=require("./features.json");for(const r of d.results)if(r.result!="pass")console.log(r.result,"|",r.area,"|",r.name)'; exit 1; }
+          [ -f evidence/features.json ] || { echo "no results"; exit 0; }
+          node -e 'const d=require("./evidence/features.json");for(const r of d.results)if(r.result!="pass")console.log("RESULT|"+r.result+"|"+r.area+"|"+r.name+"|"+r.note.replace(/\s+/g," "));console.log("ERRORS|"+JSON.stringify(d.errors))'
+          sudo apt-get -qq install -y imagemagick > /dev/null 2>&1 || true
+          cd evidence && ls *.png | head -90 > ../list.txt
+          montage -label '%t' -pointsize 22 -tile 8x -geometry 270x600+4+4 $(cat ../list.txt) -quality 55 ../sheet.jpg
+          cd .. && echo "SHEET-BEGIN" && base64 -w 4000 sheet.jpg && echo "SHEET-END"
