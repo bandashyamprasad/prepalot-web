@@ -134,10 +134,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 5,
-   "last_failure": "2026-12-24T06:31:55Z",
+   "failures_in_a_row": 7,
+   "last_failure": "2026-12-24T06:36:52Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T06:31:55Z",
+   "last_run": "2026-12-24T06:36:52Z",
    "last_success": "2026-12-24T05:59:29Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -410,8 +410,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T06:26:22Z",
-   "last_success": "2026-12-24T06:26:22Z",
+   "last_run": "2026-12-24T06:37:21Z",
+   "last_success": "2026-12-24T06:37:21Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -450,8 +450,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T06:26:53Z",
-   "last_success": "2026-12-24T06:26:53Z",
+   "last_run": "2026-12-24T06:34:02Z",
+   "last_success": "2026-12-24T06:34:02Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -543,8 +543,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T06:05:23Z",
-   "last_success": "2026-12-24T06:05:23Z",
+   "last_run": "2026-12-24T06:37:14Z",
+   "last_success": "2026-12-24T06:37:14Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -572,5 +572,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T06:33:58Z"
+ "written_at": "2026-12-24T06:37:51Z"
 }
