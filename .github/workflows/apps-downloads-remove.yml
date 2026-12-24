@@ -40,6 +40,15 @@ jobs:
               for block in s3.get_object(Bucket=bucket, Key=key)["Body"].iter_chunks(1 << 20):
                   h.update(block)
               return h.hexdigest()
+          have = {}  # private build folders, by app: version -> [apk count, aab count]
+          for bucket, prefix in [("prepalot-store", "builds/"), ("label-reader-data", "private/builds/")]:
+              for o in objects(bucket, prefix):
+                  p = o["Key"][len(prefix):].split("/")
+                  if len(p) > 2 and o["Key"].endswith((".apk", ".aab")):
+                      n = have.setdefault("%s/%s%s" % (bucket, prefix, p[0]), {}).setdefault(p[1], [0, 0])
+                      n[o["Key"].endswith(".aab")] += 1
+          for app in sorted(have):
+              print("private %s: %s" % (app, ", ".join("%s (%d apk, %d aab)" % (v, *n) for v, n in sorted(have[app].items()))))
           private = {}  # size -> places
           for bucket, prefix in [("prepalot-store", "builds/"), ("prepalot-store", "removed-apks/"), ("label-reader-data", "private/builds/")]:
               for o in objects(bucket, prefix):
