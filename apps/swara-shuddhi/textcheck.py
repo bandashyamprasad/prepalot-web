@@ -33,6 +33,7 @@ def grams(s,n=7):return {s[i:i+n] for i in range(0,max(1,len(s)-n+1))}
 idx=json.load(open(f"{data}/index.json"));ours={}
 for m in idx:
     d=json.load(open(f"{data}/{m['id']}.json"));ours[m["id"]]={"title":d.get("title",""),"lines":[l["dev"] for l in d["lines"]]}
+if os.environ.get("ONLY"):ours={k:v for k,v in ours.items() if k in os.environ["ONLY"].split()}
 # ---------- source 1: vignanam (all Sanskrit pages, matched by content)
 src={"vignanam":{}}
 h=get("https://vignanam.org/samskritam.htm");links=sorted(set(re.findall(r'href="(?:https://vignanam\.org)?/?(samskritam/[^"#]+\.html)"',h)))

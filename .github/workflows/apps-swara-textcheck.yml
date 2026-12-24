@@ -4,6 +4,8 @@
 name: "Apps: Swara Shuddhi text check"
 on:
   workflow_dispatch:
+    inputs:
+      only: { description: "chant ids separated by spaces (empty = all)", required: false }
 permissions:
   contents: write   # only to keep the report on the apps-swara-out branch
 concurrency:
@@ -28,6 +30,7 @@ jobs:
           git clone -q --depth 1 https://github.com/modhare88/sanskrit-stotras sanskrit-stotras || true
           du -sh * || true
       - name: Compare
+        env: { ONLY: "${{ inputs.only }}" }
         run: |
           mkdir -p /tmp/tc && set -o pipefail
           python apps/swara-shuddhi/textcheck.py app/site/data /tmp/tc 2>&1 | tee /tmp/tc/run.log
