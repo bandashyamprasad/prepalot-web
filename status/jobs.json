@@ -136,8 +136,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T02:27:23Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T02:33:49Z",
-   "last_success": "2026-12-24T02:33:49Z",
+   "last_run": "2026-12-24T02:39:00Z",
+   "last_success": "2026-12-24T02:39:00Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -211,8 +211,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T19:37:56Z",
    "last_result": "ok",
-   "last_run": "2026-12-23T19:49:10Z",
-   "last_success": "2026-12-23T19:49:10Z",
+   "last_run": "2026-12-24T02:38:47Z",
+   "last_success": "2026-12-24T02:38:47Z",
    "name": "Apps: Morcket release"
   },
   "apps-pinakl-deploy.yml": {
@@ -260,10 +260,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-24T02:29:22Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-24T02:36:23Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T02:29:22Z",
+   "last_run": "2026-12-24T02:36:23Z",
    "last_success": "2026-12-23T20:33:03Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
@@ -434,8 +434,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T02:33:25Z",
-   "last_success": "2026-12-24T02:33:25Z",
+   "last_run": "2026-12-24T02:35:20Z",
+   "last_success": "2026-12-24T02:35:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -556,5 +556,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T02:35:16Z"
+ "written_at": "2026-12-24T02:39:13Z"
 }
