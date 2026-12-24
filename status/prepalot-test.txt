@@ -1,12 +1,12 @@
-test run 1 of vc114-run14
+test run 2 of vc114-run14
 PASS release APK installs
 PASS app is in front after start
 PASS website reachable from the app
 PASS Back on the home page asks before closing
 PASS prepalot.in App Link is verified (verified)
-before the link: mCurrentFocus=Window{e8a07c2 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+before the link: mCurrentFocus=Window{85b8438 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
-after the link: mCurrentFocus=Window{e8a07c2 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+after the link: mCurrentFocus=Window{85b8438 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
 PASS the sign-in return link opens the app
 PASS debug APK installs
@@ -14,18 +14,18 @@ PASS no Cloudflare block on the home page
 test: native Google plugin present: true
 PASS the page can see the phone-account sign-in
 website's Pinakl switch: 200 {"on":false}
-test page: Free ACT Mock Test 2026 | Prepalot (1526 ms)
+test page: Free ACT Mock Test 2026 | Prepalot (1510 ms)
 test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
 test screen text: One quick check Tick the box to go on.
 history entries: 4
-3D engine: loaded in 1861 ms, longest freeze 99 ms (emulator graphics, slower than a phone)
-PASS 3D engine: Back leaves the page (238 ms)
+3D engine: loaded in 2172 ms, longest freeze 303 ms (emulator graphics, slower than a phone)
+PASS 3D engine: Back leaves the page (386 ms)
 history entries: 5
-3D transformer: loaded in 1506 ms, longest freeze 2 ms (emulator graphics, slower than a phone)
-PASS 3D transformer: Back leaves the page (287 ms)
+3D transformer: loaded in 1507 ms, longest freeze 4 ms (emulator graphics, slower than a phone)
+PASS 3D transformer: Back leaves the page (395 ms)
 history entries: 5
-3D dc-motor: loaded in 1508 ms, longest freeze 7 ms (emulator graphics, slower than a phone)
-PASS 3D dc-motor: Back leaves the page (282 ms)
+3D dc-motor: loaded in 1507 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
+PASS 3D dc-motor: Back leaves the page (353 ms)
 PASS download and print handling is on the page
 PASS Resume PDF: the app asks for a name before saving
 PASS Resume PDF is saved to Downloads/Prepalot (emu-pdf.pdf)
@@ -52,12 +52,12 @@ PASS Score card Share opens the share sheet (com.android.intentresolver/com.andr
 test: web view version 113
 test: PDF reader on this web view 113: error: e is not async iterable
 FAIL Open a PDF resume: picked, but the page did not read it
-test: Open a PDF resume: page says: Could not read that PDF. Open it, select all the text (Ctrl+A), copy it and paste it into the box. / Could not read that PDF. Open it, select all the text (Ctrl+A), copy it and paste it into the box.
+test: Open a PDF resume: page says: Reading emu-pdf.pdf on this device… / Reading emu-pdf.pdf on this device…
 PASS Open a Word resume: the file is read
 PASS Open a text resume: the file is read
 PASS Read a resume from a picture: the file is read
 FAIL Copy a resume (PDF): picked, but the page did not read it
-test: Copy a resume (PDF): page says: Could not read that file. Try the PDF or the Word copy of the same resume. / Read emu-png.png on this device and filled the form. The text was read from the picture. Check each section. To fix a headi
+test: Copy a resume (PDF): page says: Reading emu-pdf.pdf on this device… / Read emu-png.png on this device and filled the form. The text was read from the picture. Check each section. To fix a heading, put the cursor on its line in the t
 PASS Copy a resume (Word): the file is read
 PASS Keyword check: open a resume: the file is read
 PASS Add a photo: the file is read
