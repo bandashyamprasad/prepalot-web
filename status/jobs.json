@@ -2,11 +2,11 @@
  "jobs": {
   "ai-verification-models.yml": {
    "expect_hours": 50,
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-24T02:49:31Z",
-   "last_result": "failed",
-   "last_run": "2026-12-24T02:49:31Z",
-   "last_success": "2026-12-23T09:03:18Z",
+   "last_result": "ok",
+   "last_run": "2026-12-24T09:17:55Z",
+   "last_success": "2026-12-24T09:17:55Z",
    "name": "Verification model names and syllabus labels"
   },
   "ai-verification.yml": {
@@ -72,10 +72,10 @@
    "name": "Apps: Cruixo release build"
   },
   "apps-cruixo-sos.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-24T06:43:33Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-24T09:15:29Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T06:43:33Z",
+   "last_run": "2026-12-24T09:15:29Z",
    "last_success": "2026-12-24T02:59:20Z",
    "name": "Apps: Cruixo SOS check"
   },
@@ -135,10 +135,10 @@
   },
   "apps-kaalavartha-tests.yml": {
    "failures_in_a_row": 1,
-   "last_failure": "2026-12-24T08:50:51Z",
+   "last_failure": "2026-12-24T09:10:43Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T08:50:51Z",
-   "last_success": "2026-12-24T08:48:20Z",
+   "last_run": "2026-12-24T09:10:43Z",
+   "last_success": "2026-12-24T09:07:40Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -228,8 +228,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T04:41:14Z",
-   "last_success": "2026-12-24T04:41:14Z",
+   "last_run": "2026-12-24T09:17:23Z",
+   "last_success": "2026-12-24T09:17:23Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-pinakl-prepalot-key.yml": {
@@ -450,8 +450,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T08:52:33Z",
-   "last_success": "2026-12-24T08:52:33Z",
+   "last_run": "2026-12-24T09:03:21Z",
+   "last_success": "2026-12-24T09:03:21Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -572,5 +572,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T08:55:28Z"
+ "written_at": "2026-12-24T09:18:33Z"
 }
