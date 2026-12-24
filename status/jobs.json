@@ -189,8 +189,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-21T02:03:00Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T16:20:59Z",
-   "last_success": "2026-12-24T16:20:59Z",
+   "last_run": "2026-12-24T16:23:59Z",
+   "last_success": "2026-12-24T16:23:59Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -308,10 +308,10 @@
    "name": "Apps: Swara Shuddhi release"
   },
   "apps-swara-textcheck.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-24T16:08:47Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-24T16:24:08Z",
    "last_result": "failed",
-   "last_run": "2026-12-24T16:08:47Z",
+   "last_run": "2026-12-24T16:24:08Z",
    "last_success": "2026-12-22T08:39:10Z",
    "name": "Apps: Swara Shuddhi text check"
   },
@@ -452,8 +452,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T16:09:54Z",
-   "last_success": "2026-12-24T16:09:54Z",
+   "last_run": "2026-12-24T16:23:58Z",
+   "last_success": "2026-12-24T16:23:58Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -574,5 +574,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-24T16:22:56Z"
+ "written_at": "2026-12-24T16:24:23Z"
 }
