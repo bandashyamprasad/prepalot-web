@@ -207,11 +207,11 @@
    "name": "Apps: Label Reader EU feed materials"
   },
   "apps-label-reader.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-25T15:36:11Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T15:36:11Z",
-   "last_success": "2026-12-16T06:55:12Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T15:40:29Z",
+   "last_success": "2026-12-25T15:40:29Z",
    "name": "Apps: Label Reader monthly data"
   },
   "apps-lighthouse.yml": {
@@ -415,8 +415,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T11:40:28Z",
-   "last_success": "2026-12-25T11:40:28Z",
+   "last_run": "2026-12-25T15:40:24Z",
+   "last_success": "2026-12-25T15:40:24Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T15:34:37Z",
-   "last_success": "2026-12-25T15:34:37Z",
+   "last_run": "2026-12-25T15:39:27Z",
+   "last_success": "2026-12-25T15:39:27Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -563,8 +563,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T11:40:12Z",
-   "last_success": "2026-12-25T11:40:12Z",
+   "last_run": "2026-12-25T15:40:12Z",
+   "last_success": "2026-12-25T15:40:12Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T15:36:30Z"
+ "written_at": "2026-12-25T15:40:35Z"
 }
