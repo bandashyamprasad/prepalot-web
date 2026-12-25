@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-24T02:21:45Z",
- "state": "behind",
+ "checked_at": "2026-12-25T02:23:10Z",
+ "state": "waiting",
  "files_compared": 8,
  "behind": [
   "/resources/exams/bob-lbo/study-materials/notes-ca.json",
@@ -12,7 +12,6 @@
   "/resources/exams/punjab-sind-bank-lbo/study-materials/notes-ca.json",
   "/resources/exams/rrb-ntpc-graduate-cbt-1/study-materials/notes-ca.json"
  ],
- "action": "deploy started",
  "last_deploy": {
   "sha": "150cd0f60758e16245f041bdec7c4bb95bcd73a2",
   "time": "2026-12-24T02:47:40Z",
@@ -102,10 +101,5 @@
    "commits_since_previous": 0,
    "commits": []
   }
- ],
- "deploys_today": {
-  "day": "2026-12-24",
-  "n": 2,
-  "cap": 18
- }
+ ]
 }
