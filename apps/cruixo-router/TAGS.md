@@ -13,7 +13,7 @@ Valhalla 3.9.3 reads the tags with its own `lua/graph.lua`. `india.lua` runs bef
 | `oneway`, roundabouts | Used, with exceptions for bikes and bicycles | A motorway without a direction counts as one-way | Both ways |
 | Turn restrictions | Used, also for one kind of vehicle or with hours | Same | Turn allowed |
 | `...:conditional` (hours) | Used when the app sends the time | The app sends it. `vehicle:conditional` is read too | Always open |
-| `surface` | Used. Missing means smooth | Missing or not understood counts as rough on every road smaller than a primary road, and the app shows it. HeiGIT's list fills in 87,000 roads. Words like murram and kutcha are read | Rough and unknown |
+| `surface` | Used. Missing means smooth | Missing or not understood counts as rough on every road smaller than a primary road, and the app shows it. HeiGIT's list fills in about 41,000 roads. Words like murram and kutcha are read | Rough and unknown |
 | `smoothness`, `tracktype` | Ignored when there is a `surface` | The worst of the three counts | Not used |
 | `highway=track` | Dirt | Same | Dirt |
 | `width` | Ignored | Under 1.8 m: no cars | Wide enough |

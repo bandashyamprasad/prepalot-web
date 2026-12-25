@@ -2,7 +2,12 @@
 import sys
 import osmium
 
-S = {int(a): 'paved' if b.strip() == 'p' else 'unpaved' for a, b in (l.split(',') for l in open(sys.argv[1]))}
+S = {}
+for l in open(sys.argv[1]):
+    a, b = l.split(',')
+    # A road can be on the list more than once, piece by piece. One unpaved piece makes it unpaved.
+    if S.get(int(a)) != 'unpaved':
+        S[int(a)] = 'paved' if b.strip() == 'p' else 'unpaved'
 done = 0
 with osmium.SimpleWriter(sys.argv[3], overwrite=True) as out:
     # Everything that is not on the list is copied without passing through Python, which would take an hour.
