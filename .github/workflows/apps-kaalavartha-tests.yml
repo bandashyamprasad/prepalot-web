@@ -103,3 +103,25 @@ jobs:
         run: |
           pip install --quiet boto3
           python tools/ci/cloud_job.py upload "$TEST" 2> /dev/null || echo "::warning::The output could not be kept"
+  tidy:
+    # The copy of the source was made for this run only, so the run takes it away again. The storage is small (free limit 10 GB).
+    needs: test
+    if: always() && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Remove this run's own copy of the source
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          SRC: ${{ inputs.source }}
+        run: |
+          [[ "$SRC" =~ ^kaalavartha-src-tests-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "not a test copy, left alone"; exit 0; }
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          s3.delete_object(Bucket=os.environ["BUCKET"], Key="private/source/kaalavartha/" + os.environ["SRC"])
+          PY
