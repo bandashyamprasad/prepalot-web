@@ -170,11 +170,11 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-25T08:54:40Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T08:54:40Z",
-   "last_success": "2026-12-25T08:50:08Z",
+   "failures_in_a_row": 0,
+   "last_failure": "2026-12-25T09:05:49Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T09:05:59Z",
+   "last_success": "2026-12-25T09:05:59Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -510,8 +510,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T08:53:14Z",
-   "last_success": "2026-12-25T08:53:14Z",
+   "last_run": "2026-12-25T09:04:19Z",
+   "last_success": "2026-12-25T09:04:19Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -612,8 +612,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T02:23:32Z",
-   "last_success": "2026-12-25T02:23:32Z",
+   "last_run": "2026-12-25T09:05:48Z",
+   "last_success": "2026-12-25T09:05:48Z",
    "name": "Site health check"
   },
   "study-chapters.yml": {
@@ -632,5 +632,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T08:58:51Z"
+ "written_at": "2026-12-25T09:08:52Z"
 }
