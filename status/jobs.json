@@ -124,10 +124,10 @@
    "name": "Apps: remove the public APK copies"
   },
   "apps-ingresense-ai-read-test.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-25T15:09:03Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-25T15:11:37Z",
    "last_result": "failed",
-   "last_run": "2026-12-25T15:09:03Z",
+   "last_run": "2026-12-25T15:11:37Z",
    "name": "Apps: IngreSense AI read test"
   },
   "apps-ingresense-build.yml": {
@@ -233,8 +233,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T20:17:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T15:09:05Z",
-   "last_success": "2026-12-25T15:09:05Z",
+   "last_run": "2026-12-25T15:13:31Z",
+   "last_success": "2026-12-25T15:13:31Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T15:03:22Z",
-   "last_success": "2026-12-25T15:03:22Z",
+   "last_run": "2026-12-25T15:12:17Z",
+   "last_success": "2026-12-25T15:12:17Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T15:09:26Z"
+ "written_at": "2026-12-25T15:13:56Z"
 }
