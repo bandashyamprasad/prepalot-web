@@ -1,0 +1,55 @@
+# Apps jobs (not part of the website). Publishes Kaalavartha (private repo kaalavartha, branch main): the site to Cloudflare Pages,
+# and the friends server (server/signal-worker) to Cloudflare Workers. By hand only, so nobody publishes by accident.
+# "check" changes nothing: it only proves that the keys reach the repo, the site and the server.
+# This log is public until export-logs.yml moves it to R2, so no step may print a key or private data.
+name: "Apps: Kaalavartha deploy"
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: 'check, site, server, or both', required: true, default: 'check', type: choice, options: [check, site, server, both] }
+permissions:
+  contents: read
+concurrency:
+  group: apps-kaalavartha-deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHAT: ${{ inputs.what }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: main
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The site on main is whole
+        run: |
+          test -f site/index.html && test -f site/sw.js && test -f site/data/files.json
+          node -e "const f=JSON.parse(require('fs').readFileSync('site/data/files.json'));console.log('files.json reads,', JSON.stringify(f).length, 'characters')"
+          echo "$(find site -type f | wc -l) files, largest $(find site -type f -printf '%s\n' | sort -n | tail -1) bytes"
+      - name: Check the keys
+        if: inputs.what == 'check'
+        run: |
+          bad=0
+          npx --yes wrangler@4 pages deployment list --project-name kaalavartha > a.log 2>&1 && echo "site: the key can read it" || { echo "::error::site: the key can not reach it"; bad=1; }
+          (cd server/signal-worker && npx --yes wrangler@4 deployments list > ../../b.log 2>&1) && echo "friends server: the key can read it" || { echo "::error::friends server: the key can not reach it"; grep -oE "\[code: [0-9]+\]|Authentication error" b.log | sort -u | head -3; bad=1; }
+          (cd server/signal-worker && npx --yes wrangler@4 deploy --dry-run > ../../c.log 2>&1) && echo "friends server: builds" || { echo "::error::friends server: does not build"; bad=1; }
+          exit $bad
+      - name: Friends server
+        if: inputs.what == 'server' || inputs.what == 'both'
+        working-directory: server/signal-worker
+        run: npx --yes wrangler@4 deploy > d.log 2>&1 && echo "friends server published" || { grep -oE "\[code: [0-9]+\]|Authentication error" d.log | sort -u | head -3; echo "::error::friends server not published"; exit 1; }
+      - name: Site
+        if: inputs.what == 'site' || inputs.what == 'both'
+        run: npx --yes wrangler@4 pages deploy site --project-name kaalavartha --branch main --commit-dirty=true > e.log 2>&1 && { grep -E "Uploaded|Success|complete" e.log | sed -E 's#https://[^ ]+#(address hidden)#g' | tail -3; } || { tail -5 e.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
+      - name: The live site answers with this version
+        if: inputs.what == 'site' || inputs.what == 'both'
+        run: |
+          sleep 40; curl -fsS "https://kaalavartha.pinakl.in/data/files.json?x=$RANDOM" -o live.json
+          cmp -s live.json site/data/files.json && echo "live version = main" || { echo "::error::the live site does not show this version yet"; exit 1; }
