@@ -33,6 +33,7 @@ local local_words = { murram = "gravel", morrum = "gravel", muram = "gravel", mo
 -- Roads that are often not what a map without a surface makes you think.
 local small = { secondary = true, secondary_link = true, tertiary = true, tertiary_link = true, unclassified = true, residential = true, living_street = true, service = true, road = true }
 
+local main = { trunk = true, trunk_link = true, primary = true, primary_link = true, secondary = true, secondary_link = true }
 local shut = { military = true, army = true, defence = true, defense = true, restricted = true, forbidden = true, prohibited = true, closed = true, none = true }
 local modes = { "motor_vehicle", "vehicle", "motorcar", "motorcycle", "moped", "mofa", "bicycle", "foot", "hgv", "bus", "psv", "taxi" }
 
@@ -55,6 +56,14 @@ function ways_proc(kv, nokeys)
     kv["motorcycle"] = "no"; kv["moped"] = "no"; kv["mofa"] = "no"; kv["bicycle"] = "no"; kv["foot"] = "no"
     kv["motorcycle:conditional"] = nil; kv["moped:conditional"] = nil; kv["bicycle:conditional"] = nil; kv["foot:conditional"] = nil
     if h == "motorway" and kv["oneway"] == nil then kv["oneway"] = "yes" end
+  end
+
+  -- A main road or flyover that shuts out motorcycles (J. J. Flyover, Sahar Elevated Road) is no place for a bicycle either, and a flyover none for walkers.
+  -- The map mostly names only the motorcycle, and Valhalla would then send a bicycle up there.
+  if kv["motorcycle"] ~= nil and (kv["motorcycle"]:lower() == "no" or shut[kv["motorcycle"]:lower()]) and main[h] then
+    if kv["bicycle"] == nil and kv["cycleway"] == nil and kv["cycleway:left"] == nil and kv["cycleway:right"] == nil and kv["cycleway:both"] == nil then kv["bicycle"] = "no" end
+    local high = (kv["bridge"] ~= nil and kv["bridge"] ~= "no") or name:find("flyover", 1, true) or name:find("elevated", 1, true) or name:find("expressway", 1, true) or name:find("sea link", 1, true)
+    if high and kv["foot"] == nil and kv["sidewalk"] == nil and kv["sidewalk:left"] == nil and kv["sidewalk:right"] == nil and kv["sidewalk:both"] == nil then kv["foot"] = "no" end
   end
 
   if h == "steps" and kv["bicycle"] == nil and kv["ramp:bicycle"] == nil and kv["ramp"] == nil then kv["bicycle"] = "no" end

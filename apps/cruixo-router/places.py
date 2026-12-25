@@ -68,10 +68,11 @@ d = sorted((km(P, Q, 'auto')[0], km(Q, P, 'auto')[0]))
 say(d[0] > .8 and d[1] > .8, 'PVNR Expressway both ways: a route each way, none against the traffic', d)
 
 # ---- army roads ----
-for lat, lon in ((17.4833946, 78.516087), (17.3508246, 78.3738954)):
-    r = ask('locate', {'locations': [{'lat': lat, 'lon': lon, 'radius': 5}], 'costing': 'auto', 'verbose': True})
-    near = [x['distance'] for x in (r[0].get('edges') or [])]
-    say(all(x > 3 for x in near), 'army road in Hyderabad: not a road for the public', near)
+for lat, lon, way in ((17.4833946, 78.516087, 147998575), (17.3508246, 78.3738954, 429262433)):
+    for v in ('auto', 'motorcycle', 'bicycle', 'pedestrian'):
+        r = ask('locate', {'locations': [{'lat': lat, 'lon': lon, 'radius': 40}], 'costing': v, 'verbose': True})
+        near = [x['edge_info'].get('way_id') for x in (r[0].get('edges') or [] if isinstance(r, list) else [])]
+        say(way not in near and None not in near, f'army road in Hyderabad: {v} may not', near)
 
 # ---- closed at night ----
 A, B = (11.5665, 77.1397), (11.6720, 77.1250)

@@ -7,7 +7,7 @@ Valhalla 3.9.3 reads the tags with its own `lua/graph.lua`. `india.lua` runs bef
 | `highway` (kind of road) | Used, with speeds for each kind | Same | A road without it is not a road |
 | `motorway` | Open to motorcycles. 16,427 of 20,171 pieces in India say nothing about bikes | Closed to two-wheelers, bicycles and walkers, always. 25 pieces that say bikes may, most of them on the Hyderabad ORR, are not believed | Same |
 | `motorroad` | Ignored in India | Closed to bikes when the name says expressway, outer ring or freeway. On other roads it is ignored, because mappers put it on NH44 and the Mumbai Delhi Highway where bikes are allowed | Open |
-| `motorcycle`, `motorcar`, `bicycle`, `foot`, `motor_vehicle`, `vehicle`, `access` | Used, the more exact one wins | Same. `two_wheeler` and `motorbike` are read as `motorcycle` | Depends on the kind of road |
+| `motorcycle`, `motorcar`, `bicycle`, `foot`, `motor_vehicle`, `vehicle`, `access` | Used, the more exact one wins | Same. `two_wheeler` and `motorbike` are read as `motorcycle`. A main road closed to motorcycles is closed to bicycles too, and a flyover also to walkers, unless the map says they may (J. J. Flyover and Sahar Elevated Road in Mumbai) | Depends on the kind of road |
 | `access=military` | Taken as open: 7,440 roads | Closed, and so are "restricted", "forbidden" and "closed" | An army road without the tag can't be told apart |
 | `access=private` | Only to start or end there | Same | Open |
 | `oneway`, roundabouts | Used, with exceptions for bikes and bicycles | A motorway without a direction counts as one-way | Both ways |
