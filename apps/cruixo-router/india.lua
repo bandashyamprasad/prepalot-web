@@ -1,0 +1,89 @@
+
+-- ---------------------------------------------------------------------------------------------
+-- India's rules for Cruixo. This file is added to the end of Valhalla's own lua/graph.lua when the map is built.
+-- Valhalla reads most road tags well, but it has no rules for India, takes a road without a surface for a smooth one, and lets a good
+-- "surface" hide a bad "smoothness". What each tag does is written down in TAGS.md. Tests: python3 india_test.py
+local plain_ways = ways_proc
+
+local function open_to(v) return v == "yes" or v == "designated" or v == "permissive" or v == "official" end
+
+-- How bad a surface is, in Valhalla's own steps: 0 smooth, 1 paved, 2 rough, 3 compacted, 4 dirt, 5 gravel, 6 path. nil: not a word Valhalla knows.
+local grades = {
+  {5, "unpaved"},
+  {0, "paved", "pavement", "asphalt", "concrete", "cement", "chipseal", "metal"},
+  {1, "tartan", "pavingstone", "paving_stones", "sett", "grass_paver", "rubber", "acrylic", "plastic"},
+  {2, "cobblestone", "brick"},
+  {3, "compacted", "wood", "boardwalk"},
+  {4, "dirt", "natural", "earth", "ground", "mud", "clay", "laterite", "soil"},
+  {5, "gravel", "pebblestone", "sand"},
+  {6, "grass", "artificial_turf", "rock", "stepping_stones"},
+}
+local function grade(s)
+  if s == nil then return nil end
+  s = s:lower()
+  if s == "stone" then return 2 end
+  for _, g in ipairs(grades) do for i = 2, #g do if s:find(g[i], 1, true) then return g[1] end end end
+  return nil
+end
+local bumpy = { intermediate = 2, bad = 3, very_bad = 4, horrible = 5, very_horrible = 6 }
+local tracks = { grade1 = 2, grade2 = 3, grade3 = 4, grade4 = 5, grade5 = 6 }
+local word = { [2] = "brick", [3] = "compacted", [4] = "ground", [5] = "gravel", [6] = "rock" }
+-- Words mappers in India use that Valhalla does not know.
+local local_words = { murram = "gravel", morrum = "gravel", muram = "gravel", moorum = "gravel", kutcha = "ground", kaccha = "ground", kacha = "ground", kachcha = "ground", wbm = "compacted", metalled = "asphalt", bitumen = "asphalt", tar = "asphalt", tarred = "asphalt", blacktop = "asphalt", bt = "asphalt", cc = "concrete" }
+-- Roads that are often not what a map without a surface makes you think.
+local small = { secondary = true, secondary_link = true, tertiary = true, tertiary_link = true, unclassified = true, residential = true, living_street = true, service = true, road = true }
+
+local shut = { military = true, army = true, defence = true, defense = true, restricted = true, forbidden = true, prohibited = true, closed = true, none = true }
+local modes = { "motor_vehicle", "vehicle", "motorcar", "motorcycle", "moped", "mofa", "bicycle", "foot", "hgv", "bus", "psv", "taxi" }
+
+function ways_proc(kv, nokeys)
+  local h = kv["highway"]
+  if nokeys == 0 or h == nil then return plain_ways(kv, nokeys) end
+
+  -- Two-wheelers under other names.
+  if kv["motorcycle"] == nil then
+    kv["motorcycle"] = kv["two_wheeler"] or kv["two_wheelers"] or kv["motorbike"] or kv["motor_scooter"]
+  end
+  if kv["motorcycle:conditional"] == nil then kv["motorcycle:conditional"] = kv["two_wheeler:conditional"] end
+
+  -- Expressways are closed to two-wheelers, bicycles and walkers unless the map says otherwise for that very road.
+  if h == "motorway" or h == "motorway_link" or kv["motorroad"] == "yes" then
+    if not open_to(kv["motorcycle"]) then kv["motorcycle"] = "no"; kv["moped"] = "no"; kv["mofa"] = "no" end
+    if not open_to(kv["bicycle"]) then kv["bicycle"] = "no" end
+    if not open_to(kv["foot"]) then kv["foot"] = "no" end
+    if h == "motorway" and kv["oneway"] == nil then kv["oneway"] = "yes" end
+  end
+
+  if h == "steps" and kv["bicycle"] == nil and kv["ramp:bicycle"] == nil and kv["ramp"] == nil then kv["bicycle"] = "no" end
+
+  -- Words for "closed" that Valhalla does not know, and would take for open.
+  for _, k in ipairs({ "access", "motor_vehicle", "vehicle", "motorcar", "motorcycle", "bicycle", "foot" }) do
+    if kv[k] ~= nil and shut[kv[k]:lower()] then kv[k] = "no" end
+  end
+  local st = kv["operational_status"] or kv["status"]
+  if kv["abandoned"] == "yes" or kv["disused"] == "yes" or kv["razed"] == "yes" or kv["demolished"] == "yes" or kv["passable"] == "no"
+     or (kv["construction"] == "yes" and h ~= "construction") or st == "closed" or st == "abandoned" then
+    for _, k in ipairs(modes) do kv[k] = nil end
+    kv["access"] = "no"
+  end
+
+  -- Valhalla knows hours for motor vehicles, not for "vehicle".
+  if kv["motor_vehicle:conditional"] == nil then kv["motor_vehicle:conditional"] = kv["vehicle:conditional"] end
+
+  -- A lane too narrow for a car.
+  local w = tonumber((kv["maxwidth:physical"] or kv["width"] or kv["est_width"] or ""):match("^%s*(%d+%.?%d*)%s*m?%s*$"))
+  if w and w > 0 and w < 1.8 and kv["motorcar"] == nil then kv["motorcar"] = "no" end
+
+  -- The worst of what is known about the ground counts.
+  local s = kv["surface"]
+  if s ~= nil and local_words[s:lower()] then s = local_words[s:lower()]; kv["surface"] = s end
+  local g = grade(s)
+  local b = math.max(bumpy[kv["smoothness"]] or -1, tracks[kv["tracktype"]] or -1)
+  if kv["ford"] ~= nil and kv["ford"] ~= "no" then b = math.max(b, 4) end
+  if b >= 2 and b > (g or -1) then kv["surface"] = word[b]
+  elseif g == nil then
+    -- Nothing known, or a word nobody understands. On smaller roads that counts as rough, which also lets the app say that it does not know.
+    if small[h] and kv["smoothness"] ~= "excellent" and kv["smoothness"] ~= "good" then kv["surface"] = "brick" else kv["surface"] = nil end
+  end
+  return plain_ways(kv, nokeys)
+end

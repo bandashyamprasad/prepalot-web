@@ -36,8 +36,16 @@ jobs:
           rm "$HOME/v/india-latest.osm.pbf"; mv "$HOME/india.osm.pbf" "$HOME/v/india.osm.pbf"
       - name: Build
         run: |
+          set -o pipefail
           IMG=$(cat apps/cruixo-router/image)
+          # Valhalla's own way of reading road tags, then India's rules after it.
+          curl -fsSL --retry 12 --retry-delay 15 --retry-all-errors -o graph.lua "https://raw.githubusercontent.com/valhalla/valhalla/${IMG##*:}/lua/graph.lua"
+          pip install -q lupa==2.9; python3 apps/cruixo-router/india_test.py graph.lua | tee -a "$HOME/run.txt" | tail -1
+          # Fetched here, with more patience than Valhalla has for it.
+          curl -fsSL --retry 12 --retry-delay 15 --retry-all-errors -o "$HOME/v/default_speeds.json" https://raw.githubusercontent.com/OpenStreetMapSpeeds/schema/master/default_speeds.json
+          cat graph.lua apps/cruixo-router/india.lua > "$HOME/v/graph.lua"; echo '{"mjolnir":{"graph_lua_name":"/custom_files/graph.lua"}}' > "$HOME/v/valhalla.json"; chmod a+rw "$HOME/v/"*
           docker run --rm -v "$HOME/v:/custom_files" -e server_threads=4 -e serve_tiles=False "$IMG" > build.log 2>&1 || { tail -60 build.log | tee -a "$HOME/run.txt"; exit 1; }
+          grep -q "Using LUA script: /custom_files/graph.lua" build.log || { echo "India's rules were not used" | tee -a "$HOME/run.txt"; exit 1; }
           ls -lh "$HOME/v"
       - name: Ask it for routes on a machine as small as the real one
         run: |
