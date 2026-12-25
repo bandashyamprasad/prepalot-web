@@ -1,1 +1,1 @@
-{}
+{"gate_ar_ar_2i_1_t2847a647":{"at":"2026-12-25T17:51:25Z","c":"key_differs_agreed","e":"gate-ar","m":[["nemotron-3.5-super-vl","opt_02, opt_03",0.85],["nemotron-3.5-lightning","opt_02, opt_03",1.0]],"n":"2 of 2 models chose B, C; the key is B, C, D."}}
