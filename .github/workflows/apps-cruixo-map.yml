@@ -23,9 +23,10 @@ jobs:
         run: |
           exec > >(tee -a "$HOME/run.txt") 2>&1
           mkdir -p "$HOME/v" && chmod 777 "$HOME/v" && cd "$HOME/v"
-          U=https://download.geofabrik.de/asia/india-latest.osm.pbf
-          # Some connections crawl. Below 5 MB a second for a minute, try again from where it stopped.
-          for i in $(seq 30); do curl -fsSL -C - --speed-limit 5000000 --speed-time 60 -o india-latest.osm.pbf $U && break; ls -l; sleep 5; done; curl -fsSL --retry 5 $U.md5 | md5sum -c -
+          # Geofabrik first. Some of GitHub's machines can't reach it, then the copy at OpenStreetMap France does.
+          get() { for i in 1 2 3 4; do curl -fsSL -C - --connect-timeout 20 --speed-limit 3000000 --speed-time 60 -o "$2" "$1" && break; ls -l "$2" || true; sleep 5; done
+            echo "$(curl -fsSL --connect-timeout 20 --retry 2 "$1.md5" | cut -c1-32)  $2" | md5sum -c - && echo "from $1" && return 0; rm -f "$2"; return 1; }
+          get https://download.geofabrik.de/asia/india-latest.osm.pbf india-latest.osm.pbf || get https://download.openstreetmap.fr/extracts/asia/india.osm.pbf india-latest.osm.pbf
           curl -fsSL --retry 5 -o ../surface.csv "https://github.com/$GH_REPO/releases/download/cruixo-surface/surface.csv"
       - name: Add the road surface where the map has none
         run: |
