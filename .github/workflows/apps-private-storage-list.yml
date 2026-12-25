@@ -1,5 +1,4 @@
-# Lists what lies in private/ of the private bucket label-reader-data (name, size, date). It only reads and deletes nothing.
-# The repository is public, so the list itself goes to private/reports/ in the bucket and only the totals are shown here.
+# Temporary branch, 25 Dec 2026: lists all R2 buckets (name, size, date). It only reads. The list is encrypted before it is printed, because this log is public.
 name: "Apps: private storage list"
 on:
   workflow_dispatch:
@@ -15,15 +14,36 @@ jobs:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          PUB: |
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAl6VRR4yrsC8xm3dg+2/f
+            Co88bmquxMcs1WhvleMl+mPFIdUX/M+qOtNSteevaH97WohZ3Uy86IOj/uDS8EaF
+            zHcdPxC1bVp2dtFE8tMfRxErADd0ecniONjuOQ37naqwmkImizD81T0eZqKZNsEK
+            Ru20jQZP1PshGVadml7X+gg0JqVdInuXciSM3SlE6/JGd20cDCw0SDHWzxxGkzc2
+            QQqDOftP5+O2XZaC2QmCO0c5DafBF1a+VcFdL4eBbBYTXKBirjzrJarJeBRhYpgO
+            eh+ziAEMTH3DD7yK9NToKf6DGgyb8qoe3ljNJ5laxt4mFcs0qYxCnQv1d4PW3wkP
+            VMAwdVp/VPDi/qcoPsNFw45XQBOUZ5OZDuiO3k/pKNV9lP4sXFe1cj+1jkFIQUtZ
+            QPGwyCHo5e+9BS/atod+aj7IPrjwM27E1iaWuXKaMVNjfJDfwY0poWlClnnAm4u4
+            lTC1IpTbRNqTveHriMJhkOaU5CDY6l2Mf/4HtPbfLaxBAgMBAAE=
+            -----END PUBLIC KEY-----
         run: |
           pip install --quiet boto3
           python3 - <<'PY'
-          import os, json, boto3
+          import os, json, gzip, boto3
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
-          rows = []
-          for page in s3.get_paginator("list_objects_v2").paginate(Bucket="label-reader-data"):
-              rows += [[o["Key"], o["Size"], o["LastModified"].isoformat()] for o in page.get("Contents", [])]
-          s3.put_object(Bucket="label-reader-data", Key="private/reports/storage_list.json", Body=json.dumps(rows).encode(), ContentType="application/json")
-          print("%d files, %.2f GB" % (len(rows), sum(r[1] for r in rows) / 1e9))
+          rows, parts = [], []
+          for b in ["prepalot-media", "prepalot-store", "market-replay-data", "label-reader-data", "pinakl-apks", "swara-voice"]:
+              try:
+                  for page in s3.get_paginator("list_objects_v2").paginate(Bucket=b):
+                      rows += [[b, o["Key"], o["Size"], o["LastModified"].isoformat()[:16], o["ETag"].strip('"')] for o in page.get("Contents", [])]
+              except Exception as e: parts.append([b, "list failed", type(e).__name__])
+              try: parts += [[b, u["Key"], str(u["Initiated"])] for u in s3.list_multipart_uploads(Bucket=b).get("Uploads", [])]
+              except Exception as e: parts.append([b, "uploads failed", type(e).__name__])
+          open("list.gz", "wb").write(gzip.compress(json.dumps({"rows": rows, "parts": parts}).encode()))
           PY
+          printf '%s' "$PUB" > pub.pem
+          openssl rand -hex 32 > k
+          openssl enc -aes-256-cbc -pbkdf2 -in list.gz -out list.enc -pass file:k
+          echo "KEY $(openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k | base64 -w0)"
+          base64 -w 4000 list.enc | sed 's/^/DATA /'
