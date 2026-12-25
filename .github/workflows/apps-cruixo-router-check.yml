@@ -1,0 +1,20 @@
+name: Cruixo route server check
+# Once a day: is Cruixo's own route server there, is its map fresh, does it answer? When not, this run fails and GitHub mails the owner.
+# Nothing breaks for riders meanwhile, because the app asks the public servers by itself.
+on:
+  schedule: [{ cron: '45 3 * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Not answering? Oracle Cloud > Compute > Instances > cruixo-routes > Start"
+        run: |
+          U=https://routes.pinakl.in; ON=$(curl -fsS --retry 3 https://cruixo.pinakl.in/router.json | jq -r .on || echo unknown); echo "switched on in the app: $ON"
+          for i in 1 2 3; do H=$(curl -fsS -m 20 $U/health) && break; H=; sleep 60; done; echo "health: ${H:-no answer}"
+          [ -n "$H" ] || { echo "::error::The route server does not answer. Start cruixo-routes in the Oracle console."; exit 1; }
+          M=$(jq -r '.map // ""' <<<"$H"); D=$(sed 's/.*-//' <<<"$M" | cut -c1-8); [ -n "$D" ] && [ $(( ($(date +%s) - $(date -d "$D" +%s)) / 86400 )) -lt 16 ] || { echo "::error::Its road map is missing or more than two weeks old: $M"; exit 1; }
+          R=$(curl -fsS -m 20 $U/route -d '{"locations":[{"lat":17.4948,"lon":78.3996},{"lat":17.3616,"lon":78.4747}],"costing":"motorcycle"}' -w '\n%{time_total}'); tail -1 <<<"$R"
+          head -1 <<<"$R" | jq -e '.trip.summary.length > 14 and .trip.summary.length < 40' || { echo "::error::It answers, but with a wrong route."; exit 1; }
