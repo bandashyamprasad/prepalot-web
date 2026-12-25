@@ -335,11 +335,11 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-25T16:17:38Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T16:17:38Z",
-   "last_success": "2026-12-25T15:59:58Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T16:39:47Z",
+   "last_success": "2026-12-25T16:39:47Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
   "apps-swara-build.yml": {
@@ -415,8 +415,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T15:40:24Z",
-   "last_success": "2026-12-25T15:40:24Z",
+   "last_run": "2026-12-25T16:40:25Z",
+   "last_success": "2026-12-25T16:40:25Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T16:14:02Z",
-   "last_success": "2026-12-25T16:14:02Z",
+   "last_run": "2026-12-25T16:37:12Z",
+   "last_success": "2026-12-25T16:37:12Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -563,8 +563,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T15:40:12Z",
-   "last_success": "2026-12-25T15:40:12Z",
+   "last_run": "2026-12-25T16:40:13Z",
+   "last_success": "2026-12-25T16:40:13Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T16:25:18Z"
+ "written_at": "2026-12-25T16:40:34Z"
 }
