@@ -1,0 +1,29 @@
+{
+	admin off
+	auto_https disable_redirects
+}
+https://routes.pinakl.in {
+	tls internal
+	@ok path /route
+	handle @ok {
+		request_body {
+			max_size 20KB
+		}
+		header Access-Control-Allow-Origin *
+		reverse_proxy 127.0.0.1:8002 {
+			header_down -Access-Control-Allow-Origin
+			transport http {
+				response_header_timeout 25s
+			}
+		}
+	}
+	handle /health {
+		root * /www
+		header Content-Type application/json
+		header Cache-Control no-store
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}
