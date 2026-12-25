@@ -4,5 +4,5 @@
 export SV_BASE="${SV_BASE:-$HOME/swara}"; H="$(cd "$(dirname "$0")" && pwd)"
 curl -fsSL -o "$SV_BASE/work.new" https://raw.githubusercontent.com/bandashyamprasad/prepalot-web/main/apps/swara-voice/work.json && mv "$SV_BASE/work.new" "$SV_BASE/work.json"
 UP=$(ps -o etimes= -p 1 | tr -d ' '); LEFT=$((13200 - UP)); [ "$LEFT" -gt 300 ] || { echo "Too close to the 4 hours. Stop the Studio and start it again."; exit 0; }
-nohup timeout "$LEFT" "$SV_BASE/v/bin/python" "$H/make.py" "$@" >> "$SV_BASE/run.log" 2>&1 &
+nohup timeout "$LEFT" python "$H/make.py" "$@" >> "$SV_BASE/run.log" 2>&1 &
 echo "Started, for at most $((LEFT / 60)) minutes. See $SV_BASE/status.json"

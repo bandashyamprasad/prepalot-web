@@ -7,9 +7,9 @@ get() { [ -d "$2/.git" ] || git clone -q --filter=blob:none "https://github.com/
 get prathoshap/vagdhenu vagdhenu 8bd7733dd1aba6352235fe83eb3dfac322a343eb
 get ai4bharat/IndicF5 indicf5 13f7c4d627cc10111aea8fe9c0039462cacacdc7
 get NVIDIA/BigVGAN bigvgan 7d2b454564a6c7d014227f635b7423881f14bdac
-[ -x v/bin/python ] || python3 -m venv v
-v/bin/python -c 'import torch' 2>/dev/null || v/bin/pip install -q --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-v/bin/pip install -q --no-cache-dir -r "$H/requirements.txt"
+# Into the computer's own Python: Lightning allows only its one environment.
+python -c 'import torch, torchaudio' 2>/dev/null || python -m pip install -q --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -q --no-cache-dir -r "$H/requirements.txt"
 cat > sums <<'S'
 d77e2c96583ca2296ac112a56ec7cc6bd5da4bf7681ceff18448bedc4fcf6512  models/bigvgan.json
 20296bd47cfd7a9a1ddc2424851ea464f09420338503f440d3703e8eda9e367d  models/voc_bigvgan_EMA_2026-06-11.pth
