@@ -1,0 +1,29 @@
+# Lists what lies in private/ of the private bucket label-reader-data (name, size, date). It only reads and deletes nothing.
+# The repository is public, so the list itself goes to private/reports/ in the bucket and only the totals are shown here.
+name: "Apps: private storage list"
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  list:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: List
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, json, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          rows = []
+          for page in s3.get_paginator("list_objects_v2").paginate(Bucket="label-reader-data"):
+              rows += [[o["Key"], o["Size"], o["LastModified"].isoformat()] for o in page.get("Contents", [])]
+          s3.put_object(Bucket="label-reader-data", Key="private/reports/storage_list.json", Body=json.dumps(rows).encode(), ContentType="application/json")
+          print("%d files, %.2f GB" % (len(rows), sum(r[1] for r in rows) / 1e9))
+          PY
