@@ -134,11 +134,11 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-25T01:09:28Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-25T01:28:39Z",
    "last_result": "failed",
-   "last_run": "2026-12-25T01:09:28Z",
-   "last_success": "2026-12-25T00:59:46Z",
+   "last_run": "2026-12-25T01:28:39Z",
+   "last_success": "2026-12-25T01:25:09Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -265,8 +265,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T08:25:14Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T10:16:39Z",
-   "last_success": "2026-12-24T10:16:39Z",
+   "last_run": "2026-12-25T01:18:08Z",
+   "last_success": "2026-12-25T01:18:08Z",
    "name": "Apps: Prepalot test"
   },
   "apps-r2-cleanup.yml": {
@@ -419,8 +419,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T00:55:49Z",
-   "last_success": "2026-12-25T00:55:49Z",
+   "last_run": "2026-12-25T01:12:30Z",
+   "last_success": "2026-12-25T01:12:30Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -459,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T01:05:11Z",
-   "last_success": "2026-12-25T01:05:11Z",
+   "last_run": "2026-12-25T01:11:31Z",
+   "last_success": "2026-12-25T01:11:31Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -490,8 +490,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-24T21:27:18Z",
-   "last_success": "2026-12-24T21:27:18Z",
+   "last_run": "2026-12-25T01:27:33Z",
+   "last_success": "2026-12-25T01:27:33Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -581,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T01:11:27Z"
+ "written_at": "2026-12-25T01:29:26Z"
 }
