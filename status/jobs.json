@@ -298,11 +298,11 @@
    "name": "Apps: Prepalot build pictures"
   },
   "apps-prepalot-release.yml": {
-   "failures_in_a_row": 3,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-24T05:19:06Z",
-   "last_result": "failed",
-   "last_run": "2026-12-24T05:19:06Z",
-   "last_success": "2026-12-23T10:54:40Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T17:49:31Z",
+   "last_success": "2026-12-25T17:49:31Z",
    "name": "Apps: Prepalot release"
   },
   "apps-prepalot-test.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T17:40:59Z",
-   "last_success": "2026-12-25T17:40:59Z",
+   "last_run": "2026-12-25T17:45:40Z",
+   "last_success": "2026-12-25T17:45:40Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T17:45:35Z"
+ "written_at": "2026-12-25T17:49:57Z"
 }
