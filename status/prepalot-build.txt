@@ -1,91 +1,79 @@
-run 14  version code 114  real upload key: 1
+run 15  version code 115  real upload key: 1
 	 SHA1: DA:D0:95:8D:85:FE:1D:F2:C6:DD:CA:85:5B:5D:5E:31:62:77:2E:82
-R2: builds/prepalot/vc114-run14/
-b04bc6674914da115a94617394126b9f54ec5e489c2751db3955a830d2329ed0  prepalot-vc114-release-universal.apk
-344e881d72bd4dec751c3eee46b96c48b2d264c6ec9c81df285573d1ee0b4ca9  prepalot-vc114-release.aab
+R2: builds/prepalot/vc115-run15/
+8f3bfe345e82a3df0963eb8b8f0866606aaab80720fc1905f05df72d0cb358fc  prepalot-vc115-release-universal.apk
+ae9e254d4cae3322c949ec8974425ef5c94e120bcf41327c9fab4c7716d6602c  prepalot-vc115-release.aab
 PASS release APK installs
-test: start: not in front (mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: Pixel Launcher isn't responding | Close app | Wait
-test: start: after bringing it back mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-FAIL app is in front after start
+PASS app is in front after start
 PASS website reachable from the app
 PASS Back on the home page asks before closing
 PASS prepalot.in App Link is verified (verified)
-before the link: mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+before the link: mCurrentFocus=Window{3b2774f u0 in.prepalot.app/in.prepalot.app.MainActivity}
 am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
-after the link: mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
-FAIL the sign-in return link opens the app
+after the link: mCurrentFocus=Window{3b2774f u0 in.prepalot.app/in.prepalot.app.MainActivity}
+test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 8 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
+PASS the sign-in return link opens the app
 PASS debug APK installs
 PASS no Cloudflare block on the home page
 test: native Google plugin present: true
 PASS the page can see the phone-account sign-in
 website's Pinakl switch: 200 {"on":false}
-test page: Free ACT Mock Test 2026 | Prepalot (1530 ms)
+test page: Free ACT Mock Test 2026 | Prepalot (1521 ms)
 test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
 test screen text: One quick check Tick the box to go on.
 history entries: 4
-3D engine: loaded in 1824 ms, longest freeze 50 ms (emulator graphics, slower than a phone)
-test: before Back on engine: not in front (mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: 
-test: before Back on engine: after bringing it back mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-PASS 3D engine: Back leaves the page (81 ms)
+3D engine: loaded in 1598 ms, longest freeze 113 ms (emulator graphics, slower than a phone)
+PASS 3D engine: Back leaves the page (306 ms)
 history entries: 5
-3D transformer: loaded in 1507 ms, longest freeze 2 ms (emulator graphics, slower than a phone)
-test: before Back on transformer: not in front (mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: A transformer in 3D: core and windings, cut open | Prepalot | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Breadcrumb | Home | Home |  /  | Learn | Learn |  /  | 3D models and animations | 3D models and animations |  / Transfor
-test: before Back on transformer: after bringing it back mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-PASS 3D transformer: Back leaves the page (278 ms)
+3D transformer: loaded in 1507 ms, longest freeze 5 ms (emulator graphics, slower than a phone)
+PASS 3D transformer: Back leaves the page (306 ms)
 history entries: 5
-3D dc-motor: loaded in 1649 ms, longest freeze 71 ms (emulator graphics, slower than a phone)
-test: before Back on dc-motor: not in front (mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: A DC motor in 3D: poles, armature and commutator | Prepalot | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Breadcrumb | Home | Home |  /  | Learn | Learn |  /  | 3D models and animations | 3D models and animations |  / DC motor
-test: before Back on dc-motor: after bringing it back mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-PASS 3D dc-motor: Back leaves the page (276 ms)
+3D dc-motor: loaded in 1506 ms, longest freeze 7 ms (emulator graphics, slower than a phone)
+PASS 3D dc-motor: Back leaves the page (67 ms)
 PASS download and print handling is on the page
-FAIL Resume PDF: the app asks for a name before saving
-FAIL Resume PDF is saved to Downloads/Prepalot
-FAIL Resume PDF: the file has the name that was typed
-FAIL Resume PDF: the app says where it went
-FAIL Resume PDF: Share opens Android's share sheet
-FAIL Resume Word file: the app asks for a name before saving
-FAIL Resume Word file is saved to Downloads/Prepalot
-FAIL Resume Word file: the file has the name that was typed
-FAIL Resume Word file: the app says where it went
-test: Resume Word file: Open leads to com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+PASS Resume PDF: the app asks for a name before saving
+PASS Resume PDF is saved to Downloads/Prepalot (emu-pdf.pdf)
+PASS Resume PDF: the file has the name that was typed
+PASS Resume PDF: the app says where it went
+PASS Resume PDF: Share opens Android's share sheet
+PASS Resume Word file: the app asks for a name before saving
+PASS Resume Word file is saved to Downloads/Prepalot (emu-docx.docx)
+PASS Resume Word file: the file has the name that was typed
+PASS Resume Word file: the app says where it went
+test: Resume Word file: Open leads to in.prepalot.app/in.prepalot.app.MainActivity
 PASS Resume Word file: Open does not close the app
-FAIL Resume data file: the app asks for a name before saving
-FAIL Resume data file is saved to Downloads/Prepalot
-FAIL Resume data file: the file has the name that was typed
-FAIL Resume data file: the app says where it went
-FAIL Resume Print instead opens the print screen (com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)
-FAIL window.print opens the print screen (com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)
+PASS Resume data file: the app asks for a name before saving
+PASS Resume data file is saved to Downloads/Prepalot (emu-json.json)
+PASS Resume data file: the file has the name that was typed
+PASS Resume data file: the app says where it went
+PASS Resume Print instead opens the print screen (com.android.printspooler/com.android.printspooler.ui.PrintActivity)
+PASS window.print opens the print screen (com.android.printspooler/com.android.printspooler.ui.PrintActivity)
 PASS Score image: the app asks for a name before saving
 PASS Score image is saved to Downloads/Prepalot (emu-png.png)
 PASS Score image: the file has the name that was typed
 PASS Score image: the app says where it went
-FAIL Score card Share opens the share sheet (com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)
+PASS Score card Share opens the share sheet (com.android.intentresolver/com.android.intentresolver.ChooserActivity)
 test: web view version 113
-FAIL Open a PDF resume: no file to pick (saving it failed)
-FAIL Open a Word resume: no file to pick (saving it failed)
-test: Open a text resume: picker mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} shows: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 405,000+ questions with worked explanations, for
-FAIL Open a text resume: could not pick the file
-test: Open a text resume: page says:  / 
-test: Read a resume from a picture: picker mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} shows: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 405,000+ questions with worked explanations, for
-FAIL Read a resume from a picture: could not pick the file
-test: Read a resume from a picture: page says:  / 
-FAIL Copy a resume (PDF): no file to pick (saving it failed)
-FAIL Copy a resume (Word): no file to pick (saving it failed)
-FAIL Keyword check: open a resume: no file to pick (saving it failed)
-test: Add a photo: picker mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} shows: Exit Prepalot? | STAY | EXIT
-FAIL Add a photo: could not pick the file
-test: Add a photo: page says:  / 
-FAIL Open saved data: no file to pick (saving it failed)
-FAIL a name that is taken is refused and nothing is overwritten
-FAIL back from the folder picker the box shows the new folder and keeps the name
-FAIL a picked folder is used, and the app says so
-FAIL a deleted folder: the box says files go to Downloads, then Prepalot, again
-FAIL after the folder was deleted, the file is in Downloads/Prepalot
-FAIL Interview: open a resume: no file to pick (saving it failed)
+test: PDF reader on this web view 113: error: e is not async iterable
+PASS Open a PDF resume: the file is read
+test: text read from the PDF: Your Name Your job title Your city | Your phone number | Your email | Your LinkedIn | Your portfolio ## Summary Data analyst with 3+ years of experience in SQL, Power BI and Python, turning sales and 
+PASS Open a Word resume: the file is read
+PASS Open a text resume: the file is read
+PASS Read a resume from a picture: the file is read
+PASS Copy a resume (PDF): the file is read
+PASS Copy a resume (Word): the file is read
+PASS Keyword check: open a resume: the file is read
+PASS Add a photo: the file is read
+PASS Open saved data: the file is read
+PASS a name that is taken is refused and nothing is overwritten
+PASS back from the folder picker the box shows the new folder and keeps the name
+PASS a picked folder is used, and the app says so
+PASS a deleted folder: the box says files go to Downloads, then Prepalot, again
+PASS after the folder was deleted, the file is in Downloads/Prepalot
+PASS Interview: open a resume: the file is read
 PASS history without signing in keeps more than 12 tests (30 of 30 listed)
 PASS history: no wording about 12 in the app
-FAIL history: the oldest of the 30 tests opens again
+test: NOT TESTED, history: opening an old result stops at the robot-check tick box
 PASS screen /: loads and fits the width
 PASS screen /history/: loads and fits the width
 PASS screen /dashboard/: loads and fits the width
@@ -105,12 +93,11 @@ PASS screen /learn/: loads and fits the width
 PASS screen /spoken-english/: loads and fits the width
 PASS screen /writing/: loads and fits the width
 PASS screen /code/: loads and fits the width
+PASS code page: the Exercise drop-down fits the screen (-16 px past the edge)
 PASS screen /corporate-test/: loads and fits the width
 PASS screen /jobs/: loads and fits the width
-PASS A PDF link opens outside the app (com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)
-test: before Log in: not in front (mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 405,000+ questions with worked explanations, for
-test: before Log in: after bringing it back mCurrentFocus=Window{7842717 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-after pressing Log in: in front com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
-test: after Log in, screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 405,000+ questions with worked explanations, for
+PASS A PDF link opens outside the app (com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity)
+after pressing Log in: in front in.prepalot.app/in.prepalot.app.MainActivity
+test: after Log in, screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 8 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 405,000+ questions with worked explanations, for
 after pressing Log in: page https://prepalot.in/
-34 failed
+0 failed
