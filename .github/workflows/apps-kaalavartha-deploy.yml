@@ -44,10 +44,12 @@ jobs:
       - name: Friends server
         if: inputs.what == 'server' || inputs.what == 'both'
         working-directory: server/signal-worker
-        run: npx --yes wrangler@4 deploy > d.log 2>&1 && echo "friends server published" || { grep -oE "\[code: [0-9]+\]|Authentication error" d.log | sort -u | head -3; echo "::error::friends server not published"; exit 1; }
+        run: |
+          npx --yes wrangler@4 deploy > d.log 2>&1 && echo "friends server published" || { grep -oE "\[code: [0-9]+\]|Authentication error" d.log | sort -u | head -3; echo "::error::friends server not published"; exit 1; }
       - name: Site
         if: inputs.what == 'site' || inputs.what == 'both'
-        run: npx --yes wrangler@4 pages deploy site --project-name kaalavartha --branch main --commit-dirty=true > e.log 2>&1 && { grep -E "Uploaded|Success|complete" e.log | sed -E 's#https://[^ ]+#(address hidden)#g' | tail -3; } || { tail -5 e.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
+        run: |
+          npx --yes wrangler@4 pages deploy site --project-name kaalavartha --branch main --commit-dirty=true > e.log 2>&1 && { grep -E "Uploaded|Success|complete" e.log | sed -E 's#https://[^ ]+#(address hidden)#g' | tail -3; } || { tail -5 e.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
       - name: The live site answers with this version
         if: inputs.what == 'site' || inputs.what == 'both'
         run: |
