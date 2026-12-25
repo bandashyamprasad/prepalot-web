@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T00:19:10Z",
-   "last_success": "2026-12-25T00:19:10Z",
+   "last_run": "2026-12-25T00:51:40Z",
+   "last_success": "2026-12-25T00:51:40Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -134,11 +134,11 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-25T00:44:17Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-25T00:58:12Z",
    "last_result": "failed",
-   "last_run": "2026-12-25T00:44:17Z",
-   "last_success": "2026-12-25T00:34:52Z",
+   "last_run": "2026-12-25T00:58:12Z",
+   "last_success": "2026-12-25T00:50:50Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -419,8 +419,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T00:34:29Z",
-   "last_success": "2026-12-25T00:34:29Z",
+   "last_run": "2026-12-25T00:55:49Z",
+   "last_success": "2026-12-25T00:55:49Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -459,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T00:42:27Z",
-   "last_success": "2026-12-25T00:42:27Z",
+   "last_run": "2026-12-25T00:49:34Z",
+   "last_success": "2026-12-25T00:49:34Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -581,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T00:48:12Z"
+ "written_at": "2026-12-25T00:58:41Z"
 }
