@@ -54,6 +54,7 @@ The R2 key can write to every bucket, including the website's. A new job should 
 | `market-replay-data` | stock data under `iex/` |
 | `prepalot-store` | run logs under `logs/<workflow file>/<date>/`. App runs start with `logs/apps-`. Cruixo builds under `builds/cruixo/vc<code>-run<n>/` (the `.aab` for Play, `apks/` for phone tests, `BUILD.txt`, `SHA256.txt`, `verify/` screenshots) |
 | `prepalot-media` | website audio. Not used by the apps |
+| `swara-voice` | chant and song audio made for Swara Shuddhi, put there by pinakl.in (its `docs/REVIEW.md`). Kept under 2 GB by the code. A new bucket also has to be named in `apps-limits-check.yml` |
 
 ## Logs
 
