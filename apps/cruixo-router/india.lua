@@ -66,6 +66,10 @@ function ways_proc(kv, nokeys)
     if high and kv["foot"] == nil and kv["sidewalk"] == nil and kv["sidewalk:left"] == nil and kv["sidewalk:right"] == nil and kv["sidewalk:both"] == nil then kv["foot"] = "no" end
   end
 
+  -- A track that is called a trek or a hiking trail (Pullumedu to Sabarimala, through the tiger reserve) is for walkers, unless the map says that motors may use it.
+  if h == "track" and (name:find("trek", 1, true) or name:find("treck", 1, true) or name:find("hiking", 1, true) or name:find("nature trail", 1, true) or name:find("walking trail", 1, true))
+     and kv["motor_vehicle"] == nil and kv["vehicle"] == nil and kv["motorcar"] == nil and kv["motorcycle"] == nil and kv["access"] == nil then kv["motor_vehicle"] = "no" end
+
   if h == "steps" and kv["bicycle"] == nil and kv["ramp:bicycle"] == nil and kv["ramp"] == nil then kv["bicycle"] = "no" end
 
   -- Words for "closed" that Valhalla does not know, and would take for open.

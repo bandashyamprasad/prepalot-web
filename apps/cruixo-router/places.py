@@ -85,6 +85,11 @@ say(3 < d < 8, 'Pamba to Sabarimala on foot: the path up the hill', d)
 d, _ = km((9.4096, 77.0700), (9.4346, 77.0813), 'pedestrian', shortest=True)
 say(3 < d < 8, 'the shortest way up too', d)
 
+# ---- ghat road open to Ooty's own vehicles only ----
+for v in ('auto', 'motorcycle'):
+    d = km((11.5667, 76.6430), (11.4386, 76.6870), v, shortest=True)[0]
+    say(d > 45, f'Theppakadu to Ooty, {v}: by Gudalur, not up the Kallatty ghat', d)
+
 # ---- shortest really is the shortest ----
 for a, b, what in (((17.4948, 78.3996), (17.3616, 78.4747), 'Kukatpally to Charminar'), ((17.3850, 78.4867), (17.9689, 79.5941), 'Hyderabad to Warangal')):
     for v in ('auto', 'motorcycle', 'bicycle', 'pedestrian'):

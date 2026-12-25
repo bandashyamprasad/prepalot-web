@@ -9,6 +9,7 @@ Valhalla 3.9.3 reads the tags with its own `lua/graph.lua`. `india.lua` runs bef
 | `motorroad` | Ignored in India | Closed to bikes when the name says expressway, outer ring or freeway. On other roads it is ignored, because mappers put it on NH44 and the Mumbai Delhi Highway where bikes are allowed | Open |
 | `motorcycle`, `motorcar`, `bicycle`, `foot`, `motor_vehicle`, `vehicle`, `access` | Used, the more exact one wins | Same. `two_wheeler` and `motorbike` are read as `motorcycle`. A main road closed to motorcycles is closed to bicycles too, and a flyover also to walkers, unless the map says they may (J. J. Flyover and Sahar Elevated Road in Mumbai) | Depends on the kind of road |
 | `access=military` | Taken as open: 7,440 roads | Closed, and so are "restricted", "forbidden" and "closed" | An army road without the tag can't be told apart |
+| `highway=track` with a name such as trekking route | Taken as open for motors | For walkers only, unless the map says motors may use it (Pullumedu to Sabarimala) | A track without such a name stays open and shows as unpaved |
 | `access=private` | Only to start or end there | Same | Open |
 | `oneway`, roundabouts | Used, with exceptions for bikes and bicycles | A motorway without a direction counts as one-way | Both ways |
 | Turn restrictions | Used, also for one kind of vehicle or with hours | Same | Turn allowed |
