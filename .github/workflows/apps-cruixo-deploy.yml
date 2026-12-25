@@ -7,6 +7,7 @@ on:
     inputs:
       ref: { description: 'Branch, tag or commit of ride-tracker to publish', required: false, default: 'main' }
       functions: { description: 'Server functions to publish too: ride, reviews, resolve, several with spaces, all, or none', required: false, default: 'ride' }
+      sql: { description: 'check (read only: what the database has), or a file in supabase/migrations to run first', required: false, default: '' }
 permissions:
   contents: read
 concurrency:
@@ -26,6 +27,28 @@ jobs:
           ref: ${{ inputs.ref }}
           token: ${{ secrets.APPS_REPO_TOKEN }}
           persist-credentials: false
+      # Database files of ride-tracker. 'check' only reads names of tables and jobs. No row of anyone's data is read or printed.
+      - name: Database check or database file
+        if: inputs.sql != ''
+        env:
+          T: ${{ secrets.CRUIXO_SUPABASE_ACCESS_TOKEN }}
+          SQL: ${{ inputs.sql }}
+        run: |
+          [ -n "$T" ] || { echo "::error::CRUIXO_SUPABASE_ACCESS_TOKEN is not set"; exit 1; }
+          ask() { python3 -c "import json,sys;print(json.dumps({'query':sys.stdin.read()}))" | curl -sS -o answer.json -w '%{http_code}' -X POST https://api.supabase.com/v1/projects/mwmmhqzjowdpvguohgea/database/query -H "Authorization: Bearer $T" -H 'Content-Type: application/json' --data-binary @-; }
+          if [ "$SQL" != check ]; then
+            echo "$SQL" | grep -Eq '^[0-9]{3}_[a-z0-9_]+\.sql$' && [ -f "supabase/migrations/$SQL" ] || { echo "::error::No such file in supabase/migrations"; exit 1; }
+            code=$(ask < "supabase/migrations/$SQL")
+            case "$code" in 2*) echo "$SQL has run";; *) echo "::error::$SQL did not run (answer $code)"; exit 1;; esac
+          fi
+          code=$(ask <<'Q'
+          select 'table ' || tablename as has from pg_tables where schemaname = 'public'
+          union all select 'job ' || jobname from cron.job
+          union all select 'function wipe_positions keeps link tokens: ' || (prosrc not like '%share_token%' and prosrc not like '%delete from riders%')::text from pg_proc where proname = 'wipe_positions'
+          order by 1
+          Q
+          )
+          case "$code" in 2*) python3 -c "import json;[print(r['has']) for r in json.load(open('answer.json'))]";; *) echo "::error::could not read the list (answer $code)"; exit 1;; esac
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Put the map key and build tag into the site
