@@ -70,6 +70,9 @@ function ways_proc(kv, nokeys)
   if h == "track" and (name:find("trek", 1, true) or name:find("treck", 1, true) or name:find("hiking", 1, true) or name:find("nature trail", 1, true) or name:find("walking trail", 1, true))
      and kv["motor_vehicle"] == nil and kv["vehicle"] == nil and kv["motorcar"] == nil and kv["motorcycle"] == nil and kv["access"] == nil then kv["motor_vehicle"] = "no" end
 
+  -- The two service roads up to the Sabarimala temple are drawn as "permissive", but only goods tractors, at hours set by the High Court, and ambulances use them. Pilgrims walk.
+  if kv["access"] == "permissive" and (name:find("swami ayyappan road", 1, true) or name:find("subramanian road", 1, true)) then kv["motor_vehicle"] = "no"; kv["bicycle"] = "no"; kv["foot"] = "yes" end
+
   if h == "steps" and kv["bicycle"] == nil and kv["ramp:bicycle"] == nil and kv["ramp"] == nil then kv["bicycle"] = "no" end
 
   -- Words for "closed" that Valhalla does not know, and would take for open.

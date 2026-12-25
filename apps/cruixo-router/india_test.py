@@ -69,6 +69,8 @@ check('lane 1.5 m wide written with m', dict(highway='residential', width='1.5 m
 check('width in feet is not read as metres', dict(highway='residential', width="12'"), auto_forward='true')
 check('footpath: walkers only', dict(highway='path'), auto_forward='false', motorcycle_forward='false', pedestrian_forward='true')
 check('a trekking route drawn as a track: walkers only', dict(highway='track', name='Pullumedu - Sabarimala Traditional Trecking Route'), auto_forward='false', motorcycle_forward='false', pedestrian_forward='true')
+check('Swami Ayyappan Road up to Sabarimala: walkers only', dict(highway='unclassified', name='Swami Ayyappan Road', access='permissive', surface='concrete'), auto_forward='false', motorcycle_forward='false', bike_forward='false', pedestrian_forward='true')
+check('a street of that name in a town', dict(highway='residential', name='Swami Ayyappan Road'), auto_forward='true')
 check('a trek road where motors may go', dict(highway='track', name='Trek Road', motor_vehicle='yes'), auto_forward='true')
 check('an ordinary farm track', dict(highway='track', name='Canal Road'), auto_forward='true')
 check('steps: walkers only', dict(highway='steps'), bike_forward='false', motorcycle_forward='false', pedestrian_forward='true')

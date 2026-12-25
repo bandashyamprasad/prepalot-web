@@ -82,6 +82,8 @@ say(8 < day < 45 and (night == 0 or night > day + 20), 'Dhimbam ghat (NH948), cl
 # ---- on foot ----
 d, _ = km((9.4096, 77.0700), (9.4346, 77.0813), 'pedestrian')
 say(3 < d < 8, 'Pamba to Sabarimala on foot: the path up the hill', d)
+r = ask('locate', {'locations': [{'lat': 9.4346, 'lon': 77.0813, 'radius': 300}], 'costing': 'motorcycle', 'verbose': True})
+say(477288617 not in [x['edge_info'].get('way_id') for x in (r[0].get('edges') or [] if isinstance(r, list) else [])], 'Swami Ayyappan Road: no motorcycles', '')
 d, _ = km((9.4096, 77.0700), (9.4346, 77.0813), 'pedestrian', shortest=True)
 say(3 < d < 8, 'the shortest way up too', d)
 
