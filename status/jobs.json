@@ -335,11 +335,11 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-25T16:51:03Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T16:51:03Z",
-   "last_success": "2026-12-25T16:39:47Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T16:57:24Z",
+   "last_success": "2026-12-25T16:57:24Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
   "apps-swara-build.yml": {
@@ -476,8 +476,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T16:41:10Z",
-   "last_success": "2026-12-25T16:41:10Z",
+   "last_run": "2026-12-25T16:53:35Z",
+   "last_success": "2026-12-25T16:53:35Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -493,8 +493,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T18:19:20Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T03:17:07Z",
-   "last_success": "2026-12-25T03:17:07Z",
+   "last_run": "2026-12-25T16:59:12Z",
+   "last_success": "2026-12-25T16:59:12Z",
    "name": "Deploy site"
   },
   "deploy-support-function.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T16:45:01Z",
-   "last_success": "2026-12-25T16:45:01Z",
+   "last_run": "2026-12-25T16:52:38Z",
+   "last_success": "2026-12-25T16:52:38Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -617,8 +617,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-25T13:29:12Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T16:19:44Z",
-   "last_success": "2026-12-25T16:19:44Z",
+   "last_run": "2026-12-25T16:52:43Z",
+   "last_success": "2026-12-25T16:52:43Z",
    "name": "Question bank in R2: check"
   },
   "r2-sync.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T16:52:00Z"
+ "written_at": "2026-12-25T16:59:40Z"
 }
