@@ -7,3 +7,10 @@ prepalot/vc105
 swara/1.0.121
 morcket/1.0.117
 cruixo/vc145
+# 25 Dec 2026: newest finished builds and what goes to Play
+cruixo/vc168
+swara/1.0.140
+morcket/1.0.128
+ingresense/1.0.145
+ingresense/1.0.147
+prepalot/vc110
