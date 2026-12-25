@@ -170,11 +170,11 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-25T05:11:26Z",
-   "last_result": "ok",
-   "last_run": "2026-12-25T05:17:53Z",
-   "last_success": "2026-12-25T05:17:53Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-25T05:33:11Z",
+   "last_result": "failed",
+   "last_run": "2026-12-25T05:33:11Z",
+   "last_success": "2026-12-25T05:25:23Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -225,8 +225,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T20:17:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T05:16:00Z",
-   "last_success": "2026-12-25T05:16:00Z",
+   "last_run": "2026-12-25T05:29:56Z",
+   "last_success": "2026-12-25T05:29:56Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -264,8 +264,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T04:28:25Z",
-   "last_success": "2026-12-25T04:28:25Z",
+   "last_run": "2026-12-25T05:22:49Z",
+   "last_success": "2026-12-25T05:22:49Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-pinakl-prepalot-key.yml": {
@@ -502,8 +502,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T05:10:23Z",
-   "last_success": "2026-12-25T05:10:23Z",
+   "last_run": "2026-12-25T05:18:49Z",
+   "last_success": "2026-12-25T05:18:49Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -624,5 +624,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T05:18:44Z"
+ "written_at": "2026-12-25T05:33:33Z"
 }
