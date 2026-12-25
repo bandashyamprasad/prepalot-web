@@ -134,10 +134,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-25T01:30:05Z",
-   "last_result": "ok",
-   "last_run": "2026-12-25T01:37:06Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-25T01:42:28Z",
+   "last_result": "failed",
+   "last_run": "2026-12-25T01:42:28Z",
    "last_success": "2026-12-25T01:37:06Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -349,8 +349,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T00:44:31Z",
-   "last_success": "2026-12-25T00:44:31Z",
+   "last_run": "2026-12-25T01:42:52Z",
+   "last_success": "2026-12-25T01:42:52Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -459,8 +459,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T01:33:32Z",
-   "last_success": "2026-12-25T01:33:32Z",
+   "last_run": "2026-12-25T01:40:14Z",
+   "last_success": "2026-12-25T01:40:14Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -497,8 +497,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T00:40:34Z",
-   "last_success": "2026-12-25T00:40:34Z",
+   "last_run": "2026-12-25T01:42:30Z",
+   "last_success": "2026-12-25T01:42:30Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -581,5 +581,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T01:40:09Z"
+ "written_at": "2026-12-25T01:43:15Z"
 }
