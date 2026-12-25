@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T08:10:27Z",
-   "last_success": "2026-12-25T08:10:27Z",
+   "last_run": "2026-12-25T08:47:10Z",
+   "last_success": "2026-12-25T08:47:10Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -64,11 +64,11 @@
    "name": "Apps: Cruixo India map"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-25T08:24:09Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T08:24:09Z",
-   "last_success": "2026-12-25T08:08:41Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T08:53:01Z",
+   "last_success": "2026-12-25T08:53:01Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -170,11 +170,11 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-25T08:37:26Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T08:37:26Z",
-   "last_success": "2026-12-25T08:33:12Z",
+   "failures_in_a_row": 0,
+   "last_failure": "2026-12-25T08:42:59Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T08:50:08Z",
+   "last_success": "2026-12-25T08:50:08Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -510,8 +510,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T08:40:43Z",
-   "last_success": "2026-12-25T08:40:43Z",
+   "last_run": "2026-12-25T08:42:34Z",
+   "last_success": "2026-12-25T08:42:34Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -632,5 +632,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T08:42:30Z"
+ "written_at": "2026-12-25T08:53:10Z"
 }
