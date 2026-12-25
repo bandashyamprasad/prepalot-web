@@ -2,6 +2,8 @@
 # Removes OLD app builds from R2 and nothing else. Looks only under builds/<app>/<version>/ in prepalot-store and
 # private/builds/<app>/<version>/ in label-reader-data. Keeps the newest 3 versions of each app, anything named in
 # "keep", and anything written in the last 6 hours. Dry run only lists; the plan is saved to prepalot-store cleanup/.
+# An app folder that is not in APPS below, or that has a version name it does not understand, is left alone as a whole and named in the log.
+# The other apps are still cleaned. To have a new app cleaned, add its folder name to APPS.
 name: "Apps: clean old builds in R2"
 on:
   schedule:
@@ -46,7 +48,7 @@ jobs:
           keep_extra += [l.split("#")[0].strip() for l in open("apps/r2-keep.txt") if l.split("#")[0].strip()]
           APPS = {"prepalot", "cruixo", "swara", "morcket", "ingresense"}
           VER = re.compile(r"^(vc\d+(-run\d+)?|\d+(\.\d+)+(-.+)?)$")
-          problems = []
+          skip = {}   # (bucket, app) -> why nothing of it is deleted
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           now = dt.datetime.now(dt.timezone.utc)
@@ -65,30 +67,30 @@ jobs:
               for (app, ver) in groups:
                   apps.setdefault(app, []).append(ver)
               for app, vers in sorted(apps.items()):
-                  if app not in APPS: problems.append("unknown app folder %s/%s" % (bucket, app))
+                  if app not in APPS: skip[(bucket, app)] = "app not in the list"
                   for v in vers:
-                      if not VER.match(v): problems.append("unknown version folder %s/%s/%s" % (bucket, app, v))
+                      if not VER.match(v): skip.setdefault((bucket, app), "unknown version folder " + v)
                   order = sorted(vers, key=lambda v: [int(x) for x in re.findall(r"\d+", v)], reverse=True)
                   for i, ver in enumerate(order):
                       g = groups[(app, ver)]
                       why = None
-                      if i < 3: why = "newest 3"
+                      if (bucket, app) in skip: why = "left alone, " + skip[(bucket, app)]
+                      elif i < 3: why = "newest 3"
                       elif any(k.split("/", 1)[0] == app and ver.startswith(k.split("/", 1)[1]) for k in keep_extra if "/" in k): why = "named in keep"
                       elif (now - g["newest"]).total_seconds() < 6 * 3600: why = "written in the last 6 hours (build in progress)"
                       total_before += g["bytes"]
                       if not why: total_del += g["bytes"]
                       plan.append({"bucket": bucket, "app": app, "version": ver, "files": len(g["keys"]), "mb": round(g["bytes"] / 1e6, 1), "keep": why or "", "keys": [] if why else g["keys"]})
                       print("%-18s %-10s %-22s %4d files %8.1f MB  %s" % (bucket, app, ver, len(g["keys"]), g["bytes"] / 1e6, ("KEEP: " + why) if why else "DELETE"))
+          # A last look before anything goes: no app may end up with fewer than 3 builds.
           for a in sorted({(p["bucket"], p["app"]) for p in plan}):
               rows = [p for p in plan if (p["bucket"], p["app"]) == a]
-              if any(not p["keep"] for p in rows) and sum(1 for p in rows if p["keep"]) < 3: problems.append("would leave fewer than 3 builds for %s/%s" % a)
+              if any(not p["keep"] for p in rows) and sum(1 for p in rows if p["keep"]) < 3: raise SystemExit("STOPPED, nothing deleted: would leave fewer than 3 builds for %s/%s" % a)
           print("builds total %.2f GB, would remove %.2f GB" % (total_before / 1e9, total_del / 1e9))
           name = "cleanup/%s-%s.json" % (now.strftime("%Y%m%d-%H%M"), mode)
           s3.put_object(Bucket="prepalot-store", Key=name, Body=json.dumps(plan).encode(), ContentType="application/json")
           print("plan saved to prepalot-store/" + name)
-          if problems:
-              print("STOPPED, nothing deleted:"); [print(" -", x) for x in problems]
-              if mode == "delete": raise SystemExit(1)
+          for (bucket, app), why in sorted(skip.items()): print("::warning::Not cleaned: %s/%s (%s)" % (bucket, app, why))
           if mode == "delete":
               n = 0
               for p in plan:
