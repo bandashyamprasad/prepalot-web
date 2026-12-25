@@ -1,6 +1,10 @@
 {
 	admin off
 	auto_https disable_redirects
+	# No list of visitors, and none of errors either, because an error line holds the caller's address.
+	log {
+		output discard
+	}
 }
 https://routes.pinakl.in {
 	tls internal
