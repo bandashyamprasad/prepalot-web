@@ -19,7 +19,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 110
     steps:
       - name: Check secret
         run: |
@@ -159,6 +159,8 @@ jobs:
           grep -q 'TINY TEST PASSED' tiny.txt || { echo "::error::the one-language voice does not download, read or remove"; exit 1; }
           cat content.txt
           grep -q 'CONTENT TEST PASSED' content.txt || { echo "::error::Credits or a new hymn does not open in the app"; exit 1; }
+          cat rec.txt
+          grep -q 'RECORD TEST PASSED' rec.txt || { echo "::error::recording with a picture does not save a moving video with sound"; exit 1; }
           mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
           echo "Emulator check passed"
       - name: Upload to R2 (private bucket, builds/swara/)
