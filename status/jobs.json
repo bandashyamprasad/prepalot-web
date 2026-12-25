@@ -2,10 +2,10 @@
  "jobs": {
   "ai-verification-models.yml": {
    "expect_hours": 50,
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-24T02:49:31Z",
-   "last_result": "ok",
-   "last_run": "2026-12-24T09:17:55Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-25T02:49:19Z",
+   "last_result": "failed",
+   "last_run": "2026-12-25T02:49:19Z",
    "last_success": "2026-12-24T09:17:55Z",
    "name": "Verification model names and syllabus labels"
   },
@@ -48,6 +48,13 @@
    "last_success": "2026-12-21T08:16:37Z",
    "name": "Apps: Cruixo stretch figures"
   },
+  "apps-cruixo-map-test.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-25T02:47:54Z",
+   "last_success": "2026-12-25T02:47:54Z",
+   "name": "Apps: Cruixo map build test"
+  },
   "apps-cruixo-pip.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T05:18:51Z",
@@ -70,6 +77,13 @@
    "last_run": "2026-12-24T08:10:25Z",
    "last_success": "2026-12-24T08:10:25Z",
    "name": "Apps: Cruixo release build"
+  },
+  "apps-cruixo-road-surface.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-25T02:49:41Z",
+   "last_success": "2026-12-25T02:49:41Z",
+   "name": "apps-cruixo-road-surface"
   },
   "apps-cruixo-sos.yml": {
    "failures_in_a_row": 0,
@@ -141,10 +155,10 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-25T02:34:16Z",
-   "last_result": "ok",
-   "last_run": "2026-12-25T02:35:29Z",
+   "failures_in_a_row": 5,
+   "last_failure": "2026-12-25T02:48:52Z",
+   "last_result": "failed",
+   "last_run": "2026-12-25T02:48:52Z",
    "last_success": "2026-12-25T02:35:29Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -417,8 +431,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T01:43:33Z",
-   "last_success": "2026-12-25T01:43:33Z",
+   "last_run": "2026-12-25T02:48:01Z",
+   "last_success": "2026-12-25T02:48:01Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -466,8 +480,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T02:35:51Z",
-   "last_success": "2026-12-25T02:35:51Z",
+   "last_run": "2026-12-25T02:42:17Z",
+   "last_success": "2026-12-25T02:42:17Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -588,5 +602,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T02:38:56Z"
+ "written_at": "2026-12-25T02:49:58Z"
 }
