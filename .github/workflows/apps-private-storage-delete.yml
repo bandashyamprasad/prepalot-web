@@ -1,0 +1,54 @@
+# Deletes exactly the files named in private/reports/delete_list.txt of the private bucket (agreed with the owner), nothing else.
+# A file goes only if its name, size and date are still those of the list. Without go=yes it only counts. Only totals are shown, because this repository is public.
+name: "Apps: private storage delete by list"
+on:
+  workflow_dispatch:
+    inputs:
+      sha256: { description: "sha256 of the list", required: true }
+      go: { description: "yes = delete, anything else = only count", required: true, default: "no" }
+permissions: {}
+jobs:
+  delete:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Delete by list
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          SHA: ${{ inputs.sha256 }}
+          GO: ${{ inputs.go }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, hashlib, boto3
+          B = "label-reader-data"
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          raw = s3.get_object(Bucket=B, Key="private/reports/delete_list.txt")["Body"].read()
+          assert hashlib.sha256(raw).hexdigest() == os.environ["SHA"], "not the agreed list"
+          OK = ("private/source/kaalavartha/", "private/tests/kaalavartha/", "private/builds/kaalavartha/")
+          want = {}
+          for l in raw.decode("utf-8").splitlines():
+              if l.strip() and not l.startswith("#"):
+                  k, size, date = l.split("\t")
+                  assert k.startswith(OK), "a name outside the three folders"
+                  want[k] = (int(size), date)
+          def now():
+              return {o["Key"]: (o["Size"], o["LastModified"].isoformat()) for p in s3.get_paginator("list_objects_v2").paginate(Bucket=B) for o in p.get("Contents", [])}
+          have = now()
+          gb = lambda ks, d: sum(d[k][0] for k in ks) / 1e9
+          same = [k for k in want if have.get(k) == want[k]]
+          print("in the bucket: %d files, %.2f GB" % (len(have), gb(have, have)))
+          print("on the list: %d, unchanged and there: %d (%.2f GB), changed: %d, already gone: %d" % (len(want), len(same), gb(same, have), sum(k in have and have[k] != want[k] for k in want), sum(k not in have for k in want)))
+          if os.environ["GO"] == "yes":
+              bad = 0
+              for i in range(0, len(same), 1000):
+                  bad += len(s3.delete_objects(Bucket=B, Delete={"Objects": [{"Key": k} for k in same[i:i + 1000]], "Quiet": True}).get("Errors", []))
+              left = now()
+              print("errors: %d, of the list still there: %d" % (bad, sum(k in left for k in same)))
+              print("missing although not on the list: %d" % sum(k not in left and k not in want for k in have))
+              print("in the bucket now: %d files, %.2f GB" % (len(left), gb(left, left)))
+          PY
