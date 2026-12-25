@@ -365,10 +365,10 @@
    "name": "Apps: Swara Shuddhi recordings"
   },
   "apps-swara-release.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-25T12:34:54Z",
-   "last_result": "ok",
-   "last_run": "2026-12-25T13:46:03Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-25T18:36:54Z",
+   "last_result": "failed",
+   "last_run": "2026-12-25T18:36:54Z",
    "last_success": "2026-12-25T13:46:03Z",
    "name": "Apps: Swara Shuddhi release"
   },
@@ -476,8 +476,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T17:41:14Z",
-   "last_success": "2026-12-25T17:41:14Z",
+   "last_run": "2026-12-25T18:27:07Z",
+   "last_success": "2026-12-25T18:27:07Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T18:11:41Z",
-   "last_success": "2026-12-25T18:11:41Z",
+   "last_run": "2026-12-25T18:33:22Z",
+   "last_success": "2026-12-25T18:33:22Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T18:26:12Z"
+ "written_at": "2026-12-25T18:37:11Z"
 }
