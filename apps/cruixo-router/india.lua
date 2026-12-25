@@ -46,11 +46,14 @@ function ways_proc(kv, nokeys)
   end
   if kv["motorcycle:conditional"] == nil then kv["motorcycle:conditional"] = kv["two_wheeler:conditional"] end
 
-  -- Expressways are closed to two-wheelers, bicycles and walkers unless the map says otherwise for that very road.
-  if h == "motorway" or h == "motorway_link" or kv["motorroad"] == "yes" then
-    if not open_to(kv["motorcycle"]) then kv["motorcycle"] = "no"; kv["moped"] = "no"; kv["mofa"] = "no" end
-    if not open_to(kv["bicycle"]) then kv["bicycle"] = "no" end
-    if not open_to(kv["foot"]) then kv["foot"] = "no" end
+  -- Expressways are closed to two-wheelers, bicycles and walkers, also where the map says that bikes may: pieces of the Hyderabad Outer Ring Road
+  -- are marked motorcycle=yes by mistake. The few expressways that do let bikes on are lost by this, which only costs a bike some time.
+  -- "motorroad" alone is not enough: mappers put it on NH44 and the Mumbai Delhi Highway too, where bikes are allowed and often have no other road.
+  local name = ((kv["name"] or "") .. " " .. (kv["name:en"] or "") .. " " .. (kv["official_name"] or "")):lower()
+  local limited = kv["motorroad"] == "yes" and (name:find("expressway", 1, true) or name:find("outer ring", 1, true) or name:find("freeway", 1, true))
+  if h == "motorway" or h == "motorway_link" or (limited and not open_to(kv["motorcycle"])) then
+    kv["motorcycle"] = "no"; kv["moped"] = "no"; kv["mofa"] = "no"; kv["bicycle"] = "no"; kv["foot"] = "no"
+    kv["motorcycle:conditional"] = nil; kv["moped:conditional"] = nil; kv["bicycle:conditional"] = nil; kv["foot:conditional"] = nil
     if h == "motorway" and kv["oneway"] == nil then kv["oneway"] = "yes" end
   end
 
@@ -70,6 +73,10 @@ function ways_proc(kv, nokeys)
   -- Valhalla knows hours for motor vehicles, not for "vehicle".
   if kv["motor_vehicle:conditional"] == nil then kv["motor_vehicle:conditional"] = kv["vehicle:conditional"] end
 
+  -- Roads through dry river beds: shut in the rains.
+  local season = (kv["seasonal"] or ""):lower()
+  if (season == "dry_season" or season == "dry") and kv["access:conditional"] == nil then kv["access:conditional"] = "no @ (Jun 01-Oct 31)" end
+
   -- A lane too narrow for a car.
   local w = tonumber((kv["maxwidth:physical"] or kv["width"] or kv["est_width"] or ""):match("^%s*(%d+%.?%d*)%s*m?%s*$"))
   if w and w > 0 and w < 1.8 and kv["motorcar"] == nil then kv["motorcar"] = "no" end
@@ -86,4 +93,12 @@ function ways_proc(kv, nokeys)
     if small[h] and kv["smoothness"] ~= "excellent" and kv["smoothness"] ~= "good" then kv["surface"] = "brick" else kv["surface"] = nil end
   end
   return plain_ways(kv, nokeys)
+end
+
+-- Barriers Valhalla does not know, and would drive through. People on foot and bicycles get past them, motors do not.
+local plain_nodes = nodes_proc
+local block = { barricade = true, log = true, stile = true, turnstile = true, ["full-height_turnstile"] = true, wicket_gate = true, step = true, door = true, rope = true, hampshire_gate = true, afc_gate = true }
+function nodes_proc(kv, nokeys)
+  if nokeys ~= 0 and kv["barrier"] ~= nil and block[kv["barrier"]] then kv["barrier"] = "block" end
+  return plain_nodes(kv, nokeys)
 end

@@ -2,7 +2,7 @@
 import pathlib
 import sys
 
-import lupa
+from lupa import luajit21 as lupa  # what Valhalla itself runs
 
 lua = lupa.LuaRuntime(unpack_returned_tuples=True)
 lua.execute(pathlib.Path(sys.argv[1]).read_text() + pathlib.Path(__file__).with_name('india.lua').read_text())
@@ -29,9 +29,13 @@ SHUT = dict(motorcycle_forward='false')
 check('expressway: cars yes; two-wheelers, bicycles and walkers no', dict(highway='motorway', oneway='yes'), auto_forward='true', motorcycle_forward='false', moped_forward='false', bike_forward='false', pedestrian_forward='false')
 check('its slip road too', dict(highway='motorway_link'), **SHUT)
 check('expressway that says motor_vehicle=yes: still no bikes', dict(highway='motorway', motor_vehicle='yes'), auto_forward='true', **SHUT)
-check('expressway that says bikes may: they may', dict(highway='motorway', motorcycle='yes'), **OPEN)
+check('expressway that says bikes may (Hyderabad ORR, by mistake): still no', dict(highway='motorway', motorcycle='yes', name='Outer Ring Road'), **SHUT)
+check('expressway with bike hours: still no', dict(highway='motorway', motorcycle__conditional='no @ (22:00-05:00)'), **{'motorcycle:conditional': None}, **SHUT)
 check('expressway without a direction is one-way', dict(highway='motorway'), auto_forward='true', auto_backward='false')
-check('trunk road marked motorroad: no bikes, no walkers', dict(highway='trunk', motorroad='yes'), auto_forward='true', pedestrian_forward='false', **SHUT)
+check('Bengaluru-Mysuru Expressway, a trunk road marked motorroad: no bikes', dict(highway='trunk', motorroad='yes', name='Bengaluru-Mysuru Expressway'), auto_forward='true', pedestrian_forward='false', **SHUT)
+check('NH44, also marked motorroad: bikes may', dict(highway='trunk', motorroad='yes', ref='NH44'), **OPEN)
+check('elevated road closed to bikes at night: hours kept', dict(highway='trunk', motorcycle__conditional='no @ (22:00-05:00)'), **{'motorcycle:conditional': 'no @ (22:00-05:00)'}, **OPEN)
+check('road through a dry river bed: shut in the rains', dict(highway='track', seasonal='dry_season'), **{'access:conditional': 'no @ (Jun 01-Oct 31)'})
 check('ordinary trunk road: open to bikes', dict(highway='trunk'), **OPEN)
 check('flyover with motorcycle=no', dict(highway='primary', bridge='yes', motorcycle='no'), auto_forward='true', **SHUT)
 check('flyover with two_wheeler=no', dict(highway='primary', bridge='yes', two_wheeler='no'), auto_forward='true', **SHUT)
@@ -61,5 +65,9 @@ check('width in feet is not read as metres', dict(highway='residential', width="
 check('footpath: walkers only', dict(highway='path'), auto_forward='false', motorcycle_forward='false', pedestrian_forward='true')
 check('steps: walkers only', dict(highway='steps'), bike_forward='false', motorcycle_forward='false', pedestrian_forward='true')
 check('closed at night', dict(highway='trunk', vehicle__conditional='no @ (21:00-06:00)'), **{'motor_vehicle:conditional': 'no @ (21:00-06:00)'}, auto_forward='true')
+n = dict(lua.globals().nodes_proc(lua.table_from({'barrier': 'barricade'}), 1)[1])
+ok = n['access_mask'] & 1 == 0 and n['access_mask'] & 1024 == 0 and n['access_mask'] & 2 == 2
+bad += not ok
+print('ok  ' if ok else 'FAIL', 'barricade: walkers only', '' if ok else n)
 print('all passed' if not bad else f'{bad} failed')
 sys.exit(1 if bad else 0)

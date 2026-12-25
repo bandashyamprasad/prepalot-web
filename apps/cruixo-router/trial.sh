@@ -4,7 +4,7 @@
 set -euo pipefail
 docker rm -f trial >/dev/null 2>&1 || true
 # Motorcycles are kept off motorways with a rule that Valhalla refuses until it is allowed here.
-sudo chmod -R a+rw "$1"; jq '.service_limits.allow_hard_exclusions=true | .service_limits.motorcycle.max_distance=5000000 | .service_limits.motor_scooter.max_distance=5000000' "$1/valhalla.json" > /tmp/v.json; cat /tmp/v.json > "$1/valhalla.json"
+sudo chmod -R a+rw "$1"; jq '.service_limits.allow_hard_exclusions=true | .service_limits.max_distance_disable_hierarchy_culling=100000 | .service_limits.motorcycle.max_distance=5000000 | .service_limits.motor_scooter.max_distance=5000000' "$1/valhalla.json" > /tmp/v.json; cat /tmp/v.json > "$1/valhalla.json"
 docker run -d --name trial --cpus .5 --memory 600m --memory-swap 600m -p 127.0.0.1:8003:8002 -v "$1:/custom_files" -e use_tiles_ignore_pbf=True -e server_threads=1 "$2" >/dev/null
 for i in $(seq 60); do curl -fsS -m 5 localhost:8003/status >/dev/null 2>&1 && break; sleep 3; done
 BAD=0; ask() { curl -s -m 60 -o /tmp/r.json -w '%{time_total}' localhost:8003/route --data "$1"; }
@@ -29,4 +29,5 @@ done <<R
 9.4096 77.0700 9.4346 77.0813 pedestrian 3 12 - Pamba to Sabarimala
 28.6139 77.2090 8.0883 77.5385 auto 2500 3200 - Delhi to Kanyakumari
 R
+python3 "$(dirname "$0")/places.py" http://localhost:8003 || BAD=1
 docker stats --no-stream trial; docker inspect -f 'out of memory: {{.State.OOMKilled}}' trial; docker rm -f trial >/dev/null; exit $BAD
