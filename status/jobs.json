@@ -81,9 +81,9 @@
   "apps-cruixo-road-surface.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-25T02:49:41Z",
-   "last_success": "2026-12-25T02:49:41Z",
-   "name": "apps-cruixo-road-surface"
+   "last_run": "2026-12-25T02:58:43Z",
+   "last_success": "2026-12-25T02:58:43Z",
+   "name": "Apps: Cruixo road surface"
   },
   "apps-cruixo-sos.yml": {
    "failures_in_a_row": 0,
@@ -155,11 +155,11 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 5,
-   "last_failure": "2026-12-25T02:48:52Z",
-   "last_result": "failed",
-   "last_run": "2026-12-25T02:48:52Z",
-   "last_success": "2026-12-25T02:35:29Z",
+   "failures_in_a_row": 0,
+   "last_failure": "2026-12-25T02:55:41Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T03:03:08Z",
+   "last_success": "2026-12-25T03:03:08Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -480,8 +480,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T02:42:17Z",
-   "last_success": "2026-12-25T02:42:17Z",
+   "last_run": "2026-12-25T02:52:33Z",
+   "last_success": "2026-12-25T02:52:33Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -602,5 +602,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T02:49:58Z"
+ "written_at": "2026-12-25T03:03:45Z"
 }
