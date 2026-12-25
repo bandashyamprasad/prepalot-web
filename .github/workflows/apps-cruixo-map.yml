@@ -21,7 +21,8 @@ jobs:
         run: |
           mkdir -p "$HOME/v" && chmod 777 "$HOME/v" && cd "$HOME/v"
           U=https://download.geofabrik.de/asia/india-latest.osm.pbf
-          curl -fsSL --retry 5 -o india-latest.osm.pbf $U; curl -fsSL --retry 5 $U.md5 | md5sum -c -
+          # Some connections crawl. Below 5 MB a second for a minute, try again from where it stopped.
+          for i in $(seq 30); do curl -fsSL -C - --speed-limit 5000000 --speed-time 60 -o india-latest.osm.pbf $U && break; ls -l; sleep 5; done; curl -fsSL --retry 5 $U.md5 | md5sum -c -
           curl -fsSL --retry 5 -o ../surface.csv "https://github.com/$GH_REPO/releases/download/cruixo-surface/surface.csv"
       - name: Add the road surface where the map has none
         run: |

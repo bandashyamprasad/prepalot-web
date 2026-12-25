@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs every hour on the route machine, from router-pull. Safe to run again and again.
+# Runs every 15 minutes on the route machine, from router-pull. Safe to run again and again.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); D=/srv/router; IMG=$(cat "$HERE/image")
 mkdir -p $D/www $D/caddy
@@ -7,6 +7,8 @@ exec 9>/run/router-setup.lock; flock -n 9 || exit 0
 # The small machine has 1 GB of memory, so it gets room on the disk to fall back on.
 if [ ! -f /swapfile ]; then fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && echo '/swapfile none swap sw 0 0' >> /etc/fstab; fi
 swapon -a || true
+# Look for something new every 15 minutes.
+if ! grep -q 15min /etc/systemd/system/router-pull.timer; then sed -i 's/OnUnitActiveSec=.*/OnUnitActiveSec=15min/' /etc/systemd/system/router-pull.timer; systemctl daemon-reload; systemctl restart router-pull.timer; fi
 [ -f $D/www/health ] || echo '{"map":null,"state":"not started"}' > $D/www/health
 
 # Only Cloudflare may reach port 443. Oracle's own rule list ends in "reject", so ours goes in front of it.
