@@ -1,0 +1,76 @@
+"""Makes Swara Shuddhi's chant audio with the Vagdhenu voice (Apache 2.0, github.com/prathoshap/vagdhenu), line by line, on a computer
+without a graphics card. It can be stopped at any moment: every finished line is a file, and the next start carries on after the last one.
+
+work.json: {"items":[{"t":"c/gayatri","of":"<hash of the words>","lines":[{"i":0,"p":["row", ...]}]}]}
+out/<t with _>/<of>/<line>-<row>.flac   one clip for each row
+out/<t with _>/<of>/done.json           written when all rows of a text are there
+"""
+import fcntl, glob, json, os, sys, time, types
+HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.environ.get('SV_BASE', os.path.expanduser('~/swara'))
+R = BASE + '/vagdhenu/src'; sys.path[:0] = [HERE, BASE + '/indicf5', BASE + '/bigvgan', R]
+lock = open(BASE + '/lock', 'w')
+try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError: sys.exit('already running')
+import numpy as np, torch, soundfile as sf
+sys.modules['f5_tts.model.trainer'] = types.ModuleType('t'); sys.modules['f5_tts.model.trainer'].Trainer = None
+if not hasattr(torch.jit, 'script'): torch.jit.script = lambda f, *a, **k: f
+import chant_text as C, prep_text as PT
+from join import join
+import f5_tts.infer.utils_infer as U
+from f5_tts.model import DiT
+import bigvgan
+torch.set_num_threads(int(os.environ.get('SV_THREADS', os.cpu_count() or 4)))
+NFE = int(os.environ.get('SV_STEPS', 32)); B = R + '/reference_bank/'; M = BASE + '/models/'
+
+def log(**k):
+    k['at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); json.dump(k, open(BASE + '/status.json', 'w'), ensure_ascii=False); print(k, flush=True)
+
+bank = json.load(open(B + 'bank.json')); lut = {v['wav'][:-4]: v for v in bank.values() if isinstance(v, dict) and 'wav' in v}
+primes = {k: v for k, v in bank['repeat_primes'].items() if isinstance(v, dict)}
+cfm = U.load_model(DiT, dict(dim=1024, depth=22, heads=16, ff_mult=2, text_dim=512, conv_layers=4), mel_spec_type='vocos', vocab_file=B + 'vocab.txt', device='cpu')
+ck = torch.load(M + 'voice_steer_ema_2026-06-17.pt', map_location='cpu', weights_only=True)['ema_model_state_dict']
+cfm.load_state_dict({k.replace('ema_model.', ''): v for k, v in ck.items() if k not in ('initted', 'step')}, strict=False); del ck; cfm.eval()
+g = bigvgan.BigVGAN(bigvgan.AttrDict(json.load(open(M + 'bigvgan.json'))))
+b = torch.load(M + 'voc_bigvgan_EMA_2026-06-11.pth', map_location='cpu', weights_only=True); g.load_state_dict(b.get('model', b)); del b; g.remove_weight_norm(); g.eval()
+class Voc:
+    def decode(s, m):
+        with torch.inference_mode(), torch.autocast('cpu', enabled=False): return g(m.float()).squeeze(1)
+voc = Voc()
+
+def knd(x):
+    p = PT.model_text(x)
+    for f in (C._anusvara_m, C._visarga_ksha, C._danda_fix, C._hna_metathesis, C._vocalic_l): p = f(p)
+    return p
+def ref(k, meter):
+    e = lut.get(meter) or lut['anushtubh']; di = C._rep_depths(C._aksharas(k))[1]
+    if di >= 3: e = primes.get('prime_jaya', e)            # जय जय जय and the like: this clip keeps the voice from losing count
+    a, sr = sf.read(B + e['wav'], dtype='float32'); return (torch.from_numpy(a if a.ndim == 1 else a.mean(1))[None], sr), e['ref_text'], float(e.get('sec_per_syll') or .27)
+def meters(w):                                             # each verse in its own tune; a line whose metre isn't known takes the most common one of the text
+    k = [C.detect_meter_key('\n'.join(l['p'])) for l in w['lines']]; k = [x if x in lut else '' for x in k]; c = [x for x in k if x]
+    common = max(set(c), key=c.count) if len(c) * 3 >= len(k) else 'anushtubh'
+    return [x or common for x in k]
+def say(x, meter):
+    k = knd(x); n = C.n_aksharas(k); a, t, sps = ref(k, meter); t = t if t.endswith(' ') else t.rstrip() + ' '
+    for seed in (60, 61, 62):
+        torch.manual_seed(seed)
+        with torch.autocast('cpu', torch.bfloat16):
+            w, _, _ = U.infer_batch_process(a, t, [k], cfm, voc, nfe_step=NFE, cfg_strength=3.0, fix_duration=a[0].shape[-1] / a[1] + n * max(sps, .27) + .15, device='cpu')
+        w = np.asarray(w, np.float32)
+        if np.sqrt((w ** 2).mean()) > .02: break
+    return C.gate(w / max(1, abs(w).max() / .97), halant=C._ends_halant(k))
+
+only = set(sys.argv[1:]); W = json.load(open(BASE + '/work.json'))['items']; W = [w for w in W if not only or w['t'] in only]
+rows = sum(len(l['p']) for w in W for l in w['lines']); made = 0; snd = 0.; T0 = time.time()
+if os.environ.get('SV_MARK'): log(state='ready', rows=rows)
+for w in W:
+    D = f"{BASE}/out/{w['t'].replace('/', '_')}/{w['of']}"; os.makedirs(D, exist_ok=True)
+    if os.path.exists(D + '/done.json'): continue
+    for l, m in zip(w['lines'], meters(w)):
+        for j, x in enumerate(l['p']):
+            f = f"{D}/{l['i']:04d}-{j:02d}.flac"
+            if os.path.exists(f): continue
+            y = say(x, m); sf.write(f + '.tmp', y, 24000, format='FLAC'); os.replace(f + '.tmp', f)
+            made += 1; snd += len(y) / 24000; log(state='working', t=w['t'], line=l['i'], made=made, sound_s=round(snd, 1), machine_per_s=round((time.time() - T0) / snd, 1), have=len(glob.glob(BASE + '/out/*/*/*.flac')), of=rows)
+    os.makedirs(BASE + '/ready', exist_ok=True); join(D, w, f"{BASE}/ready/{w['t'].replace('/', '_')}.{w['of']}")
+    json.dump({'t': w['t'], 'of': w['of'], 'steps': NFE}, open(D + '/done.json', 'w')); log(state='text done', t=w['t'])
+log(state='all done', made=made)
