@@ -1,0 +1,33 @@
+# Test only: how well Cloudflare Workers AI reads public label photos. Manual runs, nothing here is part of the app.
+name: "Apps: IngreSense AI read test"
+on:
+  workflow_dispatch:
+    inputs:
+      models: { description: "Workers AI models, space separated", required: true }
+      photos: { description: "number=key pairs, space separated", required: true }
+      side: { description: "Longest side of the picture in pixels", default: "1600" }
+      budget: { description: "Stop after this many neurons", default: "500" }
+      show: { description: "Print each reading (1)", default: "" }
+permissions:
+  contents: read
+concurrency: { group: apps-ingresense-ai-read-test }
+jobs:
+  read:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: apps/label-reader/ai-read-test, persist-credentials: false }
+      - run: npm i --no-audit --no-fund --loglevel=error --no-save sharp@0.34 && node run.mjs
+        working-directory: apps/label-reader/ai-read-test
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          T1: ${{ secrets.INGRESENSE_CLOUDFLARE_API_TOKEN }}
+          T2: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          T3: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN }}
+          MODELS: ${{ inputs.models }}
+          PHOTOS: ${{ inputs.photos }}
+          SIDE: ${{ inputs.side }}
+          BUDGET: ${{ inputs.budget }}
+          SHOW: ${{ inputs.show }}
