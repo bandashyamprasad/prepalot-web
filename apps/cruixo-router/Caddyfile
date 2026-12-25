@@ -4,10 +4,10 @@
 }
 https://routes.pinakl.in {
 	tls internal
-	@ok path /route
+	@ok path /route /trace_attributes
 	handle @ok {
 		request_body {
-			max_size 20KB
+			max_size 200KB
 		}
 		header Access-Control-Allow-Origin *
 		reverse_proxy 127.0.0.1:8002 {

@@ -1,0 +1,38 @@
+# Cruixo: which Indian roads are paved, where OpenStreetMap does not say.
+# Reads HeiGIT's "India: Road Surface Data" (ODbL, made from Mapillary street photos) and keeps
+# one short line per road: the OpenStreetMap way number and paved or unpaved.
+# Run by hand, about once a year. See apps/cruixo-router/README.md.
+name: apps-cruixo-road-surface
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Get the file
+        run: |
+          df -h / /mnt | cat
+          sudo mkdir -p /mnt/s && sudo chown $USER /mnt/s
+          curl -fsSL --retry 3 -o /mnt/s/in.gpkg https://downloads.ohsome.org/hdx/mapillary_road_surface/heigit_ind_roadsurface_lines.gpkg
+          ls -lh /mnt/s
+      - name: Show the columns
+        run: |
+          python3 - <<'P'
+          import sqlite3
+          d=sqlite3.connect('file:/mnt/s/in.gpkg?mode=ro',uri=True)
+          t=d.execute("select table_name from gpkg_contents").fetchall(); print(t)
+          for (n,) in t:
+              c=[r[1:3] for r in d.execute(f'pragma table_info("{n}")')]; print(n,c)
+              k=[x[0] for x in c if x[1].upper() not in('BLOB','LINESTRING','MULTILINESTRING','GEOMETRY')]
+              q=','.join(f'"{x}"' for x in k)
+              for r in d.execute(f'select {q} from "{n}" limit 5'): print(dict(zip(k,r)))
+              p=[x for x in k if 'pred' in x.lower()]
+              if p:
+                  print('with a prediction')
+                  for r in d.execute(f'select {q} from "{n}" where "{p[0]}" is not null limit 8'): print(dict(zip(k,r)))
+              for x in k:
+                  if 'surface' in x.lower() or 'label' in x.lower():
+                      print(x, d.execute(f'select "{x}",count(*) from "{n}" group by 1 order by 2 desc limit 25').fetchall())
+          P
