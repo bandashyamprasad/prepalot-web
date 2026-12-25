@@ -155,6 +155,8 @@ jobs:
           grep -q 'SLEEP TEST PASSED' sleep.txt || { echo "::error::the sleep timer does not stop the sound"; exit 1; }
           cat voice.txt
           grep -q 'VOICE TEST PASSED' voice.txt || { echo "::error::the downloaded voice does not read, or stops when the app is closed"; exit 1; }
+          cat tiny.txt
+          grep -q 'TINY TEST PASSED' tiny.txt || { echo "::error::the one-language voice does not download, read or remove"; exit 1; }
           mkdir -p evidence && cp launch.png evidence/ 2>/dev/null || true
           echo "Emulator check passed"
       - name: Upload to R2 (private bucket, builds/swara/)
