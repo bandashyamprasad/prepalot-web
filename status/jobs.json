@@ -133,12 +133,19 @@
    "last_success": "2026-12-24T21:18:16Z",
    "name": "Apps: Kaalavartha build"
   },
-  "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-25T02:01:54Z",
+  "apps-kaalavartha-deploy.yml": {
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-25T02:05:42Z",
    "last_result": "failed",
-   "last_run": "2026-12-25T02:01:54Z",
-   "last_success": "2026-12-25T01:58:43Z",
+   "last_run": "2026-12-25T02:05:42Z",
+   "name": "Apps: Kaalavartha deploy"
+  },
+  "apps-kaalavartha-tests.yml": {
+   "failures_in_a_row": 0,
+   "last_failure": "2026-12-25T02:23:31Z",
+   "last_result": "ok",
+   "last_run": "2026-12-25T02:24:43Z",
+   "last_success": "2026-12-25T02:24:43Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -419,8 +426,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T01:12:30Z",
-   "last_success": "2026-12-25T01:12:30Z",
+   "last_run": "2026-12-25T02:21:58Z",
+   "last_success": "2026-12-25T02:21:58Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -459,8 +466,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T01:53:37Z",
-   "last_success": "2026-12-25T01:53:37Z",
+   "last_run": "2026-12-25T02:03:37Z",
+   "last_success": "2026-12-25T02:03:37Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -561,8 +568,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T08:55:07Z",
-   "last_success": "2026-12-24T08:55:07Z",
+   "last_run": "2026-12-25T02:23:32Z",
+   "last_success": "2026-12-25T02:23:32Z",
    "name": "Site health check"
   },
   "study-chapters.yml": {
@@ -581,5 +588,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T02:03:32Z"
+ "written_at": "2026-12-25T02:24:56Z"
 }
