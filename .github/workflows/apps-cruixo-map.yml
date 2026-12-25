@@ -1,0 +1,48 @@
+# Builds the India road map for Cruixo's own route server, once a week, and puts it where the server fetches it.
+# The server itself (a small free machine at Oracle) only has to unpack it. See apps/cruixo-router/README.md.
+name: "Apps: Cruixo India map"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 20 * * 0" # Monday 2 AM in India
+permissions:
+  contents: write
+concurrency:
+  group: apps-cruixo-map
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: apps/cruixo-router }
+      - name: Get the roads
+        run: |
+          mkdir -p "$HOME/v" && chmod 777 "$HOME/v" && cd "$HOME/v"
+          U=https://download.geofabrik.de/asia/india-latest.osm.pbf
+          curl -fsSL --retry 5 -o india-latest.osm.pbf $U; curl -fsSL --retry 5 $U.md5 | md5sum -c -
+          curl -fsSL --retry 5 -o ../surface.csv "https://github.com/$GH_REPO/releases/download/cruixo-surface/surface.csv"
+      - name: Add the road surface where the map has none
+        run: |
+          pip install -q osmium==4.0.2
+          python3 apps/cruixo-router/surface.py "$HOME/surface.csv" "$HOME/v/india-latest.osm.pbf" "$HOME/india.osm.pbf"
+          rm "$HOME/v/india-latest.osm.pbf"; mv "$HOME/india.osm.pbf" "$HOME/v/india.osm.pbf"
+      - name: Build
+        run: |
+          IMG=$(cat apps/cruixo-router/image)
+          docker run --rm -v "$HOME/v:/custom_files" -e server_threads=4 -e serve_tiles=False "$IMG" > build.log 2>&1 || { tail -60 build.log; exit 1; }
+          ls -lh "$HOME/v"
+      - name: Ask it for routes on a machine as small as the real one
+        run: bash apps/cruixo-router/trial.sh "$HOME/v" "$(cat apps/cruixo-router/image)"
+      - name: Hand it over
+        run: |
+          cd "$HOME/v"; NAME=$(date -u +%Y%m%d%H%M); mkdir "$HOME/out"
+          sudo tar -cf - valhalla_tiles.tar valhalla.json admins.sqlite timezones.sqlite default_speeds.json 2>/dev/null | zstd -T0 -10 -q | split -b 1900m - "$HOME/out/india.tar.zst."
+          cd "$HOME/out"; sha256sum india.tar.zst.* > parts.txt; ls -lh
+          gh release create "cruixo-map-$NAME" --latest=false --prerelease --title "Cruixo: India road map $NAME" --notes "Road network for Cruixo's route server, built with Valhalla. Map data © OpenStreetMap contributors, road surface from HeiGIT and Mapillary. Open Database License (ODbL)." parts.txt india.tar.zst.*
+          # The server follows this one line, so it never sees a half finished upload.
+          echo "cruixo-map-$NAME" > current.txt
+          gh release view cruixo-map >/dev/null 2>&1 || gh release create cruixo-map --latest=false --title "Cruixo: which India road map is current" --notes "Read by the route server."
+          gh release upload cruixo-map current.txt --clobber
+          gh release list -L 100 --json tagName -q '.[].tagName' | grep -E '^cruixo-map-[0-9]+$' | sort -r | tail -n +3 | xargs -r -n1 gh release delete --yes --cleanup-tag

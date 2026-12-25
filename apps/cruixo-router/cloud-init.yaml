@@ -1,6 +1,6 @@
 #cloud-config
 package_update: true
-packages: [docker.io, git, curl, jq, openssl]
+packages: [docker.io, git, curl, jq, zstd, iptables]
 write_files:
   - path: /usr/local/bin/router-pull
     permissions: "0755"
