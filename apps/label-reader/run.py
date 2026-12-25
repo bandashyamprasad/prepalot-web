@@ -156,7 +156,12 @@ def main(store):
         txt = (WORK / "compare_details.txt").read_text(encoding="utf-8")  # entry names in the public dictionary are public data
         print("\n".join(x[:240] for x in txt.splitlines()[:40]))
         raise SystemExit("NOT PUBLISHED: more entries disappeared or lost a grade than allowed (%s removed, %s lost); report: private/diff/%s.txt" % (max_removed, max_lost, stamp))
-    tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
+    try:
+        tool("privacy scan", [HERE / "scan.py", OUT / "compounds.db", CONFIG / "private.json", shards, WORK / "dict"])
+    except SystemExit:  # say which rule stopped it and in how many files; never the name or word itself
+        found = [x.split(" ", 3)[3].strip() for x in open(LOG, encoding="utf-8", errors="replace") if x.startswith("SCAN FAIL ") and x.count(" ") > 2]
+        say("stopped by", json.dumps({k: found.count(k) for k in sorted(set(found)) if k in ("personal word", "private-only name")}), "| other patterns:", sum(k not in ("personal word", "private-only name") for k in found))
+        raise
 
     check = APP / "pipeline" / "scripts" / "segment_check.py"
     if check.exists():  # published names and rules only
