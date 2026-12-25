@@ -1,0 +1,19 @@
+# Apps job (not part of the website). Once a day, asks Swara Shuddhi how many reports from live sessions wait for a look. Only a number
+# comes back. When it is not zero the job fails on purpose, so that GitHub emails the owner. The same call deletes reports over 90 days old.
+name: "Apps: Swara Shuddhi reports waiting"
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count reports
+        run: |
+          n=$(curl -sf --retry 3 -m 30 https://swarashuddhi.pinakl.in/api/ss/report | jq -e .open)
+          echo "Reports waiting: $n"
+          if [ "$n" != 0 ]; then echo "::error::$n Swara Shuddhi report(s) waiting. Open Supabase, project pinakl, table ss_submissions, rows titled REPORT. Set status to accepted or rejected once handled."; exit 1; fi
