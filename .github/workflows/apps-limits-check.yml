@@ -70,13 +70,18 @@ jobs:
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           # This key may not ask for the list of buckets, so they are named here. Add a new bucket to the list.
-          total = 0; missed = []
+          total = 0; missed = []; parts = {}
           for b in ["prepalot-media", "prepalot-store", "market-replay-data", "label-reader-data", "pinakl-apks", "swara-voice"]:
               try:
                   for page in s3.get_paginator("list_objects_v2").paginate(Bucket=b):
                       total += sum(o["Size"] for o in page.get("Contents", []))
+                      for o in page.get("Contents", []):
+                          k = b + "/" + ("/".join(o["Key"].split("/")[:2]) if o["Key"].count("/") > 1 else o["Key"].split("/")[0] if "/" in o["Key"] else "")
+                          parts[k] = parts.get(k, 0) + o["Size"]
               except Exception: missed.append(b)
           rows.append(("Cloudflare R2 storage (of 10 GB)", round(total / 10e9 * 100), ""))
+          for k, v in sorted(parts.items(), key=lambda x: -x[1])[:12]:
+              if v > 1e8: print("  of that, %-50s %d%%" % (k, round(v / 10e9 * 100)))   # shows what fills it
           if missed: rows.append(("R2 buckets this key cannot read", None, ", ".join(missed)))
           open_issues = api("GET", "https://api.github.com/repos/%s/issues?state=open&labels=limits-check&per_page=100" % os.environ["REPO"], os.environ["GH_TOKEN"])
           open_issues = open_issues if isinstance(open_issues, list) else []
