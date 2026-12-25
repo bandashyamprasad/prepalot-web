@@ -478,8 +478,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T12:23:54Z",
-   "last_success": "2026-12-25T12:23:54Z",
+   "last_run": "2026-12-25T13:31:47Z",
+   "last_success": "2026-12-25T13:31:47Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -518,8 +518,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T13:14:24Z",
-   "last_success": "2026-12-25T13:14:24Z",
+   "last_run": "2026-12-25T13:25:00Z",
+   "last_success": "2026-12-25T13:25:00Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -607,9 +607,10 @@
    "name": "Question bank writing (paid, capped)"
   },
   "r2-bank.yml": {
-   "failures_in_a_row": 0,
-   "last_result": "ok",
-   "last_run": "2026-12-25T12:41:54Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-25T13:29:12Z",
+   "last_result": "failed",
+   "last_run": "2026-12-25T13:29:12Z",
    "last_success": "2026-12-25T12:41:54Z",
    "name": "Question bank in R2: check"
   },
@@ -647,5 +648,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-25T13:15:10Z"
+ "written_at": "2026-12-25T13:32:09Z"
 }
