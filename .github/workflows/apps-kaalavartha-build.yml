@@ -144,7 +144,7 @@ jobs:
           try: s3.download_file(os.environ["BUCKET"], p + "kaalavartha-" + v + "-debug.apk", "out/kaalavartha-" + v + "-debug.apk")
           except botocore.exceptions.ClientError: print("No debug build of this app was kept: the page checks will not run")
           PY
-          (cd out && sha256sum --ignore-missing -c SHA256.txt > /dev/null) || { echo "::error::The app is not the file that was built"; exit 1; }
+          cat out/SHA256.txt; (cd out && sha256sum --ignore-missing -c SHA256.txt > /dev/null) || { echo "::error::The app is not the file that was built"; exit 1; }
       - name: Build the files that go inside the app
         if: ${{ inputs.apk_version == '' }}
         working-directory: game
