@@ -21,4 +21,4 @@ jobs:
       - name: Show
         run: |
           echo "$FOLDER" | grep -Eq '^[a-z]+/[A-Za-z0-9._-]+$' || { echo "::error::folder must look like morcket/1.0.136"; exit 1; }
-          for f in SHA256.txt BUILD.txt; do echo "== $f"; aws s3 cp "s3://prepalot-store/builds/$FOLDER/$f" - --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; done
+          for f in SHA256SUMS.txt SHA256.txt BUILD.txt; do echo "== $f"; aws s3 cp "s3://prepalot-store/builds/$FOLDER/$f" - --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" 2>/dev/null || echo "(none)"; done
