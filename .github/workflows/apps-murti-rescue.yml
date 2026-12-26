@@ -1,13 +1,14 @@
-# Swara Shuddhi: finished runs are copied to R2 (prepalot-store, logs/) and removed from GitHub. This finds the murti picture runs there:
-# prints what went wrong in them, and puts any pictures they left into the private mantra-helper branch murti-work.
-name: "Apps: murti rescue"
+# Swara Shuddhi: brings murti pictures out of R2 (prepalot-store) for checking, as files of one draft release.
+# A draft release is seen only by people with write access to this repo. Delete it once the pictures are fetched; the copy in R2 stays.
+# keys: file names in R2 with spaces between; a name ending in / takes the whole folder. zip files are opened.
+name: "Apps: murti fetch"
 on:
   workflow_dispatch:
     inputs:
-      runs: { description: "Run ids, spaces between", required: true }
-permissions: { contents: read }
+      keys: { description: "Names in R2 under prepalot-store", required: true }
+permissions: { contents: write }
 jobs:
-  rescue:
+  fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -15,18 +16,10 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
       E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-      RUNS: ${{ inputs.runs }}
+      KEYS: ${{ inputs.keys }}
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Find them
-        run: |
-          D=$(date -u +%Y); aws s3 ls s3://prepalot-store/logs/ --recursive --endpoint-url "$E" | awk '{print $4}' > all.txt; mkdir -p got
-          for r in $RUNS; do grep "$r" all.txt | tee -a mine.txt; done
-          while read -r k; do aws s3 cp "s3://prepalot-store/$k" "got/$(echo "$k" | tr / _)" --only-show-errors --endpoint-url "$E"; done < mine.txt
-          cd got; for z in *.zip; do [ -f "$z" ] && mkdir -p "x_$z" && unzip -qo "$z" -d "x_$z"; done; for z in $(find . -name '*.zip' -mindepth 2); do mkdir -p "$z.d" && unzip -qo "$z" -d "$z.d"; done; for z in *.gz; do [ -f "$z" ] && gunzip -kf "$z"; done
-          find . -name '*.png' | wc -l; grep -rhIiE "error|fatal|denied|not found|cancel" . | cut -c1-200 | sort | uniq -c | sort -rn | head -30
-      - name: Pictures to the private branch
-        env: { T: "${{ secrets.APPS_REPO_TOKEN }}" }
-        run: |
-          git clone -q --depth 1 -b murti-work "https://x-access-token:${T}@github.com/bandashyamprasad/mantra-helper" work; mkdir -p work/first
-          for p in $(find got -name '*.png'); do convert "$p" -quality 94 "work/first/$(basename "$p" .png).jpg" || cp "$p" work/first/; done
-          cd work && git config user.name apps && git config user.email apps@users.noreply.github.com && git add -A && git commit -qm "First murti pictures [skip ci]" && git push origin murti-work
+      - run: |
+          mkdir got; for k in $KEYS; do case "$k" in */) aws s3 cp "s3://prepalot-store/$k" got/ --recursive --only-show-errors --endpoint-url "$E";; *) aws s3 cp "s3://prepalot-store/$k" got/ --only-show-errors --endpoint-url "$E" || true;; esac; done
+          cd got; for z in *.zip; do [ -f "$z" ] && unzip -qo "$z" && rm "$z"; done; rm -f try.txt; ls; tar cf ../murtis.tar .
+          gh release create "murti-draft-$GITHUB_RUN_ID" ../murtis.tar --draft --title "Murti pictures, temporary" --notes "Delete after fetching." -R "$GITHUB_REPOSITORY"
