@@ -8,7 +8,8 @@ REPO="${SV_REPO:-git@github.com:bandashyamprasad/swara-audio.git}"
 [ -n "$SV_REPO" ] || [ -f "$KEY" ] || { echo "No upload key here, nothing copied."; exit 0; }
 export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
 once() {
-  [ -d "$D/.git" ] || { rm -rf "$D"; git clone -q "$REPO" "$D" || return 1; git -C "$D" checkout -q -B main; }
+  # Lightning puts its own command around git, which reports no failure, so look for the folder instead
+  [ -d "$D/.git" ] || { rm -rf "$D"; git clone -q "$REPO" "$D" 2>/dev/null; [ -d "$D/.git" ] || { echo "The private repository does not open yet."; return 1; }; git -C "$D" checkout -q -B main; }
   mkdir -p "$D/ready"
   # a chant counts as finished once its .json is there; it is written after the sound
   for j in "$SV_BASE"/ready/*.json; do [ -f "$j" ] && [ -f "${j%.json}.mp3" ] && cp -u "$j" "${j%.json}.mp3" "$D/ready/"; done
