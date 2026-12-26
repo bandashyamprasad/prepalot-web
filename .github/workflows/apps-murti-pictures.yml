@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 7
       matrix:
         id: ${{ fromJSON(needs.tool.outputs.list) }}
     steps:
@@ -65,9 +65,13 @@ jobs:
           st=f'work/start/{i}.jpg';start=['-i',st,'--strength',os.environ['STRENGTH'],'--steps','10'] if os.path.exists(st) else ['--steps','8']
           subprocess.run(['./sd-cli','--diffusion-model','z.gguf','--llm','q.gguf','--vae','v.safetensors','-p',p.removeprefix('WIDE ')+' '+a['every'],'--cfg-scale','1',*start,'-W',str(w),'-H',str(h),'-s',os.environ['SEED'],'-o',f'{i}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
           P
-      - name: Keep the picture in the private repo
-        env: { ID: "${{ matrix.id }}", SEED: "${{ inputs.seed }}" }
+      - name: Keep the picture in R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          F: ${{ matrix.id }}-${{ inputs.seed }}.png
         run: |
-          mkdir -p work/made && convert "$ID-$SEED.png" -quality 94 "work/made/$ID-$SEED.jpg"
-          cd work && git config user.name apps && git config user.email apps@users.noreply.github.com && git add made && git commit -qm "Murti $ID $SEED [skip ci]"
-          for n in 1 2 3 4 5 6; do git push -q origin HEAD:murti-work && exit 0; sleep $((RANDOM % 8 + 2)); git pull -q --rebase origin murti-work; done; exit 1
+          for n in 1 2 3; do aws s3 cp "$F" "s3://prepalot-store/swara/murti/$F" --only-show-errors --endpoint-url "$E" && break; sleep 5; done
+          aws s3 ls "s3://prepalot-store/swara/murti/$F" --endpoint-url "$E"
