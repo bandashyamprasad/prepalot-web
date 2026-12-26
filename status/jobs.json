@@ -266,8 +266,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T04:09:32Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T04:24:53Z",
-   "last_success": "2026-12-26T04:24:53Z",
+   "last_run": "2026-12-26T05:22:12Z",
+   "last_success": "2026-12-26T05:22:12Z",
    "name": "Apps: Morcket feature test"
   },
   "apps-pinakl-deploy.yml": {
@@ -367,10 +367,10 @@
    "name": "Apps: Swara Shuddhi recordings"
   },
   "apps-swara-release.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-26T03:07:47Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-26T05:23:13Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T03:07:47Z",
+   "last_run": "2026-12-26T05:23:13Z",
    "last_success": "2026-12-26T02:40:05Z",
    "name": "Apps: Swara Shuddhi release"
   },
@@ -527,8 +527,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T05:04:14Z",
-   "last_success": "2026-12-26T05:04:14Z",
+   "last_run": "2026-12-26T05:19:52Z",
+   "last_success": "2026-12-26T05:19:52Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -665,5 +665,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T05:19:08Z"
+ "written_at": "2026-12-26T05:23:37Z"
 }
