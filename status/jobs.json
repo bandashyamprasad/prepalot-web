@@ -376,10 +376,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-26T17:54:22Z",
-   "last_result": "ok",
-   "last_run": "2026-12-26T17:54:41Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-26T18:01:11Z",
+   "last_result": "failed",
+   "last_run": "2026-12-26T18:01:11Z",
    "last_success": "2026-12-26T17:54:41Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
@@ -566,8 +566,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T17:53:07Z",
-   "last_success": "2026-12-26T17:53:07Z",
+   "last_run": "2026-12-26T17:56:33Z",
+   "last_success": "2026-12-26T17:56:33Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -704,5 +704,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T17:56:28Z"
+ "written_at": "2026-12-26T18:04:06Z"
 }
