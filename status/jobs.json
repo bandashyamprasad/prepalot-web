@@ -177,10 +177,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-dates.yml": {
-   "failures_in_a_row": 4,
-   "last_failure": "2026-12-26T16:31:22Z",
+   "failures_in_a_row": 5,
+   "last_failure": "2026-12-26T16:32:20Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T16:31:22Z",
+   "last_run": "2026-12-26T16:32:20Z",
    "name": "Apps: Kaalavartha festival dates"
   },
   "apps-kaalavartha-deploy.yml": {
@@ -296,8 +296,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T15:29:11Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T15:29:52Z",
-   "last_success": "2026-12-26T15:29:52Z",
+   "last_run": "2026-12-26T16:32:17Z",
+   "last_success": "2026-12-26T16:32:17Z",
    "name": "Apps: murti fetch"
   },
   "apps-pinakl-deploy.yml": {
@@ -557,8 +557,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T16:31:19Z",
-   "last_success": "2026-12-26T16:31:19Z",
+   "last_run": "2026-12-26T16:31:41Z",
+   "last_success": "2026-12-26T16:31:41Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -695,5 +695,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T16:31:38Z"
+ "written_at": "2026-12-26T16:32:44Z"
 }
