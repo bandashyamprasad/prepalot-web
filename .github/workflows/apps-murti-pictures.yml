@@ -1,7 +1,7 @@
 # Apps jobs (not part of the website). Added by Claude for Shyam, 26 Dec 2026. See docs/APPS_JOBS.md.
 # Makes pictures of decorated murtis for Swara Shuddhi with a free model (Z-Image-Turbo, Apache 2.0) on the runner's own processor, one job for each line of apps/murti/prompts.json. Started by hand only.
 # ids: names from prompts.json with a comma between them, or "all". seed: another number gives another picture.
-# The pictures go to R2, prepalot-store, swara/murti/<god>-<seed>.png. If start/<god>.jpg is on the branch murti-work of the private mantra-helper repo, the picture starts from it: strength 0.3 keeps nearly all of it, 0.8 keeps only the pose.
+# The pictures go to R2, prepalot-store, swara/murti/<god>-<seed>.png. If start/<god>.png or .jpg is on the branch murti-work of the private mantra-helper repo, the picture starts from it: strength 0.3 keeps nearly all of it, 0.8 keeps only the pose. With start/<god>-mask.png only the white parts of the mask are drawn again.
 name: "Apps: murti pictures"
 on:
   workflow_dispatch:
@@ -65,7 +65,9 @@ jobs:
           python3 - <<'P'
           import json,os,subprocess
           a=json.load(open('apps/murti/prompts.json'));i=os.environ['ID'];p=a['gods'][i];w,h=(1024,768) if p.startswith('WIDE ') else (768,1024)
-          st=f'work/start/{i}.jpg';start=['-i',st,'--strength',os.environ['STRENGTH'],'--steps','10'] if os.path.exists(st) else ['--steps','8']
+          st=next((p for p in(f'work/start/{i}.png',f'work/start/{i}.jpg') if os.path.exists(p)),None);mk=f'work/start/{i}-mask.png'
+          start=['-i',st,'--strength',os.environ['STRENGTH'],'--steps','12'] if st else ['--steps','8']
+          if st and os.path.exists(mk):start+=['--mask',mk]
           subprocess.run(['./sd-cli','--diffusion-model','z.gguf','--llm','q.gguf','--vae','v.safetensors','-p',p.removeprefix('WIDE ')+' '+a['every'],'--cfg-scale','1',*start,'-W',str(w),'-H',str(h),'-s',os.environ['SEED'],'-o',f'{i}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
           P
       - name: Keep the picture in R2
