@@ -13,6 +13,10 @@ on:
         description: "Only show what would change"
         type: boolean
         default: false
+      fresh:
+        description: "Forget the saved list and build it again. Only while no app shows events yet"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -39,5 +43,6 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          FRESH: ${{ inputs.fresh && '1' || '0' }}
           ONLY_NEAR_MOON: ${{ github.event.schedule == '47 7,13,19 * * *' && '1' || '0' }}
         run: cd apps/kaalavartha-dates && python dates.py

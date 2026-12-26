@@ -14,7 +14,7 @@ FESTIVALS = {
                   [("china", r"^(Chinese New Year|Spring Festival)(?!.*(Eve|holiday))")]),
     "holi": fest(("02-25", "03-31"), (3, 2), [("IN", r"^Holi$")], [(IN, r"^Holi$")]),
     "dasara": fest(("09-20", "10-31"), (5, 2), [("IN", r"^Dussehra$")], [(IN, r"^Dussehra$")]),
-    "pongal": fest(("01-12", "01-17"), (2, 4), [("IN", r"^(Pongal|Makar Sankranti)$")], [(IN, r"Pongal|Makar Sankranti")]),
+    "pongal": fest(("01-12", "01-17"), (2, 4), [("IN", r"^Pongal$")], [(IN, r"Pongal")]),
     "onam": fest(("08-15", "09-25"), (5, 1), [("IN", r"^Onam$")], [(IN, r"^Onam$")]),
     "ganesh": fest(("08-19", "09-22"), (3, 3), [("IN", r"Ganesh Chaturthi")], [(IN, r"Ganesh Chaturthi")]),
     "eidadha": fest(("01-01", "12-31"), (2, 4), [("IN", r"^Eid al-Adha"), ("SG", r"^Eid al-Adha")],

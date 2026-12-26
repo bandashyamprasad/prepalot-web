@@ -142,8 +142,8 @@ def festivals(src, old, today, problems):
             frm = f.get("from_fixed") and D(f["from_fixed"].replace("Y-1", str(year - 1))) or frm
             if frm <= today + FREEZE_DAYS * day and prev:
                 continue                                   # a move that would open it at once or under somebody
-            if to < today and not prev:
-                continue                                   # over before we ever listed it
+            if frm <= today and not prev:
+                continue                                   # over, or half over, before we ever listed it
             rows[key] = {"festival": fid, "year": year, "from": str(frm), "to": str(to), "day": str(main), **info}
     return rows
 
@@ -269,7 +269,9 @@ def main():
     if os.environ.get("ONLY_NEAR_MOON") == "1" and not near_a_moon(old, today):
         print("No moon festival within two weeks; the daily run is enough.")
         return 0
-    new = build(Sources(), old, today, now.isoformat(timespec="seconds"))
+    sources = Sources()
+    fresh = os.environ.get("FRESH") == "1"              # only for before events are in players' hands
+    new = build(sources, {} if fresh else old, today, now.isoformat(timespec="seconds"))
     for title, lines in (("Changed", changes(old, new)), ("Clashes", new["clashes"]), ("Problems", new["problems"])):
         print(f"\n{title}: {len(lines)}")
         print("\n".join("  " + x for x in lines))
@@ -279,10 +281,10 @@ def main():
         if str(today) <= b and a <= soon:
             i = new["info"][f"{f}-{y}"]
             print(f"  {f}-{y}: {a} to {b}, day {i['day']} {i['status']} ({', '.join(i['sources'])})")
-    other = [k for k in src.failed if k.startswith("nager")]
+    other = [k for k in sources.failed if k.startswith("nager")]
     print(f"\n{len(other)} countries or years date.nager.at does not cover")
     print(f"\n{len(new['when'])} festivals, {len(new['national'])} national days")
-    if len(new["when"]) < len(old.get("when", [])) - 3 or not new["when"]:
+    if (not fresh and len(new["when"]) < len(old.get("when", [])) - 3) or not new["when"]:
         print("The new list is much shorter than the last good one. Not published.")
         return 1
     body = json.dumps(new, separators=(",", ":"), ensure_ascii=False).encode()
