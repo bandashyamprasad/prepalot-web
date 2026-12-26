@@ -178,10 +178,10 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-26T03:01:10Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-26T03:06:19Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T03:01:10Z",
+   "last_run": "2026-12-26T03:06:19Z",
    "last_success": "2026-12-26T02:33:28Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -526,8 +526,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T03:04:27Z",
-   "last_success": "2026-12-26T03:04:27Z",
+   "last_run": "2026-12-26T03:06:21Z",
+   "last_success": "2026-12-26T03:06:21Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -663,5 +663,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T03:06:17Z"
+ "written_at": "2026-12-26T03:06:41Z"
 }
