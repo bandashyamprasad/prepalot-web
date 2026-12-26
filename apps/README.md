@@ -21,6 +21,7 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-downloads-publish.yml` | Puts a finished test APK on pinakl.in/downloads: copies it from `prepalot-store` `builds/...` to the bucket `pinakl-apks` and removes the older one | only when you start it | R2 |
 | `apps-keepalive.yml` | Asks each app's Supabase project one small question so a quiet week does not pause it (Cruixo, Cruixo spill-over, shared pinakl) | Monday and Thursday 05:11 | nothing |
 | `apps-kaalavartha-build.yml` | Builds, signs and checks the Kaalavartha Android app. Source and finished files stay in the private bucket `label-reader-data` (`private/source/kaalavartha/`, `private/builds/kaalavartha/<version>/`) | only when you start it | R2 |
+| `apps-kaalavartha-dates.yml` | Looks up festival and national-day dates for Kaalavartha and writes `dates.json` to R2 `kaalavartha-data`. Code in `apps/kaalavartha-dates/` | daily 01:47, and more often before an Eid | free calendar sources |
 | `apps-timer.yml` | Starts any timed apps job that is more than 2 hours late, because GitHub's own timer is unreliable here. Runs after the hourly PIB trigger | hourly | `status/jobs.json` |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
@@ -53,6 +54,7 @@ The R2 key can write to every bucket, including the website's. A new job should 
 | `label-reader-data` | ingredient data the app downloads. `private/` holds the data snapshot and the detailed job log, and the app doesn't serve it |
 | `market-replay-data` | stock data under `iex/` |
 | `prepalot-store` | run logs under `logs/<workflow file>/<date>/`. App runs start with `logs/apps-`. Cruixo builds under `builds/cruixo/vc<code>-run<n>/` (the `.aab` for Play, `apks/` for phone tests, `BUILD.txt`, `SHA256.txt`, `verify/` screenshots) |
+| `kaalavartha-data` | festival dates for Kaalavartha (`dates.json`, copies under `history/`). pinakl.in reads it |
 | `prepalot-media` | website audio. Not used by the apps |
 | `swara-voice` | chant and song audio made for Swara Shuddhi, put there by pinakl.in (its `docs/REVIEW.md`). Kept under 2 GB by the code. A new bucket also has to be named in `apps-limits-check.yml` |
 

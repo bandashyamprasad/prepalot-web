@@ -30,7 +30,7 @@ jobs:
           import datetime as dt, json, re, subprocess
           # job file -> its own cron line is read from the file, so changing a time there is enough
           JOBS = ["apps-mantra-deploy", "apps-pinakl-deploy", "apps-market-deploy", "apps-market-replay",
-                  "apps-ingresense-changes", "apps-label-reader", "apps-keepalive"]
+                  "apps-ingresense-changes", "apps-kaalavartha-dates", "apps-label-reader", "apps-keepalive"]
           now = dt.datetime.now(dt.timezone.utc)
           done = json.load(open("status/jobs.json"))["jobs"]
           def nums(field):

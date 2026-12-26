@@ -1,0 +1,60 @@
+# What dates.py looks for. FESTIVALS is in order of size: when two clash, the one further down gives way.
+# ids are the ones in the game (site/js/rewards/events.js). window = (days before, days after) the main day.
+def fest(season, window=(3, 3), lib=(), google=(), **more):
+    return {"season": season, "window": window, "lib": list(lib), "google": list(google), **more}
+
+IN = "indian"
+FESTIVALS = {
+    "diwali": fest(("10-10", "11-20"), (3, 3), [("IN", r"^Diwali")], [(IN, r"^(Diwali|Deepavali)\b(?!.*holiday)")]),
+    "newyear": fest(("01-01", "01-01"), (1, 5), fixed="01-01", from_fixed="Y-1-12-31"),
+    "christmas": fest(("12-25", "12-25"), (4, 2), fixed="12-25"),
+    "eid": fest(("01-01", "12-31"), (1, 5), [("IN", r"^Eid al-Fitr"), ("SG", r"^Eid al-Fitr")],
+                [(IN, r"Eid[- ]ul[- ]Fit|Eid al-Fitr|Ramzan Id|Id-ul-Fitr")], moon=True),
+    "lunar": fest(("01-20", "02-21"), (1, 5), [("CN", r"^Chinese New Year \(Spring Festival\)$")],
+                  [("china", r"^(Chinese New Year|Spring Festival)(?!.*(Eve|holiday))")]),
+    "holi": fest(("02-25", "03-31"), (3, 2), [("IN", r"^Holi$")], [(IN, r"^Holi$")]),
+    "dasara": fest(("09-20", "10-31"), (5, 2), [("IN", r"^Dussehra$")], [(IN, r"^Dussehra$")]),
+    "pongal": fest(("01-12", "01-17"), (2, 4), [("IN", r"^(Pongal|Makar Sankranti)$")], [(IN, r"Pongal|Makar Sankranti")]),
+    "onam": fest(("08-15", "09-25"), (5, 1), [("IN", r"^Onam$")], [(IN, r"^Onam$")]),
+    "ganesh": fest(("08-19", "09-22"), (3, 3), [("IN", r"Ganesh Chaturthi")], [(IN, r"Ganesh Chaturthi")]),
+    "eidadha": fest(("01-01", "12-31"), (2, 4), [("IN", r"^Eid al-Adha"), ("SG", r"^Eid al-Adha")],
+                    [(IN, r"Bakrid|Eid al-Adha|Id-ul-Zuha")], moon=True),
+    "ugadi": fest(("03-18", "04-18"), (3, 3), [("IN", r"Ugadi")], [(IN, r"Ugadi|Gudi Padwa|Chaitra Sukhladi")]),
+    "vaisakhi": fest(("04-12", "04-16"), (2, 4), [("IN", r"^Vaisakhi$")], [(IN, r"^(Vaisakhi|Baisakhi)$")]),
+    "rakhi": fest(("08-01", "09-03"), (4, 1), [("IN", r"^Raksha Bandhan")], [(IN, r"Raksha Bandhan")]),
+    "easter": fest(("03-22", "04-25"), (4, 2), [("IN", r"^Easter Sunday")], [("christian", r"^Easter (Sunday|Day)$")]),
+    "gurunanak": fest(("11-01", "11-30"), (3, 3), [("IN", r"Guru Nanak")], [(IN, r"Guru Nanak")]),
+    "buddha": fest(("04-25", "06-05"), (3, 3), [("IN", r"Buddha Purnima")], [(IN, r"Buddha Purnima|Vesak")]),
+    # eight evenings; may open late when a bigger festival has its first days
+    "hanukkah": fest(("11-25", "12-31"), (0, 7), [("IL", r"^Hanukkah")], [("jewish", r"^(Chanukah|Hanukkah)")], core=8),
+}
+
+# One day a country: its independence day, or its national day where that is the big one. "MM-DD", or None when it moves
+# (then the source's date is used). The pattern is matched against the source's name for that day; a country whose
+# date no source backs is left out and named in the log.
+ANY = r"."   # fixed date: any holiday the source has on that day backs it
+_FIXED = """
+01-01:HT,SD 01-04:MM 01-26:IN,AU 02-04:LK 02-06:NZ 02-16:LT 02-17:XK 02-23:BN,GY 02-24:EE 02-27:DO 03-03:BG 03-06:GH
+03-12:MU 03-17:IE 03-20:TN 03-21:NA 03-23:PK 03-25:GR 03-26:BD 04-04:SN 04-18:ZW 04-27:ZA,SL,TG 05-17:NO 05-20:CM,TL
+05-24:ER 05-25:JO,AR 05-26:GE 05-28:NP,AZ,AM 06-05:DK 06-06:SE 06-10:PT 06-12:PH,RU 06-17:IS 06-25:MZ,SI 05-30:HR 06-26:MG
+06-30:CD 07-01:CA,RW,BI,SO 07-03:BY 07-04:US 07-05:VE,DZ,CV 07-06:MW,KM 07-09:SS 07-10:BS 07-11:MN 07-14:FR
+07-20:CO 07-21:BE 07-26:LR,MV 07-28:PE 07-30:VU 08-01:CH,BJ 08-03:NE 08-05:BF 08-06:BO,JM 08-07:CI 08-09:SG
+08-10:EC 08-11:TD 08-15:KR,CG 08-17:ID,GA 08-20:HU 08-24:UA 08-25:UY 08-27:MD 08-31:MY,TT,KG 09-01:UZ,SK
+09-02:VN 09-07:BR 09-08:MK,AD 09-09:TJ,KP 09-15:CR,SV,GT,HN,NI 09-16:MX,PG 09-18:CL 09-19:KN 09-21:BZ,MT
+09-22:ML 09-23:SA 09-24:GW 09-30:BW 10-01:CN,NG,CY 10-02:GN 10-03:DE 10-04:LS 10-09:UG 10-10:TW,FJ
+10-12:ES,GQ 10-24:ZM 10-26:AT 10-28:CZ 10-29:TR 11-01:AG 11-03:PA,DM 11-09:KH 11-11:PL,AO 11-18:LV,MA 11-20:OM
+11-22:LB 11-25:SR 11-28:AL,MR 11-30:BB 12-01:RO,CF 12-02:AE,LA 12-05:TH 12-06:FI 12-09:TZ 12-11:BF
+12-12:KE,TM 12-16:BH,KZ 12-17:BT 12-18:NE,QA 02-11:JP 12-24:LY 12-29:MN
+"""
+NATIONAL = {}
+for part in _FIXED.split():
+    mmdd, ccs = part.split(":")
+    for cc in ccs.split(","):
+        NATIONAL.setdefault(cc, (mmdd, ANY))
+# moving days
+NATIONAL["IL"] = (None, r"^Independence Day")
+
+# second or third source for the biggest ones
+GOOGLE_NATIONAL = {"IN": "indian", "US": "usa", "GB": "uk", "AU": "australian", "CA": "canadian", "CN": "china", "FR": "french",
+                   "DE": "german", "BR": "brazilian", "ID": "indonesian", "JP": "japanese", "MX": "mexican", "PH": "philippines",
+                   "MY": "malaysia", "SG": "singapore", "ZA": "sa", "NZ": "new_zealand", "IE": "irish", "KR": "south_korea"}

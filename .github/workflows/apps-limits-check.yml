@@ -71,7 +71,7 @@ jobs:
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           # This key may not ask for the list of buckets, so they are named here. Add a new bucket to the list.
           total = 0; missed = []; parts = {}
-          for b in ["prepalot-media", "prepalot-store", "market-replay-data", "label-reader-data", "pinakl-apks", "swara-voice"]:
+          for b in ["prepalot-media", "prepalot-store", "market-replay-data", "label-reader-data", "pinakl-apks", "swara-voice", "kaalavartha-data"]:
               try:
                   for page in s3.get_paginator("list_objects_v2").paginate(Bucket=b):
                       total += sum(o["Size"] for o in page.get("Contents", []))

@@ -1,0 +1,43 @@
+# Apps jobs (not part of the website). See apps/kaalavartha-dates/README.md.
+# Finds the dates of festivals and national days for Kaalavartha, compares free sources and writes dates.json to R2
+# (bucket kaalavartha-data), with a dated copy each time something changes. Run logs go to R2 through export-logs.yml.
+# No model calls. A red run means something needs a look; the last good dates stay in place.
+name: "Apps: Kaalavartha festival dates"
+on:
+  schedule:
+    - cron: "47 1 * * *"           # every day
+    - cron: "47 7,13,19 * * *"     # three more looks, only used when an Eid is within two weeks
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would change"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: apps-kaalavartha-dates
+jobs:
+  dates:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/kaalavartha-dates
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Tools
+        run: pip install --quiet --upgrade boto3 holidays   # newest holidays each run: that is how its corrections arrive
+      - name: Self-check (no network)
+        run: cd apps/kaalavartha-dates && python test_dates.py
+      - name: Look up, compare, publish
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          ONLY_NEAR_MOON: ${{ github.event.schedule == '47 7,13,19 * * *' && '1' || '0' }}
+        run: cd apps/kaalavartha-dates && python dates.py
