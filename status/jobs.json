@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T09:49:47Z",
-   "last_success": "2026-12-26T09:49:47Z",
+   "last_run": "2026-12-26T10:02:03Z",
+   "last_success": "2026-12-26T10:02:03Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -234,8 +234,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T05:47:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T05:50:16Z",
-   "last_success": "2026-12-26T05:50:16Z",
+   "last_run": "2026-12-26T10:01:08Z",
+   "last_success": "2026-12-26T10:01:08Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -487,8 +487,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T08:21:12Z",
-   "last_success": "2026-12-26T08:21:12Z",
+   "last_run": "2026-12-26T10:07:34Z",
+   "last_success": "2026-12-26T10:07:34Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -527,8 +527,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T09:40:41Z",
-   "last_success": "2026-12-26T09:40:41Z",
+   "last_run": "2026-12-26T09:58:25Z",
+   "last_success": "2026-12-26T09:58:25Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -665,5 +665,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T09:58:21Z"
+ "written_at": "2026-12-26T10:14:21Z"
 }
