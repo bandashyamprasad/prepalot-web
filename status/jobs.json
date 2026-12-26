@@ -177,10 +177,11 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-dates.yml": {
-   "failures_in_a_row": 5,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-26T16:32:20Z",
-   "last_result": "failed",
-   "last_run": "2026-12-26T16:32:20Z",
+   "last_result": "ok",
+   "last_run": "2026-12-26T16:33:23Z",
+   "last_success": "2026-12-26T16:33:23Z",
    "name": "Apps: Kaalavartha festival dates"
   },
   "apps-kaalavartha-deploy.yml": {
@@ -296,8 +297,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T15:29:11Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T16:32:17Z",
-   "last_success": "2026-12-26T16:32:17Z",
+   "last_run": "2026-12-26T16:33:41Z",
+   "last_success": "2026-12-26T16:33:41Z",
    "name": "Apps: murti fetch"
   },
   "apps-pinakl-deploy.yml": {
@@ -557,8 +558,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T16:31:41Z",
-   "last_success": "2026-12-26T16:31:41Z",
+   "last_run": "2026-12-26T16:33:19Z",
+   "last_success": "2026-12-26T16:33:19Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -658,8 +659,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T16:17:43Z",
-   "last_success": "2026-12-26T16:17:43Z",
+   "last_run": "2026-12-26T16:36:02Z",
+   "last_success": "2026-12-26T16:36:02Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -695,5 +696,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T16:32:44Z"
+ "written_at": "2026-12-26T16:36:25Z"
 }
