@@ -64,10 +64,10 @@
    "name": "Apps: Cruixo India map"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-26T01:37:49Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-26T01:48:14Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T01:37:49Z",
+   "last_run": "2026-12-26T01:48:14Z",
    "last_success": "2026-12-25T21:22:50Z",
    "name": "Apps: Cruixo floating window check"
   },
@@ -233,8 +233,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T20:17:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T01:45:57Z",
-   "last_success": "2026-12-26T01:45:57Z",
+   "last_run": "2026-12-26T01:47:39Z",
+   "last_success": "2026-12-26T01:47:39Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -253,10 +253,10 @@
    "name": "Apps: Market Replay daily data"
   },
   "apps-morcket-release.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-23T19:37:56Z",
-   "last_result": "ok",
-   "last_run": "2026-12-24T02:38:47Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-26T01:49:27Z",
+   "last_result": "failed",
+   "last_run": "2026-12-26T01:49:27Z",
    "last_success": "2026-12-24T02:38:47Z",
    "name": "Apps: Morcket release"
   },
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T01:40:56Z",
-   "last_success": "2026-12-26T01:40:56Z",
+   "last_run": "2026-12-26T01:47:14Z",
+   "last_success": "2026-12-26T01:47:14Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-26T01:46:44Z"
+ "written_at": "2026-12-26T01:54:14Z"
 }
