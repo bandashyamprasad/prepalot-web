@@ -73,7 +73,7 @@ jobs:
           VERSION_NAME: ${{ steps.meta.outputs.vname }}
         run: |
           mkdir -p ~/.android && cp ../ci-debug.keystore ~/.android/debug.keystore
-          ./gradlew --no-daemon -q bundleRelease assembleDebug
+          for i in 1 2 3; do ./gradlew --no-daemon -q bundleRelease assembleDebug && break; [ $i = 3 ] && exit 1; echo "The build did not finish (often the library server saying wait), trying again"; sleep 90; done
       - name: Check the AAB
         env:
           KSP: ${{ steps.ks.outputs.real == '1' && secrets.SWARA_KEYSTORE_PASSWORD || 'testtest' }}

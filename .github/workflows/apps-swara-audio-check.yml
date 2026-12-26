@@ -44,7 +44,7 @@ jobs:
         working-directory: android
         run: |
           mkdir -p ~/.android && cp ../ci-debug.keystore ~/.android/debug.keystore
-          ./gradlew --no-daemon -q assembleDebug
+          for i in 1 2 3; do ./gradlew --no-daemon -q assembleDebug && break; [ $i = 3 ] && exit 1; echo "The build did not finish (often the library server saying wait), trying again"; sleep 90; done
           mkdir -p ../apks && cp app/build/outputs/apk/debug/app-debug.apk ../apks/x-debug-phone-test.apk
       - name: Enable KVM
         run: |
