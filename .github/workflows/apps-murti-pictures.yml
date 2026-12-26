@@ -1,0 +1,64 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 26 Dec 2026. See docs/APPS_JOBS.md.
+# Makes pictures of decorated murtis for Swara Shuddhi with a free model (Z-Image-Turbo, Apache 2.0) on the runner's own processor, one job for each line of apps/murti/prompts.json. Started by hand only.
+# ids: names from prompts.json with a comma between them, or "all". seed: another number gives another picture.
+name: "Apps: murti pictures"
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "names, or all", default: all }
+      seed: { description: "seed", default: "1" }
+permissions:
+  contents: read
+env:
+  SD: 323075f
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env: { IDS: "${{ inputs.ids }}" }
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json,os
+          a=json.load(open('apps/murti/prompts.json'))['gods'];w=os.environ['IDS'].split(',')
+          print('list='+json.dumps([k for k in a if w==['all'] or k in w]))
+          P
+      - id: c
+        uses: actions/cache@v4
+        with: { path: sd-cli, key: "sd-cli-avx2-${{ env.SD }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          git clone -q https://github.com/leejet/stable-diffusion.cpp sd && cd sd && git checkout -q $SD && git submodule update -q --init --recursive
+          cmake -S . -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DBUILD_SHARED_LIBS=OFF >/dev/null && cmake --build b -j4 --target sd-cli 2>&1 | tail -2
+          cp b/bin/sd-cli ../sd-cli
+  picture:
+    needs: tool
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        id: ${{ fromJSON(needs.tool.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: sd-cli, key: "sd-cli-avx2-${{ env.SD }}", fail-on-cache-miss: true }
+      - name: Fetch the model
+        run: |
+          H=https://huggingface.co; f(){ curl -sSfL --retry 4 -o "$1" "$H/$2"; }
+          f z.gguf unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q5_K_M.gguf & f q.gguf unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf & f v.safetensors Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors & wait; ls -l *.gguf v.safetensors
+      - name: Make the picture
+        env: { ID: "${{ matrix.id }}", SEED: "${{ inputs.seed }}" }
+        run: |
+          python3 - <<'P'
+          import json,os,subprocess
+          a=json.load(open('apps/murti/prompts.json'));i=os.environ['ID'];p=a['gods'][i];w,h=(1024,768) if p.startswith('WIDE ') else (768,1024)
+          subprocess.run(['./sd-cli','--diffusion-model','z.gguf','--llm','q.gguf','--vae','v.safetensors','-p',p.removeprefix('WIDE ')+' '+a['every'],'--cfg-scale','1','--steps','8','-W',str(w),'-H',str(h),'-s',os.environ['SEED'],'-o',f'{i}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: "murti-${{ matrix.id }}-${{ inputs.seed }}", path: "${{ matrix.id }}-*.png", retention-days: 5 }
