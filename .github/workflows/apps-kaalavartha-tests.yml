@@ -61,15 +61,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       # source "git-<commit>": the game is read from that commit of its private repository instead of from storage (sha256 is then not used)
+      - name: Which commit
+        id: c
+        env: { SRC: "${{ inputs.source }}" }
+        run: echo "sha=${SRC#git-}" >> "$GITHUB_OUTPUT"
       - name: Get the game from its repository
         if: startsWith(inputs.source, 'git-')
-        env:
-          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
-          SRC: ${{ inputs.source }}
-        run: |
-          git config --global core.autocrlf false
-          mkdir game && cd game && git init -q . && git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth 1 https://github.com/bandashyamprasad/kaalavartha "${SRC#git-}" 2> /dev/null || { echo "::error::The commit could not be read"; exit 1; }
-          git checkout -q FETCH_HEAD && rm -rf .git
+        uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: ${{ steps.c.outputs.sha }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: game
       - name: Get the game from private storage and check it
         if: ${{ !startsWith(inputs.source, 'git-') }}
         env:
@@ -114,7 +118,7 @@ jobs:
         run: |
           pip install --quiet boto3 pillow
           python tools/ci/cloud_job.py upload "$TEST" 2> /dev/null || echo "::warning::The output could not be kept"
-      # The same output, readable only with the key of the session that started the run: the log and the artifact are public.
+      # The same output, readable only with the key of the session that started the run: the log is public.
       - name: Keep the output locked
         if: always() && startsWith(inputs.source, 'git-')
         env:
@@ -145,18 +149,14 @@ jobs:
             -----END CERTIFICATE-----
         run: |
           printf '%s\n' "$CERT" > cert.pem; mkdir -p results
-          (cd results && find . -type f \( -name '*.log' -o -name '*.txt' -o -name '*.png' -o -name '*.jpg' \) -size -9M -not -path '*/node_modules/*' -not -path '*playwright*' -not -path '*/site/*' | head -400 > ../keep.txt; tar czf ../out.tgz -T ../keep.txt)
-          [ -d game/docs/preview ] && tar czf prev.tgz -C game/docs preview || true
-          tar cf all.tar out.tgz $(ls prev.tgz 2> /dev/null)
-          openssl cms -encrypt -binary -aes256 -in all.tar -outform DER -out out.cms cert.pem
-      - name: Attach the locked output
-        if: always() && startsWith(inputs.source, 'git-')
-        uses: actions/upload-artifact@v4
-        with:
-          name: locked-${{ strategy.job-index }}
-          path: out.cms
-          retention-days: 1
-          if-no-files-found: ignore
+          pip install --quiet pillow || true
+          python game/tools/ci/lock_output.py results game/docs/preview 2> /dev/null || python - <<'PY'
+          import glob, tarfile
+          with tarfile.open("out.tar.xz", "w:xz") as t:
+              for f in glob.glob("results/*.log") + glob.glob("results/*.txt"): t.add(f, f.replace("\\", "/").split("/")[-1])
+          PY
+          openssl cms -encrypt -binary -aes256 -in out.tar.xz -outform DER -out out.cms cert.pem
+          echo "LOCKED-BEGIN"; base64 -w 4000 out.cms; echo "LOCKED-END"
   tidy:
     # The copy of the source was made for this run only, so the run takes it away again. The storage is small (free limit 10 GB).
     needs: test
