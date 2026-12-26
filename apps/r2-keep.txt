@@ -14,3 +14,8 @@ morcket/1.0.128
 ingresense/1.0.145
 ingresense/1.0.147
 prepalot/vc110
+# Final builds for the Play closed test, 26 Dec 2026
+prepalot/vc115
+cruixo/vc173
+swara/1.0.153
+morcket/1.0.133
