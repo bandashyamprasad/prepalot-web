@@ -1,1 +1,1 @@
-{}
+{"gk_org_0364":{"at":"2026-12-26T16:47:06Z","c":"key_differs_split","e":"rrb","m":[["nemotron-3.5-super-vl","opt_05",0.6],["nemotron-3.5-lightning","opt_02",0.9]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose D (\"Bangladesh\"); nemotron-3.5-lightning chose B (\"Uruguay\")); the key is D (\"Bangladesh\")."}}
