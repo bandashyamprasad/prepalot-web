@@ -29,9 +29,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # onnx has no ready-made package for the newest Python
       - name: Fetch and make small
         run: |
-          pip install -q "onnx==1.17.0" "numpy<3"
+          pip install -q --only-binary :all: "onnx==1.17.0" "numpy<3"
           python3 tools/jobs/voice_files.py make "$RUNNER_TEMP/voice"
       - name: Listen to a real page with them, in a browser
         run: |
