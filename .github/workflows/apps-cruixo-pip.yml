@@ -21,6 +21,7 @@ jobs:
           ref: ${{ inputs.ref }}
           token: ${{ secrets.APPS_REPO_TOKEN }}
           persist-credentials: false
+          fetch-depth: 0 # the upgrade check builds the last released app from history
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
       - uses: actions/setup-java@v4
