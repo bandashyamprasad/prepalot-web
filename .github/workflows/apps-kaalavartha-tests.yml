@@ -38,7 +38,7 @@ jobs:
           DRAW: ${{ inputs.draw }}
         run: |
           [[ "$DRAW" =~ ^(auto|d3d11|swiftshader)$ ]] || { echo "::error::draw is auto, d3d11 or swiftshader"; exit 1; }
-          [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
+          [[ "$SRC" =~ ^(kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz|git-[0-9a-f]{40})$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
           [[ "$TESTS" =~ ^[A-Za-z0-9_:\ -]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
           echo "tests=$(echo "$TESTS" | jq -Rc 'split(" ") | map(select(length > 0)) | unique')" >> "$GITHUB_OUTPUT"
@@ -60,7 +60,18 @@ jobs:
         with: { node-version: "24" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      # source "git-<commit>": the game is read from that commit of its private repository instead of from storage (sha256 is then not used)
+      - name: Get the game from its repository
+        if: startsWith(inputs.source, 'git-')
+        env:
+          TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+          SRC: ${{ inputs.source }}
+        run: |
+          git config --global core.autocrlf false
+          mkdir game && cd game && git init -q . && git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth 1 https://github.com/bandashyamprasad/kaalavartha "${SRC#git-}" 2> /dev/null || { echo "::error::The commit could not be read"; exit 1; }
+          git checkout -q FETCH_HEAD && rm -rf .git
       - name: Get the game from private storage and check it
+        if: ${{ !startsWith(inputs.source, 'git-') }}
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -103,6 +114,49 @@ jobs:
         run: |
           pip install --quiet boto3 pillow
           python tools/ci/cloud_job.py upload "$TEST" 2> /dev/null || echo "::warning::The output could not be kept"
+      # The same output, readable only with the key of the session that started the run: the log and the artifact are public.
+      - name: Keep the output locked
+        if: always() && startsWith(inputs.source, 'git-')
+        env:
+          CERT: |
+            -----BEGIN CERTIFICATE-----
+            MIIEBzCCAm+gAwIBAgIUAzT1SICWwcrlhak3QAiFZ+nOPoswDQYJKoZIhvcNAQEL
+            BQAwEzERMA8GA1UEAwwIa3YtdGVzdHMwHhcNMjYxMjI2MDEzNzAxWhcNMjcwMTAy
+            MDEzNzAxWjATMREwDwYDVQQDDAhrdi10ZXN0czCCAaIwDQYJKoZIhvcNAQEBBQAD
+            ggGPADCCAYoCggGBAL4DtNjf8DY+nEcyHiS6XB4+yxzgSu+fUAJ4mmATOhbI+OBw
+            7uEy5KQuKdQIoIIODVsq+lZo8PP5USjkPQeLSNvgGSKK4/7a7DUpwemlNx+qR9u8
+            UVuuiUwKd3p7JjolQcoAJAL8fKqw2DIWL1ABdTyNJz7x5bUGWbLWYDlT35zkt540
+            l/pFEhSZd/ijjxkXnSpT0eRFqThwNOppLth4k+7WTrSH5625nGWMqlpZjG3qBjgo
+            bRvR8lTmXuhNv+CgM9etkXDZeaJz0/IUfgVECfDUFJS6rfP+SOQ8sKkF4g7JhrKJ
+            F//u7DFwsLPwlQSFLZHAWE3DU6joP4oqKSsfurKb3K/2D+ze9g0355ZdQBWQgtLE
+            XlxikpGSC8fDvXTFNNcVPrdfZyVL9crgnF6ugKxgunzzsN0t/wHTDZmDEAOpvyOo
+            7lMu3B/fvq2NZvprTiKtTHnVAhPvPjXCAGoQD4LuPfm7YagZIzIsoKNL67XTm9qt
+            1NgTnZwnGAAHri3z8wIDAQABo1MwUTAdBgNVHQ4EFgQUze0xMt463FO8zPRG5NF8
+            /tBL4lUwHwYDVR0jBBgwFoAUze0xMt463FO8zPRG5NF8/tBL4lUwDwYDVR0TAQH/
+            BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAZB4zmtoHVUo9a0UkLLy+dKqc5fqj
+            cHsaZAbPdWfj1KejOfo2ov9U5CgvMr1jmj8HE8uozHfFxdj7Q4jgtXaHN3voRsOX
+            Kxx4Y6XVMZk8UgdHOwTvmRlK+xJyG/d8N1nw1zhM8vWCkdAx4uSVeojD5NfhQ+6v
+            A0EV6gLhBUhgsU+EfiU/Vw3/A/l4IxnUSOsEGXemPigtPXuCMdut04I2H+Sm3+XU
+            qwg2A5VQcLE/cy6j3tbY6i06nYroAXO7P8ZMwK/JwpSKJA+Kfq0cUxdMlBCBSwpi
+            j48MyAoxas1vO5/WE2Nbau8td5ersYcmfmJWXisKakF6u9PvWW31WN/wzF1F8wGk
+            FfspbhpKbMPQtFZeJa81nLskAXNHlW1SsugHOHfjVnSzud1BY+Tj1wVWhKtrwrCJ
+            /AQVSwNhCGq9S4iveZl91X+PpIrqkBJ7yoX2jY2rr+NV72yoYXUFCm2d6ugS2Lr3
+            cxy4j9dtqf+a5NL34GQm5HTn0daUx53UCtxL
+            -----END CERTIFICATE-----
+        run: |
+          printf '%s\n' "$CERT" > cert.pem; mkdir -p results
+          (cd results && find . -type f \( -name '*.log' -o -name '*.txt' -o -name '*.png' -o -name '*.jpg' \) -size -9M -not -path '*/node_modules/*' -not -path '*playwright*' -not -path '*/site/*' | head -400 > ../keep.txt; tar czf ../out.tgz -T ../keep.txt)
+          [ -d game/docs/preview ] && tar czf prev.tgz -C game/docs preview || true
+          tar cf all.tar out.tgz $(ls prev.tgz 2> /dev/null)
+          openssl cms -encrypt -binary -aes256 -in all.tar -outform DER -out out.cms cert.pem
+      - name: Attach the locked output
+        if: always() && startsWith(inputs.source, 'git-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: locked-${{ strategy.job-index }}
+          path: out.cms
+          retention-days: 1
+          if-no-files-found: ignore
   tidy:
     # The copy of the source was made for this run only, so the run takes it away again. The storage is small (free limit 10 GB).
     needs: test
