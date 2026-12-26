@@ -4,11 +4,14 @@ with or without a graphics card. It can be stopped at any moment: every finished
 work.json: {"items":[{"t":"c/gayatri","of":"<hash of the words>","lines":[{"i":0,"p":["row", ...]}]}]}
 out/<t with _>/<of>/<line>-<row>.flac   one clip for each row
 out/<t with _>/<of>/done.json           written when all rows of a text are there
+
+SV_PART=2/4 makes only the second quarter of the texts, so that several can run side by side on one large graphics card (gpu.sh does this).
 """
 import fcntl, glob, json, os, sys, time, types
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.environ.get('SV_BASE', os.path.expanduser('~/swara'))
 R = BASE + '/vagdhenu/src'; sys.path[:0] = [HERE, BASE + '/indicf5', BASE + '/bigvgan', R]
-lock = open(BASE + '/lock', 'w')
+PK, PN = map(int, os.environ.get('SV_PART', '1/1').split('/')); PART = f'-{PK}' if PN > 1 else ''
+lock = open(BASE + f'/lock{PART}', 'w')
 try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except OSError: sys.exit('already running')
 import numpy as np, torch, soundfile as sf
@@ -24,7 +27,7 @@ DEV = 'cuda' if torch.cuda.is_available() else 'cpu'; HALF = torch.float16 if DE
 NFE = int(os.environ.get('SV_STEPS', 32)); B = R + '/reference_bank/'; M = BASE + '/models/'
 
 def log(**k):
-    k['at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); json.dump(k, open(BASE + '/status.json', 'w'), ensure_ascii=False); print(k, flush=True)
+    k['at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); json.dump(k, open(BASE + f'/status{PART}.json', 'w'), ensure_ascii=False); print(k, flush=True)
 
 bank = json.load(open(B + 'bank.json')); lut = {v['wav'][:-4]: v for v in bank.values() if isinstance(v, dict) and 'wav' in v}
 primes = {k: v for k, v in bank['repeat_primes'].items() if isinstance(v, dict)}
@@ -60,7 +63,7 @@ def say(x, meter):
         if np.sqrt((w ** 2).mean()) > .02: break
     return C.gate(w / max(1, abs(w).max() / .97), halant=C._ends_halant(k))
 
-only = set(sys.argv[1:]); W = json.load(open(BASE + '/work.json'))['items']; W = [w for w in W if not only or w['t'] in only]
+only = set(sys.argv[1:]); W = json.load(open(BASE + '/work.json'))['items']; W = [w for w in W if not only or w['t'] in only][PK - 1::PN]
 rows = sum(len(l['p']) for w in W for l in w['lines']); made = 0; snd = 0.; T0 = time.time()
 if os.environ.get('SV_MARK'): log(state='ready', rows=rows)
 for w in W:

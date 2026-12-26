@@ -8,7 +8,12 @@ get prathoshap/vagdhenu vagdhenu 8bd7733dd1aba6352235fe83eb3dfac322a343eb
 get ai4bharat/IndicF5 indicf5 13f7c4d627cc10111aea8fe9c0039462cacacdc7
 get NVIDIA/BigVGAN bigvgan 7d2b454564a6c7d014227f635b7423881f14bdac
 # Into the computer's own Python: Lightning allows only its one environment.
-python -c 'import torch, torchaudio' 2>/dev/null || python -m pip install -q --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+# The kind of PyTorch follows the graphics card: AMD, NVIDIA or none. One that is already there is kept.
+if [ -e /dev/kfd ]; then T=https://download.pytorch.org/whl/rocm7.2; elif [ -e /dev/nvidiactl ]; then T=https://pypi.org/simple; else T=https://download.pytorch.org/whl/cpu; fi
+python -c 'import torch' 2>/dev/null || python -m pip install -q --no-cache-dir torch --index-url "$T"
+# PyTorch's list for AMD cards may have no torchaudio, then the ordinary one does; --no-deps keeps the torch we have
+python -c 'import torchaudio' 2>/dev/null || python -m pip install -q --no-cache-dir --no-deps torchaudio --index-url "$T" || python -m pip install -q --no-cache-dir --no-deps torchaudio
+python -c 'import torch, torchaudio'
 python -m pip install -q --no-cache-dir -r "$H/requirements.txt"
 cat > sums <<'S'
 d77e2c96583ca2296ac112a56ec7cc6bd5da4bf7681ceff18448bedc4fcf6512  models/bigvgan.json

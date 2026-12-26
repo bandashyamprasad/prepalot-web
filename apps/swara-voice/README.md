@@ -7,6 +7,7 @@ These scripts make one clip for every row of a chant and join them with the exac
 - `work.json` lists the chants to make. It comes from `tools/voice/work.mjs` in the mantra-helper repo, which leaves out every chant with a word a pandit still has to settle.
 - `setup.sh` fetches the voice and what it needs, about 4 GB. Safe to run again.
 - `run.sh` makes audio for at most 3 hours 40 minutes after the computer started, then stops. Run it again to carry on.
+- `gpu.sh` is for a rented or lent computer with an AMD or NVIDIA graphics card. `bash gpu.sh try` first: it makes four short chants to listen to and shows the speed. Not tried on a real card yet. Destroy the machine at the end, because it costs credit even when it is switched off.
 - `save.sh` copies finished chants to `swara-audio` every 10 minutes. `run.sh` starts it.
 - `make.py` and `join.py` do the work. Finished texts are in `~/swara/ready/`, progress in `~/swara/status.json`.
 
