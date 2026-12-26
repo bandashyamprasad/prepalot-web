@@ -1,5 +1,5 @@
 """Makes Swara Shuddhi's chant audio with the Vagdhenu voice (Apache 2.0, github.com/prathoshap/vagdhenu), line by line, on a computer
-without a graphics card. It can be stopped at any moment: every finished line is a file, and the next start carries on after the last one.
+with or without a graphics card. It can be stopped at any moment: every finished line is a file, and the next start carries on after the last one.
 
 work.json: {"items":[{"t":"c/gayatri","of":"<hash of the words>","lines":[{"i":0,"p":["row", ...]}]}]}
 out/<t with _>/<of>/<line>-<row>.flac   one clip for each row
@@ -20,6 +20,7 @@ import f5_tts.infer.utils_infer as U
 from f5_tts.model import DiT
 import bigvgan
 torch.set_num_threads(int(os.environ.get('SV_THREADS', os.cpu_count() or 4)))
+DEV = 'cuda' if torch.cuda.is_available() else 'cpu'; HALF = torch.float16 if DEV == 'cuda' else torch.bfloat16
 NFE = int(os.environ.get('SV_STEPS', 32)); B = R + '/reference_bank/'; M = BASE + '/models/'
 
 def log(**k):
@@ -27,14 +28,14 @@ def log(**k):
 
 bank = json.load(open(B + 'bank.json')); lut = {v['wav'][:-4]: v for v in bank.values() if isinstance(v, dict) and 'wav' in v}
 primes = {k: v for k, v in bank['repeat_primes'].items() if isinstance(v, dict)}
-cfm = U.load_model(DiT, dict(dim=1024, depth=22, heads=16, ff_mult=2, text_dim=512, conv_layers=4), mel_spec_type='vocos', vocab_file=B + 'vocab.txt', device='cpu')
+cfm = U.load_model(DiT, dict(dim=1024, depth=22, heads=16, ff_mult=2, text_dim=512, conv_layers=4), mel_spec_type='vocos', vocab_file=B + 'vocab.txt', device=DEV)
 ck = torch.load(M + 'voice_steer_ema_2026-06-17.pt', map_location='cpu', weights_only=True)['ema_model_state_dict']
 cfm.load_state_dict({k.replace('ema_model.', ''): v for k, v in ck.items() if k not in ('initted', 'step')}, strict=False); del ck; cfm.eval()
 g = bigvgan.BigVGAN(bigvgan.AttrDict(json.load(open(M + 'bigvgan.json'))))
-b = torch.load(M + 'voc_bigvgan_EMA_2026-06-11.pth', map_location='cpu', weights_only=True); g.load_state_dict(b.get('model', b)); del b; g.remove_weight_norm(); g.eval()
+b = torch.load(M + 'voc_bigvgan_EMA_2026-06-11.pth', map_location='cpu', weights_only=True); g.load_state_dict(b.get('model', b)); del b; g.remove_weight_norm(); g.eval().to(DEV)
 class Voc:
     def decode(s, m):
-        with torch.inference_mode(), torch.autocast('cpu', enabled=False): return g(m.float()).squeeze(1)
+        with torch.inference_mode(), torch.autocast(DEV, enabled=False): return g(m.float()).squeeze(1)
 voc = Voc()
 
 def knd(x):
@@ -53,8 +54,8 @@ def say(x, meter):
     k = knd(x); n = C.n_aksharas(k); a, t, sps = ref(k, meter); t = t if t.endswith(' ') else t.rstrip() + ' '
     for seed in (60, 61, 62):
         torch.manual_seed(seed)
-        with torch.autocast('cpu', torch.bfloat16):
-            w, _, _ = U.infer_batch_process(a, t, [k], cfm, voc, nfe_step=NFE, cfg_strength=3.0, fix_duration=a[0].shape[-1] / a[1] + n * max(sps, .27) + .15, device='cpu')
+        with torch.autocast(DEV, HALF):
+            w, _, _ = U.infer_batch_process(a, t, [k], cfm, voc, nfe_step=NFE, cfg_strength=3.0, fix_duration=a[0].shape[-1] / a[1] + n * max(sps, .27) + .15, device=DEV)
         w = np.asarray(w, np.float32)
         if np.sqrt((w ** 2).mean()) > .02: break
     return C.gate(w / max(1, abs(w).max() / .97), halant=C._ends_halant(k))
