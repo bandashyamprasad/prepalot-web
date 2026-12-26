@@ -6,7 +6,7 @@ name: "Apps: Kaalavartha deploy"
 on:
   workflow_dispatch:
     inputs:
-      what: { description: 'check, site, server, both, or forget (only clears the kept copies)', required: true, default: 'check', type: choice, options: [check, site, server, both, forget] }
+      what: { description: 'check, site, server, or both', required: true, default: 'check', type: choice, options: [check, site, server, both] }
 permissions:
   contents: read
 concurrency:
@@ -50,14 +50,6 @@ jobs:
         if: inputs.what == 'site' || inputs.what == 'both'
         run: |
           npx --yes wrangler@4 pages deploy site --project-name kaalavartha --branch main --commit-dirty=true > e.log 2>&1 && { grep -E "Uploaded|Success|complete" e.log | sed -E 's#https://[^ ]+#(address hidden)#g' | tail -3; } || { tail -5 e.log | sed -E 's#https://[^ ]+#(address hidden)#g'; exit 1; }
-      # Cloudflare keeps copies of files for a week, also of files that are no longer on the site. This makes it forget them, for this address only.
-      - name: Clear the copies Cloudflare keeps
-        if: inputs.what == 'site' || inputs.what == 'both' || inputs.what == 'forget'
-        run: |
-          api() { curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" "$@"; }
-          zone=$(api "https://api.cloudflare.com/client/v4/zones?name=pinakl.in" | jq -r '.result[0].id // empty')
-          [ -n "$zone" ] || { echo "::warning::the key cannot see the zone, so the kept copies stay"; exit 0; }
-          api -X POST "https://api.cloudflare.com/client/v4/zones/$zone/purge_cache" -d '{"hosts":["kaalavartha.pinakl.in"]}' | jq -r 'if .success then "kept copies cleared" else "::warning::not cleared: " + ([.errors[] | "\(.code) \(.message)"] | join("; ")) end'
       - name: The live site answers with this version
         if: inputs.what == 'site' || inputs.what == 'both'
         run: |
