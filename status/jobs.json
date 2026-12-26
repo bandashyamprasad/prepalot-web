@@ -177,10 +177,10 @@
    "name": "Apps: IngreSense label bench"
   },
   "apps-kaalavartha-build.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-26T23:39:52Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-26T23:48:13Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T23:39:52Z",
+   "last_run": "2026-12-26T23:48:13Z",
    "last_success": "2026-12-26T23:26:27Z",
    "name": "Apps: Kaalavartha build"
   },
@@ -566,8 +566,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T23:40:54Z",
-   "last_success": "2026-12-26T23:40:54Z",
+   "last_run": "2026-12-26T23:46:45Z",
+   "last_success": "2026-12-26T23:46:45Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -704,5 +704,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T23:46:40Z"
+ "written_at": "2026-12-26T23:52:26Z"
 }
