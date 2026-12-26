@@ -142,6 +142,7 @@ jobs:
           cat web.txt
           grep -q '"cards":[1-9]' web.txt || { echo "::error::the home screen did not load"; exit 1; }
           grep -q 'swarashuddhi.pinakl.in' web.txt || { echo "::error::data is not coming from swarashuddhi.pinakl.in"; exit 1; }
+          grep -q 'FIRST TEST PASSED' first.txt || { cat first.txt; echo "::error::the first opening, the script question or the bigger text is wrong"; exit 1; }
           cat lock.txt
           grep -q 'LOCK TEST PASSED' lock.txt || { echo "::error::the sound does not keep playing with the screen locked or in the background"; exit 1; }
           cat close.txt
