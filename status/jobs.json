@@ -25,6 +25,14 @@
    "last_run": "2026-12-22T15:32:42Z",
    "name": "Apps: Android build"
   },
+  "apps-build-hashes.yml": {
+   "failures_in_a_row": 0,
+   "last_failure": "2026-12-26T17:31:16Z",
+   "last_result": "ok",
+   "last_run": "2026-12-26T17:32:01Z",
+   "last_success": "2026-12-26T17:32:01Z",
+   "name": "Apps: build hashes"
+  },
   "apps-compile-check.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
@@ -558,8 +566,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T17:15:15Z",
-   "last_success": "2026-12-26T17:15:15Z",
+   "last_run": "2026-12-26T17:23:12Z",
+   "last_success": "2026-12-26T17:23:12Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -696,5 +704,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T17:21:58Z"
+ "written_at": "2026-12-26T17:33:32Z"
 }
