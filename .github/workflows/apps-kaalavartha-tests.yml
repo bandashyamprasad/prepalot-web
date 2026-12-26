@@ -38,7 +38,7 @@ jobs:
           DRAW: ${{ inputs.draw }}
         run: |
           [[ "$DRAW" =~ ^(auto|d3d11|swiftshader)$ ]] || { echo "::error::draw is auto, d3d11 or swiftshader"; exit 1; }
-          [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
+          [[ "$SRC" =~ ^(kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz|git-[0-9a-f]{40})$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
           [[ "$TESTS" =~ ^[A-Za-z0-9_:\ -]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
           echo "tests=$(echo "$TESTS" | jq -Rc 'split(" ") | map(select(length > 0)) | unique')" >> "$GITHUB_OUTPUT"
@@ -60,7 +60,22 @@ jobs:
         with: { node-version: "24" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      # source "git-<commit>": the game is read from that commit of its private repository instead of from storage (sha256 is then not used)
+      - name: Which commit
+        id: c
+        env: { SRC: "${{ inputs.source }}" }
+        run: echo "sha=${SRC#git-}" >> "$GITHUB_OUTPUT"
+      - name: Get the game from its repository
+        if: startsWith(inputs.source, 'git-')
+        uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: ${{ steps.c.outputs.sha }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: game
       - name: Get the game from private storage and check it
+        if: ${{ !startsWith(inputs.source, 'git-') }}
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -103,6 +118,45 @@ jobs:
         run: |
           pip install --quiet boto3 pillow
           python tools/ci/cloud_job.py upload "$TEST" 2> /dev/null || echo "::warning::The output could not be kept"
+      # The same output, readable only with the key of the session that started the run: the log is public.
+      - name: Keep the output locked
+        if: always() && startsWith(inputs.source, 'git-')
+        env:
+          CERT: |
+            -----BEGIN CERTIFICATE-----
+            MIIECTCCAnGgAwIBAgIUYkpcrZ1GPqX0gdyvpA5+IzRNuIAwDQYJKoZIhvcNAQEL
+            BQAwFDESMBAGA1UEAwwJa3Ytc21vb3RoMB4XDTI2MTIyNjA5NTAyNVoXDTI3MDEw
+            MjA5NTAyNVowFDESMBAGA1UEAwwJa3Ytc21vb3RoMIIBojANBgkqhkiG9w0BAQEF
+            AAOCAY8AMIIBigKCAYEApCc1OO27/hV73nVvzYE6HFCRtoyaGP+q/pVhwBaJxNq8
+            KO1W2dVU7kg1nie5jOXFYDN120EgaYfA5b/0G/JmbgxYvI9lUo2hklaPKjAHe7/m
+            Tpw77wUpwfnV1SAzKTymbcmqk3d/quJvadv6tS9KnZESdicjtjuUP6SYfPGqX8ob
+            mlYFmNAyQ4Oyj2WMDs37JBjixzl3Pgb9t+kFB6e4oBVnAks0S3FzKymhO7s9C9JL
+            n2MBmmbAZTTx0C4rCgeOdUwl3vN9EZuvuFxEoDTQwXFplgF874eki5Hx9hV64kaz
+            gfAotfTwHyWVBxoGUltvmyLTxstxJaY4OrEfFHny++K9lY+RNGyC4FfpFtqUmBHw
+            74FXQbRj7OSmfP/oaGD2skt1ffAn21ay4nAvg4Swsd7hrWkwYjvjfKXaxfyI8qzz
+            q9Unfp+TljPkYcEZLGGDri/+bZGWCFSldd6OMIMW8Ecw+JEOogdbcDMMij4f/2oE
+            //wYPaVC6H8O175EZEQ/AgMBAAGjUzBRMB0GA1UdDgQWBBTZhCLj4DwejJtQ9PzS
+            4hW18EbWMTAfBgNVHSMEGDAWgBTZhCLj4DwejJtQ9PzS4hW18EbWMTAPBgNVHRMB
+            Af8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBgQBG2w2UcvK/Aeopa2BGEPxn9FqT
+            38lqhrZ3uR+l+5rTyPThYyvBJ4JLo2R9sCPn2WoQBa9GFr05PGlnRBWyqlgMjvxd
+            ccIxcJH/6YpPyjbg7N6+1/92Dh630WXklkqQrB6HgpIF5q9H8+DrmNioTEI5h4W2
+            YZAO1ljO3jyTVuSfLRl6YdTiVNBfPKzRji/PkuL56jRSvyWYt+7iRjFFeaWBcn1Q
+            DqLLSOzXhZhmQWfm5oDQe3YhsJERku5L6NKX7KO3bJp+avdaYRCbWLLTXAZmhvtF
+            3DCbKDb8smjeMJ7FneV1xWlRS3elal/7xgjHe9l1JNrqhHQGjzgP8+f3cSoocjCE
+            qMvi8wOUdqR7OkWqSpPho8T9xXO7ykJaIyup2kseO5I+r7Eg3WFWludjT9+PdcUs
+            5LnOwnMAAbBbR5FHERGE56e0rRJ6HCO8WUmyn7SVimY4UU7bSHKNO42gG462SsJl
+            OzKOOW35WZJAIVftb/wSPYY5JNa/OCFfh/6HiCA=
+            -----END CERTIFICATE-----
+        run: |
+          printf '%s\n' "$CERT" > cert.pem; mkdir -p results
+          pip install --quiet pillow || true
+          python game/tools/ci/lock_output.py results game/docs/preview 2> /dev/null || python - <<'PY'
+          import glob, tarfile
+          with tarfile.open("out.tar.xz", "w:xz") as t:
+              for f in glob.glob("results/*.log") + glob.glob("results/*.txt"): t.add(f, f.replace("\\", "/").split("/")[-1])
+          PY
+          openssl cms -encrypt -binary -aes256 -in out.tar.xz -outform DER -out out.cms cert.pem
+          echo "LOCKED-BEGIN"; base64 -w 4000 out.cms; echo "LOCKED-END"
   tidy:
     # The copy of the source was made for this run only, so the run takes it away again. The storage is small (free limit 10 GB).
     needs: test
