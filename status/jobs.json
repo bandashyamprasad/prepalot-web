@@ -178,10 +178,10 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2026-12-26T03:19:12Z",
+   "failures_in_a_row": 4,
+   "last_failure": "2026-12-26T03:25:33Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T03:19:12Z",
+   "last_run": "2026-12-26T03:25:33Z",
    "last_success": "2026-12-26T02:33:28Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -239,11 +239,11 @@
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-26T03:22:44Z",
-   "last_result": "failed",
-   "last_run": "2026-12-26T03:22:44Z",
-   "last_success": "2026-12-26T02:14:21Z",
+   "last_result": "ok",
+   "last_run": "2026-12-26T03:25:24Z",
+   "last_success": "2026-12-26T03:25:24Z",
    "name": "Apps: Market Replay deploy"
   },
   "apps-market-replay.yml": {
@@ -527,8 +527,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T03:24:45Z",
-   "last_success": "2026-12-26T03:24:45Z",
+   "last_run": "2026-12-26T03:25:17Z",
+   "last_success": "2026-12-26T03:25:17Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -664,5 +664,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T03:25:12Z"
+ "written_at": "2026-12-26T03:25:52Z"
 }
