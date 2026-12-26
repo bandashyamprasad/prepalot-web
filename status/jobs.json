@@ -173,8 +173,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T01:37:27Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T02:16:05Z",
-   "last_success": "2026-12-26T02:16:05Z",
+   "last_run": "2026-12-26T03:16:15Z",
+   "last_success": "2026-12-26T03:16:15Z",
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
@@ -336,11 +336,11 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-25T19:43:24Z",
-   "last_result": "ok",
-   "last_run": "2026-12-26T02:21:15Z",
-   "last_success": "2026-12-26T02:21:15Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-26T03:14:46Z",
+   "last_result": "failed",
+   "last_run": "2026-12-26T03:14:46Z",
+   "last_success": "2026-12-26T03:12:42Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
   "apps-swara-build.yml": {
@@ -416,8 +416,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-26T02:44:22Z",
-   "last_success": "2026-12-26T02:44:22Z",
+   "last_run": "2026-12-26T03:18:25Z",
+   "last_success": "2026-12-26T03:18:25Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -526,8 +526,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T03:06:46Z",
-   "last_success": "2026-12-26T03:06:46Z",
+   "last_run": "2026-12-26T03:08:11Z",
+   "last_success": "2026-12-26T03:08:11Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -564,8 +564,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-26T02:42:30Z",
-   "last_success": "2026-12-26T02:42:30Z",
+   "last_run": "2026-12-26T03:18:13Z",
+   "last_success": "2026-12-26T03:18:13Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -656,12 +656,12 @@
    "name": "UGC NET batch writing (paid, capped)"
   },
   "voice-files.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-26T03:03:52Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-26T03:16:40Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T03:03:52Z",
+   "last_run": "2026-12-26T03:16:40Z",
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T03:08:07Z"
+ "written_at": "2026-12-26T03:18:44Z"
 }
