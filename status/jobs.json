@@ -178,10 +178,10 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-26T05:16:03Z",
+   "failures_in_a_row": 5,
+   "last_failure": "2026-12-26T06:17:58Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T05:16:03Z",
+   "last_run": "2026-12-26T06:17:58Z",
    "last_success": "2026-12-26T04:36:46Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -337,10 +337,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-swara-audio-check.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2026-12-26T06:02:53Z",
+   "failures_in_a_row": 6,
+   "last_failure": "2026-12-26T06:16:11Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T06:02:53Z",
+   "last_run": "2026-12-26T06:16:11Z",
    "last_success": "2026-12-26T05:04:11Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
@@ -367,10 +367,10 @@
    "name": "Apps: Swara Shuddhi recordings"
   },
   "apps-swara-release.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-26T05:23:13Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-26T06:19:55Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T05:23:13Z",
+   "last_run": "2026-12-26T06:19:55Z",
    "last_success": "2026-12-26T02:40:05Z",
    "name": "Apps: Swara Shuddhi release"
   },
@@ -527,8 +527,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T05:57:55Z",
-   "last_success": "2026-12-26T05:57:55Z",
+   "last_run": "2026-12-26T06:03:32Z",
+   "last_success": "2026-12-26T06:03:32Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -665,5 +665,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T06:03:28Z"
+ "written_at": "2026-12-26T06:20:43Z"
 }
