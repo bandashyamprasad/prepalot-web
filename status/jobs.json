@@ -82,8 +82,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T17:44:10Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T19:14:41Z",
-   "last_success": "2026-12-25T19:14:41Z",
+   "last_run": "2026-12-26T01:46:01Z",
+   "last_success": "2026-12-26T01:46:01Z",
    "name": "Apps: Cruixo release build"
   },
   "apps-cruixo-road-surface.yml": {
@@ -177,10 +177,10 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2026-12-26T01:39:19Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-26T01:41:47Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T01:39:19Z",
+   "last_run": "2026-12-26T01:41:47Z",
    "last_success": "2026-12-26T01:02:09Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -233,8 +233,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T20:17:29Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T01:39:25Z",
-   "last_success": "2026-12-26T01:39:25Z",
+   "last_run": "2026-12-26T01:45:57Z",
+   "last_success": "2026-12-26T01:45:57Z",
    "name": "Apps: Mantra Helper deploy"
   },
   "apps-market-deploy.yml": {
@@ -476,8 +476,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T00:41:12Z",
-   "last_success": "2026-12-26T00:41:12Z",
+   "last_run": "2026-12-26T01:41:14Z",
+   "last_success": "2026-12-26T01:41:14Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -525,8 +525,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T01:36:30Z",
-   "last_success": "2026-12-26T01:36:30Z",
+   "last_run": "2026-12-26T01:40:56Z",
+   "last_success": "2026-12-26T01:40:56Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -655,5 +655,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-26T01:39:51Z"
+ "written_at": "2026-12-26T01:46:44Z"
 }
