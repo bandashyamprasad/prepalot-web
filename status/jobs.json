@@ -517,8 +517,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T20:30:42Z",
-   "last_success": "2026-12-26T20:30:42Z",
+   "last_run": "2026-12-26T20:41:12Z",
+   "last_success": "2026-12-26T20:41:12Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -566,8 +566,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T20:30:58Z",
-   "last_success": "2026-12-26T20:30:58Z",
+   "last_run": "2026-12-26T21:03:21Z",
+   "last_success": "2026-12-26T21:03:21Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -597,8 +597,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-26T20:20:40Z",
-   "last_success": "2026-12-26T20:20:40Z",
+   "last_run": "2026-12-26T21:25:09Z",
+   "last_success": "2026-12-26T21:25:09Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -704,5 +704,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T20:33:04Z"
+ "written_at": "2026-12-26T21:25:28Z"
 }
