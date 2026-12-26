@@ -201,10 +201,10 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 10,
-   "last_failure": "2026-12-26T18:42:44Z",
+   "failures_in_a_row": 11,
+   "last_failure": "2026-12-26T18:56:20Z",
    "last_result": "failed",
-   "last_run": "2026-12-26T18:42:44Z",
+   "last_run": "2026-12-26T18:56:20Z",
    "last_success": "2026-12-26T10:46:03Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -566,8 +566,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T18:52:27Z",
-   "last_success": "2026-12-26T18:52:27Z",
+   "last_run": "2026-12-26T18:54:26Z",
+   "last_success": "2026-12-26T18:54:26Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -667,8 +667,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T18:36:53Z",
-   "last_success": "2026-12-26T18:36:53Z",
+   "last_run": "2026-12-26T18:56:14Z",
+   "last_success": "2026-12-26T18:56:14Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -704,5 +704,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T18:54:21Z"
+ "written_at": "2026-12-26T18:56:33Z"
 }
