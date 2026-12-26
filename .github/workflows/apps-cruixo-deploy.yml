@@ -36,6 +36,11 @@ jobs:
           sed -i "s/BUILD: 'dev'/BUILD: 'web $(git rev-parse --short=7 HEAD)'/" site/config.js
       - name: Write the guides and tips as plain text for the review page
         run: if [ -f tools/review-texts.mjs ]; then node tools/review-texts.mjs; fi
+      # The readable code with our notes stays in the private repository; visitors get a packed copy (apps/slim/slim.sh here).
+      - name: Pack the scripts
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/bandashyamprasad/prepalot-web/$GITHUB_SHA/apps/slim/slim.sh" -o "$RUNNER_TEMP/slim.sh"
+          sh "$RUNNER_TEMP/slim.sh" site
       # The private key that lets the website ask Google to wake a follower's phone. Never printed.
       - name: Put the push key on the website
         env:

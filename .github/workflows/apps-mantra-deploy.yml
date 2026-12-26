@@ -28,11 +28,19 @@ jobs:
         id: chg
         run: |
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$(git log --since='30 hours ago' --format=%h -- site tools/search_index.mjs)" ]; then echo skip=1 >> "$GITHUB_OUTPUT"; echo "No changes"; fi
+      - name: Make the search files
+        if: steps.chg.outputs.skip != '1'
+        run: node tools/search_index.mjs
+      # The readable code with our notes stays in the private repository; visitors get a packed copy (apps/slim/slim.sh here).
+      - name: Pack the scripts
+        if: steps.chg.outputs.skip != '1'
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/bandashyamprasad/prepalot-web/$GITHUB_SHA/apps/slim/slim.sh" -o "$RUNNER_TEMP/slim.sh"
+          sh "$RUNNER_TEMP/slim.sh" site
       - name: Deploy to Cloudflare Pages
         if: steps.chg.outputs.skip != '1'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          node tools/search_index.mjs
           npx --yes wrangler@4 pages deploy site --project-name mantra-helper --branch main --commit-dirty=true

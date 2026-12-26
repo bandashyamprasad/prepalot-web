@@ -31,6 +31,12 @@ jobs:
       - name: Write the guides as plain text for the review page
         if: steps.chg.outputs.skip != '1'
         run: node tools/review-texts.mjs
+      # The readable code with our notes stays in the private repository; visitors get a packed copy (apps/slim/slim.sh here).
+      - name: Pack the scripts
+        if: steps.chg.outputs.skip != '1'
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/bandashyamprasad/prepalot-web/$GITHUB_SHA/apps/slim/slim.sh" -o "$RUNNER_TEMP/slim.sh"
+          sh "$RUNNER_TEMP/slim.sh" public
       - name: Deploy to Cloudflare Pages
         if: steps.chg.outputs.skip != '1'
         env:
