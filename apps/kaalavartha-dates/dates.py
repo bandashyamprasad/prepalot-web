@@ -273,6 +273,14 @@ def main():
     for title, lines in (("Changed", changes(old, new)), ("Clashes", new["clashes"]), ("Problems", new["problems"])):
         print(f"\n{title}: {len(lines)}")
         print("\n".join("  " + x for x in lines))
+    print("\nThe next year:")
+    soon = str(today + 370 * day)
+    for f, y, a, b in new["when"]:
+        if str(today) <= b and a <= soon:
+            i = new["info"][f"{f}-{y}"]
+            print(f"  {f}-{y}: {a} to {b}, day {i['day']} {i['status']} ({', '.join(i['sources'])})")
+    other = [k for k in src.failed if k.startswith("nager")]
+    print(f"\n{len(other)} countries or years date.nager.at does not cover")
     print(f"\n{len(new['when'])} festivals, {len(new['national'])} national days")
     if len(new["when"]) < len(old.get("when", [])) - 3 or not new["when"]:
         print("The new list is much shorter than the last good one. Not published.")
