@@ -40,12 +40,12 @@ jobs:
         run: |
           npm install --silent --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.56.0
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          node "$NODE_PATH/playwright/cli.js" install --with-deps chromium
-          VOICE_DIR="$RUNNER_TEMP/voice" EN_DIR="$RUNNER_TEMP/voice/tiny" node tests/site/test_reader_voice.cjs
+          google-chrome --version   # the runner's own Chrome: Playwright's browser is not made for every new Ubuntu
+          PW_CHANNEL=chrome VOICE_DIR="$RUNNER_TEMP/voice" EN_DIR="$RUNNER_TEMP/voice/tiny" node tests/site/test_reader_voice.cjs
       - name: What the voices say, written down by a speech recogniser (Whisper, on this machine)
         run: |
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          VOICE_DIR="$RUNNER_TEMP/voice" node tools/jobs/voice_say.cjs "$RUNNER_TEMP/said"
+          PW_CHANNEL=chrome VOICE_DIR="$RUNNER_TEMP/voice" node tools/jobs/voice_say.cjs "$RUNNER_TEMP/said"
           pip install -q "faster-whisper==1.1.1" requests
           python3 tools/jobs/voice_listen.py "$RUNNER_TEMP/said"
       - uses: actions/upload-artifact@v4
