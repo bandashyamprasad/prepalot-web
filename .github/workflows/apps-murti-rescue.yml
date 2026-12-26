@@ -1,5 +1,5 @@
-# Swara Shuddhi: brings murti pictures out of R2 (prepalot-store) for checking, as files of one draft release.
-# A draft release is seen only by people with write access to this repo. Delete it once the pictures are fetched; the copy in R2 stays.
+# Swara Shuddhi: brings murti pictures out of R2 (prepalot-store) for checking, as one encrypted pack on the temporary branch murti-pack.
+# Only the thread that made the certificate below can open it. The branch is deleted once the pack is fetched; the copy in R2 stays.
 # keys: file names in R2 with spaces between; a name ending in / takes the whole folder. zip files are opened.
 name: "Apps: murti fetch"
 on:
@@ -17,9 +17,36 @@ jobs:
       AWS_DEFAULT_REGION: auto
       E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
       KEYS: ${{ inputs.keys }}
-      GH_TOKEN: ${{ github.token }}
+      T: ${{ github.token }}
+      CERT: |
+          -----BEGIN CERTIFICATE-----
+          MIIEATCCAmmgAwIBAgIUXyGJ4WCgPzq9YYZIdCHiU0VwQo4wDQYJKoZIhvcNAQEL
+          BQAwEDEOMAwGA1UEAwwFbXVydGkwHhcNMjYxMjI2MTMwNDM1WhcNMjcwMjI0MTMw
+          NDM1WjAQMQ4wDAYDVQQDDAVtdXJ0aTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
+          AYoCggGBALEg14PZeVlk9ykpYGx26l9e86U1a6YQtTTFHJXOksUw9LUOrhn/BYI4
+          OfevWsi5vMVv08sBHF+zZxYefdVxGdHdwzDTtH/oWw20hgxzGIlJl7PM6YQ2DuaN
+          HmAtrnpg/0Ijwk0Tdp0mPys/01MOc3UJ/OMhCaSV9/wutBsiSJtPl17A8L2C+lvY
+          oAEKPwQpSqK3xzlGfxQfPpKyK8wUE0eQRMPUgpy4VxZMpFYncvomRN2pW49ZL17X
+          dXvezCHcG8guP+w0lQg55Gdd610AFxCuvftMY2L/vs1pjNSUnNyDPTvHobey0NvY
+          JlM7TGNszdV2C+MulZb7La3XJgK9BkEvutMpokNOPPXAmOPUrx8DA22Fy2xM0+1M
+          nuwnHQvVsMzADuBzxmwyUF1toG9JhYpCvySLxAghW5jq3b/wEt/a+91S4wCkrLV8
+          MQu7VPVPugVEDCOt1BnWGvC9fukSMBngACU8fA02xok5gZ6SklaRE9LPSiWYpOPY
+          KPiZ4+p47wIDAQABo1MwUTAdBgNVHQ4EFgQUeKmqNzZdYZWv4SngtOlcKHF3RMgw
+          HwYDVR0jBBgwFoAUeKmqNzZdYZWv4SngtOlcKHF3RMgwDwYDVR0TAQH/BAUwAwEB
+          /zANBgkqhkiG9w0BAQsFAAOCAYEAHlBUMX1D9ws3zP06wF7uHrS5c5v1tODRM6Gw
+          1Up8YOlsFGYzCytkV2ODYkjJ66CrfCDP1M7slKsstL5k2Ac+LoZIu5QxXb1ct24N
+          BVo8ik9K7V1TWvY9gXX1yj7wxnh+BlWl3upll57C69R0SjHWVPQjyoQ8kSt7azKW
+          m4dEDhvcg0+lwmpZvfjhJe2v5vKTdOMXCRpf0ojd3B5xNMnUI8xORlIVEkUf+wDO
+          0RE8rXZX5G3f9AWdQ8LMV1hZfD82xztwut/qxHRGE+a7vt1+N/hKjphE3wzPqia0
+          rkN4OJTleR3u2spdA3MOBE5oC1UuRcG+GQfaEVfJW8D+bnkVk67izSbkyJaSpHWW
+          /K0nsWkv2viyF0TAG6F5713+/0vxvq1Sl3FIKZmkaKgQMuuQYWVXel2BylBwsp8j
+          UUlyFyxP8EGm+6Ut0O1dk8EaolgMfF/XSOKDStby8q9TkSC8SKFzggA8gCnVEzj9
+          6Rmy5CmP+sZ9fxHpUTRh2YlLCddx
+          -----END CERTIFICATE-----
     steps:
       - run: |
           mkdir got; for k in $KEYS; do case "$k" in */) aws s3 cp "s3://prepalot-store/$k" got/ --recursive --only-show-errors --endpoint-url "$E";; *) aws s3 cp "s3://prepalot-store/$k" got/ --only-show-errors --endpoint-url "$E" || true;; esac; done
-          cd got; for z in *.zip; do [ -f "$z" ] && unzip -qo "$z" && rm "$z"; done; rm -f try.txt; ls; tar cf ../murtis.tar .
-          gh release create "murti-draft-$GITHUB_RUN_ID" ../murtis.tar --draft --title "Murti pictures, temporary" --notes "Delete after fetching." -R "$GITHUB_REPOSITORY"
+          cd got; for z in *.zip; do [ -f "$z" ] && unzip -qo "$z" && rm "$z"; done; rm -f try.txt; ls; tar cf ../murtis.tar .; cd ..
+          mkdir out; echo "$CERT" > pub.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem
+          cd out && split -b 45M pack.der pack. && rm pack.der && git init -q -b murti-pack && git config user.name apps && git config user.email apps@users.noreply.github.com && git add . && git commit -qm "Temporary pack [skip ci]"
+          git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}" murti-pack
