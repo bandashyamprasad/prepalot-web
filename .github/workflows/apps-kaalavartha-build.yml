@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "Name of the source file, as make-source.sh printed it (kaalavartha-src-....tar.gz)"
+        description: "git-<full commit> of the game, or the name of a source file as make-source.sh printed it"
         required: true
       sha256:
         description: "Its sha256, as make-source.sh printed it"
@@ -71,7 +71,7 @@ jobs:
           [[ -z "$OLD" || "$OLD" =~ ^1\.0\.[0-9]+$ ]] || { echo "::error::The app version does not look right"; exit 1; }
           [[ "$GPU" =~ ^[a-z_-]+$ && "$EMUB" =~ ^[0-9]*$ && "$API" =~ ^[0-9]{2}$ && "$CORES" =~ ^[1-4]$ ]] || { echo "::error::An emulator setting does not look right"; exit 1; }
           for v in K1 K2 K3 K4 K5 K6; do [ -n "${!v}" ] || { echo "::error::A required secret is not set ($v)"; exit 1; }; done
-          [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
+          [[ "$SRC" =~ ^(kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz|git-[0-9a-f]{40})$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
@@ -91,7 +91,22 @@ jobs:
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           echo "vname=1.0.$CODE" >> "$GITHUB_OUTPUT"
           echo "Version 1.0.$CODE (code $CODE)"
+      # source "git-<commit>": the game is read from that commit of its private repository (sha256 is then not used, any 64 hex figures do)
+      - name: Which commit
+        id: c
+        env: { SRC: "${{ inputs.source }}" }
+        run: echo "sha=${SRC#git-}" >> "$GITHUB_OUTPUT"
+      - name: Get the game from its repository
+        if: startsWith(inputs.source, 'git-')
+        uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: ${{ steps.c.outputs.sha }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: game
       - name: Get the source from private storage and check it
+        if: ${{ !startsWith(inputs.source, 'git-') }}
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -224,7 +239,7 @@ jobs:
           mkdir out; cp "$AAB" "out/kaalavartha-$V-$KIND.aab"; cp uni/universal.apk "out/kaalavartha-$V-test.apk"
           # kept so that the emulator check can be run again without building (it never goes to a phone or to Google Play)
           D=game/android/app/build/outputs/apk/debug/app-debug.apk; if [ -f "$D" ]; then cp "$D" "out/kaalavartha-$V-debug.apk"; fi
-          (cd out && sha256sum * > SHA256.txt)
+          (cd out && sha256sum * > SHA256.txt && cat SHA256.txt)
           echo "Checks passed: valid bundle, permissions, target SDK, upload key, 16 KB pages, size"
       - name: Remove the key from the machine
         if: always()
