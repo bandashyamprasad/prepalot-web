@@ -93,6 +93,13 @@
    "last_success": "2026-12-25T02:58:43Z",
    "name": "Apps: Cruixo road surface"
   },
+  "apps-cruixo-router-check.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-26T10:37:29Z",
+   "last_success": "2026-12-26T10:37:29Z",
+   "name": "Cruixo route server check"
+  },
   "apps-cruixo-sos.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-25T14:03:17Z",
@@ -487,8 +494,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-15T10:23:19Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T10:07:34Z",
-   "last_success": "2026-12-26T10:07:34Z",
+   "last_run": "2026-12-26T10:37:35Z",
+   "last_success": "2026-12-26T10:37:35Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -527,8 +534,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T10:35:49Z",
-   "last_success": "2026-12-26T10:35:49Z",
+   "last_run": "2026-12-26T10:37:31Z",
+   "last_success": "2026-12-26T10:37:31Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -543,8 +550,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-26T05:56:51Z",
-   "last_success": "2026-12-26T05:56:51Z",
+   "last_run": "2026-12-26T10:37:47Z",
+   "last_success": "2026-12-26T10:37:47Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -665,5 +672,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T10:37:27Z"
+ "written_at": "2026-12-26T10:37:58Z"
 }
