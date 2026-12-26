@@ -134,8 +134,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T02:29:56Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T03:04:56Z",
-   "last_success": "2026-12-26T03:04:56Z",
+   "last_run": "2026-12-26T04:11:23Z",
+   "last_success": "2026-12-26T04:11:23Z",
    "name": "Apps: IngreSense build"
   },
   "apps-ingresense-changes.yml": {
@@ -263,10 +263,10 @@
    "name": "Apps: Morcket release"
   },
   "apps-morcket-test.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-26T03:44:55Z",
-   "last_result": "ok",
-   "last_run": "2026-12-26T03:57:05Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-26T04:09:32Z",
+   "last_result": "failed",
+   "last_run": "2026-12-26T04:09:32Z",
    "last_success": "2026-12-26T03:57:05Z",
    "name": "Apps: Morcket feature test"
   },
@@ -527,8 +527,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T03:54:52Z",
-   "last_success": "2026-12-26T03:54:52Z",
+   "last_run": "2026-12-26T04:08:30Z",
+   "last_success": "2026-12-26T04:08:30Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -664,5 +664,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-26T04:03:30Z"
+ "written_at": "2026-12-26T04:11:44Z"
 }
