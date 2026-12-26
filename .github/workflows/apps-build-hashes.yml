@@ -1,0 +1,24 @@
+# Prints the check sums and build note of a finished app build, for when the build's own run log is already gone. Read only.
+name: "Apps: build hashes"
+on:
+  workflow_dispatch:
+    inputs:
+      folder: { description: "Folder under builds/ in the app store bucket, for example morcket/1.0.136", required: true }
+permissions: {}
+jobs:
+  show:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      FOLDER: ${{ inputs.folder }}
+    steps:
+      - name: Show
+        run: |
+          echo "$FOLDER" | grep -Eq '^[a-z]+/[A-Za-z0-9._-]+$' || { echo "::error::folder must look like morcket/1.0.136"; exit 1; }
+          for f in SHA256.txt BUILD.txt; do echo "== $f"; aws s3 cp "s3://prepalot-store/builds/$FOLDER/$f" - --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; done
