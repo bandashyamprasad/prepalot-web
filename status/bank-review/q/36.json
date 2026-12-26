@@ -1,1 +1,1 @@
-{}
+{"gk_org_0325":{"at":"2026-12-26T12:23:06Z","c":"key_differs_split","e":"rrb","m":[["nemotron-3.5-super-vl","opt_04",0.7],["nemotron-3.5-lightning","opt_02",0.9]],"n":"2 models, 2 different answers (nemotron-3.5-super-vl chose D (\"4 April 2007\"); nemotron-3.5-lightning chose B (\"28 April 2010\")); the key is D (\"4 April 2007\")."}}
