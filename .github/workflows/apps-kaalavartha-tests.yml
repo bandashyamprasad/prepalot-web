@@ -108,7 +108,7 @@ jobs:
           KV_ANGLE: ${{ inputs.draw }}
         run: python tools/ci/cloud_job.py run "$TEST"
       - name: Keep the output in private storage
-        if: always()
+        if: always() && !startsWith(inputs.source, 'git-')
         working-directory: game
         env:
           TEST: ${{ matrix.test }}
@@ -124,28 +124,28 @@ jobs:
         env:
           CERT: |
             -----BEGIN CERTIFICATE-----
-            MIIEBzCCAm+gAwIBAgIUAzT1SICWwcrlhak3QAiFZ+nOPoswDQYJKoZIhvcNAQEL
-            BQAwEzERMA8GA1UEAwwIa3YtdGVzdHMwHhcNMjYxMjI2MDEzNzAxWhcNMjcwMTAy
-            MDEzNzAxWjATMREwDwYDVQQDDAhrdi10ZXN0czCCAaIwDQYJKoZIhvcNAQEBBQAD
-            ggGPADCCAYoCggGBAL4DtNjf8DY+nEcyHiS6XB4+yxzgSu+fUAJ4mmATOhbI+OBw
-            7uEy5KQuKdQIoIIODVsq+lZo8PP5USjkPQeLSNvgGSKK4/7a7DUpwemlNx+qR9u8
-            UVuuiUwKd3p7JjolQcoAJAL8fKqw2DIWL1ABdTyNJz7x5bUGWbLWYDlT35zkt540
-            l/pFEhSZd/ijjxkXnSpT0eRFqThwNOppLth4k+7WTrSH5625nGWMqlpZjG3qBjgo
-            bRvR8lTmXuhNv+CgM9etkXDZeaJz0/IUfgVECfDUFJS6rfP+SOQ8sKkF4g7JhrKJ
-            F//u7DFwsLPwlQSFLZHAWE3DU6joP4oqKSsfurKb3K/2D+ze9g0355ZdQBWQgtLE
-            XlxikpGSC8fDvXTFNNcVPrdfZyVL9crgnF6ugKxgunzzsN0t/wHTDZmDEAOpvyOo
-            7lMu3B/fvq2NZvprTiKtTHnVAhPvPjXCAGoQD4LuPfm7YagZIzIsoKNL67XTm9qt
-            1NgTnZwnGAAHri3z8wIDAQABo1MwUTAdBgNVHQ4EFgQUze0xMt463FO8zPRG5NF8
-            /tBL4lUwHwYDVR0jBBgwFoAUze0xMt463FO8zPRG5NF8/tBL4lUwDwYDVR0TAQH/
-            BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAZB4zmtoHVUo9a0UkLLy+dKqc5fqj
-            cHsaZAbPdWfj1KejOfo2ov9U5CgvMr1jmj8HE8uozHfFxdj7Q4jgtXaHN3voRsOX
-            Kxx4Y6XVMZk8UgdHOwTvmRlK+xJyG/d8N1nw1zhM8vWCkdAx4uSVeojD5NfhQ+6v
-            A0EV6gLhBUhgsU+EfiU/Vw3/A/l4IxnUSOsEGXemPigtPXuCMdut04I2H+Sm3+XU
-            qwg2A5VQcLE/cy6j3tbY6i06nYroAXO7P8ZMwK/JwpSKJA+Kfq0cUxdMlBCBSwpi
-            j48MyAoxas1vO5/WE2Nbau8td5ersYcmfmJWXisKakF6u9PvWW31WN/wzF1F8wGk
-            FfspbhpKbMPQtFZeJa81nLskAXNHlW1SsugHOHfjVnSzud1BY+Tj1wVWhKtrwrCJ
-            /AQVSwNhCGq9S4iveZl91X+PpIrqkBJ7yoX2jY2rr+NV72yoYXUFCm2d6ugS2Lr3
-            cxy4j9dtqf+a5NL34GQm5HTn0daUx53UCtxL
+            MIIEBzCCAm+gAwIBAgIUfigpgJeTfPMJ4l46JqpJur0rh88wDQYJKoZIhvcNAQEL
+            BQAwEzERMA8GA1UEAwwIa3Ytc3RvcnkwHhcNMjYxMjI2MDk0ODAzWhcNMjcwMTAy
+            MDk0ODAzWjATMREwDwYDVQQDDAhrdi1zdG9yeTCCAaIwDQYJKoZIhvcNAQEBBQAD
+            ggGPADCCAYoCggGBAJaWB+N/6qaw89+qhCowbYNtflewlEyrJ/ZoQS0NsihMCDWX
+            NJvc95/b/BVZ0sVIL2b0BCmFIcrVv2YYipUquIwt2JSTD40/Xig7vEPPsfRITO87
+            Zyz9mBqpxvw+jj7ekhgwnCqGUXILfj3pXJOWi1chthjDagkUcfmol26r8EVG/xCV
+            xg7SrGWyMNkHnRNsB6EcQ8S9koqpJ3ZIW43zUo4Kl2JVKQPfLYF/GZ+MUsVNUKh2
+            tb9L2zm5fim7IKGs4t0/hAaQho38cmxx8GcplT39xreMaosElI3Be7BHL768z8gS
+            goWwEoXK1f0nDM4ik3E4XFKz7e896zPi44JiPZ211VDqsVFbfVmWl2RLycKt6V0H
+            mTYlIUlS/VD8wVBa2LJzix3W7gFVO/GwSVqrYCNtDmYBpYqseEWYJ2KbNJaY+++B
+            MiCIGexNVoyVhbPiDCmsd/tgZBBNGulNwNv22qV9hZc2JTxETTYGkHOgINvQQa+z
+            iOyKyary14IdjP2d+wIDAQABo1MwUTAdBgNVHQ4EFgQUQXBuYf9xFHt0fatQJunh
+            Ig9k68kwHwYDVR0jBBgwFoAUQXBuYf9xFHt0fatQJunhIg9k68kwDwYDVR0TAQH/
+            BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEADCJwkly+infTiDkBZXWBKIlKSZEI
+            smUUVHFsUKexILFVAl1vxhZQq6wq6/r/lwcTgoaZNkkJjjOj0+0oUMQr2avW5QLg
+            JgMVd0RQyIV7sqL/Ld1LaOWD0x1Wvx7HIhXWXo973D5Wim/mPeEYNVUJNAw9oqZ1
+            hfA85jPZZx1Hso+Nk4cZoZVukqUdlsVw9vWgIgqGffeV4N58Z9yEtTD6FNvmMh0I
+            PqrcCjQTplvqhkhBXMZwOfynHiZPk68Z6Kwylncq2CDKr9eroyGHIX8tYQ1rz2Rb
+            XMopluENQ2VAQzROAbj/+Wy59+CRdcPp+DolOpvS352IcqCS+0gutACagEMoTEjw
+            t7NPUzUndwAkThhzqsSbOdlA6Nu9wNtZpaWjQtE058Hne5jixzT9BqsIS+jqSako
+            pzaz0TQPyczEtdtblqOahZ9FxkWSoTK/e1JlttRfd6dkNzzDqyYUN0l/l6Q10HCp
+            dQTj8P9Qvek/n4WXFCXqOV8X3vscuGtYbWdE
             -----END CERTIFICATE-----
         run: |
           printf '%s\n' "$CERT" > cert.pem; mkdir -p results
