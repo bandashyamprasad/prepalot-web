@@ -21,3 +21,4 @@ swara/1.0.153
 morcket/1.0.133
 cruixo/vc175
 morcket/1.0.134
+swara/1.0.155
