@@ -178,11 +178,11 @@
    "name": "Apps: Kaalavartha deploy"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-26T01:41:47Z",
-   "last_result": "failed",
-   "last_run": "2026-12-26T01:41:47Z",
-   "last_success": "2026-12-26T01:02:09Z",
+   "last_result": "ok",
+   "last_run": "2026-12-26T02:33:28Z",
+   "last_success": "2026-12-26T02:33:28Z",
    "name": "Apps: Kaalavartha tests"
   },
   "apps-keepalive.yml": {
@@ -265,8 +265,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T06:10:00Z",
    "last_result": "ok",
-   "last_run": "2026-12-24T22:06:18Z",
-   "last_success": "2026-12-24T22:06:18Z",
+   "last_run": "2026-12-26T02:33:15Z",
+   "last_success": "2026-12-26T02:33:15Z",
    "name": "Apps: Morcket feature test"
   },
   "apps-pinakl-deploy.yml": {
@@ -477,8 +477,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T01:41:14Z",
-   "last_success": "2026-12-26T01:41:14Z",
+   "last_run": "2026-12-26T02:33:09Z",
+   "last_success": "2026-12-26T02:33:09Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -526,8 +526,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T02:29:41Z",
-   "last_success": "2026-12-26T02:29:41Z",
+   "last_run": "2026-12-26T02:32:45Z",
+   "last_success": "2026-12-26T02:32:45Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -656,5 +656,5 @@
    "name": "UGC NET batch writing (paid, capped)"
   }
  },
- "written_at": "2026-12-26T02:32:41Z"
+ "written_at": "2026-12-26T02:38:22Z"
 }
