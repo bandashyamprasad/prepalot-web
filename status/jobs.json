@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T17:31:16Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T17:32:01Z",
-   "last_success": "2026-12-26T17:32:01Z",
+   "last_run": "2026-12-27T17:37:17Z",
+   "last_success": "2026-12-27T17:37:17Z",
    "name": "Apps: build hashes"
   },
   "apps-compile-check.yml": {
@@ -75,8 +75,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T04:19:17Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T04:36:34Z",
-   "last_success": "2026-12-26T04:36:34Z",
+   "last_run": "2026-12-27T17:41:29Z",
+   "last_success": "2026-12-27T17:41:29Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -153,10 +153,10 @@
    "name": "Apps: IngreSense AI read test"
   },
   "apps-ingresense-build.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-26T02:29:56Z",
-   "last_result": "ok",
-   "last_run": "2026-12-26T17:21:19Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-27T17:41:00Z",
+   "last_result": "failed",
+   "last_run": "2026-12-27T17:41:00Z",
    "last_success": "2026-12-26T17:21:19Z",
    "name": "Apps: IngreSense build"
   },
@@ -554,8 +554,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-27T16:41:16Z",
-   "last_success": "2026-12-27T16:41:16Z",
+   "last_run": "2026-12-27T17:42:06Z",
+   "last_success": "2026-12-27T17:42:06Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -603,8 +603,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-27T16:58:39Z",
-   "last_success": "2026-12-27T16:58:39Z",
+   "last_run": "2026-12-27T17:34:52Z",
+   "last_success": "2026-12-27T17:34:52Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -641,8 +641,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-27T16:40:15Z",
-   "last_success": "2026-12-27T16:40:15Z",
+   "last_run": "2026-12-27T17:41:07Z",
+   "last_success": "2026-12-27T17:41:07Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -741,5 +741,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-27T16:59:27Z"
+ "written_at": "2026-12-27T17:42:34Z"
 }
