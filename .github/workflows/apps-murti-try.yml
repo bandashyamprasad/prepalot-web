@@ -1,0 +1,120 @@
+# Apps jobs (not part of the website). Added by Claude for Shyam, 27 Dec 2026. See docs/APPS_JOBS.md.
+# Swara Shuddhi: draws several tries of a decorated murti with a free model on the runner's own processor, so the best can be picked by eye.
+# The words come from apps/murti/prompts2.json. One job for each god and seed. The tries go to R2 (prepalot-store, swara/murti/try/<tag>/),
+# and at the end come out as one encrypted pack on the temporary branch murti-pack2. Only the thread holding the key of the certificate below can open it.
+# model: zt (Z-Image-Turbo, Apache 2.0) or klein (FLUX.2 klein 4B, Apache 2.0). Started by hand only.
+name: "Apps: murti tries"
+on:
+  workflow_dispatch:
+    inputs:
+      model: { description: "zt or klein", default: klein }
+      ids: { description: "names from prompts2.json, comma between", required: true }
+      seeds: { description: "seeds, comma between", default: "1,2,3,4" }
+      tag: { description: "folder name for this round", default: a }
+permissions: { contents: write }
+env:
+  SD: 75c49f8
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+  AWS_DEFAULT_REGION: auto
+  E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+  TAG: ${{ inputs.tag }}
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+      seeds: ${{ steps.l.outputs.seeds }}
+    steps:
+      - id: l
+        env: { IDS: "${{ inputs.ids }}", SEEDS: "${{ inputs.seeds }}" }
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json,os,re
+          ok=lambda s:[x for x in s.split(',') if re.fullmatch(r'[a-z0-9-]+',x)]
+          print('ids='+json.dumps(ok(os.environ['IDS'])));print('seeds='+json.dumps(ok(os.environ['SEEDS'])))
+          P
+      - id: c
+        uses: actions/cache@v4
+        with: { path: sd-cli, key: "sd-cli2-avx2-${{ env.SD }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          git clone -q https://github.com/leejet/stable-diffusion.cpp sd && cd sd && git checkout -q $SD && git submodule update -q --init --recursive
+          cmake -S . -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DBUILD_SHARED_LIBS=OFF >/dev/null && cmake --build b -j4 --target sd-cli 2>&1 | tail -2
+          cp b/bin/sd-cli ../sd-cli
+  picture:
+    needs: tool
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        id: ${{ fromJSON(needs.tool.outputs.ids) }}
+        seed: ${{ fromJSON(needs.tool.outputs.seeds) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: apps/murti }
+      - uses: actions/cache/restore@v4
+        with: { path: sd-cli, key: "sd-cli2-avx2-${{ env.SD }}", fail-on-cache-miss: true }
+      - name: Fetch the model
+        env: { MODEL: "${{ inputs.model }}" }
+        run: |
+          H=https://huggingface.co; f(){ curl -sSfL --retry 4 -o "$1" "$H/$2"; }
+          if [ "$MODEL" = zt ]; then f m.gguf unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q5_K_M.gguf & f v.safetensors Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors &
+          else f m.gguf leejet/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q8_0.gguf & f v.safetensors Comfy-Org/flux2-klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors & fi
+          f q.gguf unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf & wait; ls -l m.gguf q.gguf v.safetensors
+      - name: Make the picture
+        env: { ID: "${{ matrix.id }}", SEED: "${{ matrix.seed }}", MODEL: "${{ inputs.model }}" }
+        run: |
+          python3 - <<'P'
+          import json,os,subprocess
+          a=json.load(open('apps/murti/prompts2.json'));i=os.environ['ID'];p=a['gods'][i];m=os.environ['MODEL']
+          p+=' '+(a.get('plain',{}).get(i) or a['every'])
+          subprocess.run(['./sd-cli','--diffusion-model','m.gguf','--llm','q.gguf','--vae','v.safetensors','-p',p,'--cfg-scale','1','--steps','8' if m=='zt' else '4','-W','768','-H','1024','-s',os.environ['SEED'],'-o',f'{i}-{m}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
+          P
+      - name: Keep the picture in R2
+        env: { F: "${{ matrix.id }}-${{ inputs.model }}-${{ matrix.seed }}.png" }
+        run: |
+          for n in 1 2 3; do aws s3 cp "$F" "s3://prepalot-store/swara/murti/try/$TAG/$F" --only-show-errors --endpoint-url "$E" && break; sleep 5; done
+          aws s3 ls "s3://prepalot-store/swara/murti/try/$TAG/$F" --endpoint-url "$E"
+  pack:
+    needs: picture
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      T: ${{ github.token }}
+      CERT: |
+          -----BEGIN CERTIFICATE-----
+          MIIEAzCCAmugAwIBAgIUKz9UwNQN2KXoWtn/kZXDfjMZozUwDQYJKoZIhvcNAQEL
+          BQAwETEPMA0GA1UEAwwGbXVydGkyMB4XDTI2MTIyNzAxNTExM1oXDTI3MDIyNTAx
+          NTExM1owETEPMA0GA1UEAwwGbXVydGkyMIIBojANBgkqhkiG9w0BAQEFAAOCAY8A
+          MIIBigKCAYEAmuLLdEn9qWLW8l1rvX6Cy9vfU3fDbWBZA3MnwbTKrKeudvfBvh6X
+          M8gjMFpzpiTcg3tNNNP8XdBhPK4cezlD6asdwrdajRO3M5dXOzvU6QY+FShEkg5B
+          WHdEIUm8eoLnGlX/qwkvtvoNDzH1X0pINIoFCn5XT3QQVj6YVUCfhzyn0Mn/Jid1
+          rDh1PU42CMIJjUMj9uBrcQih2JL1UgJWigJE4oIlzEzFszkPtOBjZF5wg1xjwo/Z
+          GHOv3AozVrgFvRDM0cctmoXBx6jftstI0V9oOKfIM9aaaKLgL2c2GMxWczyMFzRN
+          rrr+GYVtZ0UTipwheGrY21gAczRzbpo1jJm0E+JbzSC+5tpHxQrLFa9pk8XJwP2X
+          I3NhMq4Z5gsmKr9b3ianY3WjxzkPvhOGECdp0YZRSIGybnA/Mq/V412AuKBLbs5w
+          yF9L48b/b2yRqlnEGmsQ7I5U9PSSa+8471B1kxew+d4iZRJ0kEo+WF7MhohuoCVb
+          YYx1iCxstfW/AgMBAAGjUzBRMB0GA1UdDgQWBBT1VC+/tywB4mcUnwX7XvTIMbyN
+          rjAfBgNVHSMEGDAWgBT1VC+/tywB4mcUnwX7XvTIMbyNrjAPBgNVHRMBAf8EBTAD
+          AQH/MA0GCSqGSIb3DQEBCwUAA4IBgQAwm5LBHRi9eeWXsvfK+cY5xyd/Jnfw+019
+          gWkFBMWJQATRQd/ZVWP/lz+/ywm+SQKl+9oVNtKIxgVzRGtlDMR+tyuMuWykRUoa
+          B0y6gELzh6cLvDr4nozld5zg8jKp5IleRbxyNa9mnWb6yxTSoOMK8EzC/4FNLc7O
+          i02W6mk0SroHaoPz42kn0iEyK4IfEDOWYfw7nVaPJA9p92cnMFjGXsIqVCpfypxR
+          bFVj6CZIdnXx6oXBE8V5CzSuJv3wnZg1w3wUqVNmbOsj4+TinFsUsnEGOLOhdeN3
+          +yR9sn1tkqM/sStevBipJyI+RYD2CU66eLiRUQV/bJxVwRuajJQicOGabZ53WRPY
+          MLJVk56Ro/L4CqVJS0E2WkqpCPHWJeZB7x0+fQei5GAwsuTufqRZ3vkKfPc6xiI2
+          ib5/8ffDuaU8gC+Hac1rDfSQUTyZ69gN5w9eQtGXuDKBNQuGBITnY1nALAkTptMu
+          hiBSrin94CbLM+moyEG1LJZTAQ4/86o=
+          -----END CERTIFICATE-----
+    steps:
+      - run: |
+          mkdir got && aws s3 cp "s3://prepalot-store/swara/murti/try/$TAG/" got/ --recursive --only-show-errors --endpoint-url "$E"
+          cd got; ls; for f in *.png; do [ -f "$f" ] && convert "$f" -quality 93 "${f%.png}.jpg" && rm "$f"; done; tar cf ../murtis.tar .; cd ..
+          mkdir out; echo "$CERT" > pub.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem
+          cd out && split -b 45M pack.der pack. && rm pack.der && git init -q -b murti-pack2 && git config user.name apps && git config user.email apps@users.noreply.github.com && git add . && git commit -qm "Temporary pack [skip ci]"
+          git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}" murti-pack2
