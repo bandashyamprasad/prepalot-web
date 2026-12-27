@@ -171,8 +171,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T18:17:08Z",
    "last_result": "ok",
-   "last_run": "2026-12-26T04:19:27Z",
-   "last_success": "2026-12-26T04:19:27Z",
+   "last_run": "2026-12-27T19:47:07Z",
+   "last_success": "2026-12-27T19:47:07Z",
    "name": "Apps: IngreSense site deploy"
   },
   "apps-ingresense-label-bench.yml": {
@@ -554,8 +554,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-27T19:12:10Z",
-   "last_success": "2026-12-27T19:12:10Z",
+   "last_run": "2026-12-27T19:41:10Z",
+   "last_success": "2026-12-27T19:41:10Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -603,8 +603,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-27T19:33:35Z",
-   "last_success": "2026-12-27T19:33:35Z",
+   "last_run": "2026-12-27T19:40:48Z",
+   "last_success": "2026-12-27T19:40:48Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -634,8 +634,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-27T10:53:23Z",
-   "last_success": "2026-12-27T10:53:23Z",
+   "last_run": "2026-12-27T19:40:44Z",
+   "last_success": "2026-12-27T19:40:44Z",
    "name": "Offline question bank"
   },
   "pib-trigger.yml": {
@@ -741,5 +741,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-27T19:40:43Z"
+ "written_at": "2026-12-27T19:47:25Z"
 }
