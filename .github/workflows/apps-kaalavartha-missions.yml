@@ -1,0 +1,44 @@
+# Apps jobs (not part of the website). New missions for the Kaalavartha app without an app update (docs/LIVE.md in the private repo kaalavartha).
+# By hand only. "key" shows the public half of the signing key, which every app carries anyway. "check" packs and signs and puts nothing anywhere.
+# "publish" gives the missions to the players: only with Shyam's yes.
+# This log is public until export-logs.yml moves it to R2, so no step may print a key or private data.
+name: "Apps: Kaalavartha missions"
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: 'key, check, or publish', required: true, default: 'check', type: choice, options: [key, check, publish] }
+      ref: { description: 'Branch or commit of the game with the missions', required: true, default: 'next' }
+permissions:
+  contents: read
+concurrency:
+  group: apps-kaalavartha-missions
+jobs:
+  missions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WHAT: ${{ inputs.what }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: The key's public half
+        if: inputs.what == 'key'
+        env:
+          KV_LIVE_SECRET: ${{ secrets.KAALAVARTHA_MISSIONS_KEY }}
+        run: node tools/live_key.mjs
+      - name: Pack and sign
+        if: inputs.what != 'key'
+        env:
+          KV_LIVE_SECRET: ${{ secrets.KAALAVARTHA_MISSIONS_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund > npm.log 2>&1 || { echo "::error::the tools could not be installed"; exit 1; }
+          bash tools/ci/live_publish.sh "$WHAT"
