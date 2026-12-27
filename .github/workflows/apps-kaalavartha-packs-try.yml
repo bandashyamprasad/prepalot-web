@@ -69,3 +69,15 @@ jobs:
           disable-animations: true
           working-directory: game
           script: bash tools/ci/packs_try.sh "${{ runner.temp }}"
+      - name: Leave the result with the game
+        if: always()
+        # finished runs are cleared away from this repository within minutes, so the result goes into a note in the game's private repository
+        env:
+          GH_TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+          REF: ${{ inputs.ref }}
+        run: |
+          R=repos/bandashyamprasad/kaalavartha/issues; T="Packs on the test phone: results"
+          { echo "Run $GITHUB_RUN_NUMBER, branch $REF, $(git -C game rev-parse --short HEAD), $(date -u '+%F %H:%M') UTC"; echo; echo '```'; tail -c 40000 "$RUNNER_TEMP/packs-out/result.txt" 2> /dev/null || tail -c 6000 "$RUNNER_TEMP/build.log"; echo '```'; } > note.md
+          N=$(gh api "$R?state=all&per_page=100" --jq "[.[] | select(.title == \"$T\")][0].number // empty")
+          if [ -z "$N" ]; then N=$(gh api "$R" -f title="$T" -f body="Written by \"Apps: Kaalavartha packs try\" in prepalot-web. Nothing to do here." --jq .number); gh api -X PATCH "$R/$N" -f state=closed > /dev/null; fi
+          gh api "$R/$N/comments" -F body=@note.md > /dev/null && echo "The result is with the game"
