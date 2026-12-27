@@ -76,9 +76,9 @@ jobs:
           import json,os,subprocess
           a=json.load(open('apps/murti/prompts2.json'));i=os.environ['ID'];p=a['gods'].get(i,'');m=os.environ['MODEL']
           p+=' '+(a.get('plain',{}).get(i) or a['every'])
-          ref=[]
+          ref=[];W,H=map(str,a.get('size',{}).get(i,[768,1024]))
           if m=='kedit':p=a['edit'][i];ref=['-r',f'work/made/{i}.jpg','--sampling-method','euler']
-          subprocess.run(['./sd-cli','--diffusion-model','m.gguf','--llm','q.gguf','--vae','v.safetensors',*ref,'-p',p,'--cfg-scale','1','--steps','8' if m=='zt' else '4','-W','768','-H','1024','-s',os.environ['SEED'],'-o',f'{i}-{m}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
+          subprocess.run(['./sd-cli','--diffusion-model','m.gguf','--llm','q.gguf','--vae','v.safetensors',*ref,'-p',p,'--cfg-scale','1','--steps','8' if m=='zt' else '4','-W',W,'-H',H,'-s',os.environ['SEED'],'-o',f'{i}-{m}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
           P
       - name: Keep the picture in R2
         env: { F: "${{ matrix.id }}-${{ inputs.model }}-${{ matrix.seed }}.png" }
