@@ -1,7 +1,7 @@
 # Apps jobs (not part of the website). Added by Claude for Shyam, 27 Dec 2026. See docs/APPS_JOBS.md.
 # Swara Shuddhi: draws several tries of a decorated murti with a free model on the runner's own processor, so the best can be picked by eye.
 # The words come from apps/murti/prompts2.json. One job for each god and seed. The tries go to R2 (prepalot-store, swara/murti/try/<tag>/),
-# and at the end come out as one encrypted pack on the temporary branch murti-pack2. Only the thread holding the key of the certificate below can open it.
+# and at the end come out as one encrypted pack on the temporary branch murti-pack2-<tag>. Only the thread holding the key of the certificate below can open it.
 # model: zt (Z-Image-Turbo, Apache 2.0), klein (FLUX.2 klein 4B, Apache 2.0), or kedit: klein redraws the whole of made/<god>.jpg from the branch murti-work
 # of the private mantra-helper repo, with the words under "edit" in prompts2.json, so the posture is kept. Started by hand only.
 name: "Apps: murti tries"
@@ -122,5 +122,5 @@ jobs:
           mkdir got && aws s3 cp "s3://prepalot-store/swara/murti/try/$TAG/" got/ --recursive --only-show-errors --endpoint-url "$E"
           cd got; ls; for f in *.png; do [ -f "$f" ] && convert "$f" -quality 93 "${f%.png}.jpg" && rm "$f"; done; tar cf ../murtis.tar .; cd ..
           mkdir out; echo "$CERT" > pub.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem
-          cd out && split -b 45M pack.der pack. && rm pack.der && git init -q -b murti-pack2 && git config user.name apps && git config user.email apps@users.noreply.github.com && git add . && git commit -qm "Temporary pack [skip ci]"
-          git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}" murti-pack2
+          cd out && split -b 45M pack.der pack. && rm pack.der && git init -q -b "murti-pack2-$TAG" && git config user.name apps && git config user.email apps@users.noreply.github.com && git add . && git commit -qm "Temporary pack [skip ci]"
+          git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}" "murti-pack2-$TAG"
