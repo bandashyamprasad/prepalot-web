@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       folder: { description: "Folder under builds/ in the app store bucket, for example morcket/1.0.136", required: true }
+      log: { description: "Also show the results in the newest saved log of this workflow, for example apps-ingresense-build", required: false, default: "" }
 permissions: {}
 jobs:
   show:
@@ -17,8 +18,19 @@ jobs:
       AWS_DEFAULT_REGION: auto
       AWS_EC2_METADATA_DISABLED: "true"
       FOLDER: ${{ inputs.folder }}
+      LOG: ${{ inputs.log }}
     steps:
       - name: Show
         run: |
           echo "$FOLDER" | grep -Eq '^[a-z]+/[A-Za-z0-9._-]+$' || { echo "::error::folder must look like morcket/1.0.136"; exit 1; }
-          for f in SHA256SUMS.txt SHA256.txt BUILD.txt; do echo "== $f"; aws s3 cp "s3://prepalot-store/builds/$FOLDER/$f" - --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" 2>/dev/null || echo "(none)"; done
+          case "$FOLDER" in ingresense/*) B="s3://label-reader-data/private/builds/$FOLDER";; *) B="s3://prepalot-store/builds/$FOLDER";; esac
+          for f in SHA256SUMS.txt SHA256.txt BUILD.txt; do echo "== $f"; aws s3 cp "$B/$f" - --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" 2>/dev/null || echo "(none)"; done
+          E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 ls "$B/" --recursive --endpoint-url "$E" | awk '{print $1,$2,$3,$4}' | head -60
+          [ -n "$LOG" ] || exit 0
+          echo "$LOG" | grep -Eq '^apps-[a-z0-9-]+$' || { echo "::error::log must be the name of an apps- workflow"; exit 1; }
+          aws s3 ls "s3://prepalot-store/logs/" --endpoint-url "$E" | grep -o "$LOG[^ ]*" | head
+          K=$(aws s3 ls "s3://prepalot-store/logs/" --recursive --endpoint-url "$E" | grep "logs/$LOG[./]" | grep -v -- "-artifacts/" | sort | tail -1 | awk '{print $4}'); echo "log: $K"
+          aws s3 cp "s3://prepalot-store/$K" /tmp/log --endpoint-url "$E" > /dev/null
+          mkdir -p /tmp/l; case "$K" in *.zip) unzip -qo /tmp/log -d /tmp/l;; *.gz) gunzip -c < /tmp/log > /tmp/l/log;; *) cp /tmp/log /tmp/l/log;; esac
+          find /tmp/l -type f -exec cat {} + | grep -aiE 'pass|fail|error|not found|yes|: no|exit code|sha256|[0-9a-f]{64}|source commit|cancel|timed' | grep -avE '36;1m|ColorBuffer|PIC ' | cut -c1-240 | sort -u | tail -150
