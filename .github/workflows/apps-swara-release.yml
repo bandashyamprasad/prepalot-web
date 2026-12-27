@@ -131,6 +131,19 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: sh tools/ci/emu.sh
+      - name: Recording, on a fresh emulator
+        if: inputs.emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 20
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          avd-name: rec
+          disable-animations: true
+          script: sh tools/ci/rec.sh
       - name: Judge the emulator result
         id: judge
         if: inputs.emulator
