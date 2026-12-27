@@ -1,0 +1,37 @@
+name: "Apps: Play store pictures"
+# Signs in as play-uploader without a key. Google only accepts this file, on main, started by hand
+# (see the condition on the identity pool "github-play" in the project pinakl-518001).
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Which app
+        required: true
+        type: choice
+        options: [prepalot, cruixo, ingresense, morcket, swarashuddhi, kaalavartha]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: apps/play
+          persist-credentials: false
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/995509660888/locations/global/workloadIdentityPools/github-play/providers/prepalot-web
+          service_account: play-uploader@pinakl-518001.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          access_token_lifetime: 900s
+          create_credentials_file: false
+      - name: Upload
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          APP: ${{ inputs.app }}
+        run: python3 apps/play/upload.py "in.$APP.app" "apps/play/$APP"
