@@ -62,7 +62,3 @@ jobs:
           ffmpeg -loglevel error -i ride.mp4 -vf fps=15 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an small.mp4
           ls -l ride.mp4 small.mp4; sha256sum small.mp4
           base64 -w0 small.mp4 | fold -w 8000 | awk '{printf "VID %05d %s\n", NR, $0}'
-      - name: Film for cutting (made-up riders, kept one day)
-        if: always() && inputs.script == 'film'
-        uses: actions/upload-artifact@v4
-        with: { name: film, path: film-out, retention-days: 1, if-no-files-found: ignore }
