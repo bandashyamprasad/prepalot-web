@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "Name of the source file (kaalavartha-src-....tar.gz)"
+        description: "git-<full commit> of the game, or the name of a source file (kaalavartha-src-....tar.gz)"
         required: true
       sha256:
-        description: "Its sha256"
+        description: "The sha256 of the source file; for git-<commit> any 64 hex figures"
         required: true
       tests:
         description: "Test names with spaces between, for example: merge names way:layout"
@@ -38,7 +38,7 @@ jobs:
           DRAW: ${{ inputs.draw }}
         run: |
           [[ "$DRAW" =~ ^(auto|d3d11|swiftshader)$ ]] || { echo "::error::draw is auto, d3d11 or swiftshader"; exit 1; }
-          [[ "$SRC" =~ ^kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz$ ]] || { echo "::error::The source name does not look right"; exit 1; }
+          [[ "$SRC" =~ ^(kaalavartha-src-[A-Za-z0-9-]+\.tar\.gz|git-[0-9a-f]{40})$ ]] || { echo "::error::The source name does not look right"; exit 1; }
           [[ "$SUM" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The sha256 does not look right"; exit 1; }
           [[ "$TESTS" =~ ^[A-Za-z0-9_:\ -]+$ ]] || { echo "::error::The test names do not look right"; exit 1; }
           echo "tests=$(echo "$TESTS" | jq -Rc 'split(" ") | map(select(length > 0)) | unique')" >> "$GITHUB_OUTPUT"
@@ -60,7 +60,23 @@ jobs:
         with: { node-version: "24" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      # "git-<commit>": straight from the private repository, so that no PC is needed to start a run
+      - id: src
+        if: startsWith(inputs.source, 'git-')
+        env:
+          SRC: ${{ inputs.source }}
+        run: echo "sha=${SRC#git-}" >> "$GITHUB_OUTPUT"
+      - name: Get the game from its private repository
+        if: startsWith(inputs.source, 'git-')
+        uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: ${{ steps.src.outputs.sha }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: game
       - name: Get the game from private storage and check it
+        if: ${{ !startsWith(inputs.source, 'git-') }}
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
