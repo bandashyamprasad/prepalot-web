@@ -22,3 +22,5 @@ morcket/1.0.133
 cruixo/vc175
 morcket/1.0.134
 swara/1.0.155
+# Kaalavartha, final build for Play (label-reader-data)
+kaalavartha/1.0.118
