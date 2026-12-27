@@ -2,7 +2,8 @@
 # Swara Shuddhi: draws several tries of a decorated murti with a free model on the runner's own processor, so the best can be picked by eye.
 # The words come from apps/murti/prompts2.json. One job for each god and seed. The tries go to R2 (prepalot-store, swara/murti/try/<tag>/),
 # and at the end come out as one encrypted pack on the temporary branch murti-pack2. Only the thread holding the key of the certificate below can open it.
-# model: zt (Z-Image-Turbo, Apache 2.0) or klein (FLUX.2 klein 4B, Apache 2.0). Started by hand only.
+# model: zt (Z-Image-Turbo, Apache 2.0), klein (FLUX.2 klein 4B, Apache 2.0), or kedit: klein redraws the whole of made/<god>.jpg from the branch murti-work
+# of the private mantra-helper repo, with the words under "edit" in prompts2.json, so the posture is kept. Started by hand only.
 name: "Apps: murti tries"
 on:
   workflow_dispatch:
@@ -56,6 +57,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: apps/murti }
+      - if: inputs.model == 'kedit'
+        uses: actions/checkout@v4
+        with: { repository: bandashyamprasad/mantra-helper, ref: murti-work, path: work, sparse-checkout: made, token: "${{ secrets.APPS_REPO_TOKEN }}" }
       - uses: actions/cache/restore@v4
         with: { path: sd-cli, key: "sd-cli2-avx2-${{ env.SD }}", fail-on-cache-miss: true }
       - name: Fetch the model
@@ -72,7 +76,9 @@ jobs:
           import json,os,subprocess
           a=json.load(open('apps/murti/prompts2.json'));i=os.environ['ID'];p=a['gods'][i];m=os.environ['MODEL']
           p+=' '+(a.get('plain',{}).get(i) or a['every'])
-          subprocess.run(['./sd-cli','--diffusion-model','m.gguf','--llm','q.gguf','--vae','v.safetensors','-p',p,'--cfg-scale','1','--steps','8' if m=='zt' else '4','-W','768','-H','1024','-s',os.environ['SEED'],'-o',f'{i}-{m}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
+          ref=[]
+          if m=='kedit':p=a['edit'][i];ref=['-r',f'work/made/{i}.jpg','--sampling-method','euler']
+          subprocess.run(['./sd-cli','--diffusion-model','m.gguf','--llm','q.gguf','--vae','v.safetensors',*ref,'-p',p,'--cfg-scale','1','--steps','8' if m=='zt' else '4','-W','768','-H','1024','-s',os.environ['SEED'],'-o',f'{i}-{m}-{os.environ["SEED"]}.png','-t','4','--diffusion-fa'],check=True,stdout=subprocess.DEVNULL)
           P
       - name: Keep the picture in R2
         env: { F: "${{ matrix.id }}-${{ inputs.model }}-${{ matrix.seed }}.png" }
