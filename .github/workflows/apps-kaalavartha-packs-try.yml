@@ -15,7 +15,7 @@ jobs:
   try:
     if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     defaults:
       run:
         shell: bash
@@ -38,6 +38,7 @@ jobs:
           set -euo pipefail
           L="$RUNNER_TEMP/build.log"; trap 'echo "::error::It stopped at: ${AT:-the start}"' ERR
           AT="switches"; node -e 'const fs = require("fs"); for (const [f, go] of [["app/switches.json", (s) => { s.packs = true; }], ["capacitor.config.json", (s) => { s.android.webContentsDebuggingEnabled = true; }]]) { const s = JSON.parse(fs.readFileSync(f, "utf8")); go(s); fs.writeFileSync(f, JSON.stringify(s, null, 2)); }'
+          if [ -f tools/ci/live_try.mjs ]; then AT="npm"; npm ci --ignore-scripts --no-audit --no-fund --loglevel=error > "$L" 2>&1; AT="a mission as a package"; node --no-warnings tools/ci/live_try.mjs "$RUNNER_TEMP" > "$L" 2>&1; tail -1 "$L"; fi
           AT="the game's files"; bash tools/build-app.sh > "$L" 2>&1; tail -1 "$L"
           AT="npm"; npm ci --ignore-scripts --no-audit --no-fund --loglevel=error > "$L" 2>&1
           AT="the Android project"; { npx cap add android && bash patch-android.sh && npx cap sync android; } > "$L" 2>&1
@@ -54,7 +55,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Start the test phone and go through everything
-        timeout-minutes: 35
+        timeout-minutes: 48
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 34
