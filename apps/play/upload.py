@@ -42,7 +42,8 @@ for kind, files in sets.items():
         sys.exit(f"{kind}: Google holds {len(got)}, expected {len(files)}. Nothing saved.")
 
 status, body = call("POST", f"{API}/{edit}:commit")
-if status >= 300 and "changesNotSentForReview" in str(body):
+if status >= 300:
+    print("first save answered", status, "- trying again without sending for review")
     status, body = call("POST", f"{API}/{edit}:commit?changesNotSentForReview=true")
 if status >= 300:
     sys.exit(f"Google answered {status} when saving: {body}")
