@@ -141,10 +141,22 @@ jobs:
           v = os.environ["V"]; p = "private/builds/kaalavartha/" + v + "/"
           s3.download_file(os.environ["BUCKET"], p + "SHA256.txt", "out/SHA256.txt")
           s3.download_file(os.environ["BUCKET"], p + "kaalavartha-" + v + "-test.apk", "out/kaalavartha-" + v + "-test.apk")
+          s3.download_file(os.environ["BUCKET"], p + "kaalavartha-" + v + "-release.aab", "out/kaalavartha-" + v + "-release.aab")
           try: s3.download_file(os.environ["BUCKET"], p + "kaalavartha-" + v + "-debug.apk", "out/kaalavartha-" + v + "-debug.apk")
           except botocore.exceptions.ClientError: print("No debug build of this app was kept: the page checks will not run")
           PY
           cat out/SHA256.txt; (cd out && sha256sum --ignore-missing -c SHA256.txt > /dev/null) || { echo "::error::The app is not the file that was built"; exit 1; }
+          # which of the testers' switches (app/switches.json) are on inside the finished files themselves
+          python3 -I - <<'PY'
+          import glob, hashlib, re, zipfile
+          for f in sorted(glob.glob("out/*.a[ap][bk]")):
+              z = zipfile.ZipFile(f); print("SWITCH", f, hashlib.sha256(open(f, "rb").read()).hexdigest())
+              for n in z.namelist():
+                  if not re.search(r"assets/public/.*\.(js|html)$", n): continue
+                  t = z.read(n).decode("utf-8", "replace")
+                  for m in re.finditer(r"KaalaApp\s*=\s*Object\.freeze\(.{0,160}|.{0,60}addEventListener\([^{]{0,40}function\s*\(\)\s*\{\s*var b\s*=\s*D\.createElement\('div'\), n = 0", t): print("SWITCH", n, "|", m.group(0))
+                  if n.endswith("index.html"): print("SWITCH", n, "app_shell loaded:", "app_shell" in t)
+          PY
       - name: Build the files that go inside the app
         if: ${{ inputs.apk_version == '' }}
         working-directory: game
