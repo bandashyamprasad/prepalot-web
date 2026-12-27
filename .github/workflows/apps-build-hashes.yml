@@ -5,6 +5,7 @@ on:
     inputs:
       folder: { description: "Folder under builds/ in the app store bucket, for example morcket/1.0.136", required: true }
       log: { description: "Also show the results in the three newest saved logs of this workflow, for example apps-ingresense-build", required: false, default: "" }
+      picture: { description: "Also print one small emulator picture of the build as text, for example emu/9-after-video.png", required: false, default: "" }
 permissions: {}
 jobs:
   show:
@@ -19,6 +20,7 @@ jobs:
       AWS_EC2_METADATA_DISABLED: "true"
       FOLDER: ${{ inputs.folder }}
       LOG: ${{ inputs.log }}
+      PICTURE: ${{ inputs.picture }}
     steps:
       - name: Show
         run: |
@@ -27,6 +29,12 @@ jobs:
           for f in SHA256SUMS.txt SHA256.txt BUILD.txt; do echo "== $f"; aws s3 cp "$B/$f" - --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" 2>/dev/null || echo "(none)"; done
           E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           aws s3 ls "$B/" --recursive --endpoint-url "$E" | awk '{print $1,$2,$3,$4}' | head -60
+          if [ -n "$PICTURE" ]; then
+            echo "$PICTURE" | grep -Eq '^emu/[A-Za-z0-9._-]+\.(png|xml|txt)$' || { echo "::error::picture must look like emu/9-after-video.png"; exit 1; }
+            aws s3 cp "$B/$PICTURE" /tmp/pic --endpoint-url "$E" > /dev/null
+            case "$PICTURE" in *.png) pip install --quiet pillow; python3 -c "from PIL import Image; i=Image.open('/tmp/pic').convert('RGB'); i.thumbnail((540,1100)); i.save('/tmp/pic','JPEG',quality=60)";; *) grep -aiE 'video|frame|ocr|worker|memory|lowmem|chromium' /tmp/pic | tail -400 > /tmp/p2 || true; mv /tmp/p2 /tmp/pic;; esac
+            echo "PIC-START"; base64 -w 4000 /tmp/pic; echo "PIC-END"
+          fi
           [ -n "$LOG" ] || exit 0
           echo "$LOG" | grep -Eq '^apps-[a-z0-9-]+$' || { echo "::error::log must be the name of an apps- workflow"; exit 1; }
           aws s3 ls "s3://prepalot-store/logs/$LOG.yml/" --recursive --endpoint-url "$E" | grep -v -- "-artifacts/" | sort | tail -3 | awk '{print $4}' > /tmp/keys
