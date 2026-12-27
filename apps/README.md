@@ -21,6 +21,7 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-downloads-publish.yml` | Puts a finished test APK on pinakl.in/downloads: copies it from `prepalot-store` `builds/...` to the bucket `pinakl-apks` and removes the older one | only when you start it | R2 |
 | `apps-keepalive.yml` | Asks each app's Supabase project one small question so a quiet week does not pause it (Cruixo, Cruixo spill-over, shared pinakl) | Monday and Thursday 05:11 | nothing |
 | `apps-kaalavartha-build.yml` | Builds, signs and checks the Kaalavartha Android app. Source and finished files stay in the private bucket `label-reader-data` (`private/source/kaalavartha/`, `private/builds/kaalavartha/<version>/`) | only when you start it | R2 |
+| `apps-kaalavartha-packs-try.yml` | Makes a throwaway Kaalavartha app and tries, on a cloud test phone, the parts of the game that Google Play sends later. Stores nothing | only when you start it | `kaalavartha` |
 | `apps-kaalavartha-dates.yml` | Looks up festival and national-day dates for Kaalavartha and writes `dates.json` to R2 `kaalavartha-data`. Code in `apps/kaalavartha-dates/` | daily 01:47, and more often before an Eid | free calendar sources |
 | `apps-timer.yml` | Starts any timed apps job that is more than 2 hours late, because GitHub's own timer is unreliable here. Runs after the hourly PIB trigger | hourly | `status/jobs.json` |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |

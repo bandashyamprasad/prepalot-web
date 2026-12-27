@@ -36,6 +36,10 @@ on:
       cores:
         description: "Processor cores of the test phone"
         default: "4"
+      packs:
+        description: "Parts of the game come later from Google Play (docs/PACKS.md of the game). Off: the whole game is in the app"
+        type: boolean
+        default: false
 permissions: {}
 # Builds wait for each other. Checks of an earlier app with different settings may run side by side.
 concurrency:
@@ -47,7 +51,7 @@ jobs:
   build:
     if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: ${{ inputs.packs && 75 || 45 }}
     defaults:
       run:
         shell: bash
@@ -135,9 +139,13 @@ jobs:
         working-directory: game
         env:
           KV_PLAY: ${{ inputs.play }}
+          PACKS: ${{ inputs.packs }}
         run: |
+          # The packs box of this run decides, whatever the source says. A source that never heard of packs is left as it is.
+          node -e 'const fs = require("fs"), f = "app/switches.json", s = JSON.parse(fs.readFileSync(f, "utf8")), on = process.env.PACKS === "true"; if (on && !fs.existsSync("patch-packs.sh")) { console.log("::error::This source can not make packs"); process.exit(1); } if ((s.packs === true) !== on) { s.packs = on; fs.writeFileSync(f, JSON.stringify(s, null, 2) + "\n"); console.log("Packs: " + on); }'
           bash tools/build-app.sh > "$RUNNER_TEMP/web.log" 2>&1 || { echo "::error::The app's files could not be built. Run tools/build-app.sh on the PC to see why"; exit 1; }
           tail -1 "$RUNNER_TEMP/web.log"
+          if [ -d packs ] && [ "$PACKS" != true ]; then echo "::error::There are packs in a build without them"; exit 1; fi
       - name: Add the Android project
         if: ${{ inputs.apk_version == '' }}
         working-directory: game
@@ -165,7 +173,7 @@ jobs:
           echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           printf '%s' "$KSP" > "$RUNNER_TEMP/ks.txt"; printf '%s' "$KKP" > "$RUNNER_TEMP/key.txt"
       - name: Build the AAB (and the debug APK for the emulator)
-        if: ${{ inputs.apk_version == '' }}
+        if: ${{ inputs.apk_version == '' && !inputs.packs }}
         working-directory: game/android
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
@@ -179,6 +187,22 @@ jobs:
           ./gradlew --no-daemon -q bundleRelease ${{ inputs.verify && 'assembleDebug' || '' }} > "$RUNNER_TEMP/gradle.log" 2>&1 || {
             mkdir -p "$GITHUB_WORKSPACE/out" && cp "$RUNNER_TEMP/gradle.log" "$GITHUB_WORKSPACE/out/gradle.log"
             echo "::error::The Android build failed. The full messages are in gradle.log in private storage"; exit 1; }
+      - name: Build the AAB with packs
+        if: ${{ inputs.apk_version == '' && inputs.packs }}
+        working-directory: game/android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KAALAVARTHA_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KAALAVARTHA_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KAALAVARTHA_KEY_PASSWORD }}
+          VERSION_CODE: ${{ steps.meta.outputs.code }}
+          VERSION_NAME: ${{ steps.meta.outputs.vname }}
+        # The bundle holds the packs beside the app. A phone that didn't get the app from Google Play can't fetch them, so the test APK and the
+        # debug one are built once more with everything inside (-PkvAll=1). The debug bundle is for the emulator only.
+        run: |
+          { ./gradlew --no-daemon -q bundleRelease ${{ inputs.verify && 'bundleDebug' || '' }} && ./gradlew --no-daemon -q assembleRelease ${{ inputs.verify && 'assembleDebug' || '' }} -PkvAll=1; } > "$RUNNER_TEMP/gradle.log" 2>&1 || {
+            mkdir -p "$GITHUB_WORKSPACE/out" && cp "$RUNNER_TEMP/gradle.log" "$GITHUB_WORKSPACE/out/gradle.log"
+            echo "::error::The Android build failed. The full messages are in gradle.log in private storage"; exit 1; }
       - name: Check the AAB and make the test APK from it
         if: ${{ inputs.apk_version == '' }}
         env:
@@ -186,6 +210,7 @@ jobs:
           V: ${{ steps.meta.outputs.vname }}
           CODE: ${{ steps.meta.outputs.code }}
           PLAY: ${{ inputs.play }}
+          PACKS: ${{ inputs.packs }}
         run: |
           set -euo pipefail
           AAB=$(ls game/android/app/build/outputs/bundle/release/*.aab)
@@ -200,9 +225,24 @@ jobs:
           # exactly these permissions, and AndroidX's own private one that every app has
           grep -o '<uses-permission[^>]*name="[^"]*"' manifest.txt | sed 's/.*name="//;s/"$//' | sort -u > perms.txt
           printf '%s\n' android.permission.INTERNET android.permission.MODIFY_AUDIO_SETTINGS android.permission.RECORD_AUDIO in.kaalavartha.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | sort > want.txt
+          # Google's library for the packs needs five more
+          if [ "$PACKS" = true ]; then printf 'android.permission.%s\n' ACCESS_NETWORK_STATE WAKE_LOCK FOREGROUND_SERVICE FOREGROUND_SERVICE_DATA_SYNC RECEIVE_BOOT_COMPLETED | sort -o want.txt - want.txt; fi
           diff want.txt perms.txt || { echo "::error::The permissions are not the ones agreed (< agreed, > found)"; exit 1; }
           java -jar bundletool.jar build-apks --bundle="$AAB" --mode=universal --output=universal.apks --ks="$RUNNER_TEMP/upload.jks" --ks-pass="file:$RUNNER_TEMP/ks.txt" --ks-key-alias="$KSA" --key-pass="file:$RUNNER_TEMP/key.txt" > /dev/null
           unzip -o -q universal.apks -d uni
+          if [ "$PACKS" = true ]; then
+            # every pack is in the bundle and sent only on demand
+            unzip -l "$AAB" > aab.txt
+            for p in $(ls game/packs); do
+              grep -q " $p/assets/" aab.txt || { echo "::error::A pack is missing from the bundle"; exit 1; }
+              java -jar bundletool.jar dump manifest --bundle="$AAB" --module="$p" > pack.txt; grep -q 'on-demand' pack.txt || { echo "::error::A pack is not on demand"; exit 1; }
+            done
+            echo "$(ls game/packs | wc -l) packs in the bundle, all on demand"
+            # for the emulator: the debug app with its packs beside it, which bundletool can put on a phone without Google Play. Not kept
+            DAB=$(ls game/android/app/build/outputs/bundle/debug/*.aab 2> /dev/null || true)
+            [ -z "$DAB" ] || java -jar bundletool.jar build-apks --local-testing --bundle="$DAB" --output="$RUNNER_TEMP/local.apks" --ks="$RUNNER_TEMP/upload.jks" --ks-pass="file:$RUNNER_TEMP/ks.txt" --ks-key-alias="$KSA" --key-pass="file:$RUNNER_TEMP/key.txt" > /dev/null
+            cp game/android/app/build/outputs/apk/release/app-release.apk uni/universal.apk   # the test APK is the one with everything
+          fi
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           # Read from the finished APK, because the bundle's text form writes this number differently.
           "$BT/aapt2" dump badging uni/universal.apk > badging.txt
@@ -239,7 +279,7 @@ jobs:
         run: mkdir -p emu-out
       - name: Start the emulator and check the app
         if: ${{ inputs.verify }}
-        timeout-minutes: 28
+        timeout-minutes: ${{ inputs.packs && 52 || 28 }}
         # pinned to the exact code that ran in build 1.0.103: this job holds the signing key and storage keys
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
@@ -255,7 +295,7 @@ jobs:
           emulator-options: -no-window -gpu ${{ inputs.gpu }} -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none > ${{ github.workspace }}/emu-out/emulator.log 2>&1
           disable-animations: true
           working-directory: game
-          script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk ../out/kaalavartha-${{ steps.meta.outputs.vname }}-debug.apk ../emu-out
+          script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk ../out/kaalavartha-${{ steps.meta.outputs.vname }}-debug.apk ../emu-out ${{ inputs.packs && format('{0}/local.apks', runner.temp) || '' }}
       - name: Copy the files to private storage (R2)
         if: ${{ always() && steps.meta.outputs.vname != '' }}
         env:
