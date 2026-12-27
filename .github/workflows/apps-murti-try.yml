@@ -117,10 +117,36 @@ jobs:
           ib5/8ffDuaU8gC+Hac1rDfSQUTyZ69gN5w9eQtGXuDKBNQuGBITnY1nALAkTptMu
           hiBSrin94CbLM+moyEG1LJZTAQ4/86o=
           -----END CERTIFICATE-----
+      # the second thread that draws murtis; a pack opens with either key
+      CERT2: |
+          -----BEGIN CERTIFICATE-----
+          MIIEAzCCAmugAwIBAgIUa6/NpAStUDStFiw9rPMzh8hTq0EwDQYJKoZIhvcNAQEL
+          BQAwETEPMA0GA1UEAwwGbXVydGkzMB4XDTI2MTIyNzA2MzQ0NVoXDTI3MDIyNTA2
+          MzQ0NVowETEPMA0GA1UEAwwGbXVydGkzMIIBojANBgkqhkiG9w0BAQEFAAOCAY8A
+          MIIBigKCAYEAmfT7x/vfr2b6SpSXHU63wAVWTQVbxmfUZXXo8qiRnk6LU42BHH2d
+          wn5mIw2QPPXVPK+exP6uV71YP8hTGCma10M1sQUtiuB33BIyd/aySXWqPVjHZdP0
+          wIqchQR3ek51cOZEstx+m+T8JGfcn1POdzThGoMYTuwEHU4GMHOcO2qzp8iXHzOC
+          PP73Wzv2Xj3UoguYYvs5hkuuJ2UlzQSTxDHCMpmGIqYAMERFFNxCyYCbskZNDwYE
+          tsjL+DLUCzDKkfRTLI6LgkZKSEtkpAiWfUsk48IE8D1aMeazBZhMCn8Y/KT6y4RL
+          iewyzXK0ia7W+X6adGdKDY2EXOf29iuNAXMJTxBqIgvV6BYX0kyPae0/pehDvF8x
+          XhsQaTqjaFzOV81/p6n8aplLa6DzXex4khD8RZMahsKgUznPQ1kcqm12Rk+HxbPV
+          yec6YXCiULrm5Q39hvT4i0ifc0Cs69oor4KEBlOkW3rNq3G1WpecKW6L5J3SZgxJ
+          Sq/8F4oDMO2BAgMBAAGjUzBRMB0GA1UdDgQWBBTyUuXX//n2sJOZelsvL19PMspp
+          TzAfBgNVHSMEGDAWgBTyUuXX//n2sJOZelsvL19PMsppTzAPBgNVHRMBAf8EBTAD
+          AQH/MA0GCSqGSIb3DQEBCwUAA4IBgQAbohaqogQ6VlAFqkodbf/6ph++Q8JGxzLQ
+          F38HUCiUwizeq3aNKgwVYb1mfLtuPAQCuYnQfK55vIXbkRSulI0AZCdHKpJ1BkNk
+          MxOFrX5BxP1DnKVeo19NtDKjhQcrnYVDKn00kbRquRrGrw9HdwNXCEjJhfjt1iRB
+          ym7xO3+ZeAl5Xp+kKlmqszIB0MEe8j2NQxaMKXekFbMFFoG23bOAgb70nTHHgHdl
+          bKCCmpPSyoYYxXD6sVSt6erZ3bdO39YnhCi3VPglZoqPE3EypQfhbryGmwO8xw+Y
+          u5fBGcXvLNlpXZ8MSWMee5YBgOk7AYEEG+PWaH/Wd7CD8n6QFnzp1KQw9scC8vCI
+          x9oQmDKzXUU7qPN3N2MHfyytgb43zQH97MR1zXb+NLyc4T9SxyjTpg2xk6emiNgV
+          p7C725z6a4fTOfyAJViM1d7jgjV6UZUaKzJizatQRwAtZcR5q/0aVCXQsdZde9wH
+          AQ+wbI+hsLXUHB7V88ysjMr02tIXC5E=
+          -----END CERTIFICATE-----
     steps:
       - run: |
           mkdir got && aws s3 cp "s3://prepalot-store/swara/murti/try/$TAG/" got/ --recursive --only-show-errors --endpoint-url "$E"
           cd got; ls; for f in *.png; do [ -f "$f" ] && convert "$f" -quality 93 "${f%.png}.jpg" && rm "$f"; done; tar cf ../murtis.tar .; cd ..
-          mkdir out; echo "$CERT" > pub.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem
+          mkdir out; echo "$CERT" > pub.pem; echo "$CERT2" > pub2.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem pub2.pem
           cd out && split -b 45M pack.der pack. && rm pack.der && git init -q -b "murti-pack2-$TAG" && git config user.name apps && git config user.email apps@users.noreply.github.com && git add . && git commit -qm "Temporary pack [skip ci]"
           git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}" "murti-pack2-$TAG"
