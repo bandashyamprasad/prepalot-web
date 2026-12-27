@@ -74,7 +74,7 @@ jobs:
         run: |
           python3 - <<'P'
           import json,os,subprocess
-          a=json.load(open('apps/murti/prompts2.json'));i=os.environ['ID'];p=a['gods'][i];m=os.environ['MODEL']
+          a=json.load(open('apps/murti/prompts2.json'));i=os.environ['ID'];p=a['gods'].get(i,'');m=os.environ['MODEL']
           p+=' '+(a.get('plain',{}).get(i) or a['every'])
           ref=[]
           if m=='kedit':p=a['edit'][i];ref=['-r',f'work/made/{i}.jpg','--sampling-method','euler']
