@@ -11,6 +11,7 @@ on:
       model: { description: "zt or klein", default: klein }
       ids: { description: "names from prompts2.json, comma between", required: true }
       seeds: { description: "seeds, comma between", default: "1,2,3,4" }
+      par: { description: "how many to draw at once (three threads share 20)", default: "16" }
       tag: { description: "folder name for this round", default: a }
 permissions: { contents: write }
 env:
@@ -50,7 +51,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: ${{ fromJSON(inputs.par) }}
       matrix:
         id: ${{ fromJSON(needs.tool.outputs.ids) }}
         seed: ${{ fromJSON(needs.tool.outputs.seeds) }}
@@ -143,10 +144,36 @@ jobs:
           p7C725z6a4fTOfyAJViM1d7jgjV6UZUaKzJizatQRwAtZcR5q/0aVCXQsdZde9wH
           AQ+wbI+hsLXUHB7V88ysjMr02tIXC5E=
           -----END CERTIFICATE-----
+      # the third thread that draws murtis
+      CERT3: |
+          -----BEGIN CERTIFICATE-----
+          MIIEAzCCAmugAwIBAgIUaPcrkrgN1a80tgdikEC6pskHnzUwDQYJKoZIhvcNAQEL
+          BQAwETEPMA0GA1UEAwwGbXVydGk0MB4XDTI2MTIyNzA3MDcyMloXDTI3MDIyNTA3
+          MDcyMlowETEPMA0GA1UEAwwGbXVydGk0MIIBojANBgkqhkiG9w0BAQEFAAOCAY8A
+          MIIBigKCAYEAqWSrHIi7Qheek+2m4YVwo6A2o64h20PlKx918sIMX2NyZjYsTKKH
+          BKnf/K0WJA0Zx1fGlQaE2AGecGWLD2JiDMcWQsFIVPb+2isvUjSg2HklfPWNsWbf
+          wX4ZE8rLkulPwncQfcYV+681HyOyvXFBzCR4niJwGCGcjKErV4n5eo6zvf/9s7Nx
+          OvWSvWveimCSjtENcVEVp+TUflsGO4RCcZd77KUehdbZwgf23Z8sArIgDby22iuD
+          2Kol0QAPZKjQWUZNvgf6si95fqo7e1P6oIcuQIiqF3MYGKl/ZYA0G+ZfA2+XsHYt
+          yFOtQlaQl1avW8jOSC4LUL8kvZgEg+AD04je32oXZzWaDEa9V5FzaLG7gjk2cr8l
+          2BA6d+bIcSKtNiFo4wrWy8BWCRx8SfZAEBsxNp2ZIUm5TDVfZ5pRYLtjl4EhoMvC
+          zOkei2tnqZtwfIa0SFnJjZQMdMbtVL8BbIKOY0VjzVPVNT7Cv3xqNIe0Qi0/jq1E
+          QsbP+ZULhK5rAgMBAAGjUzBRMB0GA1UdDgQWBBTkHmioKkgYJoDQKJ+BM7ed0gmC
+          2TAfBgNVHSMEGDAWgBTkHmioKkgYJoDQKJ+BM7ed0gmC2TAPBgNVHRMBAf8EBTAD
+          AQH/MA0GCSqGSIb3DQEBCwUAA4IBgQAKmSoFly+pOPsC8Xm78sr3eEAJ61HdKwDS
+          VX8nWArDAPGX5OL82+iFAFZS6xna0xoOIWbkDHp7UQkvf3MWqyO2pr41P6U17XV2
+          4DV/cct12cvvI4Cmnk4fSWNaYuRLuFzmAeG7pUzTG3NvowgHvwtO3f9gz8wDRu4H
+          cBYILn3lJr7jM8Z6SJ6v4Rmblzl5rYHvFsI9BoVSLdVqzAW9cvEQQkspRikjoY8D
+          HXVTciNKpc6m2cBBjoknmbTFEMxqvcILvhShdGnxHwEUk1vNvo1xnhuV382U/OGK
+          0+UdoLMkL6y8WLbAy+Y4TefVJAmIQj2zmuOnjKf5jvlyzbpWx+oMjL0Ij9ajht9z
+          A4thfrNJp/V6kwQTpgsWcgokJ851/akc286ofeq+RMAUWW+uHbWMVilzS2S9A2+a
+          pjKA/1nNttDifNDJt5+gTVYdyZ5fedBdpsAYA57eggolfWABMQqUhPfLE/9RV8Gh
+          ZL/7dJEcRnvySWgMmVvajCH0YRfRVLU=
+          -----END CERTIFICATE-----
     steps:
       - run: |
           mkdir got && aws s3 cp "s3://prepalot-store/swara/murti/try/$TAG/" got/ --recursive --only-show-errors --endpoint-url "$E"
           cd got; ls; for f in *.png; do [ -f "$f" ] && convert "$f" -quality 93 "${f%.png}.jpg" && rm "$f"; done; tar cf ../murtis.tar .; cd ..
-          mkdir out; echo "$CERT" > pub.pem; echo "$CERT2" > pub2.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem pub2.pem
+          mkdir out; echo "$CERT" > pub.pem; echo "$CERT2" > pub2.pem; echo "$CERT3" > pub3.pem; openssl smime -encrypt -binary -aes-256-cbc -in murtis.tar -outform DER -out out/pack.der pub.pem pub2.pem pub3.pem
           cd out && split -b 45M pack.der pack. && rm pack.der && git init -q -b "murti-pack2-$TAG" && git config user.name apps && git config user.email apps@users.noreply.github.com && git add . && git commit -qm "Temporary pack [skip ci]"
           git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}" "murti-pack2-$TAG"
