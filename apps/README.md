@@ -23,6 +23,7 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-kaalavartha-build.yml` | Builds, signs and checks the Kaalavartha Android app. Source and finished files stay in the private bucket `label-reader-data` (`private/source/kaalavartha/`, `private/builds/kaalavartha/<version>/`) | only when you start it | R2 |
 | `apps-kaalavartha-packs-try.yml` | Makes a throwaway Kaalavartha app and tries, on a cloud test phone, the parts of the game that Google Play sends later. Stores nothing | only when you start it | `kaalavartha` |
 | `apps-kaalavartha-dates.yml` | Looks up festival and national-day dates for Kaalavartha and writes `dates.json` to R2 `kaalavartha-data`. Code in `apps/kaalavartha-dates/` | daily 01:47, and more often before an Eid | free calendar sources |
+| `apps-expiry-check.yml` | Counts the days left on the keys, web addresses and certificates of the apps. At 30 days it opens a GitHub issue, which reaches Shyam by mail. Code in `apps/expiry/` | daily 06:25 | nothing |
 | `apps-timer.yml` | Starts any timed apps job that is more than 2 hours late, because GitHub's own timer is unreliable here. Runs after the hourly PIB trigger | hourly | `status/jobs.json` |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
@@ -111,6 +112,15 @@ Each app repo has a fuller table in `docs/free-limits.md`.
 Read its log in R2 (see Logs). Common causes are an expired `APPS_REPO_TOKEN` or `HF_API_KEY`.
 If timed jobs stop altogether, open the Actions tab; GitHub may show a button to re-enable them.
 
+
+### When a key runs out
+Installed apps go on working on the last published data when a key runs out. Only new data and new versions of the sites stop until it is replaced. All of this can be done in a phone browser (switch on "Desktop site").
+
+1. `APPS_REPO_TOKEN`: on GitHub open your picture, Settings, Developer settings, Personal access tokens, Fine-grained tokens, then `apps-jobs`. Press Regenerate token, choose "No expiration", and copy the new token.
+2. Open the `prepalot-web` repo, Settings, Secrets and variables, Actions. Press the pencil beside `APPS_REPO_TOKEN`, paste, save.
+3. Open the Actions tab, "Apps: what runs out", Run workflow. When its log says "never runs out", you are finished.
+
+A Cloudflare token is renewed at dash.cloudflare.com, My Profile, API Tokens, the three dots, Roll. Paste it into the secret named in the issue. A Supabase token is made at supabase.com/dashboard/account/tokens. The satellite map key is described in `docs/MAINTENANCE.md` of `ride-tracker`.
 
 ## Old build clean-up (monthly)
 

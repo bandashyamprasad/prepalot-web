@@ -33,6 +33,8 @@ jobs:
           ESRI: ${{ secrets.CRUIXO_ESRI_API_KEY }}
         run: |
           if [ -n "$ESRI" ]; then sed -i "s/ESRI_KEY: ''/ESRI_KEY: '$ESRI'/" site/config.js; else echo "::error::CRUIXO_ESRI_API_KEY is not set. Stopping so the live site does not lose its satellite key."; exit 1; fi
+          # Installed apps take the newest key from this file, so an Esri key that ran out needs no new app (ride-tracker docs/MAINTENANCE.md).
+          if [ -f site/settings.json ]; then sed -i "s/\"esriKey\": \"\"/\"esriKey\": \"$ESRI\"/" site/settings.json; python3 -c "import json;d=json.load(open('site/settings.json'));assert d['cruixo']==1 and d['esriKey']"; fi
           sed -i "s/BUILD: 'dev'/BUILD: 'web $(git rev-parse --short=7 HEAD)'/" site/config.js
       - name: Write the guides and tips as plain text for the review page
         run: if [ -f tools/review-texts.mjs ]; then node tools/review-texts.mjs; fi
