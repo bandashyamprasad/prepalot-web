@@ -124,10 +124,10 @@
    "name": "Cruixo road tags (one-off count)"
   },
   "apps-cruixo-video.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-27T16:26:23Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-27T16:36:10Z",
    "last_result": "failed",
-   "last_run": "2026-12-27T16:26:23Z",
+   "last_run": "2026-12-27T16:36:10Z",
    "last_success": "2026-12-25T14:04:48Z",
    "name": "Apps - Cruixo Play video"
   },
@@ -486,8 +486,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-27T13:53:10Z",
-   "last_success": "2026-12-27T13:53:10Z",
+   "last_run": "2026-12-27T16:40:30Z",
+   "last_success": "2026-12-27T16:40:30Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -596,8 +596,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-27T16:33:19Z",
-   "last_success": "2026-12-27T16:33:19Z",
+   "last_run": "2026-12-27T16:34:48Z",
+   "last_success": "2026-12-27T16:34:48Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -634,8 +634,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-27T13:52:58Z",
-   "last_success": "2026-12-27T13:52:58Z",
+   "last_run": "2026-12-27T16:40:15Z",
+   "last_success": "2026-12-27T16:40:15Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -734,5 +734,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-27T16:34:44Z"
+ "written_at": "2026-12-27T16:40:42Z"
 }
