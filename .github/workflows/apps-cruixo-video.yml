@@ -6,7 +6,7 @@ on:
     inputs:
       folder: { description: 'Build folder, e.g. vc159-run59', required: true }
       ref: { description: 'ride-tracker ref for the script', default: main }
-      script: { description: 'video (record it) or perm (permissions from a fresh install) or link (shared link)', default: video }
+      script: { description: 'video (record it) or film (two riders, for the Play video) or perm (permissions from a fresh install) or link (shared link)', default: video }
 
 permissions:
   contents: read
@@ -46,9 +46,10 @@ jobs:
           api-level: 34
           arch: x86_64
           target: default
+          profile: ${{ inputs.script == 'film' && 'pixel_6' || '' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash .github/verify/${{ (inputs.script == 'perm' || inputs.script == 'link') && inputs.script || 'video' }}.sh
+          script: bash .github/verify/${{ contains(fromJSON('["perm","link","film"]'), inputs.script) && inputs.script || 'video' }}.sh
       - name: Video and pictures into the log
         if: always()
         run: |
@@ -61,3 +62,7 @@ jobs:
           ffmpeg -loglevel error -i ride.mp4 -vf fps=15 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an small.mp4
           ls -l ride.mp4 small.mp4; sha256sum small.mp4
           base64 -w0 small.mp4 | fold -w 8000 | awk '{printf "VID %05d %s\n", NR, $0}'
+      - name: Film for cutting (made-up riders, kept one day)
+        if: always() && inputs.script == 'film'
+        uses: actions/upload-artifact@v4
+        with: { name: film, path: film-out, retention-days: 1, if-no-files-found: ignore }
