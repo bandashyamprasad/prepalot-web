@@ -2,7 +2,7 @@
 // checks that the screen is still there. Then swipes it away (force-stop) and checks that it starts fresh.
 import { execSync } from 'node:child_process';
 const APP = process.env.APP, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const adb = (c) => { try { return execSync('adb ' + c, { encoding: 'utf8', timeout: 60000 }).trim(); } catch (e) { return ''; } };
+const adb = (c) => { try { return execSync('adb ' + c, { encoding: 'utf8', timeout: 60000, maxBuffer: 64e6 }).trim(); } catch (e) { return ''; } };
 const PKG = { 'market-replay': 'in.morcket.app', 'ride-tracker': 'in.cruixo.app', 'label-reader': 'in.ingresense.app', 'mantra-helper': 'in.swarashuddhi.app' }[APP];
 let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
 
@@ -85,7 +85,7 @@ for (const s of SCREENS) {
   p = await page();
   if (s.first) { await p(s.first); await sleep(2000); }
   const home = await p(s.see);
-  await p(s.go); await sleep(2000); await p(`document.body.click()`); await sleep(4000); // a tap, as a person's own taps are what save
+  await p(s.go); await sleep(2000); await p(`window.dispatchEvent(new Event('scroll'))`); await sleep(4000); // as a person's own taps and scrolls would, so it is saved while open
   const before = await p(s.see);
   ok(before !== undefined && before !== home, `${s.name}: left home (${before})`);
   if (s.look) console.log('screen: ' + await p(s.look));
