@@ -32,7 +32,17 @@ async function page() {
   }
   throw new Error('the app page was not reachable');
 }
-const open = async () => { adb(`shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(9000); return page(); };
+const front = () => adb(`shell "dumpsys activity activities | grep -i topResumedActivity"`);
+const open = async () => {
+  for (let i = 0; i < 4; i++) {
+    const out = adb(`shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+    await sleep(9000);
+    if (front().includes(PKG)) return page();
+    console.log(`not in front after launch ${i + 1}: ${out.slice(-200)} | ${front()} | pid ${adb(`shell pidof ${PKG}`)}`);
+    console.log(adb(`logcat -d -t 800`).split('\n').filter((l) => /ActivityTaskManager|ActivityManager|morcket|Capacitor/i.test(l)).slice(-20).map((l) => 'log: ' + l).join('\n'));
+  }
+  return page();
+};
 const killInBackground = async () => {
   adb('shell input keyevent KEYCODE_HOME'); await sleep(4000);
   for (let i = 0; i < 10 && adb(`shell pidof ${PKG}`); i++) { adb(`shell am kill ${PKG}`); await sleep(1500); }
