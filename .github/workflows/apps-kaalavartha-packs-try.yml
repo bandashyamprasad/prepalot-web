@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: bandashyamprasad/kaalavartha
-          ref: website-release
+          ref: relay-path
           token: ${{ secrets.APPS_REPO_TOKEN }}
           path: srv
           persist-credentials: false
@@ -74,6 +74,11 @@ jobs:
         env:
           # only for the notes with which these computers find each other, and for the results
           GH_TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
+          # the relay for phones that can't reach each other directly; without these it is off
+          TURN_KEY_ID: ${{ secrets.KAALAVARTHA_TURN_KEY_ID }}
+          TURN_KEY_SECRET: ${{ secrets.KAALAVARTHA_TURN_KEY_SECRET }}
+          RELAY_COUNT_TOKEN: ${{ secrets.KAALAVARTHA_RELAY_COUNT_TOKEN }}
+          RELAY_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           mkdir -p out; j() { jq -r ".$1 // empty" <<< "$JOB"; }
           bash game/tools/ci/together/run.sh "$(j name)" "$(j phones)" "$(j size)" "$(j cores)" "$(j gpu)" "$(j run)" > out/result.txt 2>&1; echo "Finished with $?"
