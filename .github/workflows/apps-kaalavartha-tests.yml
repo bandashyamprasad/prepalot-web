@@ -50,6 +50,7 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
+      max-parallel: 12   # the free limit is 20 jobs at once for everything here: uploads and the website need their share
       matrix:
         test: ${{ fromJSON(needs.plan.outputs.tests) }}
     defaults:
