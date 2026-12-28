@@ -509,8 +509,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-28T11:40:37Z",
-   "last_success": "2026-12-28T11:40:37Z",
+   "last_run": "2026-12-28T12:40:41Z",
+   "last_success": "2026-12-28T12:40:41Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -567,10 +567,10 @@
   },
   "current-affairs-pib.yml": {
    "expect_hours": 3,
-   "failures_in_a_row": 5,
-   "last_failure": "2026-12-28T11:46:41Z",
+   "failures_in_a_row": 6,
+   "last_failure": "2026-12-28T12:37:13Z",
    "last_result": "failed",
-   "last_run": "2026-12-28T11:46:41Z",
+   "last_run": "2026-12-28T12:37:13Z",
    "last_success": "2026-12-28T07:43:09Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
@@ -619,8 +619,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T12:35:55Z",
-   "last_success": "2026-12-28T12:35:55Z",
+   "last_run": "2026-12-28T12:36:29Z",
+   "last_success": "2026-12-28T12:36:29Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -657,8 +657,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-28T11:40:23Z",
-   "last_success": "2026-12-28T11:40:23Z",
+   "last_run": "2026-12-28T12:40:25Z",
+   "last_success": "2026-12-28T12:40:25Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -757,5 +757,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T12:36:26Z"
+ "written_at": "2026-12-28T12:40:58Z"
 }
