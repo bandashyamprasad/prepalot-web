@@ -9,6 +9,26 @@ on:
         required: true
         type: choice
         options: [prepalot, cruixo, ingresense, morcket, swarashuddhi, kaalavartha]
+      build:
+        description: "To send a new build to the closed test: folder under builds/, for example ingresense/1.0.167. Empty puts up pictures."
+        required: false
+        default: ""
+      sha256:
+        description: "SHA-256 of the app bundle"
+        required: false
+        default: ""
+      code:
+        description: "Version code of the new build"
+        required: false
+        default: ""
+      current:
+        description: "Version code on the closed track now"
+        required: false
+        default: ""
+      notes:
+        description: "What is new for testers"
+        required: false
+        default: ""
 permissions:
   contents: read
   id-token: write
@@ -21,6 +41,24 @@ jobs:
         with:
           sparse-checkout: apps/play
           persist-credentials: false
+      - name: Fetch the app bundle
+        if: inputs.build != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          BUILD: ${{ inputs.build }}
+          SHA: ${{ inputs.sha256 }}
+        run: |
+          echo "$BUILD" | grep -Eq '^[a-z]+/[A-Za-z0-9._-]+$' || { echo "::error::build must look like ingresense/1.0.167"; exit 1; }
+          case "$BUILD" in ingresense/*) B="label-reader-data/private/builds/$BUILD";; *) B="prepalot-store/builds/$BUILD";; esac
+          E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          F=$(aws s3 ls "s3://$B/" --endpoint-url "$E" | awk '{print $4}' | grep '\.aab$')
+          [ "$(echo "$F" | wc -l)" = 1 ] && [ -n "$F" ] || { echo "::error::expected one .aab in the folder"; exit 1; }
+          aws s3 cp "s3://$B/$F" /tmp/app.aab --endpoint-url "$E" > /dev/null
+          echo "$SHA  /tmp/app.aab" | sha256sum -c -
       - id: auth
         uses: google-github-actions/auth@v3
         with:
@@ -30,8 +68,18 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/androidpublisher
           access_token_lifetime: 900s
           create_credentials_file: false
-      - name: Upload
+      - name: Upload pictures
+        if: inputs.build == ''
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           APP: ${{ inputs.app }}
         run: python3 apps/play/upload.py "in.$APP.app" "apps/play/$APP"
+      - name: Send the build to the closed test
+        if: inputs.build != ''
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          APP: ${{ inputs.app }}
+          CODE: ${{ inputs.code }}
+          CURRENT: ${{ inputs.current }}
+          NOTES: ${{ inputs.notes }}
+        run: python3 apps/play/release.py "in.$APP.app" /tmp/app.aab "$CODE" "$CURRENT" "$NOTES"
