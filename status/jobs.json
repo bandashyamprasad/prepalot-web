@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-27T19:22:43Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T08:27:59Z",
-   "last_success": "2026-12-28T08:27:59Z",
+   "last_run": "2026-12-28T22:05:29Z",
+   "last_success": "2026-12-28T22:05:29Z",
    "name": "Apps: build hashes"
   },
   "apps-compile-check.yml": {
@@ -570,8 +570,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T20:41:17Z",
-   "last_success": "2026-12-28T20:41:17Z",
+   "last_run": "2026-12-28T21:41:13Z",
+   "last_success": "2026-12-28T21:41:13Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -579,8 +579,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T04:44:33Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T21:24:51Z",
-   "last_success": "2026-12-28T21:24:51Z",
+   "last_run": "2026-12-28T22:25:19Z",
+   "last_success": "2026-12-28T22:25:19Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -619,8 +619,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T21:38:09Z",
-   "last_success": "2026-12-28T21:38:09Z",
+   "last_run": "2026-12-28T22:03:28Z",
+   "last_success": "2026-12-28T22:03:28Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -757,5 +757,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T21:40:39Z"
+ "written_at": "2026-12-28T22:25:44Z"
 }
