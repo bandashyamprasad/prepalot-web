@@ -1,84 +1,22 @@
-# Kaalavartha: tries the parts that Google Play sends later (docs/PACKS.md of the game) on a cloud test phone. By hand only, owner only.
-# It makes a throwaway app with a key that is thrown away too, so nothing here can go to Google Play. It has no version number of ours and
-# nothing is kept: the only result is this log. The log is public, so it shows yes and no, sizes, and words that every player sees.
+# On this branch only: looks whether the key that publishes Kaalavartha can also see Cloudflare's relay (TURN) and its counter.
+# It reads and changes nothing. The log is public, so it prints numbers and yes or no, never a key, an id or a name.
 name: "Apps: Kaalavartha packs try"
 on:
   workflow_dispatch:
-    inputs:
-      ref: { description: "Branch of the game", required: true, default: "light" }
-permissions: {}
-concurrency:
-  group: apps-kaalavartha-packs-try
-env:
-  BUNDLETOOL_VERSION: "1.18.1"
+permissions:
+  contents: read
 jobs:
-  try:
-    if: github.actor == github.repository_owner
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
-    defaults:
-      run:
-        shell: bash
+    timeout-minutes: 5
+    env:
+      T: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+      A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: bandashyamprasad/kaalavartha
-          ref: ${{ inputs.ref }}
-          token: ${{ secrets.APPS_REPO_TOKEN }}
-          path: game
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with: { node-version: "24" }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "21" }
-      - name: Build the app with packs, once as version 1 and once as version 2
-        working-directory: game
-        # messages can name files of the game, so they never reach this public log
+      - name: Look
         run: |
-          set -euo pipefail
-          L="$RUNNER_TEMP/build.log"; trap 'echo "::error::It stopped at: ${AT:-the start}"' ERR
-          AT="switches"; node -e 'const fs = require("fs"); for (const [f, go] of [["app/switches.json", (s) => { s.packs = true; }], ["capacitor.config.json", (s) => { s.android.webContentsDebuggingEnabled = true; }]]) { const s = JSON.parse(fs.readFileSync(f, "utf8")); go(s); fs.writeFileSync(f, JSON.stringify(s, null, 2)); }'
-          if [ -f tools/ci/live_try.mjs ]; then AT="npm"; npm ci --ignore-scripts --no-audit --no-fund --loglevel=error > "$L" 2>&1; AT="a mission as a package"; node --no-warnings tools/ci/live_try.mjs "$RUNNER_TEMP" > "$L" 2>&1; tail -1 "$L"; fi
-          AT="the game's files"; bash tools/build-app.sh > "$L" 2>&1; tail -1 "$L"
-          AT="npm"; npm ci --ignore-scripts --no-audit --no-fund --loglevel=error > "$L" 2>&1
-          AT="the Android project"; { npx cap add android && bash patch-android.sh && npx cap sync android; } > "$L" 2>&1
-          keytool -genkeypair -keystore "$RUNNER_TEMP/try.jks" -storepass tryonly1 -keypass tryonly1 -alias try -keyalg RSA -validity 9 -dname CN=try > /dev/null 2>&1
-          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/try.jks" ANDROID_KEYSTORE_PASSWORD=tryonly1 ANDROID_KEY_ALIAS=try ANDROID_KEY_PASSWORD=tryonly1
-          curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
-          for v in 1 2; do
-            AT="gradle, version $v"; (cd android && VERSION_CODE=$v VERSION_NAME="0.0.$v-try" ./gradlew --no-daemon -q bundleRelease) > "$L" 2>&1
-            AT="bundletool, version $v"; java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --local-testing --bundle="$(ls android/app/build/outputs/bundle/release/*.aab)" --output="$RUNNER_TEMP/v$v.apks" --ks="$RUNNER_TEMP/try.jks" --ks-pass=pass:tryonly1 --ks-key-alias=try --key-pass=pass:tryonly1 > "$L" 2>&1
-          done
-          echo "$(ls packs | wc -l) packs. Sizes with everything: $(du -m "$RUNNER_TEMP/v1.apks" | cut -f1) MB"
-      - name: Enable KVM for the emulator
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Start the test phone and go through everything
-        timeout-minutes: 48
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          profile: pixel_6
-          ram-size: 6144M
-          cores: 4
-          disk-size: 8G
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swangle_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none > ${{ runner.temp }}/emulator.log 2>&1
-          disable-animations: true
-          working-directory: game
-          script: bash tools/ci/packs_try.sh "${{ runner.temp }}"
-      - name: Leave the result with the game
-        if: always()
-        # finished runs are cleared away from this repository within minutes, so the result goes into a note in the game's private repository
-        env:
-          GH_TOKEN: ${{ secrets.APPS_REPO_TOKEN }}
-          REF: ${{ inputs.ref }}
-        run: |
-          R=repos/bandashyamprasad/kaalavartha/issues; T="Packs on the test phone: results"
-          { echo "Run $GITHUB_RUN_NUMBER, branch $REF, $(git -C game rev-parse --short HEAD), $(date -u '+%F %H:%M') UTC"; echo; echo '```'; tail -c 40000 "$RUNNER_TEMP/packs-out/result.txt" 2> /dev/null || tail -c 6000 "$RUNNER_TEMP/build.log"; echo '```'; } > note.md
-          N=$(gh api "$R?state=all&per_page=100" --jq "[.[] | select(.title == \"$T\")][0].number // empty")
-          if [ -z "$N" ]; then N=$(gh api "$R" -f title="$T" -f body="Written by \"Apps: Kaalavartha packs try\" in prepalot-web. Nothing to do here." --jq .number); gh api -X PATCH "$R/$N" -f state=closed > /dev/null; fi
-          gh api "$R/$N/comments" -F body=@note.md > /dev/null && echo "The result is with the game"
+          C=https://api.cloudflare.com/client/v4
+          s=$(curl -s -o a.json -w '%{http_code}' -H "Authorization: Bearer $T" "$C/accounts/$A/calls/turn_keys"); echo "relay keys: answer $s, how many: $(jq -r '(.result // []) | length' a.json), code: $(jq -r '[.errors[]?.code] | join(",")' a.json)"
+          D=$(date -u +%F); M=$(date -u +%Y-%m-01); H=$(date -u -d '3 hours ago' +%FT%TZ)
+          Q="{ viewer { accounts(filter: { accountTag: \"$A\" }) { month: callsTurnUsageAdaptiveGroups(limit: 1, filter: { date_geq: \"$M\", date_leq: \"$D\" }) { sum { egressBytes ingressBytes } } keys: callsTurnUsageAdaptiveGroups(limit: 1000, orderBy: [sum_egressBytes_DESC], filter: { datetime_geq: \"$H\" }) { dimensions { username } sum { egressBytes ingressBytes } } } } }"
+          s=$(jq -n --arg q "$Q" '{query:$q}' | curl -s -o b.json -w '%{http_code}' -H "Authorization: Bearer $T" -H 'content-type: application/json' --data-binary @- "$C/graphql"); echo "counter: answer $s, accounts: $(jq -r '(.data.viewer.accounts // []) | length' b.json), errors: $(jq -r '[.errors[]?.message] | join(" | ")' b.json | sed "s/$A/ACCOUNT/g" | cut -c1-300)"
