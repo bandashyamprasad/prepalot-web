@@ -53,7 +53,7 @@ const SCREENS = {
     see: `location.hash + ' ' + (document.querySelector('#app h1,#app h2')?.textContent || '')`,
   }],
   'label-reader': [{
-    name: 'a checked list', go: `document.getElementById('splash')?.remove(); document.getElementById('cta-type').click(); document.getElementById('paste').value='INGREDIENTS: Sugar, Peanut oil, Preservative (INS 211)'; document.getElementById('paste').dispatchEvent(new Event('input',{bubbles:true})); document.getElementById('check').click()`,
+    name: 'a checked list', look: `document.body.innerText.replace(/\\s+/g,' ').slice(0,900)`, go: `document.getElementById('splash')?.remove(); document.getElementById('cta-type').click(); document.getElementById('paste').value='INGREDIENTS: Sugar, Peanut oil, Preservative (INS 211)'; document.getElementById('paste').dispatchEvent(new Event('input',{bubbles:true})); document.getElementById('check').click()`,
     see: `[!document.getElementById('cta-type'), /peanut/i.test(document.body.innerText)].join()`,
   }, {
     name: 'Guides tab', go: `location.hash='#guides'`, see: `location.hash`,
@@ -75,13 +75,15 @@ for (const s of SCREENS) {
   await p(s.go); await sleep(6000);
   const before = await p(s.see);
   ok(before !== undefined && before !== home, `${s.name}: left home (${before})`);
+  if (s.look) console.log('screen: ' + await p(s.look));
   await killInBackground();
   p = await open(); await sleep(8000);
   const after = await p(s.see);
   ok(after === before, `${s.name}: back after closing in the background (${after})`);
   // and once more, without touching anything in between
   await killInBackground(); p = await open(); await sleep(8000);
-  ok((await p(s.see)) === before, `${s.name}: back a second time`);
+  const again = await p(s.see);
+  ok(again === before, `${s.name}: back a second time (${again})`);
   adb(`shell am force-stop ${PKG}`); p = await open(); await sleep(6000);
   const fresh = await p(s.see);
   ok(fresh !== before, `${s.name}: fresh start after swiping away (${fresh})`);
