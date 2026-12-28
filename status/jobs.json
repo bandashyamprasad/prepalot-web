@@ -184,10 +184,10 @@
    "name": "Apps: IngreSense label bench"
   },
   "apps-kaalavartha-build.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-28T08:42:39Z",
-   "last_result": "ok",
-   "last_run": "2026-12-28T10:31:36Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-28T12:49:47Z",
+   "last_result": "failed",
+   "last_run": "2026-12-28T12:49:47Z",
    "last_success": "2026-12-28T10:31:36Z",
    "name": "Apps: Kaalavartha build"
   },
@@ -215,10 +215,10 @@
    "name": "Apps: Kaalavartha missions"
   },
   "apps-kaalavartha-packs-try.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-28T07:42:02Z",
-   "last_result": "ok",
-   "last_run": "2026-12-28T08:18:31Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2026-12-28T12:53:04Z",
+   "last_result": "failed",
+   "last_run": "2026-12-28T12:53:04Z",
    "last_success": "2026-12-28T08:18:31Z",
    "name": "Apps: Kaalavartha packs try"
   },
@@ -567,10 +567,10 @@
   },
   "current-affairs-pib.yml": {
    "expect_hours": 3,
-   "failures_in_a_row": 6,
-   "last_failure": "2026-12-28T12:37:13Z",
+   "failures_in_a_row": 7,
+   "last_failure": "2026-12-28T12:45:49Z",
    "last_result": "failed",
-   "last_run": "2026-12-28T12:37:13Z",
+   "last_run": "2026-12-28T12:45:49Z",
    "last_success": "2026-12-28T07:43:09Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
@@ -619,8 +619,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T12:36:29Z",
-   "last_success": "2026-12-28T12:36:29Z",
+   "last_run": "2026-12-28T12:41:03Z",
+   "last_success": "2026-12-28T12:41:03Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -757,5 +757,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T12:40:58Z"
+ "written_at": "2026-12-28T13:03:43Z"
 }
