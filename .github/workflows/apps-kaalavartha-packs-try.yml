@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: bandashyamprasad/kaalavartha
-          ref: relay-path
+          ref: relay-count
           token: ${{ secrets.APPS_REPO_TOKEN }}
           path: srv
           persist-credentials: false
