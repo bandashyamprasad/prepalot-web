@@ -45,7 +45,8 @@ const open = async () => {
   return page();
 };
 const killInBackground = async () => {
-  adb('shell input keyevent KEYCODE_HOME'); await sleep(4000);
+  // the web view writes what the page saved to disk a few seconds later, and Android does not close an app sooner than that
+  adb('shell input keyevent KEYCODE_HOME'); await sleep(12000);
   for (let i = 0; i < 10 && adb(`shell pidof ${PKG}`); i++) { adb(`shell am kill ${PKG}`); await sleep(1500); }
   ok(!adb(`shell pidof ${PKG}`), 'closed in the background');
 };
@@ -84,7 +85,7 @@ for (const s of SCREENS) {
   p = await page();
   if (s.first) { await p(s.first); await sleep(2000); }
   const home = await p(s.see);
-  await p(s.go); await sleep(6000);
+  await p(s.go); await sleep(2000); await p(`document.body.click()`); await sleep(4000); // a tap, as a person's own taps are what save
   const before = await p(s.see);
   ok(before !== undefined && before !== home, `${s.name}: left home (${before})`);
   if (s.look) console.log('screen: ' + await p(s.look));
@@ -95,8 +96,10 @@ for (const s of SCREENS) {
     let v = await p(s.see);
     if (v !== undefined) return v;
     console.log('no answer: ' + adb(`shell "dumpsys activity activities | grep -i ResumedActivity"`) + ' | pid ' + adb(`shell pidof ${PKG}`));
-    console.log('log: ' + adb(`logcat -d -t 600`).split('\n').filter((l) => /chromium|Capacitor|morcket|ANR|Renderer|died/i.test(l)).slice(-25).join('\nlog: '));
-    await sleep(5000); p = await page(); v = await p(s.see); console.log('asked again: ' + v); return v;
+    console.log('log: ' + adb(`logcat -d -b main,system,crash -t 3000`).split('\n').filter((l) => (l.includes(PKG) || /lowmemory|lmkd|AndroidRuntime|FATAL|Renderer|ANR in/i.test(l))).slice(-30).join('\nlog: '));
+    await sleep(5000);
+    try { p = await page(); v = await p(s.see); } catch (e) { console.log(e.message); p = await open(); await sleep(8000); v = undefined; }
+    console.log('asked again: ' + v); return v;
   };
   const after = await look();
   ok(after === before, `${s.name}: back after closing in the background (${after})`);

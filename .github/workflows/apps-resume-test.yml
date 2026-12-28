@@ -58,5 +58,6 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          ram-size: 4096M
           disable-animations: true
           script: adb install -g /tmp/app.apk && node web/apps/resume-test/drive.mjs
