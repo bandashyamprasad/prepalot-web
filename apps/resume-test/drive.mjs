@@ -80,6 +80,45 @@ const SCREENS = {
   }],
 }[APP];
 
+// Stress: many closes and reopenings, to catch the app going back to the phone's home screen. LOOPS = how many per app.
+const why = () => adb(`logcat -d -b main,system,crash,events -t 6000`).split('\n').filter((l) => (l.includes(PKG) || /am_proc_died|am_kill|wm_finish|am_crash|am_anr|lmkd|lowmemory|AndroidRuntime|FATAL|SIGSEGV|Renderer|chromium.*(crash|kill)/i.test(l)) && !/am_pss|am_uid|wm_on_paused/.test(l)).slice(-60).map((l) => 'log: ' + l.slice(0, 260)).join('\n');
+async function stress(loops) {
+  let p = await open(); await sleep(4000);
+  let drops = 0, lost = 0, done = 0;
+  const each = Math.ceil(loops / SCREENS.length);
+  for (const s of SCREENS) {
+    p = await page();
+    if (s.first) { await p(s.first); await sleep(2000); }
+    await p(s.go); await sleep(2000); await p(`window.dispatchEvent(new Event('scroll'))`); await sleep(4000);
+    let before = await p(s.see);
+    for (let i = 1; i <= each; i++) {
+      const wait = i % 2 ? 12000 : 6000; // a longer and a shorter time away
+      adb('shell input keyevent KEYCODE_HOME'); await sleep(wait);
+      for (let k = 0; k < 10 && adb(`shell pidof ${PKG}`); k++) { adb(`shell am kill ${PKG}`); await sleep(1500); }
+      adb('logcat -b all -c');
+      const out = adb(`shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n ${PKG}/${PKG}.MainActivity`);
+      const seen = [];
+      for (const t of [3000, 6000, 8000, 8000]) { await sleep(t); seen.push(front().includes(PKG) && !!adb(`shell pidof ${PKG}`)); }
+      done++;
+      let after;
+      if (seen.every(Boolean)) { try { p = await page(); after = await p(s.see); } catch (e) { console.log(e.message); } }
+      if (!seen.every(Boolean) || after === undefined) {
+        drops++;
+        console.log(`DROP ${s.name} #${i}: in front at 3/9/17/25s = ${seen.join()} | pid ${adb(`shell pidof ${PKG}`)} | ${front()}\nstart: ${out.replace(/\s+/g, ' ')}`);
+        console.log(why());
+        p = await open(); await sleep(8000);
+        await p(s.go); await sleep(2000); await p(`window.dispatchEvent(new Event('scroll'))`); await sleep(4000); before = await p(s.see);
+      } else if (after !== before) {
+        lost++; console.log(`LOST ${s.name} #${i} after ${wait / 1000}s away: ${after} instead of ${before}`);
+        await p(s.go); await sleep(2000); await p(`window.dispatchEvent(new Event('scroll'))`); await sleep(4000); before = await p(s.see);
+      } else console.log(`ok ${s.name} #${i} (${wait / 1000}s away)`);
+    }
+    adb(`shell am force-stop ${PKG}`); p = await open(); await sleep(6000);
+  }
+  console.log(`${APP}: STRESS ${done} reopenings, ${drops} drops, ${lost} screens lost`); process.exit(drops || lost ? 1 : 0);
+}
+if (+process.env.LOOPS) await stress(+process.env.LOOPS);
+
 let p = await open(); await sleep(4000);
 for (const s of SCREENS) {
   p = await page();

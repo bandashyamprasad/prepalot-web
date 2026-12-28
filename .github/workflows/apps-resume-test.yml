@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       ref: { description: "Branch to test in each app", required: true, default: resume-where-left }
+      loops: { description: "0 for the normal check, or how many times to close and reopen each app", default: "0" }
       repos: { description: "JSON list of app repositories", required: true, default: '["market-replay","ride-tracker","label-reader","mantra-helper"]' }
 permissions:
   contents: read
@@ -53,6 +54,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         env:
           APP: ${{ matrix.repo }}
+          LOOPS: ${{ inputs.loops }}
         with:
           api-level: 34
           target: google_apis
