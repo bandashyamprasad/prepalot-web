@@ -78,7 +78,10 @@ for (const s of SCREENS) {
   if (s.look) console.log('screen: ' + await p(s.look));
   await killInBackground();
   p = await open(); await sleep(8000);
-  const after = await p(s.see);
+  const state = `JSON.stringify([location.pathname, Math.round(performance.now()/1000), document.readyState, Object.keys(localStorage).filter(k=>/reopen/.test(k)).map(k=>k+'='+localStorage.getItem(k).slice(0,120))])`;
+  console.log('after reopening: ' + await p(state));
+  let after = await p(s.see);
+  if (after === undefined) { console.log('no answer yet, asking again'); await sleep(10000); p = await page(); console.log('after waiting: ' + await p(state)); after = await p(s.see); }
   ok(after === before, `${s.name}: back after closing in the background (${after})`);
   // and once more, without touching anything in between
   await killInBackground(); p = await open(); await sleep(8000);
