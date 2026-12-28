@@ -18,6 +18,7 @@ async function page() {
           const ws = new WebSocket(t.webSocketDebuggerUrl);
           await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
           let id = 0; const waits = new Map();
+          ws.onclose = () => console.log('devtools connection closed');
           ws.onmessage = (m) => { const d = JSON.parse(m.data); waits.get(d.id)?.(d); };
           return (expr) => new Promise((r) => {
             const n = ++id, timer = setTimeout(() => r(undefined), 20000);
@@ -78,14 +79,19 @@ for (const s of SCREENS) {
   if (s.look) console.log('screen: ' + await p(s.look));
   await killInBackground();
   p = await open(); await sleep(8000);
-  const state = `JSON.stringify([location.pathname, Math.round(performance.now()/1000), document.readyState, Object.keys(localStorage).filter(k=>/reopen/.test(k)).map(k=>k+'='+localStorage.getItem(k).slice(0,120))])`;
-  console.log('after reopening: ' + await p(state));
-  let after = await p(s.see);
-  if (after === undefined) { console.log('no answer yet, asking again'); await sleep(10000); p = await page(); console.log('after waiting: ' + await p(state)); after = await p(s.see); }
+  // if the page does not answer, say what the phone was doing and ask again on a new connection
+  const look = async () => {
+    let v = await p(s.see);
+    if (v !== undefined) return v;
+    console.log('no answer: ' + adb(`shell "dumpsys activity activities | grep -i ResumedActivity"`) + ' | pid ' + adb(`shell pidof ${PKG}`));
+    console.log('log: ' + adb(`logcat -d -t 600`).split('\n').filter((l) => /chromium|Capacitor|morcket|ANR|Renderer|died/i.test(l)).slice(-25).join('\nlog: '));
+    await sleep(5000); p = await page(); v = await p(s.see); console.log('asked again: ' + v); return v;
+  };
+  const after = await look();
   ok(after === before, `${s.name}: back after closing in the background (${after})`);
   // and once more, without touching anything in between
   await killInBackground(); p = await open(); await sleep(8000);
-  const again = await p(s.see);
+  const again = await look();
   ok(again === before, `${s.name}: back a second time (${again})`);
   adb(`shell am force-stop ${PKG}`); p = await open(); await sleep(6000);
   const fresh = await p(s.see);
