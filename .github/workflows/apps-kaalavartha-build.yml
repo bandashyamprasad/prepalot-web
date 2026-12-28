@@ -225,9 +225,10 @@ jobs:
           VERSION_CODE: ${{ steps.meta.outputs.code }}
           VERSION_NAME: ${{ steps.meta.outputs.vname }}
         # The bundle holds the packs beside the app. A phone that didn't get the app from Google Play can't fetch them, so the test APK and the
-        # debug one are built once more with everything inside (-PkvAll=1). The debug bundle is for the emulator only.
+        # debug one are built once more with everything inside (-PkvAll=1). Only then does the page that opens every mission go in: the bundle for Play is finished by then.
+        # The debug bundle is for the emulator only.
         run: |
-          { ./gradlew --no-daemon -q bundleRelease ${{ inputs.verify && 'bundleDebug' || '' }} && ./gradlew --no-daemon -q assembleRelease ${{ inputs.verify && 'assembleDebug' || '' }} -PkvAll=1; } > "$RUNNER_TEMP/gradle.log" 2>&1 || {
+          { ./gradlew --no-daemon -q bundleRelease ${{ inputs.verify && 'bundleDebug' || '' }} && { [ ! -f ../tools/ci/test_apk.mjs ] || node ../tools/ci/test_apk.mjs app/src/main/assets/public; } && ./gradlew --no-daemon -q assembleRelease ${{ inputs.verify && 'assembleDebug' || '' }} -PkvAll=1; } > "$RUNNER_TEMP/gradle.log" 2>&1 || {
             mkdir -p "$GITHUB_WORKSPACE/out" && cp "$RUNNER_TEMP/gradle.log" "$GITHUB_WORKSPACE/out/gradle.log"
             echo "::error::The Android build failed. The full messages are in gradle.log in private storage"; exit 1; }
       - name: Check the AAB and make the test APK from it
@@ -265,6 +266,12 @@ jobs:
               java -jar bundletool.jar dump manifest --bundle="$AAB" --module="$p" > pack.txt; grep -q 'on-demand' pack.txt || { echo "::error::A pack is not on demand"; exit 1; }
             done
             echo "$(ls game/packs | wc -l) packs in the bundle, all on demand"
+            # the page that opens every mission is in the test APK and nowhere in the bundle
+            if [ -f game/tools/ci/test_apk.mjs ]; then
+              mkdir -p "$RUNNER_TEMP/aabx"; unzip -q -o "$AAB" -d "$RUNNER_TEMP/aabx"; node game/tools/ci/test_apk.mjs "$RUNNER_TEMP/aabx" --none > none.txt || { echo "::error::The bundle for Google Play has the test page in it"; exit 1; }; rm -rf "$RUNNER_TEMP/aabx"
+              unzip -l game/android/app/build/outputs/apk/release/app-release.apk | grep -q 'js/test_open.js' || { echo "::error::The test APK has no test page"; exit 1; }
+              echo "The page that opens every mission: in the test APK, not in the bundle"
+            fi
             # for the emulator: the debug app with its packs beside it, which bundletool can put on a phone without Google Play. Not kept
             DAB=$(ls game/android/app/build/outputs/bundle/debug/*.aab 2> /dev/null || true)
             [ -z "$DAB" ] || java -jar bundletool.jar build-apks --local-testing --bundle="$DAB" --output="$RUNNER_TEMP/local.apks" --ks="$RUNNER_TEMP/upload.jks" --ks-pass="file:$RUNNER_TEMP/ks.txt" --ks-key-alias="$KSA" --key-pass="file:$RUNNER_TEMP/key.txt" > /dev/null
