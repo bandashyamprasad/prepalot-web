@@ -187,8 +187,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T08:42:39Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T09:34:09Z",
-   "last_success": "2026-12-28T09:34:09Z",
+   "last_run": "2026-12-28T10:31:36Z",
+   "last_success": "2026-12-28T10:31:36Z",
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-dates.yml": {
@@ -567,10 +567,10 @@
   },
   "current-affairs-pib.yml": {
    "expect_hours": 3,
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-28T09:49:28Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-28T10:33:03Z",
    "last_result": "failed",
-   "last_run": "2026-12-28T09:49:28Z",
+   "last_run": "2026-12-28T10:33:03Z",
    "last_success": "2026-12-28T07:43:09Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
@@ -619,8 +619,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T10:27:07Z",
-   "last_success": "2026-12-28T10:27:07Z",
+   "last_run": "2026-12-28T10:31:20Z",
+   "last_success": "2026-12-28T10:31:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -757,5 +757,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T10:31:16Z"
+ "written_at": "2026-12-28T10:33:22Z"
 }
