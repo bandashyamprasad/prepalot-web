@@ -35,7 +35,8 @@ async function page() {
 const front = () => adb(`shell "dumpsys activity activities | grep -i topResumedActivity"`);
 const open = async () => {
   for (let i = 0; i < 4; i++) {
-    const out = adb(`shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+    // what a tap on the icon sends (monkey was used before, and its random events could send the app away again)
+    const out = adb(`shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n ${PKG}/${PKG}.MainActivity`);
     await sleep(9000);
     if (front().includes(PKG)) return page();
     console.log(`not in front after launch ${i + 1}: ${out.slice(-200)} | ${front()} | pid ${adb(`shell pidof ${PKG}`)}`);
