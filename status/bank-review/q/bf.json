@@ -1,1 +1,1 @@
-{"gk_org_0154":{"at":"2026-12-27T12:54:58Z","c":"repaired_waiting","e":"xat","m":[["nemotron-3.5-super-vl","opt_02",0.97],["nemotron-3.5-lightning","opt_02",0.9]],"n":"Changed after this result (Models agree with each other, not with the key: 2 of 2 models chose B (\"2014\"); the key is D (\"2015\").). Waiting for its re-review."}}
+{"gk_org_0154":{"at":"2026-12-28T11:32:50Z","c":"key_differs_agreed","e":"rrb","m":[["nemotron-3.5-super-vl","opt_02",0.9],["nemotron-3.5-lightning","opt_02",0.99]],"n":"2 of 2 models chose B (\"2014\"); the key is D (\"2015\")."}}

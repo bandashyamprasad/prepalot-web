@@ -1,1 +1,1 @@
-{"dilr_1627_q3":{"at":"2026-12-23T15:24:51Z","c":"repaired_waiting","e":"nmat","m":[["nemotron-3.5-super-vl","needs_figure",0.0]],"n":"Changed after this result (The question needs a figure, table or graph the model was not given: 1 of 1 models: Missing network diagram: edge capacities and topology are not provided.). Waiting for its re-review."}}
+{"dilr_1627_q3":{"at":"2026-12-28T10:43:00Z","c":"needs_figure","e":"cat","m":[["nemotron-3.5-super-vl","needs_figure",0.0]],"n":"1 of 1 models: Edge capacities (arrows) are not provided; only the node-capacity table is given."}}
