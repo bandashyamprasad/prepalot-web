@@ -25,3 +25,8 @@ swara/1.0.155
 # Kaalavartha, final build for Play (label-reader-data)
 kaalavartha/1.0.118
 swara/1.0.159
+# Sent to the Play closed test, 27 and 28 Dec 2026
+cruixo/vc179
+swara/1.0.163
+morcket/1.0.138
+ingresense/1.0.163
