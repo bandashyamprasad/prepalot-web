@@ -22,7 +22,7 @@ When something looks wrong the run turns red, the last good dates stay, and the 
 (Actions tab, or R2 `prepalot-store/logs/apps-kaalavartha-dates/`). The same list is in `dates.json`.
 
 ## Change something
-- Which sources, how many days an event runs, and which festival is bigger: `tables.py`.
+- Which sources, how many days an event runs, and which festival is bigger: `tables.py`. The ones made with `small(...)` take the days the big ones leave, one with `beside=True` may run next to another. A festival that this table doesn't know yet runs on the dates built into the game.
 - A country's national day: the lines under `_FIXED` in `tables.py`.
 - Test without network: `pip install holidays`, then `python test_dates.py`.
 - See what a run would change without publishing: Actions tab, this job, Run workflow, tick "Only show what would change".

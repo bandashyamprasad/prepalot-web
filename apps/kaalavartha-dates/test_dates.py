@@ -23,8 +23,13 @@ assert row(a, "newyear-2027") == ("2026-12-31", "2027-01-06")
 assert row(a, "christmas-2027") == ("2027-12-21", "2027-12-27")
 assert row(a, "hanukkah-2027") == ("2027-12-28", "2027-12-30"), row(a, "hanukkah-2027")   # between Christmas and New Year
 assert any(x["day"] == "2027-07-04" and x["countries"] == ["US"] for x in a["national"])
-# no two overlap
-w = a["when"]; assert all(w[i][3] < w[i + 1][2] for i in range(len(w) - 1)), w
+# no two overlap, but for those that may stand beside another
+w = [x for x in a["when"] if not FESTIVALS[x[0]].get("beside")]; assert all(w[i][3] < w[i + 1][2] for i in range(len(w) - 1)), w
+# the small ones come from the calendar alone, take no day from a big one, and are never longer than a week
+assert row(a, "nowruz-2027") == ("2027-03-18", "2027-04-03") and row(a, "thanks-2027") == ("2027-11-20", "2027-11-26") and row(a, "janxmas-2027") == ("2027-01-07", "2027-01-12"), a["when"]
+assert [str(easter(y)) for y in (2027, 2028, 2029, 2038)] == ["2027-03-28", "2028-04-16", "2029-04-01", "2038-04-25"]
+assert all((D(x[3]) - D(x[2])).days < 7 for x in w if FESTIVALS[x[0]].get("small"))
+near = run(base + [("IN", "2027-02-20", "Eid al-Adha"), ("SG", "2027-02-20", "Eid al-Adha"), ("indian", "2027-02-20", "Bakrid")]); assert row(near, "eidadha-2027") == ("2027-02-18", "2027-02-24") and row(near, "tongues-2027")[0] == "2027-02-25", near["when"]
 # moon: the day moves by one, the event follows while it is far away
 later = [("IN", "2027-03-11", "Eid al-Fitr") if d == ("IN", "2027-03-10", "Eid al-Fitr") else d for d in base]
 later = [("indian", "2027-03-11", "Eid al-Fitr") if d[0] == "indian" and "Eid" in d[2] else d for d in later]

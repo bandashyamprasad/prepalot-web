@@ -1,7 +1,11 @@
 # What dates.py looks for. FESTIVALS is in order of size: when two clash, the one further down gives way.
-# ids are the ones in the game (site/js/rewards/events.js). window = (days before, days after) the main day.
+# ids are the ones in the game (site/js/rewards/events.js and js/events/more/). window = (days before, days after) the main day.
 def fest(season, window=(3, 3), lib=(), google=(), **more):
     return {"season": season, "window": window, "lib": list(lib), "google": list(google), **more}
+
+def small(season, window, fixed=None, **more):
+    return fest(season, window, more.pop("lib", ()), more.pop("google", ()), small=True, **({"fixed": fixed} if fixed else {}), **{"most": 7, **more})
+
 
 IN = "indian"
 FESTIVALS = {
@@ -27,6 +31,32 @@ FESTIVALS = {
     "buddha": fest(("04-25", "06-05"), (3, 3), [("IN", r"Buddha Purnima")], [(IN, r"Buddha Purnima|Vesak")]),
     # eight evenings; may open late when a bigger festival has its first days
     "hanukkah": fest(("11-25", "12-31"), (0, 7), [("IL", r"^Hanukkah")], [("jewish", r"^(Chanukah|Hanukkah)")], core=8),
+    # Smaller ones (28 December 2026). small: they only get days that are left when all those above have theirs, and at most `most` of them.
+    # beside: it may run next to another festival, so it keeps its own days and takes none away. core: so many days on which it may begin.
+    # easter: days from Easter Sunday. nth: (month, weekday with Monday 0, which one).
+    "nowruz": small(("03-21", "03-21"), (3, 13), "03-21", beside=True, most=17),
+    "carnival": small(("02-03", "03-09"), (4, 14), easter=-47, core=10),
+    "roshhashanah": small(("09-05", "10-05"), (4, 3), lib=[("IL", r"^Rosh Hashanah")], google=[("jewish", r"^Rosh Hashana")], core=2),
+    "dragonboat": small(("05-28", "06-25"), (2, 4), lib=[("CN", r"^Dragon Boat Festival")], google=[("china", r"^Dragon Boat Festival(?!.*holiday)")], core=5),
+    "midautumn": small(("09-08", "10-08"), (3, 5), lib=[("CN", r"^Mid-Autumn Festival")], google=[("china", r"^Mid-?Autumn Festival(?!.*holiday)")], core=5),
+    "janmashtami": small(("08-10", "09-12"), (3, 3), lib=[("IN", r"^Janmashtami")], google=[(IN, r"^Janmashtami(?!.*Smart)")], core=3),
+    "thanks": small(("11-22", "11-28"), (5, 1), nth=(11, 3, 4), beside=True),
+    "halloween": small(("10-31", "10-31"), (6, 1), "10-31", beside=True),
+    "muertos": small(("11-02", "11-02"), (1, 5), "11-02", beside=True),
+    "lucia": small(("12-13", "12-13"), (3, 2), "12-13", beside=True),
+    "mayday": small(("05-01", "05-01"), (2, 3), "05-01", core=3),
+    "children": small(("05-05", "05-05"), (0, 9), "05-05", core=8),
+    "midsummer": small(("06-24", "06-24"), (3, 3), "06-24"),
+    "earthday": small(("04-22", "04-22"), (2, 4), "04-22", core=4),
+    "tanabata": small(("07-07", "07-07"), (3, 3), "07-07"),
+    "chessday": small(("07-20", "07-20"), (3, 3), "07-20"),
+    "friendship": small(("07-30", "07-30"), (1, 7), "07-30", core=5),
+    "harvest": small(("10-16", "10-16"), (8, 8), "10-16", core=8),
+    "tongues": small(("02-21", "02-21"), (3, 8), "02-21", core=9),
+    "wildlife": small(("03-03", "03-03"), (2, 14), "03-03", core=13),
+    "janxmas": small(("01-07", "01-07"), (0, 5), "01-07"),
+    "snowweek": small(("01-22", "01-22"), (2, 3), "01-22"),
+    "firstrain": small(("06-01", "06-01"), (2, 6), "06-01", core=6),
 }
 
 # One day a country: its independence day, or its national day where that is the big one. "MM-DD", or None when it moves

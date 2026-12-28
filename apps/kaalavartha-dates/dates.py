@@ -78,12 +78,29 @@ def season(f, year):
     return D(f"{year}-{lo}"), D(f"{year}-{hi}")
 
 
+def easter(y):
+    """Easter Sunday of the western churches (the rule of 1582, as worked out by Meeus)."""
+    a, b, c = y % 19, y // 100, y % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    return dt.date(y, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+
+
+def nth(y, month, weekday, n):
+    d = dt.date(y, month, 1)
+    return d + ((weekday - d.weekday()) % 7 + 7 * (n - 1)) * day
+
+
 def look_up(src, fid, f, year):
     """-> (main day, other days seen, status info) or None when no source has it."""
     lo, hi = season(f, year)
     seen = []   # [source, date, unsure]
     if "fixed" in f:
         d = D(f"{year}-{f['fixed']}")
+        return d, [], {"status": "confirmed", "sources": {"calendar": str(d)}}
+    if "easter" in f or "nth" in f:
+        d = easter(year) + f["easter"] * day if "easter" in f else nth(year, *f["nth"])
         return d, [], {"status": "confirmed", "sources": {"calendar": str(d)}}
     for cc, pat in f.get("lib", []):
         hit = first(src.lib(cc, year), pat, lo, hi)
@@ -148,9 +165,9 @@ def festivals(src, old, today, problems):
     return rows
 
 
-def fit(rows, today):
-    """No two festivals overlap. Begun ones stay as they are. Then every festival first gets a few days around its own
-    day, biggest first, and after that each grows into what is still free. -> (when rows, clashes)"""
+def fit(rows, today, old=()):
+    """No two festivals overlap, but for those marked beside. Begun ones stay as they are. Then every
+    festival first gets a few days around its own day, biggest first, and after that each grows into what is still free. -> (when rows, clashes)"""
     order = list(FESTIVALS)                                # biggest first
     begun = [k for k, r in rows.items() if D(r["from"]) <= today + FREEZE_DAYS * day]
     rest = sorted((k for k in rows if k not in begun), key=lambda k: (order.index(rows[k]["festival"]), rows[k]["from"]))
@@ -159,44 +176,58 @@ def fit(rows, today):
     def free(d):
         return d not in taken
 
+    def marked(k, what):
+        return FESTIVALS[rows[k]["festival"]].get(what)
+
     def claim(k, a, b):
         got[k] = [a, b]
         for i in range((b - a).days + 1):
             taken[a + i * day] = k
 
-    for k in begun:
-        claim(k, D(rows[k]["from"]), D(rows[k]["to"]))
-    for k in rest:                                         # the heart of each one
-        r = rows[k]
-        frm, to, main = D(r["from"]), D(r["to"]), D(r["day"])
-        core = [main + i * day for i in range(FESTIVALS[r["festival"]].get("core", 1))]
-        open_ = [d for d in core if frm <= d <= to and free(d)]
-        # one with several days of its own starts where no bigger festival wants to be, if it can
-        start = next((d for d in open_ if len(core) > 1 and not any(x <= d <= y for x, y in wanted)), open_[0] if open_ else None)
-        wanted.append((frm, to))
-        if start is None:
-            clashes.append(f"{k}: left out, its days are taken by a bigger festival")
-            continue
-        a = b = start
-        if a - day >= frm and free(a - day) and len(core) == 1:
-            a -= day
-        while (b - a).days < 2 and b + day <= to and free(b + day):
-            b += day
-        claim(k, a, b)
-    for k in rest:                                         # then the rest of its days
-        if k not in got:
-            continue
-        frm, to = D(rows[k]["from"]), D(rows[k]["to"])
-        a, b = got[k]
-        while a - day >= frm and free(a - day):
-            a -= day
-            taken[a] = k
-        while b + day <= to and free(b + day):
-            b += day
-            taken[b] = k
-        got[k] = [a, b]
-        if (a, b) != (frm, to):
-            clashes.append(f"{k}: now {a} to {b} instead of {frm} to {to}")
+    was = {f"{w[0]}-{w[1]}": (D(w[2]), D(w[3])) for w in old}
+    for k in begun:                                        # with the days the list gave them, not all they once wished for
+        a, b = was.get(k) or (D(rows[k]["from"]), D(rows[k]["to"]))
+        if marked(k, "beside"):
+            got[k] = [a, b]
+        else:
+            claim(k, a, b)
+    for k in rest:
+        if marked(k, "beside"):
+            got[k] = [D(rows[k]["from"]), D(rows[k]["to"])]
+    rest = [k for k in rest if k not in got]
+    for group in ([k for k in rest if not marked(k, "small")], [k for k in rest if marked(k, "small")]):
+        for k in group:                                       # the heart of each one
+            r = rows[k]
+            frm, to, main = D(r["from"]), D(r["to"]), D(r["day"])
+            core = [main + i * day for i in range(FESTIVALS[r["festival"]].get("core", 1))]
+            open_ = [d for d in core if frm <= d <= to and free(d)]
+            # one with several days of its own starts where no bigger festival wants to be, if it can
+            start = next((d for d in open_ if len(core) > 1 and not any(x <= d <= y for x, y in wanted)), open_[0] if open_ else None)
+            wanted.append((frm, to))
+            if start is None:
+                clashes.append(f"{k}: left out, its days are taken by a bigger festival")
+                continue
+            a = b = start
+            if a - day >= frm and free(a - day) and len(core) == 1:
+                a -= day
+            while (b - a).days < 2 and b + day <= to and free(b + day):
+                b += day
+            claim(k, a, b)
+        for k in group:                                        # then the rest of its days
+            if k not in got:
+                continue
+            frm, to = D(rows[k]["from"]), D(rows[k]["to"])
+            a, b = got[k]
+            most = FESTIVALS[rows[k]["festival"]].get("most", 99)
+            while a - day >= frm and free(a - day) and (b - a).days + 1 < most:
+                a -= day
+                taken[a] = k
+            while b + day <= to and free(b + day) and (b - a).days + 1 < most:
+                b += day
+                taken[b] = k
+            got[k] = [a, b]
+            if (a, b) != (frm, to) and (b - a).days + 1 < most:
+                clashes.append(f"{k}: now {a} to {b} instead of {frm} to {to}")
     when = [[rows[k]["festival"], rows[k]["year"], str(a), str(b)] for k, (a, b) in got.items()]
     return sorted(when, key=lambda w: w[2]), sorted(clashes)
 
@@ -231,7 +262,7 @@ def build(src, old, today, now):
     problems = []
     rows = festivals(src, old.get("rows", {}), today, problems)
     nat = national(src, {x["day"]: x["countries"] for x in old.get("national", [])}, today, problems)
-    when, clashes = fit(rows, today)
+    when, clashes = fit(rows, today, old.get("when", ()))
     info = {k: {x: r[x] for x in ("day", "status", "sources")} for k, r in sorted(rows.items())}
     out = {"v": 1, "made": now, "when": when, "info": info,
            "national": [{"day": d, "countries": c} for d, c in nat.items()],
