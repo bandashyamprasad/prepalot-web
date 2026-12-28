@@ -1,0 +1,90 @@
+// Puts an app on a screen away from home, closes it the way Android does (in the background), opens it again and
+// checks that the screen is still there. Then swipes it away (force-stop) and checks that it starts fresh.
+import { execSync } from 'node:child_process';
+const APP = process.env.APP, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const adb = (c) => { try { return execSync('adb ' + c, { encoding: 'utf8', timeout: 60000 }).trim(); } catch (e) { return ''; } };
+const PKG = { 'market-replay': 'in.morcket.app', 'ride-tracker': 'in.cruixo.app', 'label-reader': 'in.ingresense.app', 'mantra-helper': 'in.swarashuddhi.app' }[APP];
+let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
+
+async function page() {
+  for (let i = 0; i < 60; i++) {
+    const pid = adb(`shell pidof ${PKG}`).split(' ')[0];
+    if (pid) {
+      adb(`forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);
+      try {
+        const list = await (await fetch('http://127.0.0.1:9222/json')).json();
+        const t = list.find((x) => x.type === 'page' && x.webSocketDebuggerUrl);
+        if (t) {
+          const ws = new WebSocket(t.webSocketDebuggerUrl);
+          await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+          let id = 0; const waits = new Map();
+          ws.onmessage = (m) => { const d = JSON.parse(m.data); waits.get(d.id)?.(d); };
+          return (expr) => new Promise((r) => {
+            const n = ++id, timer = setTimeout(() => r(undefined), 20000);
+            waits.set(n, (d) => { clearTimeout(timer); if (d.result?.exceptionDetails) console.log('page error: ' + (d.result.exceptionDetails.exception?.description || d.result.exceptionDetails.text)); r(d.result?.result?.value); });
+            ws.send(JSON.stringify({ id: n, method: 'Runtime.evaluate', params: { expression: expr, returnByValue: true, awaitPromise: true } }));
+          });
+        }
+      } catch { }
+    }
+    await sleep(1000);
+  }
+  throw new Error('the app page was not reachable');
+}
+const open = async () => { adb(`shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(9000); return page(); };
+const killInBackground = async () => {
+  adb('shell input keyevent KEYCODE_HOME'); await sleep(4000);
+  for (let i = 0; i < 10 && adb(`shell pidof ${PKG}`); i++) { adb(`shell am kill ${PKG}`); await sleep(1500); }
+  ok(!adb(`shell pidof ${PKG}`), 'closed in the background');
+};
+
+// Each screen: "go" leaves home and returns nothing; "see" describes what is on the screen.
+const SCREENS = {
+  'market-replay': [{
+    name: 'Learn tab', go: `document.getElementById('splash')?.remove(); document.querySelector('nav button[data-tab="learn"]').click()`,
+    see: `document.querySelector('.tab.on')?.id || 'home'`,
+  }, {
+    name: 'calculator with a typed value', go: `document.querySelector('nav button[data-tab="calc"]')?.click(); (()=>{const e=document.querySelector('#cbody input'); e.value='4321'; e.dispatchEvent(new Event('input',{bubbles:true}))})()`,
+    see: `(document.querySelector('.tab.on')?.id || 'home') + ' ' + document.querySelector('#cbody input')?.value`,
+  }],
+  'mantra-helper': [{
+    name: 'Songs tab', first: `(()=>{const b=document.querySelector('#ask [data-s="iast"]'); if(b)b.click()})()`,
+    go: `[...document.querySelectorAll('nav a, nav button')].find(e=>/songs/i.test(e.textContent)).click()`,
+    see: `location.hash + ' ' + (document.querySelector('#app h1,#app h2')?.textContent || '')`,
+  }],
+  'label-reader': [{
+    name: 'a checked list', go: `document.getElementById('splash')?.remove(); document.getElementById('cta-type').click(); document.getElementById('paste').value='INGREDIENTS: Sugar, Peanut oil, Preservative (INS 211)'; document.getElementById('paste').dispatchEvent(new Event('input',{bubbles:true})); document.getElementById('check').click()`,
+    see: `[!document.getElementById('cta-type'), /peanut/i.test(document.body.innerText)].join()`,
+  }, {
+    name: 'Guides tab', go: `location.hash='#guides'`, see: `location.hash`,
+  }],
+  'ride-tracker': [{
+    name: 'a past trip journal', go: `localStorage.setItem('crx-trips', JSON.stringify([{c:'OLD123',token:'t',name:'Asha',role:'Captain',label:'Coorg',t:Date.now()-9e7}])); Days.home(); Days.journal('OLD123')`,
+    see: `[!document.getElementById('sheet').hidden, document.querySelector('#sheet h3')?.dataset.at].join()`,
+  }, {
+    name: 'planner with two places', go: `Trip.close(); Plan.resume({mode:'ab',look:0,s:{lat:12.9,lng:77.5,name:'Home gate'},e:{lat:12.97,lng:77.59,name:'Lalbagh gate'},w:[]})`,
+    see: `JSON.stringify(Plan.state()?.e?.name || null)`,
+  }],
+}[APP];
+
+let p = await open(); await sleep(4000);
+for (const s of SCREENS) {
+  p = await page();
+  if (s.first) { await p(s.first); await sleep(2000); }
+  const home = await p(s.see);
+  await p(s.go); await sleep(6000);
+  const before = await p(s.see);
+  ok(before !== undefined && before !== home, `${s.name}: left home (${before})`);
+  await killInBackground();
+  p = await open(); await sleep(8000);
+  const after = await p(s.see);
+  ok(after === before, `${s.name}: back after closing in the background (${after})`);
+  // and once more, without touching anything in between
+  await killInBackground(); p = await open(); await sleep(8000);
+  ok((await p(s.see)) === before, `${s.name}: back a second time`);
+  adb(`shell am force-stop ${PKG}`); p = await open(); await sleep(6000);
+  const fresh = await p(s.see);
+  ok(fresh !== before, `${s.name}: fresh start after swiping away (${fresh})`);
+}
+const crash = adb(`logcat -d -b crash`); ok(!crash.includes(PKG), 'no crash' + (crash.includes(PKG) ? '\n' + crash.slice(-3000) : ''));
+console.log(`${APP}: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
