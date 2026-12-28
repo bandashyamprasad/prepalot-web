@@ -343,8 +343,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T03:30:07Z",
-   "last_success": "2026-12-28T03:30:07Z",
+   "last_run": "2026-12-28T03:52:48Z",
+   "last_success": "2026-12-28T03:52:48Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-pinakl-prepalot-key.yml": {
@@ -413,10 +413,10 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-resume-test.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-28T03:45:49Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-28T03:58:06Z",
    "last_result": "failed",
-   "last_run": "2026-12-28T03:45:49Z",
+   "last_run": "2026-12-28T03:58:06Z",
    "last_success": "2026-12-28T03:30:33Z",
    "name": "Apps: reopen test"
   },
@@ -501,8 +501,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-28T02:40:40Z",
-   "last_success": "2026-12-28T02:40:40Z",
+   "last_run": "2026-12-28T04:23:53Z",
+   "last_success": "2026-12-28T04:23:53Z",
    "name": "Apps: timer"
   },
   "audio-recover.yml": {
@@ -562,8 +562,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T03:22:44Z",
-   "last_success": "2026-12-28T03:22:44Z",
+   "last_run": "2026-12-28T03:53:29Z",
+   "last_success": "2026-12-28T03:53:29Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -611,8 +611,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T03:33:29Z",
-   "last_success": "2026-12-28T03:33:29Z",
+   "last_run": "2026-12-28T03:52:47Z",
+   "last_success": "2026-12-28T03:52:47Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -627,8 +627,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-27T22:25:40Z",
-   "last_success": "2026-12-27T22:25:40Z",
+   "last_run": "2026-12-28T04:00:38Z",
+   "last_success": "2026-12-28T04:00:38Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -749,5 +749,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T03:52:36Z"
+ "written_at": "2026-12-28T04:24:43Z"
 }
