@@ -1,5 +1,4 @@
-# On this branch only: looks whether the key that publishes Kaalavartha can also see Cloudflare's relay (TURN) and its counter.
-# It reads and changes nothing. The log is public, so it prints numbers and yes or no, never a key, an id or a name.
+# On this branch only: tries the keys for Cloudflare's relay (TURN) and its counter. It asks for one relay key that is good for a minute and doesn't use it. The log is public, so it prints numbers and yes or no, never a key, an id or a name.
 name: "Apps: Kaalavartha packs try"
 on:
   workflow_dispatch:
@@ -10,13 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      T: ${{ secrets.APPS_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+      T: ${{ secrets.KAALAVARTHA_RELAY_COUNT_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      K: ${{ secrets.KAALAVARTHA_TURN_KEY_ID }}
+      S: ${{ secrets.KAALAVARTHA_TURN_KEY_SECRET }}
     steps:
       - name: Look
         run: |
-          C=https://api.cloudflare.com/client/v4
-          s=$(curl -s -o a.json -w '%{http_code}' -H "Authorization: Bearer $T" "$C/accounts/$A/calls/turn_keys"); echo "relay keys: answer $s, how many: $(jq -r '(.result // []) | length' a.json), code: $(jq -r '[.errors[]?.code] | join(",")' a.json)"
+          for v in K S T; do x="${!v}"; [ -n "$x" ] && echo "$v is there, spaces or line ends in it: $([[ "$x" =~ [[:space:]] ]] && echo yes || echo no)" || echo "$v is missing"; done
+          [ "$K" = "$S" ] && echo "K and S are the same"
+          s=$(curl -s -o c.json -w '%{http_code}' -X POST -H "Authorization: Bearer $S" -H 'content-type: application/json' -d '{"ttl":60}' "https://rtc.live.cloudflare.com/v1/turn/keys/$K/credentials/generate-ice-servers"); echo "relay: answer $s, addresses: $(jq -r '[.iceServers[]? | select(.username) | .urls | if type=="array" then .[] else . end | sub("turns?:[^:]*:";":")] | join(" ")' c.json 2>/dev/null)"
           D=$(date -u +%F); M=$(date -u +%Y-%m-01); H=$(date -u -d '3 hours ago' +%FT%TZ)
           Q="{ viewer { accounts(filter: { accountTag: \"$A\" }) { month: callsTurnUsageAdaptiveGroups(limit: 1, filter: { date_geq: \"$M\", date_leq: \"$D\" }) { sum { egressBytes ingressBytes } } keys: callsTurnUsageAdaptiveGroups(limit: 1000, orderBy: [sum_egressBytes_DESC], filter: { datetime_geq: \"$H\" }) { dimensions { username } sum { egressBytes ingressBytes } } } } }"
-          s=$(jq -n --arg q "$Q" '{query:$q}' | curl -s -o b.json -w '%{http_code}' -H "Authorization: Bearer $T" -H 'content-type: application/json' --data-binary @- "$C/graphql"); echo "counter: answer $s, accounts: $(jq -r '(.data.viewer.accounts // []) | length' b.json), errors: $(jq -r '[.errors[]?.message] | join(" | ")' b.json | sed "s/$A/ACCOUNT/g" | cut -c1-300)"
+          s=$(jq -n --arg q "$Q" '{query:$q}' | curl -s -o b.json -w '%{http_code}' -H "Authorization: Bearer $T" -H 'content-type: application/json' --data-binary @- https://api.cloudflare.com/client/v4/graphql); echo "counter: answer $s, accounts: $(jq -r '(.data.viewer.accounts // []) | length' b.json), errors: $(jq -r '[.errors[]?.message] | join(" | ")' b.json | sed "s/$A/ACCOUNT/g" | cut -c1-200)"
