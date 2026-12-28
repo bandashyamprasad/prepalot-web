@@ -223,10 +223,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-27T18:38:09Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-28T05:40:18Z",
    "last_result": "failed",
-   "last_run": "2026-12-27T18:38:09Z",
+   "last_run": "2026-12-28T05:40:18Z",
    "last_success": "2026-12-27T00:35:38Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -416,8 +416,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T04:55:30Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T05:04:53Z",
-   "last_success": "2026-12-28T05:04:53Z",
+   "last_run": "2026-12-28T05:44:09Z",
+   "last_success": "2026-12-28T05:44:09Z",
    "name": "Apps: reopen test"
   },
   "apps-swara-audio-check.yml": {
@@ -562,8 +562,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-13T06:17:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T04:43:36Z",
-   "last_success": "2026-12-28T04:43:36Z",
+   "last_run": "2026-12-28T05:41:11Z",
+   "last_success": "2026-12-28T05:41:11Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -611,8 +611,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T05:05:02Z",
-   "last_success": "2026-12-28T05:05:02Z",
+   "last_run": "2026-12-28T05:41:29Z",
+   "last_success": "2026-12-28T05:41:29Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -749,5 +749,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T05:11:57Z"
+ "written_at": "2026-12-28T05:52:50Z"
 }
