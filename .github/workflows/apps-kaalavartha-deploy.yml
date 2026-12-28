@@ -46,6 +46,22 @@ jobs:
         working-directory: server/signal-worker
         run: |
           npx --yes wrangler@4 deploy > d.log 2>&1 && echo "friends server published" || { grep -oE "\[code: [0-9]+\]|Authentication error" d.log | sort -u | head -3; echo "::error::friends server not published"; exit 1; }
+      # The backup path (src/relay.js) needs three secrets of its own. Without them it stays off and the rest of the server works as before.
+      - name: Keys of the backup path
+        if: inputs.what == 'server' || inputs.what == 'both'
+        working-directory: server/signal-worker
+        env:
+          TURN_KEY_ID: ${{ secrets.KAALAVARTHA_TURN_KEY_ID }}
+          TURN_KEY_SECRET: ${{ secrets.KAALAVARTHA_TURN_KEY_SECRET }}
+          RELAY_COUNT_TOKEN: ${{ secrets.KAALAVARTHA_RELAY_COUNT_TOKEN }}
+        run: |
+          test -f src/relay.js || { echo "this server has no backup path, nothing to do"; exit 0; }
+          bad=0
+          for name in TURN_KEY_ID TURN_KEY_SECRET RELAY_COUNT_TOKEN; do
+            if [ -z "${!name}" ]; then echo "::error::$name is not saved in this repo"; bad=1; continue; fi
+            printf %s "${!name}" | npx --yes wrangler@4 secret put "$name" > s.log 2>&1 && echo "$name is in" || { echo "::error::$name did not go in"; grep -oE "\[code: [0-9]+\]|Authentication error" s.log | sort -u | head -3; bad=1; }
+          done
+          rm -f s.log; exit $bad
       - name: Site
         if: inputs.what == 'site' || inputs.what == 'both'
         run: |
