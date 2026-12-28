@@ -156,8 +156,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T06:58:58Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T07:10:56Z",
-   "last_success": "2026-12-28T07:10:56Z",
+   "last_run": "2026-12-28T07:46:34Z",
+   "last_success": "2026-12-28T07:46:34Z",
    "name": "Apps: IngreSense build"
   },
   "apps-ingresense-changes.yml": {
@@ -223,10 +223,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2026-12-28T05:40:18Z",
+   "failures_in_a_row": 4,
+   "last_failure": "2026-12-28T07:48:24Z",
    "last_result": "failed",
-   "last_run": "2026-12-28T05:40:18Z",
+   "last_run": "2026-12-28T07:48:24Z",
    "last_success": "2026-12-27T00:35:38Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -618,8 +618,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T07:39:20Z",
-   "last_success": "2026-12-28T07:39:20Z",
+   "last_run": "2026-12-28T07:45:20Z",
+   "last_success": "2026-12-28T07:45:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -756,5 +756,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T07:45:15Z"
+ "written_at": "2026-12-28T07:54:00Z"
 }
