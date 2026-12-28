@@ -413,11 +413,11 @@
    "name": "Apps: clean old builds in R2"
   },
   "apps-resume-test.yml": {
-   "failures_in_a_row": 5,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-28T04:55:30Z",
-   "last_result": "failed",
-   "last_run": "2026-12-28T04:55:30Z",
-   "last_success": "2026-12-28T03:30:33Z",
+   "last_result": "ok",
+   "last_run": "2026-12-28T05:04:53Z",
+   "last_success": "2026-12-28T05:04:53Z",
    "name": "Apps: reopen test"
   },
   "apps-swara-audio-check.yml": {
@@ -611,8 +611,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T04:53:28Z",
-   "last_success": "2026-12-28T04:53:28Z",
+   "last_run": "2026-12-28T04:59:57Z",
+   "last_success": "2026-12-28T04:59:57Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -749,5 +749,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-28T04:59:54Z"
+ "written_at": "2026-12-28T05:04:57Z"
 }
