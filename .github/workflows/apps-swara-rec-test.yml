@@ -1,0 +1,53 @@
+# Apps job: only Swara Shuddhi's recording check, on debug builds, to compare versions side by side. Nothing is published or kept.
+# "noreopen" is main with the reopen script taken out. Added 28 Dec 2026.
+name: "Apps: Swara recording compare"
+on:
+  workflow_dispatch:
+    inputs:
+      old: { description: "Older commit to compare with", required: true, default: "480bb2e6" }
+permissions:
+  contents: read
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [new, old, noreopen]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/mantra-helper
+          ref: ${{ matrix.v == 'old' && inputs.old || 'main' }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Build a debug app
+        env:
+          V: ${{ matrix.v }}
+        run: |
+          set -e
+          [ "$V" = noreopen ] && sed -i 's#<script src="reopen.js"></script>##' site/index.html
+          (npm ci || npm install) > /dev/null 2>&1
+          bash tools/build-app.sh > /dev/null
+          npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx cap sync android > /dev/null
+          mkdir -p ~/.android && cp ci-debug.keystore ~/.android/debug.keystore
+          (cd android && for i in 1 2 3; do ./gradlew --no-daemon -q assembleDebug && break; [ $i = 3 ] && exit 1; sleep 60; done)
+          mkdir -p apks && cp android/app/build/outputs/apk/debug/app-debug.apk apks/x-debug-phone-test.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: sh tools/ci/rec.sh
