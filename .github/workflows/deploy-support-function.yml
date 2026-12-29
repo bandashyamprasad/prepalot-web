@@ -9,6 +9,12 @@ name: Deploy Supabase functions
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Deploy the contact form function alone (support-ticket), or every function"
+        type: choice
+        options: [all, support-ticket]
+        default: all
 
 permissions:
   contents: read
@@ -30,6 +36,7 @@ jobs:
       - name: Deploy
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          ONLY: ${{ inputs.only }}
           RUNS_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
           if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
@@ -39,6 +46,7 @@ jobs:
           # The function checks callers itself (admin_whoami, forms), so it is
           # deployed without the gateway JWT check, as it was before.
           supabase functions deploy support-ticket --project-ref atpelambkmpakdlkqefg --no-verify-jwt --yes
+          if [ "$ONLY" = "support-ticket" ]; then exit 0; fi
           # ca-dispatch also checks the caller itself (signed-in administrator only).
           supabase functions deploy ca-dispatch --project-ref atpelambkmpakdlkqefg --no-verify-jwt --yes
           # Also checks the same admin allowlist; dispatches only a saved manual AI run.
