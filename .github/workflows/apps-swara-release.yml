@@ -137,7 +137,7 @@ jobs:
         timeout-minutes: 20
         continue-on-error: true
         with:
-          api-level: 34
+          api-level: 37.0 # the Android 14 test phone crashes by itself while filming (29 Dec 2026), whichever app version is on it
           target: google_apis
           arch: x86_64
           profile: pixel_6
