@@ -1,0 +1,70 @@
+# Installs an older finished IngreSense build on an emulator, updates it to a newer one and checks that everything saved is still there.
+# Both files come from private storage. Nothing is built or published. Pictures go to the newer version's folder in private storage.
+name: "Apps: IngreSense update test"
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: "Older version", required: true, default: "1.0.167" }
+      to: { description: "Newer version", required: true, default: "1.0.168" }
+      ref: { description: "Branch or commit of label-reader with the test", default: main }
+permissions:
+  contents: read
+concurrency:
+  group: apps-ingresense-update-test
+jobs:
+  test:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      FROM: ${{ inputs.from }}
+      TO: ${{ inputs.to }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/label-reader
+          ssh-key: ${{ secrets.INGRESENSE_CHECKOUT_KEY }}
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/pinakl.in
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          path: site
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch both versions
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          for v in "$FROM" "$TO"; do
+            echo "$v" | grep -Eq '^1\.0\.[0-9]+$' || { echo "::error::A version looks like 1.0.168"; exit 1; }
+            aws s3 cp "s3://label-reader-data/private/builds/ingresense/$v/ingresense-$v-universal-from-aab.apk" "$v.apk" --endpoint-url "$E" --only-show-errors
+            sha256sum "$v.apk"
+          done
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          script: node --no-warnings app/scripts/update_check.mjs "$FROM.apk" "$TO.apk" site pictures
+      - name: Keep the pictures in private storage
+        if: always()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: "[ ! -d pictures ] || aws s3 cp pictures \"s3://label-reader-data/private/builds/ingresense/$TO/emu/\" --recursive --endpoint-url \"$E\" --only-show-errors"
