@@ -193,16 +193,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T18:17:08Z",
    "last_result": "ok",
-   "last_run": "2026-12-27T19:47:07Z",
-   "last_success": "2026-12-27T19:47:07Z",
+   "last_run": "2026-12-29T20:16:07Z",
+   "last_success": "2026-12-29T20:16:07Z",
    "name": "Apps: IngreSense site deploy"
   },
   "apps-ingresense-label-bench.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T16:29:37Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T20:09:37Z",
-   "last_success": "2026-12-29T20:09:37Z",
+   "last_run": "2026-12-29T20:10:54Z",
+   "last_success": "2026-12-29T20:10:54Z",
    "name": "Apps: IngreSense label bench"
   },
   "apps-ingresense-readers.yml": {
@@ -261,10 +261,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-29T20:09:13Z",
-   "last_result": "ok",
-   "last_run": "2026-12-29T20:09:42Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-29T20:16:35Z",
+   "last_result": "failed",
+   "last_run": "2026-12-29T20:16:35Z",
    "last_success": "2026-12-29T20:09:42Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -325,8 +325,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T03:22:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T20:09:03Z",
-   "last_success": "2026-12-29T20:09:03Z",
+   "last_run": "2026-12-29T20:15:44Z",
+   "last_success": "2026-12-29T20:15:44Z",
    "name": "Apps: Market Replay deploy"
   },
   "apps-market-replay.yml": {
@@ -680,8 +680,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T20:08:34Z",
-   "last_success": "2026-12-29T20:08:34Z",
+   "last_run": "2026-12-29T20:10:06Z",
+   "last_success": "2026-12-29T20:10:06Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -696,8 +696,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-29T11:40:18Z",
-   "last_success": "2026-12-29T11:40:18Z",
+   "last_run": "2026-12-29T20:16:04Z",
+   "last_success": "2026-12-29T20:16:04Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -818,5 +818,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T20:10:01Z"
+ "written_at": "2026-12-29T20:17:12Z"
 }
