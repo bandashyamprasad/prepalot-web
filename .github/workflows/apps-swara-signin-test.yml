@@ -8,6 +8,7 @@ on:
       ref: { description: "Branch or commit of mantra-helper that has the check", required: true, default: main }
       check: { description: "Name of the check in tools/ci, without .mjs", required: true, default: signin }
       parts: { description: "JSON list of parts to run side by side", required: true, default: '["1","2","3"]' }
+      api: { description: "Android API level of the test phone (37.0 = Android 17)", required: false, default: "34" }
 permissions:
   contents: read
 jobs:
@@ -64,7 +65,7 @@ jobs:
           CHECK: ${{ inputs.check }}
           PART: ${{ matrix.part }}
         with:
-          api-level: 34
+          api-level: ${{ inputs.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
