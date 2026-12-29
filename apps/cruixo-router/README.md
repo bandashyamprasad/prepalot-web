@@ -30,7 +30,8 @@ The machine signs in as itself, so there are no keys. In the Oracle console this
 ```
 Allow dynamic-group a1-seeker to manage instance-family in tenancy where any {request.operation='LaunchInstance', request.operation='ListInstances', request.operation='ListImages', request.operation='ListVnicAttachments'}
 Allow dynamic-group a1-seeker to use virtual-network-family in tenancy where request.operation='LaunchInstance'
-Allow dynamic-group a1-seeker to use volume-family in tenancy where request.operation='LaunchInstance'
+Allow dynamic-group a1-seeker to manage volume-family in tenancy where request.operation='LaunchInstance'
+Allow dynamic-group a1-seeker to read app-catalog-listing in tenancy
 Allow dynamic-group a1-seeker to inspect volume-family in tenancy
 Allow dynamic-group a1-seeker to inspect tenancies in tenancy
 Allow dynamic-group a1-seeker to use ons-topics in tenancy
