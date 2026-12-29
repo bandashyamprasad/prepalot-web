@@ -1,37 +1,35 @@
-run 16  version code 116  real upload key: 1
+run 17  version code 117  real upload key: 1
 	 SHA1: DA:D0:95:8D:85:FE:1D:F2:C6:DD:CA:85:5B:5D:5E:31:62:77:2E:82
-R2: builds/prepalot/vc116-run16/
-c72aeb715ba21348f0996d800e6bcd562c2f997d3c55020b0d8300f2cfa5424a  prepalot-vc116-release-universal.apk
-daaa81da6d43af591870990eca1b000fa32f737630943d9cb713ff38adcc3675  prepalot-vc116-release.aab
+R2: builds/prepalot/vc117-run17/
+cdee11fc2f1ff4c7999b41b998a8645a34cb8e12702d6380bf37687f1df23e8d  prepalot-vc117-release-universal.apk
+332703dfcb0bde0a96053393b9ad6cce606520485f053ae516ea14968abf6da3  prepalot-vc117-release.aab
 PASS release APK installs
-test: start: not in front (mCurrentFocus=Window{df0a176 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: Tue, Dec 29 | Tue, Dec 29 | Gmail | Gmail | Photos | Photos | YouTube | YouTube | Home | Phone | Phone | Messages | Messages | Chrome | Chrome | Prepalot | Predicted app: Prepalot | Search | Google app | Voice search | Google Lens
-test: start: after bringing it back mCurrentFocus=Window{df0a176 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-FAIL app is in front after start
+PASS app is in front after start
 PASS website reachable from the app
-FAIL Back on the home page asks before closing
+PASS Back on the home page asks before closing
 PASS prepalot.in App Link is verified (verified)
-before the link: mCurrentFocus=Window{df0a176 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity WaitTime: 453 Complete 
-after the link: mCurrentFocus=Window{df0a176 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-test: after the link, screen: Tue, Dec 29 | Tue, Dec 29 | Gmail | Gmail | Photos | Photos | YouTube | YouTube | Home | Phone | Phone | Messages | Messages | Chrome | Chrome | Prepalot | Predicted app: Prepalot | Search | Google app | Voice search | Google Lens
-FAIL the sign-in return link opens the app
+before the link: mCurrentFocus=Window{3f53587 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+am start: Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://prepalot.in/... } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Activity: in.prepalot.app/.MainActivity TotalTi
+after the link: mCurrentFocus=Window{3f53587 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+test: after the link, screen: Signing in | Prepalot | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Sign-in did not finish | This sign-in was not started from this app, or it took too long. Please sign in again. | Try again | Home | Home | My notes | Privacy choices | Privacy choices. |  We us
+PASS the sign-in return link opens the app
 PASS debug APK installs
 PASS no Cloudflare block on the home page
 test: native Google plugin present: true
 PASS the page can see the phone-account sign-in
 website's Pinakl switch: 200 {"on":false}
-test page: Free ACT Mock Test 2026 | Prepalot (1523 ms)
+test page: Free ACT Mock Test 2026 | Prepalot (1512 ms)
 test: pressed "Start a free mock →", 40 s later at https://prepalot.in/human-check/?next=%2Fmock%2F%3Fexam%3Dact
 test screen text: One quick check Tick the box to go on.
 history entries: 4
-3D engine: loaded in 1674 ms, longest freeze 106 ms (emulator graphics, slower than a phone)
-PASS 3D engine: Back leaves the page (284 ms)
+3D engine: loaded in 1866 ms, longest freeze 155 ms (emulator graphics, slower than a phone)
+PASS 3D engine: Back leaves the page (320 ms)
 history entries: 5
-3D transformer: loaded in 1507 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
-PASS 3D transformer: Back leaves the page (305 ms)
+3D transformer: loaded in 1506 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
+PASS 3D transformer: Back leaves the page (82 ms)
 history entries: 5
-3D dc-motor: loaded in 1516 ms, longest freeze 5 ms (emulator graphics, slower than a phone)
-PASS 3D dc-motor: Back leaves the page (411 ms)
+3D dc-motor: loaded in 1507 ms, longest freeze 3 ms (emulator graphics, slower than a phone)
+PASS 3D dc-motor: Back leaves the page (284 ms)
 PASS download and print handling is on the page
 PASS Resume PDF: the app asks for a name before saving
 PASS Resume PDF is saved to Downloads/Prepalot (emu-pdf.pdf)
@@ -91,7 +89,7 @@ PASS screen /mock-tests/: loads and fits the width
 PASS screen /practice/: loads and fits the width
 PASS screen /study-materials/: loads and fits the width
 PASS screen /question-of-the-day/: loads and fits the width
-FAIL screen /learn/: loads and fits the width
+PASS screen /learn/: loads and fits the width
 PASS screen /spoken-english/: loads and fits the width
 PASS screen /writing/: loads and fits the width
 PASS screen /code/: loads and fits the width
@@ -102,14 +100,14 @@ PASS translate: connected to the app on the small screen
 PASS translate /: button shows, on the screen, clear of My notes ({"shown":true,"inside":true,"onTop":true,"notes":true,"onNotes":false,"gap":8,"under":[],"w":360,"h":582})
 PASS translate /: the language list fits the screen
 PASS translate /: Hindi is offered
-PASS translate /: the page changes to Hindi (0 to 1588 Hindi letters)
+PASS translate /: the page changes to Hindi (0 to 1590 Hindi letters)
 PASS translate /: the app stays in front
 PASS translate /: button still usable after translating ({"shown":true,"inside":true,"onTop":true,"notes":true,"onNotes":false,"gap":8,"under":[],"w":360,"h":582})
 PASS translate /: switching back shows English again (0 Hindi letters), without reloading
 PASS translate /practice/ssc-gd/: button shows, on the screen, clear of My notes ({"shown":true,"inside":true,"onTop":true,"notes":true,"onNotes":false,"gap":8,"under":[],"w":360,"h":582})
 PASS translate /practice/ssc-gd/: the language list fits the screen
 PASS translate /practice/ssc-gd/: Hindi is offered
-PASS translate /practice/ssc-gd/: the page changes to Hindi (0 to 1652 Hindi letters)
+PASS translate /practice/ssc-gd/: the page changes to Hindi (0 to 1647 Hindi letters)
 PASS translate /practice/ssc-gd/: the app stays in front
 PASS translate /practice/ssc-gd/: button still usable after translating ({"shown":true,"inside":true,"onTop":true,"notes":true,"onNotes":false,"gap":8,"under":[],"w":360,"h":582})
 PASS translate /practice/ssc-gd/: switching back shows English again (0 Hindi letters), without reloading
@@ -122,4 +120,4 @@ PASS A PDF link opens outside the app (com.android.chrome/org.chromium.chrome.br
 after pressing Log in: in front in.prepalot.app/in.prepalot.app.MainActivity
 test: after Log in, screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 418,000+ questions with worked explanations, for
 after pressing Log in: page https://prepalot.in/
-5 failed
+1 failed
