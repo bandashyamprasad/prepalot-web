@@ -1,0 +1,86 @@
+# Kaalavartha: does an update keep what a player has? Puts an older app on a cloud test phone, gives it a player, installs a newer one over it and reads everything again
+# (tools/ci/update_try.mjs of the game). By hand only, owner only. The log is public: yes and no and counts. Pictures and words of the phone go to the private bucket.
+name: "Apps: Kaalavartha update try"
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Commit or branch of the game the check script comes from", required: true, default: "live-all" }
+      old: { description: "Version on the phone now, for example 1.0.151", required: true }
+      new: { description: "Version that goes over it, for example 1.0.153", required: true }
+permissions: {}
+concurrency:
+  group: apps-kaalavartha-update-try-${{ inputs.old }}
+jobs:
+  try:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      OLD: ${{ inputs.old }}
+      NEW: ${{ inputs.new }}
+      BUCKET: label-reader-data
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/kaalavartha
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          path: game
+          persist-credentials: false
+          sparse-checkout: tools/ci
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Get both apps and check that they are the files that were built
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          [[ "$OLD" =~ ^1\.0\.[0-9]+$ && "$NEW" =~ ^1\.0\.[0-9]+$ ]] || { echo "::error::A version does not look right"; exit 1; }
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          for v in (os.environ["OLD"], os.environ["NEW"]):
+              os.makedirs("got/" + v); p = "private/builds/kaalavartha/" + v + "/"
+              for f in ("SHA256.txt", "kaalavartha-" + v + "-test.apk"): s3.download_file(os.environ["BUCKET"], p + f, "got/" + v + "/" + f)
+          PY
+          for v in "$OLD" "$NEW"; do (cd "got/$v" && sha256sum --ignore-missing -c SHA256.txt > /dev/null) || { echo "::error::$v is not the file that was built"; exit 1; }; echo "$v is the file that was built"; done
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p upd-out
+      - name: Start the test phone and go through it
+        timeout-minutes: 40
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 6144M
+          cores: 4
+          disk-size: 8G
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swangle_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none > ${{ github.workspace }}/upd-out/emulator.log 2>&1
+          disable-animations: true
+          script: node game/tools/ci/update_try.mjs "$(command -v adb)" upd-out "got/$OLD/kaalavartha-$OLD-test.apk" "got/$NEW/kaalavartha-$NEW-test.apk"
+      - name: Keep the pictures in private storage
+        if: always()
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, glob, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          for f in glob.glob("upd-out/*"):
+              if os.path.isfile(f) and os.path.getsize(f) < 20_000_000: s3.upload_file(f, os.environ["BUCKET"], "private/builds/kaalavartha/%s/update-from-%s/%s" % (os.environ["NEW"], os.environ["OLD"], os.path.basename(f)))
+          PY
