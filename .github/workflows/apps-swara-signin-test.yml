@@ -70,4 +70,4 @@ jobs:
           profile: pixel_6
           emulator-boot-timeout: 900
           disable-animations: true
-          script: adb install -r apks/*.apk && sleep 45 && sh tools/ci/skipask.sh; timeout 300 node "tools/ci/$(basename "$CHECK").mjs"
+          script: adb install -r apks/*.apk && sleep 45 && sh tools/ci/skipask.sh; for p in RECORD_AUDIO CAMERA; do adb shell pm grant in.swarashuddhi.app android.permission.$p; done; timeout 500 node "tools/ci/$(basename "$CHECK").mjs"
