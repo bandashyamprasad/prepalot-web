@@ -1,0 +1,51 @@
+# Apps job: takes a finished Swara Shuddhi version from the private R2 bucket and runs one of the app's own emulator checks on it.
+# Nothing is built, published or kept. Added 29 Dec 2026.
+name: "Apps: Swara check one version"
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Finished version in R2, such as 1.0.168", required: true }
+      ref: { description: "Branch or commit of mantra-helper that has the check", required: true, default: main }
+      check: { description: "Name of the check in tools/ci, without .mjs", required: true, default: signin }
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/mantra-helper
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: tools/ci
+      - name: Fetch the version
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          V: ${{ inputs.version }}
+        run: |
+          set -e
+          echo "$V" | grep -qE '^1\.0\.[0-9]+$'
+          mkdir apks; aws s3 cp "s3://prepalot-store/builds/swara/$V/swarashuddhi-$V-debug-phone-test.apk" apks/ --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors
+          sha256sum apks/*; (cd tools/ci && npm i --silent ws)
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          CHECK: ${{ inputs.check }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: adb install -r apks/*.apk && sleep 60 && sh tools/ci/skipask.sh; timeout 600 node "tools/ci/$(basename "$CHECK").mjs"
