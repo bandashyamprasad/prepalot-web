@@ -32,6 +32,10 @@ on:
         description: "Print the finished dictionary (the public file the site serves) for the app's tests"
         type: boolean
         default: false
+      keep_previous:
+        description: "Keep the data now live (files and manifest) so this publish can be taken back"
+        type: boolean
+        default: false
       max_lost:
         description: "Entries allowed to lose a region's grade in this run (raise only for a rule change that was checked)"
         default: "225"
@@ -91,5 +95,6 @@ jobs:
           LR_TIDY: ${{ inputs.tidy && '1' || '0' }}
           LR_WORK: ${{ runner.temp }}/label-reader
           LR_APP: app
+          LR_KEEP_PREVIOUS: ${{ inputs.keep_previous && '1' || '0' }}
           LR_MAX_LOST: ${{ inputs.max_lost || '225' }}
         run: python apps/label-reader/run.py
