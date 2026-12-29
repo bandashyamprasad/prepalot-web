@@ -121,7 +121,7 @@ def failed(state, e, now):
         state["pause_until"] = now + 6 * 3600
         return report(state, "Oracle says a limit is reached, pausing 6 hours", now)
     if status in (401, 403, 404):
-        state["pause_until"] = now + 900
+        state["pause_until"] = now + 240
         step_name = getattr(e, "operation_name", None) or "unknown step"
         return report(state, f"not allowed yet ({step_name}): the permission is missing or still spreading", now)
     state["pause_until"] = now + 900
