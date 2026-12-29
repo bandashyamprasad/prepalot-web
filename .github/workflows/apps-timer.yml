@@ -30,7 +30,8 @@ jobs:
           import datetime as dt, json, re, subprocess
           # job file -> its own cron line is read from the file, so changing a time there is enough
           JOBS = ["apps-mantra-deploy", "apps-pinakl-deploy", "apps-market-deploy", "apps-market-replay",
-                  "apps-ingresense-changes", "apps-kaalavartha-dates", "apps-label-reader", "apps-keepalive", "apps-limits-check", "apps-expiry-check"]
+                  "apps-ingresense-changes", "apps-kaalavartha-dates", "apps-label-reader", "apps-keepalive", "apps-limits-check", "apps-expiry-check",
+                  "apps-cruixo-map", "apps-cruixo-router-check", "apps-swara-reports"]
           now = dt.datetime.now(dt.timezone.utc)
           done = json.load(open("status/jobs.json"))["jobs"]
           def nums(field):
@@ -48,7 +49,7 @@ jobs:
           bad = 0
           for job in JOBS:
               f = job + ".yml"
-              cron = re.search(r'cron:\s*"([^"]+)"', open(".github/workflows/" + f).read()).group(1)
+              cron = re.search(r"""cron:\s*["']([^"']+)["']""", open(".github/workflows/" + f).read()).group(1)
               slot = last_slot(cron)
               # later than 10 hours is left for the next slot, so a job that keeps being cancelled cannot loop all day
               if not slot or not dt.timedelta(hours=2) <= now - slot <= dt.timedelta(hours=10): continue
