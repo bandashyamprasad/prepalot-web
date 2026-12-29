@@ -1,4 +1,4 @@
-run 2 mode off
+run 3 mode off
 PASS debug APK installs
 website ad switch answer: {"networks":{"adsense":false,"infolinks":false}}
 PASS the founder's AdMob switch is off
@@ -14,9 +14,9 @@ PASS off /settings/: no banner, no space for one, no "Watch a short ad" ({"h":84
 PASS off /settings/: no consent question
 PASS off /privacy/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
 PASS off /privacy/: no consent question
-test: after Log in, in front com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 418,000+ questions with worked explanations, for
+test: after Log in, in front in.prepalot.app/in.prepalot.app.MainActivity; screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 418,000+ questions with worked explanations, for
 test: mock page: Free ACT Mock Test 2026 | Prepalot | /mock/act/
 test: pressed "Start a free mock →", now at /human-check/?next=%2Fmock%2F%3Fexam%3Dact: One quick check This keeps the question papers from being copied in bulk. It usually takes a second or two.
 0 failed
-hosts looked up: 2; prepalot.in seen: 0
-FAIL ad servers asked for: 
+hosts looked up: 39; prepalot.in seen: 1
+FAIL ad servers asked for:  2 pagead2.googlesyndication.com.;
