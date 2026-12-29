@@ -33,6 +33,21 @@ for o in fp:
     elif o.is_way():
         L = [n.location for n in o.nodes if n.location.valid()]
         if L: take(o, sum(x.lat for x in L) / len(L), sum(x.lon for x in L) / len(L))
+# Which state is it in? From the state borders of the same map.
+import shapely, shapely.wkb
+wkb, states = osmium.geom.WKBFactory(), []
+border = osmium.filter.TagFilter(("admin_level", "4"))
+for o in osmium.FileProcessor(sys.argv[1]).with_areas(border).with_filter(osmium.filter.EntityFilter(osmium.osm.AREA)).with_filter(border):
+    n = o.tags.get("name:en") or o.tags.get("name")
+    if n and o.tags.get("boundary") == "administrative":
+        try: states.append((n, shapely.wkb.loads(wkb.create_multipolygon(o), hex=True)))
+        except Exception as x: print("no border for", n, x)
+print(len(states), "borders:", ", ".join(sorted(n for n, _ in states)))
+tree = shapely.STRtree([g for _, g in states]) if states else None
+for e in out:
+    if tree is None: break
+    hit = tree.query(shapely.Point(e["lng"], e["lat"]), predicate="within")
+    if len(hit): e["s"] = states[min(hit, key=lambda i: states[i][1].area)][0]
 json.dump(out, open(sys.argv[2], "w"), ensure_ascii=False, separators=(",", ":"))
 from collections import Counter
 print(len(out), "places", Counter(e["k"] for e in out).most_common(20))

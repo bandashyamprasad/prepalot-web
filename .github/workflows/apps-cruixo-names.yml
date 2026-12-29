@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
-          pip install -q osmium==4.0.2
+          pip install -q osmium==4.0.2 shapely
           curl -fsSL --retry 5 -o /tmp/roads.osm.pbf "https://github.com/$GH_REPO/releases/download/cruixo-map/roads.osm.pbf"
           python3 apps/cruixo-router/names.py /tmp/roads.osm.pbf /tmp/names-osm.json
           ls -l /tmp/names-osm.json; gh release upload cruixo-map /tmp/names-osm.json --clobber
