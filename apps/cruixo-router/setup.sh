@@ -29,21 +29,26 @@ EXTRA=$D/caddy/Caddyfile run web --network host --memory 256m --log-opt max-size
 MEM=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo); [ "$MEM" -gt 4000 ] && LIM=4000m || LIM=650m
 # No log for the route server: its log would hold people's start and end points.
 router() { run router --log-driver none --memory $LIM -p 127.0.0.1:8002:8002 -v "$1:/custom_files" -e use_tiles_ignore_pbf=True -e server_threads="$(nproc)" "$IMG"; }
-say() { jq -n --arg m "$(basename "$(readlink $D/live 2>/dev/null || echo none)")" --arg s "$1" --arg t "$(date -u +%FT%TZ)" '{map:$m,state:$s,at:$t}' > $D/www/health; }
+say() { jq -n --arg m "$(basename "$(readlink $D/live 2>/dev/null || echo none)")" --arg s "$1" --arg t "$(date -u +%FT%TZ)" --arg r "$(sed -n 's/^date=//p' $D/live/roads.txt 2>/dev/null || true)" '{map:$m,roads:(if $r=="" then null else $r end),state:$s,at:$t}' > $D/www/health; }
 works() { for _ in $(seq 60); do
   km=$(curl -fsS -m 20 localhost:8002/route --data '{"locations":[{"lat":17.4948,"lon":78.3996},{"lat":17.3616,"lon":78.4747}],"costing":"motorcycle","costing_options":{"motorcycle":{"exclude_highways":true}}}' 2>/dev/null | jq -r '.trip.summary.length // 0 | floor' 2>/dev/null) || km=0
   [ "${km:-0}" -gt 10 ] && return 0; sleep 5; done; return 1; }
 
 LIVE=; if [ -d $D/live/ ]; then LIVE=$(readlink -f $D/live); router "$LIVE"; fi
 
-# A new map? It is built and tested on GitHub every Monday (.github/workflows/apps-cruixo-map.yml) and only unpacked here.
+# A new map? It is built and tested on GitHub every day (.github/workflows/apps-cruixo-map.yml) and only unpacked here.
+# Unpacking slows the answers for about 10 minutes, so that waits for the night: 1 to 4 AM in India, which is 19:30 to 22:30 UTC.
+# It doesn't wait when there is no map yet, or when the second line of current.txt says "now".
 G=https://github.com/bandashyamprasad/prepalot-web/releases/download
 fetch() (
   cd "$1/in" && curl -fsSL --retry 5 -o parts.txt "$G/$2/parts.txt" || return 1
   for f in $(awk '{print $2}' parts.txt); do [[ "$f" =~ ^india\.tar\.zst\.[a-z]+$ ]] && curl -fsSL --retry 5 -o "$f" "$G/$2/$f" || return 1; done
+  curl -fsSL --retry 5 -o ../roads.txt "$G/$2/roads.txt" || true
   sha256sum -c --quiet parts.txt && cat india.tar.zst.* | nice zstd -dcq | tar -xf - -C .. && [ -s ../valhalla_tiles.tar ]
 )
-NEW=$(curl -fsSL --retry 3 $G/cruixo-map/current.txt | tr -d '[:space:]') || NEW=
+CUR=$(curl -fsSL --retry 3 $G/cruixo-map/current.txt) || CUR=
+NEW=$(sed -n 1p <<<"$CUR" | tr -d '[:space:]'); T=$((10#$(date -u +%H%M)))
+if [ -n "$LIVE" ] && [ "$(sed -n 2p <<<"$CUR")" != now ] && { [ $T -lt 1930 ] || [ $T -ge 2230 ]; }; then NEW=; fi
 if [[ "$NEW" =~ ^cruixo-map-[0-9]+$ ]] && [ "$NEW" != "$(basename "${LIVE:-none}")" ] && [ "$NEW" != "$(cat $D/bad 2>/dev/null)" ]; then
   for x in $D/cruixo-map-*; do [ -d "$x" ] && [ "$x" != "$LIVE" ] && rm -rf "$x"; done
   N=$D/$NEW; mkdir -p "$N/in"; say "fetching $NEW"

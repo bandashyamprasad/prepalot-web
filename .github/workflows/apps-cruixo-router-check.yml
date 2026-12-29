@@ -15,6 +15,7 @@ jobs:
           U=https://routes.pinakl.in; ON=$(curl -fsS --retry 3 https://cruixo.pinakl.in/router.json | jq -r .on || echo unknown); echo "switched on in the app: $ON"
           for i in 1 2 3; do H=$(curl -fsS -m 20 $U/health) && break; H=; sleep 60; done; echo "health: ${H:-no answer}"
           [ -n "$H" ] || { echo "::error::The route server does not answer. Start cruixo-routes in the Oracle console."; exit 1; }
-          M=$(jq -r '.map // ""' <<<"$H"); D=$(sed 's/.*-//' <<<"$M" | cut -c1-8); [ -n "$D" ] && [ $(( ($(date +%s) - $(date -d "$D" +%s)) / 86400 )) -lt 16 ] || { echo "::error::Its road map is missing or more than two weeks old: $M"; exit 1; }
+          # The day the road data is from. It is renewed every night, so five days old means the renewing has stopped.
+          D=$(jq -r '.roads // ((.map // "") | sub(".*-";"") | .[0:8])' <<<"$H"); [ -n "$D" ] && [ $(( ($(date +%s) - $(date -d "$D" +%s)) / 86400 )) -lt 5 ] || { echo "::error::Its road map is missing or more than five days old: ${D:-none}. Look at the workflow Apps: Cruixo India map."; exit 1; }
           R=$(curl -fsS -m 20 $U/route -d '{"locations":[{"lat":17.4948,"lon":78.3996},{"lat":17.3616,"lon":78.4747}],"costing":"motorcycle"}' -w '\n%{time_total}'); tail -1 <<<"$R"
           head -1 <<<"$R" | jq -e '.trip.summary.length > 14 and .trip.summary.length < 40' || { echo "::error::It answers, but with a wrong route."; exit 1; }
