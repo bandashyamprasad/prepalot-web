@@ -1,4 +1,4 @@
-run 6 mode control
+run 7 mode control
 PASS debug APK installs
 website ad switch answer: {"networks":{"adsense":false,"infolinks":false}}
 PASS the founder's AdMob switch is off
@@ -18,7 +18,7 @@ test: after Log in, in front in.prepalot.app/in.prepalot.app.MainActivity; scree
 test: mock page: Free ACT Mock Test 2026 | Prepalot | /mock/act/
 test: pressed "Start a free mock →", now at /human-check/?next=%2Fmock%2F%3Fexam%3Dact: One quick check Tick the box to go on.
 test: ad addresses asked for by the web page itself: none
-test: crash log at the end: FATAL EXCEPTION: UiAutomation / java.lang.RuntimeException: Bad file descriptor / java.lang.RuntimeException: Bad file descriptor / at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:160) / at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1071) / at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1066) / at java.lang.Thread.dispatchUncaughtException(Thread.java:2306)
+test: crash log at the end: none
 0 failed
-hosts looked up: 32; prepalot.in seen: 1
+hosts looked up: 33; prepalot.in seen: 1
 ad servers asked for (control build):  2 pagead2.googlesyndication.com.;
