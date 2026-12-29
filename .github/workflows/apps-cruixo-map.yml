@@ -30,23 +30,6 @@ jobs:
           exec > >(tee -a "$HOME/run.txt") 2>&1
           pip install -q osmium==4.0.2
           bash apps/cruixo-router/get-roads.sh "$HOME/roads"
-      - name: TEMPORARY, try the daily changes on small Bhutan
-        run: |
-          exec > >(tee -a "$HOME/run.txt") 2>&1
-          R=$HOME/rel; mkdir -p $R/cruixo-map $R/cruixo-surface; echo x > $R/cruixo-surface/surface.csv; G=https://download.geofabrik.de/asia
-          F=$(curl -fsSL $G/bhutan/ | grep -oE 'bhutan-26[0-9]{4}\.osm\.pbf' | sort -u | tail -3 | head -1); echo "old file $F"
-          curl -fsSL -o $R/cruixo-map/roads.osm.pbf $G/bhutan/$F
-          { echo seq=1; echo date=old; echo "whole=$(date -u +%F)"; echo "sha=$(sha256sum $R/cruixo-map/roads.osm.pbf | cut -c1-64)"; } > $R/cruixo-map/roads.txt
-          export OURS=file://$R AREA=bhutan GITHUB_ENV=/tmp/e
-          bash apps/cruixo-router/get-roads.sh /tmp/t1; cp /tmp/t1/roads.txt /tmp/t1/roads.osm.pbf $R/cruixo-map/
-          curl -fsSL -o /tmp/new.pbf $G/bhutan-latest.osm.pbf
-          python3 -c "
-          import osmium
-          for f in ('$R/cruixo-map/roads.osm.pbf','/tmp/new.pbf'):
-              n=[0,0]
-              for o in osmium.FileProcessor(f, osmium.osm.NODE|osmium.osm.WAY): n[o.is_way()]+=1
-              print('nodes, ways', n)"
-          echo "again, must say nothing new:"; bash apps/cruixo-router/get-roads.sh /tmp/t2; cat /tmp/e
       - name: Add the road surface where the map has none
         if: env.BUILD == 'yes'
         run: |
@@ -90,7 +73,6 @@ jobs:
           gh release upload cruixo-map current.txt --clobber
           # Our copy of the roads for tomorrow. Its note goes last: if the big file did not make it, the next run sees that and fetches afresh.
           gh release upload cruixo-map "$HOME/roads/roads.osm.pbf" --clobber; gh release upload cruixo-map roads.txt --clobber
-          for f in counts.txt two.tsv.gz; do gh release delete-asset cruixo-map "$f" --yes 2>/dev/null || true; done
           gh release list -L 100 --json tagName -q '.[].tagName' | grep -E '^cruixo-map-[0-9]+$' | sort -r | tail -n +3 | xargs -r -n1 gh release delete --yes --cleanup-tag
       - name: Keep the notes of this run
         # Finished runs are deleted from this repository, so the last one leaves its notes beside the map.
