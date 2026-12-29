@@ -94,11 +94,11 @@
    "name": "Apps: Cruixo numbers"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-29T15:21:20Z",
-   "last_result": "failed",
-   "last_run": "2026-12-29T15:21:20Z",
-   "last_success": "2026-12-29T13:50:35Z",
+   "last_result": "ok",
+   "last_run": "2026-12-29T15:31:16Z",
+   "last_success": "2026-12-29T15:31:16Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -672,8 +672,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T15:22:05Z",
-   "last_success": "2026-12-29T15:22:05Z",
+   "last_run": "2026-12-29T15:30:35Z",
+   "last_success": "2026-12-29T15:30:35Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -810,5 +810,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T15:30:29Z"
+ "written_at": "2026-12-29T15:33:26Z"
 }
