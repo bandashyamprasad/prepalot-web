@@ -261,10 +261,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-29T18:04:18Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-29T18:14:24Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T18:04:18Z",
+   "last_run": "2026-12-29T18:14:24Z",
    "last_success": "2026-12-29T17:54:58Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -294,8 +294,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T17:41:17Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T17:59:05Z",
-   "last_success": "2026-12-29T17:59:05Z",
+   "last_run": "2026-12-29T18:15:53Z",
+   "last_success": "2026-12-29T18:15:53Z",
    "name": "Apps: Label Reader monthly data"
   },
   "apps-lighthouse.yml": {
@@ -524,8 +524,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T11:22:59Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T18:04:41Z",
-   "last_success": "2026-12-29T18:04:41Z",
+   "last_run": "2026-12-29T18:16:21Z",
+   "last_success": "2026-12-29T18:16:21Z",
    "name": "Apps: Swara check one version"
   },
   "apps-swara-textcheck.yml": {
@@ -680,8 +680,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T18:03:44Z",
-   "last_success": "2026-12-29T18:03:44Z",
+   "last_run": "2026-12-29T18:06:47Z",
+   "last_success": "2026-12-29T18:06:47Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -818,5 +818,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T18:06:42Z"
+ "written_at": "2026-12-29T18:16:33Z"
 }
