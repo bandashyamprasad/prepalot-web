@@ -21,7 +21,8 @@ https://routes.pinakl.in {
 			}
 		}
 	}
-	handle /health {
+	@status path /health /a1
+	handle @status {
 		root * /www
 		header Content-Type application/json
 		header Cache-Control no-store

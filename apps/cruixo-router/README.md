@@ -15,3 +15,28 @@ The heavy part, building the map, happens on GitHub every Monday morning, becaus
 Requests are not logged anywhere on the machine, because a route shows where somebody is going. Only Cloudflare can reach it. There are no keys or passwords here.
 
 Data: OpenStreetMap contributors (ODbL), through [Geofabrik](https://download.geofabrik.de/asia/india.html). Road surface: [HeiGIT, India: Road Surface Data](https://data.humdata.org/dataset/india-road-surface-data) (ODbL), worked out from Mapillary street photos. The finished map is under the ODbL too.
+
+## The search for a bigger machine
+
+Oracle often has no room for its free Arm machine (2 cores, 12 GB). The `a1` folder makes `cruixo-routes` ask for one about every five minutes, using `a1/seek.py`. It asks only for that size with a 47 GB disk, only while the free disk allowance has room, and after Oracle accepts one request it never asks again. When the machine is running it sends a mail and switches itself off. `https://<address>/a1` shows how it is going.
+
+The machine signs in as itself, so there are no keys. In the Oracle console this needs:
+
+- a Notifications topic named `a1-found` with an email subscription that has been confirmed
+- a dynamic group `a1-seeker` whose only member is `cruixo-routes`
+- a policy `a1-seeker` for that group, with these statements:
+
+```
+Allow dynamic-group a1-seeker to manage instance-family in tenancy where any {request.operation='LaunchInstance', request.operation='ListInstances', request.operation='ListImages', request.operation='ListVnicAttachments'}
+Allow dynamic-group a1-seeker to use virtual-network-family in tenancy where request.operation='LaunchInstance'
+Allow dynamic-group a1-seeker to use volume-family in tenancy where request.operation='LaunchInstance'
+Allow dynamic-group a1-seeker to inspect volume-family in tenancy
+Allow dynamic-group a1-seeker to inspect tenancies in tenancy
+Allow dynamic-group a1-seeker to use ons-topics in tenancy
+```
+
+The machine runs whatever is on the main branch here, so whoever can push to this repo can use that permission.
+
+To switch it off: add an empty file `apps/cruixo-router/a1/OFF` (the machine stops within 15 minutes), or delete the policy `a1-seeker` in Oracle, which takes the permission away at once. Remove the `OFF` file to start again.
+
+Checks: `python3 apps/cruixo-router/a1/test_seek.py`.

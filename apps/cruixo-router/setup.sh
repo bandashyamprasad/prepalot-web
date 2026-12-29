@@ -53,3 +53,6 @@ if [[ "$NEW" =~ ^cruixo-map-[0-9]+$ ]] && [ "$NEW" != "$(basename "${LIVE:-none}
     elif [ -n "$LIVE" ]; then ln -sfn "$LIVE" $D/live; router "$LIVE"; echo "$NEW" > $D/bad; say "$NEW did not answer, kept the old map"; else say "$NEW did not answer"; fi
   else rm -rf "$N"; say "could not fetch $NEW"; fi
 fi
+
+# The search for the bigger free machine (see README). Its trouble must never stop the route server.
+bash "$HERE/a1/install.sh" || echo "a1 search: setup failed, will try again"
