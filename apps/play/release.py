@@ -47,8 +47,9 @@ call("PUT", f"{API}/{edit}/tracks/{TRACK}", json.dumps({"track": TRACK, "release
     "versionCodes": [code], "status": "draft" if DRAFT else "completed",
     "releaseNotes": [{"language": LANG, "text": notes}]}]}).encode())
 if DRAFT:
-    # Never send anything, and never cancel a review that is running.
-    call("POST", f"{API}/{edit}:commit?changesNotSentForReview=true&changesInReviewBehavior=ERROR_IF_IN_REVIEW")
+    # Never cancel a review that is running. Google does not allow holding changes back here, so anything
+    # saved but not yet sent in Publishing overview goes too: look there before running this.
+    call("POST", f"{API}/{edit}:commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW")
     print("saved as an unreleased draft:", pkg, code)
 else:
     call("POST", f"{API}/{edit}:commit")
