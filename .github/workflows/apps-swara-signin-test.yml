@@ -1,10 +1,10 @@
 # Apps job: takes a finished Swara Shuddhi version from the private R2 bucket and runs one of the app's own emulator checks on it.
-# Nothing is built, published or kept. Added 29 Dec 2026.
+# With no version named it tries a throwaway debug app made from the branch. Nothing is published or kept. Added 29 Dec 2026.
 name: "Apps: Swara check one version"
 on:
   workflow_dispatch:
     inputs:
-      version: { description: "Finished version in R2, such as 1.0.168", required: true }
+      version: { description: "Finished version in R2, such as 1.0.168 (empty = a debug app made from the branch)", required: false, default: "" }
       ref: { description: "Branch or commit of mantra-helper that has the check", required: true, default: main }
       check: { description: "Name of the check in tools/ci, without .mjs", required: true, default: signin }
       parts: { description: "JSON list of parts to run side by side", required: true, default: '["1","2","3"]' }
@@ -13,7 +13,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -25,8 +25,24 @@ jobs:
           ref: ${{ inputs.ref }}
           token: ${{ secrets.APPS_REPO_TOKEN }}
           persist-credentials: false
-          sparse-checkout: tools/ci
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        if: inputs.version == ''
+        with: { distribution: temurin, java-version: "21" }
+      - name: Build a debug app
+        if: inputs.version == ''
+        run: |
+          set -e
+          (npm ci || npm install) > /dev/null 2>&1
+          bash tools/build-app.sh > /dev/null
+          npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx cap sync android > /dev/null
+          mkdir -p ~/.android && cp ci-debug.keystore ~/.android/debug.keystore
+          (cd android && for i in 1 2 3; do ./gradlew --no-daemon -q assembleDebug && break; [ $i = 3 ] && exit 1; sleep 60; done)
+          mkdir -p apks && cp android/app/build/outputs/apk/debug/app-debug.apk apks/x-debug-phone-test.apk
+          (cd tools/ci && npm i --silent ws)
       - name: Fetch the version
+        if: inputs.version != ''
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA }}
