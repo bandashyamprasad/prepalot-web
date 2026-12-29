@@ -18,7 +18,7 @@ jobs:
         env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
         run: git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
       - name: Fetch
-        run: python3 apps/swara-shuddhi/wsfetch.py app/site/data /tmp/pages.json.gz
+        run: python3 apps/swara-shuddhi/wsfind.py /tmp/pages.json.gz
       - name: Keep on the apps-swara-ws branch
         run: |
           git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
