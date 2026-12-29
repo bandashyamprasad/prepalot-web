@@ -1,0 +1,22 @@
+# Collects the other names of places in India from our copy of OpenStreetMap, for Cruixo's search. By hand, about twice a year.
+# The result is the file names-osm.json in the release "cruixo-map"; ride-tracker's tools/names.mjs makes site/names.json from it.
+name: "Apps: Cruixo place names"
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: apps/cruixo-router }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          pip install -q osmium==4.0.2
+          curl -fsSL --retry 5 -o /tmp/roads.osm.pbf "https://github.com/$GH_REPO/releases/download/cruixo-map/roads.osm.pbf"
+          python3 apps/cruixo-router/names.py /tmp/roads.osm.pbf /tmp/names-osm.json
+          ls -l /tmp/names-osm.json; gh release upload cruixo-map /tmp/names-osm.json --clobber
