@@ -1,0 +1,22 @@
+run 1 mode off
+PASS debug APK installs
+website ad switch answer: {"networks":{"adsense":false,"infolinks":false}}
+PASS the founder's AdMob switch is off
+PASS off /: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
+PASS off /: no consent question
+PASS off /practice/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
+PASS off /practice/: no consent question
+PASS off /mock-tests/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
+PASS off /mock-tests/: no consent question
+PASS off /study-materials/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
+PASS off /study-materials/: no consent question
+PASS off /settings/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
+PASS off /settings/: no consent question
+PASS off /privacy/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
+PASS off /privacy/: no consent question
+test: after Log in, in front in.prepalot.app/in.prepalot.app.MainActivity; screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 418,000+ questions with worked explanations, for
+test: mock page: Free ACT Mock Test 2026 | Prepalot | /mock/act/
+test: pressed "Start a free mock →", now at /human-check/?next=%2Fmock%2F%3Fexam%3Dact: One quick check Tick the box to go on.
+0 failed
+hosts looked up: 2; prepalot.in seen: 0
+FAIL ad servers asked for: 
