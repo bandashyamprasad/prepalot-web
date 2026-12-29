@@ -9,6 +9,7 @@ on:
       only: { description: "Photo numbers, comma separated (empty = all)", default: "" }
       most: { description: "Stop at this many dollars (at most 1)", default: "0.5" }
       list: { description: "Set of labels", default: r3 }
+      spoil: { description: "Make the pictures worse first: blur:4,small:3,dark:6 (empty = as they are)", default: "" }
       name: { description: "Name of the answers in private storage", default: r3 }
 permissions:
   contents: read
@@ -35,6 +36,7 @@ jobs:
           MODELS: ${{ inputs.models }}
           ONLY: ${{ inputs.only }}
           LIST: ${{ inputs.list }}
+          SPOIL: ${{ inputs.spoil }}
         run: python3 scripts/ai_read_test/readers.py "tests/labels/photos_$LIST.txt" answers.jsonl "$MODELS" "$ONLY"
       - name: Score
         env:
@@ -42,6 +44,9 @@ jobs:
         run: |
           npx vite-node scripts/ai_read_test/to_reads.ts answers.jsonl reads.jsonl > /dev/null
           TRUTH="tests/labels/truth_$LIST.txt" npx vite-node scripts/label_bench/score.ts reads.jsonl | grep photos
+      - name: The answers, locked with the tester's key
+        if: always()
+        run: test -f answers.jsonl && gzip -9c answers.jsonl | openssl cms -encrypt -binary -aes256 -outform DER scripts/ai_read_test/answers_lock.pem | base64 -w 4000 | sed 's/^/@@/'
       - name: Keep the answers in private storage (R2)
         if: always()
         env:
