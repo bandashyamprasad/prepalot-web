@@ -12,6 +12,7 @@ Valhalla 3.9.3 reads the tags with its own `lua/graph.lua`. `india.lua` runs bef
 | `highway=track` with a name such as trekking route | Taken as open for motors | For walkers only, unless the map says motors may use it (Pullumedu to Sabarimala) | A track without such a name stays open and shows as unpaved |
 | `access=permissive` on the service roads to Sabarimala | Taken as open | Walkers only. Goods tractors have fixed hours there, visitors' vehicles may not go up | Other service roads marked permissive stay open |
 | `access=private` | Only to start or end there | Same | Open |
+| `name`, `name:en`, `int_name` and the names on signs | Hands over the local name and every language beside it, Urdu and Telugu too | Latin letters when the map has them: the name itself, its Latin part, or the English one. The rules above still see the untouched name | The local name stays |
 | `oneway`, roundabouts | Used, with exceptions for bikes and bicycles | A motorway without a direction counts as one-way | Both ways |
 | Turn restrictions | Used, also for one kind of vehicle or with hours | Same | Turn allowed |
 | `...:conditional` (hours) | Used when the app sends the time | The app sends it. `vehicle:conditional` is read too | Always open |

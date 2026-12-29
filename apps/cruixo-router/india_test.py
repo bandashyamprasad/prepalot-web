@@ -79,5 +79,26 @@ n = dict(lua.globals().nodes_proc(lua.table_from({'barrier': 'barricade'}), 1)[1
 ok = n['access_mask'] & 1 == 0 and n['access_mask'] & 1024 == 0 and n['access_mask'] & 2 == 2
 bad += not ok
 print('ok  ' if ok else 'FAIL', 'barricade: walkers only', '' if ok else n)
+# Names: Latin letters where the map has them, the local name otherwise.
+def names(what, want, node=False, **tags):
+    global bad
+    t = {k.replace('__', ':'): v for k, v in tags.items()}
+    if not node: t['highway'] = 'primary'
+    _, kv, *_ = (lua.globals().nodes_proc if node else lua.globals().ways_proc)(lua.table_from(t), len(t))
+    kv = dict(kv); got = {k: v for k, v in kv.items() if k.split(':')[0] in ('name', 'official_name', 'destination') and v is not None}
+    if got != want: bad += 1
+    print('ok  ' if got == want else 'FAIL', 'name:', what, '' if got == want else f'wanted {want}, got {got}')
+names('Urdu, with an English one', {'name': 'Naya Pul'}, name='نیا پل', name__en='Naya Pul', name__ur='نیا پل', name__te='నయా పుల్')
+names('English, with Urdu and Telugu beside it', {'name': 'Purana Pul'}, name='Purana Pul', name__ur='پرانا پل', name__te='పురానాపూల్')
+names('both in one', {'name': 'Main Road'}, name='Main Road (మెయిన్ రోడ్)')
+names('both with a stroke', {'name': 'Station Road'}, name='स्टेशन रोड / Station Road')
+names('only Telugu: stays, with its language', {'name': 'గాంధీ రోడ్డు', 'name:te': 'గాంధీ రోడ్డు'}, name='గాంధీ రోడ్డు', name__te='గాంధీ రోడ్డు')
+names('a Latin letter among Telugu is no name', {'name': 'M గాంధీ రోడ్డు'}, name='M గాంధీ రోడ్డు')
+names('accents are Latin', {'name': 'Rue Dumas – Café'}, name='Rue Dumas – Café')
+names('an English name stays as it is', {'name': '100 Feet Road'}, name='100 Feet Road', name__en='Hundred Feet Road')
+names('no name, English only', {'name': 'Ring Road'}, name__en='Ring Road')
+names('signs', {'destination': 'Warangal;Uppal', 'destination:ref': 'NH163'}, destination='Warangal;Uppal', destination__te='వరంగల్', destination__ref='NH163')
+names('official name in Hindi goes when there is a Latin one', {'name': 'Rajpath'}, name='Rajpath', official_name='राजपथ')
+names('a crossing', {'name': 'Charminar'}, node=True, name='چارمینار', name__en='Charminar', highway='traffic_signals')
 print('all passed' if not bad else f'{bad} failed')
 sys.exit(1 if bad else 0)

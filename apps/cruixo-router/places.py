@@ -98,5 +98,11 @@ for a, b, what in (((17.4948, 78.3996), (17.3616, 78.4747), 'Kukatpally to Charm
         s, n = km(a, b, v, shortest=True, disable_hierarchy_pruning=what.startswith("K"))[0], km(a, b, v)[0]
         say(0 < s <= n + .05, f'{what}, {v}: shortest {s} km, normal {n} km', '')
 
+# ---- names in Latin letters: the bridges of old Hyderabad ---- Only shown, because a mapper may rename a bridge any day.
+for lat, lon, what in ((17.3717, 78.4767, 'Naya Pul'), (17.3680, 78.4600, 'Purana Pul'), (17.3757, 78.4867, 'Chaderghat')):
+    r = ask('locate', {'locations': [{'lat': lat, 'lon': lon, 'radius': 250}], 'costing': 'auto', 'verbose': True})
+    n = sorted({n for x in (r[0].get('edges') or [] if isinstance(r, list) else []) for n in x['edge_info'].get('names', [])})
+    print('look' if any(ord(c) > 0x36F and not 0x1E00 <= ord(c) < 0x2100 for m in n for c in m) else 'ok  ', f'names near {what}:', '; '.join(n))
+
 print('places: all passed' if not bad else f'places: {bad} failed')
 sys.exit(1 if bad else 0)

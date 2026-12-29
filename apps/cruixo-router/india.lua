@@ -37,6 +37,41 @@ local main = { trunk = true, trunk_link = true, primary = true, primary_link = t
 local shut = { military = true, army = true, defence = true, defense = true, restricted = true, forbidden = true, prohibited = true, closed = true, none = true }
 local modes = { "motor_vehicle", "vehicle", "motorcar", "motorcycle", "moped", "mofa", "bicycle", "foot", "hgv", "bus", "psv", "taxi" }
 
+-- Names. The banner and the voice should give a road's name in Latin letters where the map has one, and the local name otherwise.
+-- Valhalla would hand over every language it finds, Urdu and Telugu among them.
+local function other_script(s) -- letters that are neither Latin nor plain signs; looks at the first byte of each letter in UTF-8
+  for i = 1, #s do local b = s:byte(i)
+    if (b >= 0xCE and b <= 0xE0) or (b >= 0xE3 and b <= 0xED) or (b == 0xE1 and (s:byte(i + 1) or 0) < 0xB8) then return true end end
+  return false
+end
+-- The pieces of a name that are in Latin letters: "Main Road (మెయిన్ రోడ్)" gives "Main Road". nil when there are none.
+local function latin(s)
+  if s == nil or s == "" then return nil end
+  if not other_script(s) then return s:find("%a") and s or nil end
+  local keep = {}
+  for piece in s:gmatch("[^;/|()%[%]]+") do
+    piece = piece:gsub("^[%s%-,]+", ""):gsub("[%s%-,]+$", "")
+    if not other_script(piece) and piece:find("%a%a") then keep[#keep + 1] = piece end
+  end
+  return #keep > 0 and table.concat(keep, ";") or nil
+end
+local function readable(kv, base, more)
+  local best = latin(kv[base]) or latin(kv[base .. ":en"]) or latin(kv[base .. ":lang:en"]) or (more and latin(kv[more]))
+  if not best then return end
+  for k in pairs(kv) do
+    if type(k) == "string" and k:sub(1, #base + 1) == base .. ":" then
+      local l = k:sub(#base + 2)
+      if l ~= "ref" and l ~= "to" and (l:find("^%l%l%l?$") or l:find("^%l%l%l?%-%w+$") or l:find("^lang:")) then kv[k] = nil end
+    end
+  end
+  kv[base] = best
+end
+local function names(kv)
+  readable(kv, "name", "int_name")
+  for _, k in ipairs({ "official_name", "tunnel:name", "destination", "destination:forward", "destination:backward", "destination:street" }) do readable(kv, k) end
+  if latin(kv["name"]) and kv["official_name"] ~= nil and not latin(kv["official_name"]) then kv["official_name"] = nil end
+end
+
 function ways_proc(kv, nokeys)
   local h = kv["highway"]
   if nokeys == 0 or h == nil then return plain_ways(kv, nokeys) end
@@ -108,6 +143,7 @@ function ways_proc(kv, nokeys)
     -- Nothing known, or a word nobody understands. On smaller roads that counts as rough, which also lets the app say that it does not know.
     if small[h] and kv["smoothness"] ~= "excellent" and kv["smoothness"] ~= "good" then kv["surface"] = "brick" else kv["surface"] = nil end
   end
+  names(kv)
   return plain_ways(kv, nokeys)
 end
 
@@ -116,5 +152,6 @@ local plain_nodes = nodes_proc
 local block = { barricade = true, log = true, stile = true, turnstile = true, ["full-height_turnstile"] = true, wicket_gate = true, step = true, door = true, rope = true, hampshire_gate = true, afc_gate = true }
 function nodes_proc(kv, nokeys)
   if nokeys ~= 0 and kv["barrier"] ~= nil and block[kv["barrier"]] then kv["barrier"] = "block" end
+  if nokeys ~= 0 and kv["name"] ~= nil then readable(kv, "name", "int_name") end
   return plain_nodes(kv, nokeys)
 end
