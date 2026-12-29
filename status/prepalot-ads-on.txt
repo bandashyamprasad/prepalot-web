@@ -1,24 +1,21 @@
-run 1 mode on
+run 2 mode on
 PASS debug APK installs
-FAIL banner shows below the page and the page is shortened (842 to 842)
-test: banner screen: Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | St
-FAIL the page ends above the banner (page bottom 2400, screen 2400)
-PASS the tabs are inside the page, above the banner (tabs bottom 842, page 842)
+test: consent message shown and accepted: false
+PASS banner shows below the page and the page is shortened (842 to 772)
+test: banner screen: Free Topic Practice: GATE, NEET, Bank, SSC, MBA | Prepalot | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Practice | Other resources | Mock Tests | Mock Tests | Study Materials | Study Materials | Exam Information | Exam Inform
+PASS the page ends above the banner (page bottom 2153, screen 2400)
+PASS the tabs are inside the page, above the banner (tabs bottom 772, page 772)
 PASS banner goes when a test is running on the page
 PASS no banner on the mock page, even with the page marked
 PASS the "Watch a short ad" line is drawn
 PASS no full-screen ad opened by itself
-FAIL pressing the button opens the rewarded ad
-test: rewarded screen: Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | St
-test: rewarded screen: Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | St
-test: rewarded screen: Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | St
-test: rewarded screen: Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | St
-FAIL the ad closes and the app is back
+PASS pressing the button opens the rewarded ad
+PASS the ad closes and the app is back
 PASS banner is away after watching
-FAIL away for 3 hours (-29975581 minutes left)
-test: the line now says: There is no ad to show right now. Please try again later.Watch a short ad
+PASS away for 3 hours (179 minutes left)
+test: the line now says: Thank you. The banner is away until 12:32 pm.Watch a short ad
 PASS still away after the app is closed and opened again
-FAIL banner is back after 3 hours (phone clock moved on 3 h 5 min)
-6 failed
+PASS banner is back after 3 hours (phone clock moved on 3 h 5 min)
+0 failed
 hosts looked up: 2; prepalot.in seen: 0
 ad servers asked for with sample ads: 
