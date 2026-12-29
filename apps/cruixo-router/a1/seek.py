@@ -49,7 +49,7 @@ def send(cloud, state, title, body):
         state["mail_ok"] = True
         return True
     except Exception as e:  # a failed mail must never stop the search or repeat a launch
-        print("mail failed:", getattr(e, "code", type(e).__name__))
+        print("mail failed:", getattr(e, "code", None) or e)
         return False
 
 
@@ -187,6 +187,9 @@ class Oracle:
         found = self.topics.list_topics(self.compartment, name=TOPIC).data
         if not found:
             raise RuntimeError("no topic " + TOPIC)
+        subs = self._all(self.post.list_subscriptions, self.compartment, topic_id=found[0].topic_id)
+        if not any(s.lifecycle_state == "ACTIVE" for s in subs):
+            raise RuntimeError("the mail address has not been confirmed yet")
         self.post.publish_message(found[0].topic_id, self.oci.ons.models.MessageDetails(title=title, body=body))
 
 

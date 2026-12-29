@@ -34,6 +34,7 @@ Allow dynamic-group a1-seeker to use volume-family in tenancy where request.oper
 Allow dynamic-group a1-seeker to inspect volume-family in tenancy
 Allow dynamic-group a1-seeker to inspect tenancies in tenancy
 Allow dynamic-group a1-seeker to use ons-topics in tenancy
+Allow dynamic-group a1-seeker to inspect ons-subscriptions in tenancy
 ```
 
 The machine runs whatever is on the main branch here, so whoever can push to this repo can use that permission.
