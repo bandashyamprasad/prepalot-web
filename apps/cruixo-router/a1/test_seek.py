@@ -11,13 +11,14 @@ class Error(Exception):
 class Fake:
     def __init__(self, machines=(), disk=150, launch_error=None, mail_fails=False, home=True):
         self.machines, self.disk, self.launch_error, self.mail_fails, self.home = list(machines), disk, launch_error, mail_fails, home
-        self.launches, self.mails = 0, []
+        self.launches, self.mails, self.places = 0, [], []
 
     def arm_machines(self): return self.machines
     def in_home_region(self): return self.home
     def disk_used_gb(self): return self.disk
 
-    def launch(self):
+    def launch(self, fault_domain):
+        self.places.append(fault_domain)
         self.launches += 1
         if self.launch_error:
             raise self.launch_error
@@ -90,6 +91,14 @@ class SeekTest(unittest.TestCase):
         self.assertEqual(cloud.launches, 1)
         self.run_once(cloud, 3600)
         self.assertEqual(self.state["slow"], 7200)
+        self.assertEqual((self.state["gap"], self.state["too_many"]), (300, 2))
+
+    def test_steady_pace_in_every_fault_domain(self):
+        cloud = Fake(launch_error=Error(500, "InternalError", "Out of host capacity."))
+        for _ in range(4):
+            self.run_once(cloud, 60)
+        self.assertEqual(set(cloud.places), set(seek.FAULT_DOMAINS))
+        self.assertTrue(82 <= seek.pause(self.state, self.now) <= 102)
 
     def test_never_past_the_free_disk_or_away_from_home(self):
         for cloud in (Fake(disk=154), Fake(home=False)):
