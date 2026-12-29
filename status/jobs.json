@@ -97,8 +97,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T06:51:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T11:39:16Z",
-   "last_success": "2026-12-29T11:39:16Z",
+   "last_run": "2026-12-29T12:06:58Z",
+   "last_success": "2026-12-29T12:06:58Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -146,10 +146,10 @@
    "name": "Cruixo road tags (one-off count)"
   },
   "apps-cruixo-video.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-29T07:41:51Z",
-   "last_result": "ok",
-   "last_run": "2026-12-29T11:32:21Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-29T12:07:07Z",
+   "last_result": "failed",
+   "last_run": "2026-12-29T12:07:07Z",
    "last_success": "2026-12-29T11:32:21Z",
    "name": "Apps - Cruixo Play video"
   },
@@ -593,8 +593,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:52:14Z",
    "last_result": "ok",
-   "last_run": "2026-12-25T20:18:29Z",
-   "last_success": "2026-12-25T20:18:29Z",
+   "last_run": "2026-12-29T12:09:10Z",
+   "last_success": "2026-12-29T12:09:10Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -665,8 +665,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T11:59:08Z",
-   "last_success": "2026-12-29T11:59:08Z",
+   "last_run": "2026-12-29T12:03:29Z",
+   "last_success": "2026-12-29T12:03:29Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -803,5 +803,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T12:03:24Z"
+ "written_at": "2026-12-29T12:09:41Z"
 }
