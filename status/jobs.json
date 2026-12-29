@@ -215,11 +215,11 @@
    "name": "Apps: Kaalavartha missions"
   },
   "apps-kaalavartha-packs-try.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-29T01:57:31Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-29T02:21:40Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T01:57:31Z",
-   "last_success": "2026-12-29T01:10:33Z",
+   "last_run": "2026-12-29T02:21:40Z",
+   "last_success": "2026-12-29T02:16:54Z",
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
@@ -570,8 +570,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T00:41:17Z",
-   "last_success": "2026-12-29T00:41:17Z",
+   "last_run": "2026-12-29T01:59:52Z",
+   "last_success": "2026-12-29T01:59:52Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -619,8 +619,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T01:57:03Z",
-   "last_success": "2026-12-29T01:57:03Z",
+   "last_run": "2026-12-29T02:03:23Z",
+   "last_success": "2026-12-29T02:03:23Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -729,8 +729,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T09:52:39Z",
-   "last_success": "2026-12-28T09:52:39Z",
+   "last_run": "2026-12-29T02:22:08Z",
+   "last_success": "2026-12-29T02:22:08Z",
    "name": "Site health check"
   },
   "study-chapters.yml": {
@@ -757,5 +757,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T01:59:02Z"
+ "written_at": "2026-12-29T02:22:36Z"
 }
