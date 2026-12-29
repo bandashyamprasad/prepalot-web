@@ -1,0 +1,28 @@
+# Prints a saved run log of a Cruixo check again, for when the run is already gone from GitHub. Read only. Pictures are left out.
+name: "Apps: Cruixo saved log"
+on:
+  workflow_dispatch:
+    inputs:
+      job: { description: 'Workflow name, for example apps-cruixo-pip', required: true }
+      run: { description: 'Run number', required: true }
+permissions: {}
+jobs:
+  show:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+      E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      JOB: ${{ inputs.job }}
+      RUN: ${{ inputs.run }}
+    steps:
+      - name: Show
+        run: |
+          echo "$JOB $RUN" | grep -Eq '^apps-cruixo-[a-z]+ [0-9]+$' || { echo "::error::job must look like apps-cruixo-pip, run must be a number"; exit 1; }
+          K=$(aws s3 ls "s3://prepalot-store/logs/$JOB.yml/" --recursive --endpoint-url "$E" | awk '{print $4}' | grep "/$RUN-[0-9]*\.zip$" | tail -1); [ -n "$K" ] || { echo "no saved log for $RUN"; exit 1; }
+          aws s3 cp "s3://prepalot-store/$K" /tmp/l.zip --endpoint-url "$E" > /dev/null; mkdir /tmp/l; unzip -qo /tmp/l.zip -d /tmp/l
+          find /tmp/l -maxdepth 1 -type f -exec cat {} + | sed -E 's/^[^ ]*Z //' | grep -av 'PIC [A-Za-z0-9_-]* ' | cut -c1-400 | tail -1500
