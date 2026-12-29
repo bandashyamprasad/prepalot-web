@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-28T02:21:44Z",
+ "checked_at": "2026-12-29T02:21:48Z",
  "state": "behind",
  "files_compared": 8,
  "behind": [
@@ -9,7 +9,8 @@
   "/resources/exams/indian-bank-lbo/study-materials/notes-ca.json",
   "/resources/exams/iob-lbo/study-materials/notes-ca.json",
   "/resources/exams/pnb-lbo/study-materials/notes-ca.json",
-  "/resources/exams/punjab-sind-bank-lbo/study-materials/notes-ca.json"
+  "/resources/exams/punjab-sind-bank-lbo/study-materials/notes-ca.json",
+  "/resources/exams/rrb-ntpc-graduate-cbt-1/study-materials/notes-ca.json"
  ],
  "action": "deploy started",
  "last_deploy": {
