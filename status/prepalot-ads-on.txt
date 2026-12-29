@@ -1,4 +1,4 @@
-run 6 mode on
+run 7 mode on
 PASS debug APK installs
 test: consent message shown and accepted: false
 PASS banner shows below the page and the page is shortened (842 to 772)
@@ -9,18 +9,15 @@ PASS banner goes when a test is running on the page
 PASS no banner on the mock page, even with the page marked
 PASS the "Watch a short ad" line is drawn
 PASS no full-screen ad opened by itself
-FAIL pressing the button opens the rewarded ad
-test: rewarded screen: Free Topic Practice: GATE, NEET, Bank, SSC, MBA | Prepalot | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Practice | Other resources | Mock Tests | Mock Tests | Study Materials | Study Materials | Exam Information | Exam Inform
-test: rewarded screen: Free Topic Practice: GATE, NEET, Bank, SSC, MBA | Prepalot | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Practice | Other resources | Mock Tests | Mock Tests | Study Materials | Study Materials | Exam Information | Exam Inform
-test: rewarded screen: Free Topic Practice: GATE, NEET, Bank, SSC, MBA | Prepalot | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications, 9 new | Log in | Open menu | Practice | Other resources | Mock Tests | Mock Tests | Study Materials | Study Materials | Exam Information | Exam Inform
-FAIL the ad closes and the app is back
+PASS pressing the button opens the rewarded ad
+PASS the ad closes and the app is back
 PASS banner is away after watching
-PASS away for 3 hours (176 minutes left)
-test: the line now says: Thank you. The banner is away until 2:08 pm.Watch a short ad
+PASS away for 3 hours (179 minutes left)
+test: the line now says: Thank you. The banner is away until 4:12 pm.Watch a short ad
 PASS still away after the app is closed and opened again
 PASS banner is back after 3 hours (phone clock moved on 3 h 5 min)
 test: ad addresses asked for by the web page itself: none
 test: crash log at the end: none
-2 failed
-hosts looked up: 42; prepalot.in seen: 1
-ad servers asked for (on build):  4 fundingchoicesmessages.google.com.; 6 googleads.g.doubleclick.net.; 4 pagead2.googleadservices.com.; 4 pagead2.googlesyndication.com.; 4 tpc.googlesyndication.com.;
+0 failed
+hosts looked up: 41; prepalot.in seen: 1
+ad servers asked for (on build):  4 fundingchoicesmessages.google.com.; 6 googleads.g.doubleclick.net.; 4 pagead2.googleadservices.com.; 6 pagead2.googlesyndication.com.; 2 tpc.googlesyndication.com.;
