@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-27T19:22:43Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T08:12:43Z",
-   "last_success": "2026-12-29T08:12:43Z",
+   "last_run": "2026-12-29T08:14:30Z",
+   "last_success": "2026-12-29T08:14:30Z",
    "name": "Apps: build hashes"
   },
   "apps-compile-check.yml": {
@@ -206,10 +206,10 @@
    "name": "Apps: IngreSense label bench"
   },
   "apps-ingresense-update-test.yml": {
-   "failures_in_a_row": 5,
-   "last_failure": "2026-12-29T07:22:24Z",
+   "failures_in_a_row": 7,
+   "last_failure": "2026-12-29T08:20:20Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T07:22:24Z",
+   "last_run": "2026-12-29T08:20:20Z",
    "name": "Apps: IngreSense update test"
   },
   "apps-kaalavartha-build.yml": {
@@ -252,10 +252,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 13,
-   "last_failure": "2026-12-29T07:50:48Z",
+   "failures_in_a_row": 14,
+   "last_failure": "2026-12-29T08:16:24Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T07:50:48Z",
+   "last_run": "2026-12-29T08:16:24Z",
    "last_success": "2026-12-27T00:35:38Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -504,10 +504,11 @@
    "name": "Apps: Swara Shuddhi reports waiting"
   },
   "apps-swara-signin-test.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-29T07:49:11Z",
-   "last_result": "failed",
-   "last_run": "2026-12-29T07:49:11Z",
+   "last_result": "ok",
+   "last_run": "2026-12-29T08:24:32Z",
+   "last_success": "2026-12-29T08:24:32Z",
    "name": "Apps: Swara check one version"
   },
   "apps-swara-textcheck.yml": {
@@ -615,8 +616,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T04:44:33Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T07:36:28Z",
-   "last_success": "2026-12-29T07:36:28Z",
+   "last_run": "2026-12-29T08:23:51Z",
+   "last_success": "2026-12-29T08:23:51Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -655,8 +656,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T08:03:25Z",
-   "last_success": "2026-12-29T08:03:25Z",
+   "last_run": "2026-12-29T08:13:02Z",
+   "last_success": "2026-12-29T08:13:02Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -793,5 +794,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T08:12:57Z"
+ "written_at": "2026-12-29T08:24:56Z"
 }
