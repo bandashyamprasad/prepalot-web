@@ -8,6 +8,7 @@ on:
       sample_app: { description: "Google's SAMPLE AdMob app ID (never a real one)", required: true }
       sample_banner: { description: "Google's SAMPLE adaptive banner unit ID", required: true }
       sample_rewarded: { description: "Google's SAMPLE rewarded unit ID", required: true }
+      launch_build: { description: "Signed build under builds/prepalot/ to try opening", default: "vc117-run17" }
 permissions:
   contents: write
 jobs:
@@ -16,7 +17,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { mode: [off, on, control, launch116, launch115] }
+      matrix: { mode: [off, on, control, launch] }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +39,7 @@ jobs:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           AWS_DEFAULT_REGION: auto
           AWS_EC2_METADATA_DISABLED: "true"
-          DIR: ${{ matrix.mode == 'launch116' && 'vc116-run16' || 'vc115-run15' }}
+          DIR: ${{ inputs.launch_build }}
         run: |
           mkdir -p android/app/build/outputs/apk/debug
           aws s3 cp "s3://prepalot-store/builds/prepalot/$DIR/" rel/ --recursive --exclude "*" --include "*universal.apk" --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors
@@ -56,6 +57,10 @@ jobs:
         if: ${{ !startsWith(matrix.mode, 'launch') }}
       - run: npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx capacitor-assets generate --android > /dev/null && npx cap sync android > /dev/null
         if: ${{ !startsWith(matrix.mode, 'launch') }}
+      - name: Shrink the test build the same way as the release (R8), so what the shrinker breaks shows here
+        if: matrix.mode == 'on' || matrix.mode == 'off'
+        run: |
+          printf '\nandroid { buildTypes { debug { minifyEnabled true\n  proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro" } } }\n' >> android/app/build.gradle
       - run: cd android && ./gradlew --no-daemon -q assembleDebug
         if: ${{ !startsWith(matrix.mode, 'launch') }}
       - name: Enable KVM
