@@ -1,0 +1,57 @@
+# Compares picture-reading models on public label pictures. Manual runs only. The log holds only totals; the answers go to private storage.
+# The script itself stops at the money limit given here (never above 1 dollar) and only uses hosts that keep nothing.
+name: "Apps: IngreSense readers"
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Branch or commit of label-reader", default: main }
+      models: { description: "Names from readers.py, comma separated (empty = all)", default: "" }
+      only: { description: "Photo numbers, comma separated (empty = all)", default: "" }
+      most: { description: "Stop at this many dollars (at most 1)", default: "0.5" }
+      list: { description: "Set of labels", default: r3 }
+      name: { description: "Name of the answers in private storage", default: r3 }
+permissions:
+  contents: read
+concurrency: ingresense-readers
+jobs:
+  readers:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/label-reader
+          ssh-key: ${{ secrets.INGRESENSE_CHECKOUT_KEY }}
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - run: npm ci --no-audit --no-fund --loglevel=error && pip install --quiet pillow boto3
+      - name: Read
+        env:
+          KEY: ${{ secrets.INGRESENSE_OPENROUTER_KEY }}
+          MOST: ${{ inputs.most }}
+          MODELS: ${{ inputs.models }}
+          ONLY: ${{ inputs.only }}
+          LIST: ${{ inputs.list }}
+        run: python3 scripts/ai_read_test/readers.py "tests/labels/photos_$LIST.txt" answers.jsonl "$MODELS" "$ONLY"
+      - name: Score
+        env:
+          LIST: ${{ inputs.list }}
+        run: |
+          npx vite-node scripts/ai_read_test/to_reads.ts answers.jsonl reads.jsonl > /dev/null
+          TRUTH="tests/labels/truth_$LIST.txt" npx vite-node scripts/label_bench/score.ts reads.jsonl | grep photos
+      - name: Keep the answers in private storage (R2)
+        if: always()
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          NAME: ${{ inputs.name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"], aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          if os.path.isfile("answers.jsonl"): s3.upload_file("answers.jsonl", "label-reader-data", "private/work/readers/" + re.sub(r"[^\w-]", "", os.environ["NAME"]) + ".jsonl"); print("kept")
+          PY
