@@ -1,0 +1,25 @@
+# Apps job (not part of the website): reads the current Wikisource pages behind Swara Shuddhi's songs, for the text check.
+# Reads only; the pages (public, CC BY-SA) are kept on the apps-swara-ws branch until the check is done.
+name: "Apps: Swara Shuddhi Wikisource pages"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [apps/swara-shuddhi/wsfetch.trigger]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the song list
+        env: { TOKEN: "${{ secrets.APPS_REPO_TOKEN }}" }
+        run: git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/bandashyamprasad/mantra-helper" app
+      - name: Fetch
+        run: python3 apps/swara-shuddhi/wsfetch.py app/site/data /tmp/pages.json.gz
+      - name: Keep on the apps-swara-ws branch
+        run: |
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git checkout -q --orphan apps-swara-ws && git rm -rqf . && cp /tmp/pages.json.gz . && git add pages.json.gz && git commit -qm "Swara Wikisource pages [skip ci]" && git push -qf origin apps-swara-ws
