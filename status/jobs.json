@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-27T19:22:43Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T09:27:46Z",
-   "last_success": "2026-12-29T09:27:46Z",
+   "last_run": "2026-12-29T10:53:42Z",
+   "last_success": "2026-12-29T10:53:42Z",
    "name": "Apps: build hashes"
   },
   "apps-compile-check.yml": {
@@ -253,10 +253,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 17,
-   "last_failure": "2026-12-29T10:00:11Z",
+   "failures_in_a_row": 18,
+   "last_failure": "2026-12-29T10:57:33Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T10:00:11Z",
+   "last_run": "2026-12-29T10:57:33Z",
    "last_success": "2026-12-27T00:35:38Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -388,16 +388,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-27T15:56:10Z",
    "last_result": "ok",
-   "last_run": "2026-12-28T09:05:36Z",
-   "last_success": "2026-12-28T09:05:36Z",
+   "last_run": "2026-12-29T10:56:34Z",
+   "last_success": "2026-12-29T10:56:34Z",
    "name": "Apps: Play store pictures"
   },
   "apps-prepalot-ads-check.yml": {
-   "failures_in_a_row": 2,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-29T10:14:05Z",
-   "last_result": "failed",
-   "last_run": "2026-12-29T10:14:05Z",
-   "last_success": "2026-12-29T09:35:23Z",
+   "last_result": "ok",
+   "last_run": "2026-12-29T10:55:01Z",
+   "last_success": "2026-12-29T10:55:01Z",
    "name": "Apps: Prepalot ads check"
   },
   "apps-prepalot-fingerprint.yml": {
@@ -516,8 +516,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T08:36:32Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T09:02:23Z",
-   "last_success": "2026-12-29T09:02:23Z",
+   "last_run": "2026-12-29T11:01:51Z",
+   "last_success": "2026-12-29T11:01:51Z",
    "name": "Apps: Swara check one version"
   },
   "apps-swara-textcheck.yml": {
@@ -616,8 +616,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T09:49:54Z",
-   "last_success": "2026-12-29T09:49:54Z",
+   "last_run": "2026-12-29T10:43:56Z",
+   "last_success": "2026-12-29T10:43:56Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -665,8 +665,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T10:40:43Z",
-   "last_success": "2026-12-29T10:40:43Z",
+   "last_run": "2026-12-29T10:52:55Z",
+   "last_success": "2026-12-29T10:52:55Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -803,5 +803,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T10:41:02Z"
+ "written_at": "2026-12-29T11:03:43Z"
 }
