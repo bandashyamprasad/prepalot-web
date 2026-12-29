@@ -7,12 +7,17 @@ on:
       version: { description: "Finished version in R2, such as 1.0.168", required: true }
       ref: { description: "Branch or commit of mantra-helper that has the check", required: true, default: main }
       check: { description: "Name of the check in tools/ci, without .mjs", required: true, default: signin }
+      parts: { description: "JSON list of parts to run side by side", required: true, default: '["1","2","3"]' }
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +46,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         env:
           CHECK: ${{ inputs.check }}
+          PART: ${{ matrix.part }}
         with:
           api-level: 34
           target: google_apis
@@ -48,4 +54,4 @@ jobs:
           profile: pixel_6
           emulator-boot-timeout: 900
           disable-animations: true
-          script: adb install -r apks/*.apk && sleep 60 && sh tools/ci/skipask.sh; timeout 600 node "tools/ci/$(basename "$CHECK").mjs"
+          script: adb install -r apks/*.apk && sleep 45 && sh tools/ci/skipask.sh; timeout 300 node "tools/ci/$(basename "$CHECK").mjs"
