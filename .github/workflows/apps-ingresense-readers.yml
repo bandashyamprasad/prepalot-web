@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       ref: { description: "Branch or commit of label-reader", default: main }
-      models: { description: "Names from readers.py, comma separated (empty = all)", default: "" }
+      models: { description: "Names from readers.py, comma separated (empty = all); 'show' = no reading, only the kept answers with this name", default: "" }
       only: { description: "Photo numbers, comma separated (empty = all)", default: "" }
       most: { description: "Stop at this many dollars (at most 1)", default: "0.5" }
       list: { description: "Set of labels", default: r3 }
@@ -13,7 +13,7 @@ on:
       name: { description: "Name of the answers in private storage", default: r3 }
 permissions:
   contents: read
-concurrency: ingresense-readers
+concurrency: ingresense-readers-${{ inputs.models == 'show' && inputs.name || 'read' }}
 jobs:
   readers:
     if: github.actor == github.repository_owner
@@ -29,7 +29,21 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "24", cache: npm }
       - run: npm ci --no-audit --no-fund --loglevel=error && pip install --quiet pillow boto3
+      - name: Fetch kept answers
+        if: inputs.models == 'show'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          NAME: ${{ inputs.name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"], aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          s3.download_file("label-reader-data", "private/work/readers/" + re.sub(r"[^\w-]", "", os.environ["NAME"]) + ".jsonl", "answers.jsonl"); print("fetched")
+          PY
       - name: Read
+        if: inputs.models != 'show'
         env:
           KEY: ${{ secrets.INGRESENSE_OPENROUTER_KEY }}
           MOST: ${{ inputs.most }}
