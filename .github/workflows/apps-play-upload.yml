@@ -29,6 +29,12 @@ on:
         description: "What is new for testers"
         required: false
         default: ""
+      track:
+        description: "alpha sends to the closed test; internal only saves an unreleased draft"
+        required: false
+        type: choice
+        options: [alpha, internal]
+        default: alpha
 permissions:
   contents: read
   id-token: write
@@ -82,4 +88,5 @@ jobs:
           CODE: ${{ inputs.code }}
           CURRENT: ${{ inputs.current }}
           NOTES: ${{ inputs.notes }}
+          TRACK: ${{ inputs.track }}
         run: python3 apps/play/release.py "in.$APP.app" /tmp/app.aab "$CODE" "$CURRENT" "$NOTES"
