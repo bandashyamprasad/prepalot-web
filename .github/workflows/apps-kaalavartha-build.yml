@@ -257,6 +257,8 @@ jobs:
           if [ "$PACKS" = true ]; then printf 'android.permission.%s\n' ACCESS_NETWORK_STATE WAKE_LOCK FOREGROUND_SERVICE FOREGROUND_SERVICE_DATA_SYNC RECEIVE_BOOT_COMPLETED | sort -o want.txt - want.txt; fi
           # Google Play's billing needs two (docs/SUBSCRIPTION.md). Whether it is in this build is said in the source
           if [ "$(node -p "require('./game/app/switches.json').playBilling===true")" = true ]; then printf '%s\n' com.android.vending.BILLING android.permission.ACCESS_NETWORK_STATE >> want.txt; fi
+          # Google's library for the link the game was installed from needs one (native/KaalaInvite.java). A source from before invites has no such file
+          if [ -f game/native/KaalaInvite.java ]; then echo com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE >> want.txt; fi
           sort -u -o want.txt want.txt
           diff want.txt perms.txt || { echo "::error::The permissions are not the ones agreed (< agreed, > found)"; exit 1; }
           java -jar bundletool.jar build-apks --bundle="$AAB" --mode=universal --output=universal.apks --ks="$RUNNER_TEMP/upload.jks" --ks-pass="file:$RUNNER_TEMP/ks.txt" --ks-key-alias="$KSA" --key-pass="file:$RUNNER_TEMP/key.txt" > /dev/null
