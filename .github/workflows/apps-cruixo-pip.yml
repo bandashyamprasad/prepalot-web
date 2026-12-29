@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       ref: { description: 'Branch, tag or commit of ride-tracker', required: false, default: 'main' }
-      check: { description: 'pip (floating window), place (opening and sharing places) push (SOS times, needs Play services) or track (path recorder, about 3 hours)', type: choice, options: [pip, place, push, track], default: pip }
+      check: { description: 'pip (floating window), place (opening and sharing places) push (SOS times, needs Play services) , track (path recorder, about 3 hours) or track-short (45 minutes)', type: choice, options: [pip, place, push, track, track-short], default: pip }
 permissions:
   contents: read
 concurrency:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   pip:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.check == 'track' && 300 || 60 }}
+    timeout-minutes: ${{ inputs.check == 'track' && 300 || inputs.check == 'track-short' && 90 || 60 }}
     steps:
       - uses: actions/checkout@v4
         with:
