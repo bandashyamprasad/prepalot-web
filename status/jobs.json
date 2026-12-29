@@ -71,6 +71,13 @@
    "last_success": "2026-12-25T07:15:15Z",
    "name": "Apps: Cruixo India map"
   },
+  "apps-cruixo-names.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-29T04:01:47Z",
+   "last_success": "2026-12-29T04:01:47Z",
+   "name": "Apps: Cruixo place names"
+  },
   "apps-cruixo-pip.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-26T04:19:17Z",
@@ -619,8 +626,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T03:54:55Z",
-   "last_success": "2026-12-29T03:54:55Z",
+   "last_run": "2026-12-29T04:00:01Z",
+   "last_success": "2026-12-29T04:00:01Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -757,5 +764,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T03:56:14Z"
+ "written_at": "2026-12-29T04:03:25Z"
 }
