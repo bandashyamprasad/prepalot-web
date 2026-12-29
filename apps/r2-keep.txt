@@ -37,3 +37,4 @@ swara/1.0.166
 # Sent to the Play closed test, 29 Dec 2026
 ingresense/1.0.172
 morcket/1.0.141
+prepalot/vc117
