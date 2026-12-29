@@ -1,5 +1,26 @@
 {
- "study-chapters.yml": "Prepalot's own job, unused since November",
- "bank-review.yml": "Prepalot's own job, pauses when the free models are used up",
- "ai-verification-models.yml": "Prepalot's own job"
+ "study-chapters.yml": [
+  "2027-03-31",
+  "Prepalot's own job, unused since November"
+ ],
+ "bank-review.yml": [
+  "2027-03-31",
+  "Prepalot's own job, pauses when the free models are used up"
+ ],
+ "ai-verification-models.yml": [
+  "2027-03-31",
+  "Prepalot's own job"
+ ],
+ "exam-dates.yml": [
+  "2027-01-01",
+  "reported 29 Dec for the Prepalot chat"
+ ],
+ "Runs out soon: APPS_REPO_TOKEN": [
+  "2027-01-03",
+  "on Shyam's list, renew by 3 January"
+ ],
+ "Free limit warning: Cloudflare R2 storage (of 10 GB)": [
+  "2027-01-02",
+  "clean-up runs on 1 January"
+ ]
 }

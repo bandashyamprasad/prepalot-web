@@ -9,8 +9,8 @@ bad, note = [], []
 SITES = ["https://pinakl.in", "https://pinakl.in/delete-account"] + ["https://%s.pinakl.in" % a for a in
          ("cruixo", "morcket", "ingresense", "swarashuddhi", "kaalavartha", "kaalavartha-live")] + ["https://routes.pinakl.in/health"]
 # prepalot.in is left out: its own check (site-health.yml) looks at 240 pages and writes status/health.json, read below.
-# Failures somebody already knows about: file name -> reason. Take a line out when it is repaired.
-KNOWN = json.load(open(os.path.join(ROOT, "apps/round/known.json")))
+# Faults somebody already looks after: job file or warning title -> [last day to stay quiet, reason]. After that day it counts as a fault again.
+KNOWN = {k: "%s, quiet until %s" % (why, day) for k, (day, why) in json.load(open(os.path.join(ROOT, "apps/round/known.json"))).items() if now.strftime("%Y-%m-%d") <= day}
 
 def code(url):
     for _ in range(3):
