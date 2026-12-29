@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       ref: { description: "Branch or commit of label-reader", default: main }
-      models: { description: "Names from readers.py, comma separated (empty = all); 'show' = no reading, only the kept answers with this name", default: "" }
+      models: { description: "Names from readers.py, comma separated (empty = all); 'show' = no reading, only the kept answers with this name; 'server' = one label through the server's own code", default: "" }
       only: { description: "Photo numbers, comma separated (empty = all)", default: "" }
       most: { description: "Stop at this many dollars (at most 1)", default: "0.5" }
       list: { description: "Set of labels", default: r3 }
@@ -42,8 +42,13 @@ jobs:
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"], aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           s3.download_file("label-reader-data", "private/work/readers/" + re.sub(r"[^\w-]", "", os.environ["NAME"]) + ".jsonl", "answers.jsonl"); print("fetched")
           PY
+      - name: One label through the server's own code
+        if: inputs.models == 'server'
+        env:
+          KEY: ${{ secrets.INGRESENSE_OPENROUTER_KEY }}
+        run: npx vite-node scripts/ai_read_test/server_check.ts
       - name: Read
-        if: inputs.models != 'show'
+        if: inputs.models != 'show' && inputs.models != 'server'
         env:
           KEY: ${{ secrets.INGRESENSE_OPENROUTER_KEY }}
           MOST: ${{ inputs.most }}
@@ -53,16 +58,17 @@ jobs:
           SPOIL: ${{ inputs.spoil }}
         run: python3 scripts/ai_read_test/readers.py "tests/labels/photos_$LIST.txt" answers.jsonl "$MODELS" "$ONLY"
       - name: Score
+        if: inputs.models != 'server'
         env:
           LIST: ${{ inputs.list }}
         run: |
           npx vite-node scripts/ai_read_test/to_reads.ts answers.jsonl reads.jsonl > /dev/null
           TRUTH="tests/labels/truth_$LIST.txt" npx vite-node scripts/label_bench/score.ts reads.jsonl | grep photos
       - name: The answers, locked with the tester's key
-        if: always()
+        if: always() && inputs.models != 'server'
         run: test -f answers.jsonl && gzip -9c answers.jsonl | openssl cms -encrypt -binary -aes256 -outform DER scripts/ai_read_test/answers_lock.pem | base64 -w 4000 | sed 's/^/@@/'
       - name: Keep the answers in private storage (R2)
-        if: always()
+        if: always() && inputs.models != 'server'
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
