@@ -161,6 +161,14 @@ jobs:
                   for m in re.finditer(r"KaalaApp\s*=\s*Object\.freeze\(.{0,160}|.{0,60}addEventListener\([^{]{0,40}function\s*\(\)\s*\{\s*var b\s*=\s*D\.createElement\('div'\), n = 0", t): print("SWITCH", n, "|", m.group(0))
                   if n.endswith("index.html"): print("SWITCH", n, "app_shell loaded:", "app_shell" in t)
           PY
+      - name: Put the bundle's packs beside the app for the emulator
+        # the kept bundle for Google Play itself, signed with a throwaway key made here
+        if: ${{ inputs.apk_version != '' && inputs.verify && inputs.packs }}
+        run: |
+          curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/try.jks" -storepass trying -keypass trying -alias try -keyalg RSA -keysize 2048 -validity 30 -dname CN=try > /dev/null 2>&1
+          java -jar bundletool.jar build-apks --local-testing --bundle="$(ls out/*.aab)" --output="$RUNNER_TEMP/local.apks" --ks="$RUNNER_TEMP/try.jks" --ks-pass=pass:trying --ks-key-alias=try --key-pass=pass:trying > /dev/null 2>&1 || { echo "::error::The packs could not be put beside the app"; exit 1; }
+          echo "The bundle's own packs are ready for the emulator"
       - name: Build the files that go inside the app
         if: ${{ inputs.apk_version == '' }}
         working-directory: game
