@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { mode: [off, on] }
+      matrix: { mode: [off, on, control, launch116, launch115] }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +27,22 @@ jobs:
         with: { node-version: 24 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      - name: Build without the ads library (for comparison)
+        if: matrix.mode == 'control'
+        run: echo '{}' > admob.json
+      - name: Get the signed release from R2
+        if: startsWith(matrix.mode, 'launch')
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          DIR: ${{ matrix.mode == 'launch116' && 'vc116-run16' || 'vc115-run15' }}
+        run: |
+          mkdir -p android/app/build/outputs/apk/debug
+          aws s3 cp "s3://prepalot-store/builds/prepalot/$DIR/" rel/ --recursive --exclude "*" --include "*universal.apk" --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors
+          cp rel/*universal.apk android/app/build/outputs/apk/debug/app-debug.apk
       - name: Use the sample ad IDs
         if: matrix.mode == 'on'
         env:
@@ -37,8 +53,11 @@ jobs:
           for v in "$A" "$B" "$R"; do case "$v" in ca-app-pub-3940256099942544[~/]*) ;; *) echo "::error::Only Google's sample IDs are allowed here"; exit 1;; esac; done
           node -e 'require("fs").writeFileSync("admob.json",JSON.stringify({appId:process.env.A,bannerId:process.env.B,rewardedId:process.env.R}))'
       - run: npm install > /dev/null 2>&1
+        if: ${{ !startsWith(matrix.mode, 'launch') }}
       - run: npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx capacitor-assets generate --android > /dev/null && npx cap sync android > /dev/null
+        if: ${{ !startsWith(matrix.mode, 'launch') }}
       - run: cd android && ./gradlew --no-daemon -q assembleDebug
+        if: ${{ !startsWith(matrix.mode, 'launch') }}
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
@@ -60,9 +79,10 @@ jobs:
           tcpdump -nn -r /tmp/traffic.pcap port 53 2>/dev/null | grep -oE '(A|AAAA|HTTPS|Type65)\? [^ ]+' | awk '{print $2}' | sort | uniq -c > out/hosts.txt || true
           echo "hosts looked up: $(wc -l < out/hosts.txt); prepalot.in seen: $(grep -c ' prepalot.in' out/hosts.txt)" | tee -a out/results.txt
           ADS=$(grep -iE 'doubleclick|googlesyndication|googleadservices|admob|fundingchoices|adservice\.google|googleads' out/hosts.txt | tr -s ' ' | tr '\n' ';')
+          case "${{ matrix.mode }}" in launch*) exit 0;; esac
           if [ "${{ matrix.mode }}" = off ]; then
             if [ -z "$ADS" ] && grep -q ' prepalot.in' out/hosts.txt; then echo "PASS no request to Google's ad servers with the switch off" | tee -a out/results.txt; else echo "FAIL ad servers asked for: $ADS" | tee -a out/results.txt; fi
-          else echo "ad servers asked for with sample ads: $ADS" | tee -a out/results.txt; fi
+          else echo "ad servers asked for (${{ matrix.mode }} build): $ADS" | tee -a out/results.txt; fi
       - name: Keep the results (R2 for screenshots, a short note here)
         if: always()
         env:
