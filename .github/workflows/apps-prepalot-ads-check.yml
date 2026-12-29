@@ -1,0 +1,81 @@
+# Apps job (not part of the website). Checks the Prepalot app's AdMob behaviour in an emulator, on debug builds only.
+# "off": the source as it is, founder switch off: nothing from Google's ads may show or be requested (all traffic is captured).
+# "on": Google's own sample ad IDs, typed in when the job is started, replace admob.json for this build only.
+name: "Apps: Prepalot ads check"
+on:
+  workflow_dispatch:
+    inputs:
+      sample_app: { description: "Google's SAMPLE AdMob app ID (never a real one)", required: true }
+      sample_banner: { description: "Google's SAMPLE adaptive banner unit ID", required: true }
+      sample_rewarded: { description: "Google's SAMPLE rewarded unit ID", required: true }
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { mode: [off, on] }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot-app
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Use the sample ad IDs
+        if: matrix.mode == 'on'
+        env:
+          A: ${{ inputs.sample_app }}
+          B: ${{ inputs.sample_banner }}
+          R: ${{ inputs.sample_rewarded }}
+        run: |
+          for v in "$A" "$B" "$R"; do case "$v" in ca-app-pub-3940256099942544[~/]*) ;; *) echo "::error::Only Google's sample IDs are allowed here"; exit 1;; esac; done
+          node -e 'require("fs").writeFileSync("admob.json",JSON.stringify({appId:process.env.A,bannerId:process.env.B,rewardedId:process.env.R}))'
+      - run: npm install > /dev/null 2>&1
+      - run: npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx capacitor-assets generate --android > /dev/null && npx cap sync android > /dev/null
+      - run: cd android && ./gradlew --no-daemon -q assembleDebug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: mkdir -p out
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -tcpdump /tmp/traffic.pcap
+          script: node tools/ads-check.mjs ${{ matrix.mode }} android/app/build/outputs/apk/debug/app-debug.apk out
+      - name: Which ad servers were asked for
+        if: always()
+        run: |
+          [ -s /tmp/traffic.pcap ] || { echo "FAIL no traffic capture" | tee -a out/results.txt; exit 0; }
+          tcpdump -nn -r /tmp/traffic.pcap port 53 2>/dev/null | grep -oE '(A|AAAA|HTTPS|Type65)\? [^ ]+' | awk '{print $2}' | sort | uniq -c > out/hosts.txt || true
+          echo "hosts looked up: $(wc -l < out/hosts.txt); prepalot.in seen: $(grep -c ' prepalot.in' out/hosts.txt)" | tee -a out/results.txt
+          ADS=$(grep -iE 'doubleclick|googlesyndication|googleadservices|admob|fundingchoices|adservice\.google|googleads' out/hosts.txt | tr -s ' ' | tr '\n' ';')
+          if [ "${{ matrix.mode }}" = off ]; then
+            if [ -z "$ADS" ] && grep -q ' prepalot.in' out/hosts.txt; then echo "PASS no request to Google's ad servers with the switch off" | tee -a out/results.txt; else echo "FAIL ad servers asked for: $ADS" | tee -a out/results.txt; fi
+          else echo "ad servers asked for with sample ads: $ADS" | tee -a out/results.txt; fi
+      - name: Keep the results (R2 for screenshots, a short note here)
+        if: always()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          aws s3 cp out "s3://prepalot-store/builds/prepalot/ads-check/${{ github.run_number }}-${{ matrix.mode }}/" --recursive --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors || true
+          git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw" && mkdir -p status
+          { echo "run ${{ github.run_number }} mode ${{ matrix.mode }}"; grep -E "^(PASS|FAIL|test|website|hosts|ad servers|[0-9]+ failed)" "$GITHUB_WORKSPACE/out/results.txt"; } > status/prepalot-ads-${{ matrix.mode }}.txt
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status && git commit -qm "Prepalot ads check note [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
