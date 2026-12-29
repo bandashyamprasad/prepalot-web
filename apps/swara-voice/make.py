@@ -53,17 +53,25 @@ def meters(w):                                             # each verse in its o
     k = [C.detect_meter_key('\n'.join(l['p'])) for l in w['lines']]; k = [x if x in lut else '' for x in k]; c = [x for x in k if x]
     common = max(set(c), key=c.count) if len(c) * 3 >= len(k) else 'anushtubh'
     return [x or common for x in k]
-def say(x, meter):
+def say(x, meter, s0=60):
     k = knd(x); n = C.n_aksharas(k); a, t, sps = ref(k, meter); t = t if t.endswith(' ') else t.rstrip() + ' '
-    for seed in (60, 61, 62):
+    for seed in (s0, s0 + 1, s0 + 2):
         torch.manual_seed(seed)
         with torch.autocast(DEV, HALF):
             w, _, _ = U.infer_batch_process(a, t, [k], cfm, voc, nfe_step=NFE, cfg_strength=3.0, fix_duration=a[0].shape[-1] / a[1] + n * max(sps, .27) + .15, device=DEV)
         w = np.asarray(w, np.float32)
         if np.sqrt((w ** 2).mean()) > .02: break
-    return C.gate(w / max(1, abs(w).max() / .97), halant=C._ends_halant(k))
+    # A soft s or sh at the start is quieter than the usual trimming level. Without fric=True most of it is cut off and Skandaya is heard as Kandaya.
+    return C.gate(w / max(1, abs(w).max() / .97), fric=x.lstrip()[:1] in tuple('शषस'), halant=C._ends_halant(k))
 
 only = set(sys.argv[1:]); W = json.load(open(BASE + '/work.json'))['items']; W = [w for w in W if not only or w['t'] in only][PK - 1::PN]
+# redo.json: single rows that came out wrong, as [text, of, line, row, first seed]. Each is thrown away once and made again, and its text is put together again.
+REDO = {}
+for t, of, i, j, s0 in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redo.json'))):
+    D = f"{BASE}/out/{t.replace('/', '_')}/{of}"; f = f"{D}/{i:04d}-{j:02d}.flac"; REDO[f] = s0
+    if (not only or t in only) and os.path.exists(f) and not os.path.exists(f + '.redone'):
+        if os.path.exists(D + '/done.json'): os.remove(D + '/done.json')
+        os.remove(f); open(f + '.redone', 'w').close()
 rows = sum(len(l['p']) for w in W for l in w['lines']); made = 0; snd = 0.; T0 = time.time()
 if os.environ.get('SV_MARK'): log(state='ready', rows=rows)
 for w in W:
@@ -73,7 +81,7 @@ for w in W:
         for j, x in enumerate(l['p']):
             f = f"{D}/{l['i']:04d}-{j:02d}.flac"
             if os.path.exists(f): continue
-            y = say(x, m); sf.write(f + '.tmp', y, 24000, format='FLAC'); os.replace(f + '.tmp', f)
+            y = say(x, m, REDO.get(f, 60)); sf.write(f + '.tmp', y, 24000, format='FLAC'); os.replace(f + '.tmp', f)
             made += 1; snd += len(y) / 24000; log(state='working', t=w['t'], line=l['i'], made=made, sound_s=round(snd, 1), machine_per_s=round((time.time() - T0) / snd, 1), have=len(glob.glob(BASE + '/out/*/*/*.flac')), of=rows)
     os.makedirs(BASE + '/ready', exist_ok=True); join(D, w, f"{BASE}/ready/{w['t'].replace('/', '_')}.{w['of']}")
     json.dump({'t': w['t'], 'of': w['of'], 'steps': NFE}, open(D + '/done.json', 'w')); log(state='text done', t=w['t'])

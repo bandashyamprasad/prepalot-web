@@ -12,3 +12,5 @@ These scripts make one clip for every row of a chant and join them with the exac
 - `make.py` and `join.py` do the work. Finished texts are in `~/swara/ready/`, progress in `~/swara/status.json`.
 
 It runs on Lightning AI's free computer: free for 4 hours at a time, started again by a person. There is no automatic restart. The Studio's own start-up file (`~/.lightning_studio/on_start.sh`) calls `run.sh`, so starting the Studio by hand is all it takes. There are no passwords in these files. The Studio holds one key, which opens only the private repository `swara-audio`. Don't add a card or credits there.
+
+If single rows come out wrong, add them to `redo.json` as `[text, of, line, row, first seed]`. The next run throws those clips away once, makes them again and joins the text again. Seed 60 gives the same reading, another number gives a different one. On the Studio, run `git pull` in `~/swara-code` first so it has the new list.
