@@ -5,6 +5,7 @@ on:
     inputs:
       job: { description: 'Workflow name, for example apps-cruixo-pip', required: true }
       run: { description: 'Run number', required: true }
+      pic: { description: 'Print only the picture with this name, for example 2-live-map', required: false, default: '' }
 permissions: {}
 jobs:
   show:
@@ -19,10 +20,12 @@ jobs:
       AWS_EC2_METADATA_DISABLED: "true"
       JOB: ${{ inputs.job }}
       RUN: ${{ inputs.run }}
+      PIC: ${{ inputs.pic }}
     steps:
       - name: Show
         run: |
           echo "$JOB $RUN" | grep -Eq '^apps-cruixo-[a-z]+ [0-9]+$' || { echo "::error::job must look like apps-cruixo-pip, run must be a number"; exit 1; }
           K=$(aws s3 ls "s3://prepalot-store/logs/$JOB.yml/" --recursive --endpoint-url "$E" | awk '{print $4}' | grep "/$RUN-[0-9]*\.zip$" | tail -1); [ -n "$K" ] || { echo "no saved log for $RUN"; exit 1; }
           aws s3 cp "s3://prepalot-store/$K" /tmp/l.zip --endpoint-url "$E" > /dev/null; mkdir /tmp/l; unzip -qo /tmp/l.zip -d /tmp/l
+          if [ -n "$PIC" ]; then echo "$PIC" | grep -Eq '^[A-Za-z0-9_-]+$' || exit 1; find /tmp/l -maxdepth 1 -type f -exec cat {} + | sed -E 's/^[^ ]*Z //' | grep -a "^PIC $PIC " | head -1; exit 0; fi
           find /tmp/l -maxdepth 1 -type f -exec cat {} + | sed -E 's/^[^ ]*Z //' | grep -av 'PIC [A-Za-z0-9_-]* ' | cut -c1-400 | tail -1500
