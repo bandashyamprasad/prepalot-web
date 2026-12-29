@@ -198,10 +198,10 @@
    "name": "Apps: IngreSense label bench"
   },
   "apps-ingresense-update-test.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-29T07:02:46Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-29T07:08:52Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T07:02:46Z",
+   "last_run": "2026-12-29T07:08:52Z",
    "name": "Apps: IngreSense update test"
   },
   "apps-kaalavartha-build.yml": {
@@ -244,10 +244,10 @@
    "name": "Apps: Kaalavartha packs try"
   },
   "apps-kaalavartha-tests.yml": {
-   "failures_in_a_row": 11,
-   "last_failure": "2026-12-29T06:36:11Z",
+   "failures_in_a_row": 12,
+   "last_failure": "2026-12-29T07:07:57Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T06:36:11Z",
+   "last_run": "2026-12-29T07:07:57Z",
    "last_success": "2026-12-27T00:35:38Z",
    "name": "Apps: Kaalavartha tests"
   },
@@ -640,8 +640,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T06:58:21Z",
-   "last_success": "2026-12-29T06:58:21Z",
+   "last_run": "2026-12-29T07:03:30Z",
+   "last_success": "2026-12-29T07:03:30Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -656,8 +656,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2026-12-29T03:55:55Z",
-   "last_success": "2026-12-29T03:55:55Z",
+   "last_run": "2026-12-29T07:09:24Z",
+   "last_success": "2026-12-29T07:09:24Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -778,5 +778,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-29T07:03:26Z"
+ "written_at": "2026-12-29T07:09:54Z"
 }
