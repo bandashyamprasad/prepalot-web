@@ -1,25 +1,25 @@
 run 7 mode launch
 PASS debug APK installs
-test: start 1: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 2036 WaitTime: 2064 Complete 
-test: start 1, 5 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 4882
-test: start 1, 15 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 4882
-test: start 1, 30 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 4882
-FAIL start 1: the app is in front
+test: start 1: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 1741 WaitTime: 1762 Complete 
+test: start 1, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4660
+test: start 1, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4660
+test: start 1, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4660
+PASS start 1: the app is in front
 test: screen: 
-test: start 2: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 890 WaitTime: 895 Complete 
-test: start 2, 5 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 5523
-test: start 2, 15 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 5523
-test: start 2, 30 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 5523
-FAIL start 2: the app is in front
+test: start 2: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 866 WaitTime: 869 Complete 
+test: start 2, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5192
+test: start 2, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5192
+test: start 2, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5192
+PASS start 2: the app is in front
 test: screen: 
-test: start 3: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 1003 WaitTime: 1007 Complete 
-test: start 3, 5 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 5806
-test: start 3, 15 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 5806
-test: start 3, 30 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 5806
-FAIL start 3: the app is in front
+test: start 3: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 781 WaitTime: 787 Complete 
+test: start 3, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5468
+test: start 3, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5468
+test: start 3, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5468
+PASS start 3: the app is in front
 test: screen: 
 test: crash log: none
-test: system:   519  2298 I WindowManager: WIN DEATH: Window{907624 u0 in.prepalot.app/in.prepalot.app.MainActivity} /   519  2538 I WindowManager: WIN DEATH: Window{fa1cef5 u0 in.prepalot.app/in.prepalot.app.MainActivity} /   519  2107 I WindowManager: WIN DEATH: Window{4cd37b7 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+test: system:   516  2337 I WindowManager: WIN DEATH: Window{d65f923 u0 in.prepalot.app/in.prepalot.app.MainActivity} /   516  1186 I WindowManager: WIN DEATH: Window{6c3fd4b u0 in.prepalot.app/in.prepalot.app.MainActivity} /   516  2334 I WindowManager: WIN DEATH: Window{293bb61 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 test: crash log at the end: none
-3 failed
-hosts looked up: 31; prepalot.in seen: 1
+0 failed
+hosts looked up: 33; prepalot.in seen: 1
