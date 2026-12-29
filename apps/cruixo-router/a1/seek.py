@@ -1,4 +1,4 @@
-"""Asks for the bigger free Oracle machine about every minute and a half. A service on cruixo-routes keeps this running.
+"""Asks for the bigger free Oracle machine about every five minutes. A service on cruixo-routes keeps this running.
 
 The machine signs in as itself, so there is no key here. Oracle ids are looked up at run time.
 It asks for one size only, and once Oracle has accepted a request it never asks again.
@@ -12,7 +12,9 @@ NAME, TOPIC = "cruixo-routes-a1", "a1-found"
 # One request a try, each time for a different place. Hyderabad has one availability domain with three
 # fault domains; None lets Oracle choose among them.
 FAULT_DOMAINS = (None, "FAULT-DOMAIN-1", "FAULT-DOMAIN-2", "FAULT-DOMAIN-3")
-GAP, SLOWEST_GAP = 90, 300  # seconds between tries; each "too many requests" doubles it, and it never comes back down
+# Seconds between tries. At 90, Oracle said "too many requests" on 29 Dec 2026 at once, so it is 300, which it has
+# accepted. Each further "too many requests" doubles it, and it never comes back down by itself.
+GAP, SLOWEST_GAP = 300, 1800
 SCRIPT = "#include\nhttps://raw.githubusercontent.com/bandashyamprasad/prepalot-web/main/apps/cruixo-router/cloud-init.yaml\n"
 
 
@@ -43,7 +45,7 @@ def report(state, text, now):
         with open(PUBLIC, "w") as f:
             json.dump({"status": text, "at": stamp(now), "tries": state.get("tries", 0),
                        "mail_sent": state.get("mail_ok", False), "too_many_requests": state.get("too_many", 0),
-                       "seconds_between": state.get("gap", GAP)}, f)
+                       "seconds_between": max(state.get("gap", GAP), GAP)}, f)
     except OSError as e:
         print("could not write the status:", e)
 
@@ -117,7 +119,7 @@ def failed(state, e, now):
     status, code, message = getattr(e, "status", None), getattr(e, "code", ""), str(getattr(e, "message", "") or e)
     if status == 429:
         state["too_many"] = state.get("too_many", 0) + 1
-        state["gap"] = min(state.get("gap", GAP) * 2, SLOWEST_GAP)
+        state["gap"] = min(max(state.get("gap", GAP), GAP) * 2, SLOWEST_GAP)
         state["slow"] = min(state.get("slow", 1800) * 2, 6 * 3600)
         state["pause_until"] = now + state["slow"]
         return report(state, f"Oracle said too many requests, pausing {state['slow'] // 60} minutes", now)
@@ -217,7 +219,7 @@ class Oracle:
 
 def pause(state, now):
     """Seconds until the next try: the gap, a little irregular, or the rest of a longer pause."""
-    return max(state.get("pause_until", 0) - now, state.get("gap", GAP)) + random.uniform(-8, 12)
+    return max(state.get("pause_until", 0) - now, state.get("gap", GAP), GAP) + random.uniform(-10, 40)
 
 
 def main():

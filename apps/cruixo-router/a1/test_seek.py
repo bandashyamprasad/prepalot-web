@@ -91,14 +91,14 @@ class SeekTest(unittest.TestCase):
         self.assertEqual(cloud.launches, 1)
         self.run_once(cloud, 3600)
         self.assertEqual(self.state["slow"], 7200)
-        self.assertEqual((self.state["gap"], self.state["too_many"]), (300, 2))
+        self.assertEqual((self.state["gap"], self.state["too_many"]), (1200, 2))
 
     def test_steady_pace_in_every_fault_domain(self):
         cloud = Fake(launch_error=Error(500, "InternalError", "Out of host capacity."))
         for _ in range(4):
             self.run_once(cloud, 60)
         self.assertEqual(set(cloud.places), set(seek.FAULT_DOMAINS))
-        self.assertTrue(82 <= seek.pause(self.state, self.now) <= 102)
+        self.assertTrue(290 <= seek.pause(self.state, self.now) <= 340)
 
     def test_never_past_the_free_disk_or_away_from_home(self):
         for cloud in (Fake(disk=154), Fake(home=False)):

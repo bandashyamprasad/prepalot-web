@@ -19,7 +19,7 @@ Data: OpenStreetMap contributors (ODbL), through [Geofabrik](https://download.ge
 
 ## The search for a bigger machine
 
-Oracle often has no room for its free Arm machine (2 cores, 12 GB). The `a1` folder makes `cruixo-routes` ask for one about every minute and a half, using `a1/seek.py`, each time in a different fault domain. When Oracle says too many requests it pauses for an hour or more and from then on asks half as often (never more often again, and at the slowest every five minutes). It asks only for that size with a 47 GB disk, only while the free disk allowance has room, and after Oracle accepts one request it never asks again. When the machine is running it sends a mail and switches itself off. `https://<address>/a1` shows how it is going.
+Oracle often has no room for its free Arm machine (2 cores, 12 GB). The `a1` folder makes `cruixo-routes` ask for one about every five minutes (every 90 seconds was too often for Oracle), using `a1/seek.py`, each time in a different fault domain. When Oracle says too many requests it pauses for an hour or more and from then on asks half as often (never more often again, and at the slowest every half hour). It asks only for that size with a 47 GB disk, only while the free disk allowance has room, and after Oracle accepts one request it never asks again. When the machine is running it sends a mail and switches itself off. `https://<address>/a1` shows how it is going.
 
 The machine signs in as itself, so there are no keys. In the Oracle console this needs:
 
