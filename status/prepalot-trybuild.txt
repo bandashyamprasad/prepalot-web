@@ -16,15 +16,14 @@ result: failed
 + ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug
 + cd ..
 + bash check-manifest.sh release
-Facebook activities are in the manifest
-com.facebook.AuthenticationTokenManager
-com.facebook.CurrentAccessTokenExpirationBroadcastReceiver
-com.facebook.CustomTabActivity
-com.facebook.CustomTabMainActivity
-com.facebook.FacebookActivity
-com.facebook.katana
-com.facebook.sdk.ACTION
+unused pdf.js files in android/app/build/outputs/bundle/release/app-release.aab
+ 36324180  1981-01-01 01:01   BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
+  1888447  1981-01-01 01:01   base/assets/pdfjs/build/pdf.mjs.map
+   645363  1981-01-01 01:01   base/assets/pdfjs/build/pdf.sandbox.mjs.map
+  5010289  1981-01-01 01:01   base/assets/pdfjs/build/pdf.worker.mjs.map
 ---
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
@@ -42,11 +41,9 @@ Note: Recompile with -Xlint:deprecation for details.
 + bash check-manifest.sh release
 Manifest: android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
 targetSdk=37
-Facebook activities are in the manifest
-com.facebook.AuthenticationTokenManager
-com.facebook.CurrentAccessTokenExpirationBroadcastReceiver
-com.facebook.CustomTabActivity
-com.facebook.CustomTabMainActivity
-com.facebook.FacebookActivity
-com.facebook.katana
-com.facebook.sdk.ACTION
+unused pdf.js files in android/app/build/outputs/bundle/release/app-release.aab
+ 36324180  1981-01-01 01:01   BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
+  1888447  1981-01-01 01:01   base/assets/pdfjs/build/pdf.mjs.map
+   645363  1981-01-01 01:01   base/assets/pdfjs/build/pdf.sandbox.mjs.map
+  5010289  1981-01-01 01:01   base/assets/pdfjs/build/pdf.worker.mjs.map
+  1016315  1981-01-01 01:01   base/assets/pdfjs/web/compressed.tracemonkey-pldi-09.pdf
