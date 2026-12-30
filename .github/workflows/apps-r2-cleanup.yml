@@ -75,7 +75,7 @@ jobs:
                   for k in {t.split("/")[0], "/".join(t.split("/")[:2])}:
                       m, w = roll.get(k, (0, 0)); roll[k] = (m + n, w + v)
               for k, (n, v) in sorted(roll.items(), key=lambda x: -x[1][1]):
-                  if v >= 20e6: print("    TOTAL %s | %-55s %7d files %9.1f MB" % (b, k, n, v / 1e6))
+                  if v >= 20e6 or k.startswith("logs/apps-"): print("    TOTAL %s | %-55s %7d files %9.1f MB" % (b, k, n, v / 1e6))
               for t, (n, v, new) in sorted(tops.items(), key=lambda x: -x[1][1]):
                   if v >= 20e6: print("    %s | %-60s %7d files %9.1f MB  newest %s" % (b, t, n, v / 1e6, new.date()))
           print("ALL READABLE BUCKETS %.3f GB" % (grand / 1e9))
