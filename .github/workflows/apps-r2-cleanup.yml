@@ -79,6 +79,16 @@ jobs:
               for t, (n, v, new) in sorted(tops.items(), key=lambda x: -x[1][1]):
                   if v >= 20e6: print("    %s | %-60s %7d files %9.1f MB  newest %s" % (b, t, n, v / 1e6, new.date()))
           print("ALL READABLE BUCKETS %.3f GB" % (grand / 1e9))
+          for page in s3.get_paginator("list_objects_v2").paginate(Bucket="label-reader-data", Prefix="private/source/"):
+              for o in page.get("Contents", []): print("    SRC %-70s %8.1f MB %s" % (o["Key"][15:], o["Size"] / 1e6, o["LastModified"].strftime("%d %b %H:%M")))
+          runs = {}
+          for page in s3.get_paginator("list_objects_v2").paginate(Bucket="label-reader-data", Prefix="private/tests/kaalavartha/"):
+              for o in page.get("Contents", []):
+                  r = o["Key"].split("/")[3]; n, v, d = runs.get(r, (0, 0, o["LastModified"])); runs[r] = (n + 1, v + o["Size"], max(d, o["LastModified"]))
+          days = {}
+          for n, v, d in runs.values():
+              m, w, k = days.get(d.strftime("%m-%d"), (0, 0, 0)); days[d.strftime("%m-%d")] = (m + n, w + v, k + 1)
+          for d, (n, v, k) in sorted(days.items()): print("    TESTS day %s: %d runs, %d files, %.1f MB" % (d, k, n, v / 1e6))
           SPECS = [("prepalot-store", "builds/"), ("label-reader-data", "private/builds/")]
           plan, total_before, total_del = [], 0, 0
           for bucket, prefix in SPECS:
