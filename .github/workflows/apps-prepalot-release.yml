@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       emulator: { description: "Also install the APK in an emulator and take a screenshot", type: boolean, default: true }
+      version_code: { description: "Leave empty. Set only to reuse a number a failed run never produced", default: "" }
 permissions:
   contents: write
 concurrency:
@@ -18,7 +19,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Version code (Play needs a number above every earlier upload; the last one from the app repo was 12)
-        run: echo "VERSION_CODE=$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+        env:
+          WANT: ${{ inputs.version_code }}
+        run: |
+          case "$WANT" in *[!0-9]*) echo "::error::version_code must be a number"; exit 1;; esac
+          echo "VERSION_CODE=${WANT:-$(( ${{ github.run_number }} + 100 ))}" >> "$GITHUB_ENV"
       - name: Check secret
         run: |
           [ -n "${{ secrets.APPS_REPO_TOKEN }}" ] || { echo "::error::APPS_REPO_TOKEN is not set"; exit 1; }

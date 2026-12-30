@@ -1,0 +1,38 @@
+# Apps job (not part of the website). Builds the Prepalot release with a throwaway key and writes down why it fails, without
+# using up a release number. Nothing is kept but the note.
+name: "Apps: Prepalot try build"
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot-app
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build as the release does
+        run: |
+          (set -ex
+           npm install > /dev/null 2>&1
+           npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx capacitor-assets generate --android > /dev/null && npx cap sync android > /dev/null
+           keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/t.jks" -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname "CN=TEST ONLY"
+           export KEYSTORE_PATH="$RUNNER_TEMP/t.jks" KEYSTORE_PASSWORD=testtest KEY_PASSWORD=testtest KEY_ALIAS=test VERSION_CODE=1
+           bash patch-release.sh > /dev/null
+           cd android && ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug && cd .. && bash check-manifest.sh release) > try.log 2>&1 && echo "result: ok" > res.txt || echo "result: failed" > res.txt
+      - name: Note
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
+          mkdir -p "$RUNNER_TEMP/pw/status"
+          { cat res.txt; grep -E "What went wrong|error:|Error|FAIL|Exception|NOT ALLOWED|Facebook|com\.facebook|unused pdf|\.map|allowBackup|missing|^\+" try.log | cut -c1-250 | head -60; echo ---; tail -25 try.log | cut -c1-250; } > "$RUNNER_TEMP/pw/status/prepalot-trybuild.txt"
+          cd "$RUNNER_TEMP/pw" && git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status/prepalot-trybuild.txt && git commit -qm "Prepalot try build note [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
