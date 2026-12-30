@@ -1,0 +1,58 @@
+# Apps job: installs an older finished Swara Shuddhi version on an emulator, updates it to a newer one and checks that everything saved is still there.
+# Both come from the private R2 bucket. Nothing is built, published or kept. Added 30 Dec 2026.
+name: "Apps: Swara update test"
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: "Older version", required: true, default: "1.0.170" }
+      to: { description: "Newer version", required: true }
+      api: { description: "Android API level of the emulator (34 is Android 14)", default: "34" }
+      ref: { description: "Branch or commit of mantra-helper with the test", default: main }
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FROM: ${{ inputs.from }}
+      TO: ${{ inputs.to }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/mantra-helper
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch both versions
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          set -e
+          mkdir apks
+          for v in "$FROM" "$TO"; do
+            echo "$v" | grep -qE '^1\.0\.[0-9]+$'
+            for k in debug-phone-test universal-from-aab; do aws s3 cp "s3://prepalot-store/builds/swara/$v/swarashuddhi-$v-$k.apk" "apks/$v-$k.apk" --endpoint-url "$E" --only-show-errors; done
+          done
+          sha256sum apks/*; (cd tools/ci && npm i --silent ws)
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: timeout 900 node tools/ci/update.mjs "apks/$FROM-debug-phone-test.apk" "apks/$TO-debug-phone-test.apk" "apks/$FROM-universal-from-aab.apk" "apks/$TO-universal-from-aab.apk"
