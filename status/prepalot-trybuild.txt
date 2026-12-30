@@ -14,32 +14,39 @@ result: failed
 + bash patch-release.sh
 + cd android
 + ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug
-FAILURE: Build failed with an exception.
-* What went wrong:
-BUILD FAILED in 13s
++ cd ..
++ bash check-manifest.sh release
+Facebook activities are in the manifest
+com.facebook.AuthenticationTokenManager
+com.facebook.CurrentAccessTokenExpirationBroadcastReceiver
+com.facebook.CustomTabActivity
+com.facebook.CustomTabMainActivity
+com.facebook.FacebookActivity
+com.facebook.katana
+com.facebook.sdk.ACTION
 ---
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve com.google.crypto.tink:tink:1.7.0.
-     Required by:
-         buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
-      > Could not resolve com.google.crypto.tink:tink:1.7.0.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
-     Required by:
-         buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
-      > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
-               > Received status code 429 from server: Too Many Requests
-> There are 37 more failures with identical causes.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-BUILD FAILED in 13s
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/prepalot-web/prepalot-web/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/prepalot-web/prepalot-web/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
++ cd ..
++ bash check-manifest.sh release
+Manifest: android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+targetSdk=37
+Facebook activities are in the manifest
+com.facebook.AuthenticationTokenManager
+com.facebook.CurrentAccessTokenExpirationBroadcastReceiver
+com.facebook.CustomTabActivity
+com.facebook.CustomTabMainActivity
+com.facebook.FacebookActivity
+com.facebook.katana
+com.facebook.sdk.ACTION
