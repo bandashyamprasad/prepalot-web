@@ -1,4 +1,4 @@
-run 9 mode off
+run 10 mode off
 PASS debug APK installs
 website ad switch answer: {"networks":{"adsense":false,"infolinks":false}}
 PASS the founder's AdMob switch is off
@@ -14,11 +14,11 @@ PASS off /settings/: no banner, no space for one, no "Watch a short ad" ({"h":84
 PASS off /settings/: no consent question
 PASS off /privacy/: no banner, no space for one, no "Watch a short ad" ({"h":842,"mark":null,"banner":false,"reward":false,"watch":false})
 PASS off /privacy/: no consent question
-test: after Log in, in front com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 418,000+ questions with worked explanations, for 302 ex
+test: after Log in, in front mCurrentFocus=null; screen: Prepalot | Free Mock Tests and Study Materials, All Exams | Skip to content | Skip to content | Prepalot™ home | Prepalot™ | Search | Notifications | Log in | Open menu | Prepare for your exam and your job | Prepare for your exam and your job | 418,000+ questions with worked explanations, for 302 ex
 test: mock page: Free ACT Mock Test 2026 | Prepalot | /mock/act/
-test: pressed "Start a free mock →", now at /mock/?exam=act&paper=cf-act-978514d19c9e: Skip to content Log in Menu ACT Full Mock: Instructions 171 questions 171 marks 165 min +1, no negative marking Section Questions Marks Time 1. English 50 50 35 min 2. Mathematics 45 45 50 min 3. Read
+test: pressed "Start a free mock →", now at /mock/?exam=act&paper=cf-act-84d72d1658e2: Skip to content Log in Menu ACT Full Mock: Instructions 171 questions 171 marks 165 min +1, no negative marking Section Questions Marks Time 1. English 50 50 35 min 2. Mathematics 45 45 50 min 3. Read
 test: ad addresses asked for by the web page itself: none
 test: crash log at the end: none
 0 failed
-hosts looked up: 33; prepalot.in seen: 1
-FAIL ad servers asked for:  2 ad.doubleclick.net.; 2 pagead2.googlesyndication.com.;
+hosts looked up: 32; prepalot.in seen: 1
+FAIL ad servers asked for:  2 pagead2.googlesyndication.com.;
