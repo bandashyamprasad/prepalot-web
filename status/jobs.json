@@ -453,10 +453,10 @@
    "name": "Apps: Prepalot build pictures"
   },
   "apps-prepalot-release.yml": {
-   "failures_in_a_row": 4,
-   "last_failure": "2026-12-30T04:13:37Z",
+   "failures_in_a_row": 5,
+   "last_failure": "2026-12-30T07:04:18Z",
    "last_result": "failed",
-   "last_run": "2026-12-30T04:13:37Z",
+   "last_run": "2026-12-30T07:04:18Z",
    "last_success": "2026-12-25T17:49:31Z",
    "name": "Apps: Prepalot release"
   },
@@ -676,8 +676,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T06:44:20Z",
-   "last_success": "2026-12-30T06:44:20Z",
+   "last_run": "2026-12-30T07:02:06Z",
+   "last_success": "2026-12-30T07:02:06Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -685,8 +685,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T04:44:33Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T06:23:42Z",
-   "last_success": "2026-12-30T06:23:42Z",
+   "last_run": "2026-12-30T07:04:30Z",
+   "last_success": "2026-12-30T07:04:30Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -725,8 +725,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T06:53:37Z",
-   "last_success": "2026-12-30T06:53:37Z",
+   "last_run": "2026-12-30T07:03:31Z",
+   "last_success": "2026-12-30T07:03:31Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -863,5 +863,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-30T06:57:38Z"
+ "written_at": "2026-12-30T07:04:52Z"
 }
