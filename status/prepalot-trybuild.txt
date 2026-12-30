@@ -1,4 +1,4 @@
-result: failed
+result: ok
 + npm install
 + npx cap add android
 + bash patch-android.sh
@@ -16,19 +16,7 @@ result: failed
 + ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug
 + cd ..
 + bash check-manifest.sh release
-unused pdf.js files in android/app/build/outputs/apk/release/app-release.apk
-  1888447  1981-01-01 01:01   assets/pdfjs/build/pdf.mjs.map
-   645363  1981-01-01 01:01   assets/pdfjs/build/pdf.sandbox.mjs.map
-  5010289  1981-01-01 01:01   assets/pdfjs/build/pdf.worker.mjs.map
-  1459188  1981-01-01 01:01   assets/pdfjs/web/viewer.mjs.map
 ---
-Note: Recompile with -Xlint:unchecked for details.
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
 Note: /home/runner/work/prepalot-web/prepalot-web/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: /home/runner/work/prepalot-web/prepalot-web/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses unchecked or unsafe operations.
@@ -39,11 +27,18 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 + cd ..
 + bash check-manifest.sh release
-Manifest: android/app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml
+Manifest: android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
 targetSdk=37
-unused pdf.js files in android/app/build/outputs/apk/release/app-release.apk
-  1888447  1981-01-01 01:01   assets/pdfjs/build/pdf.mjs.map
-   645363  1981-01-01 01:01   assets/pdfjs/build/pdf.sandbox.mjs.map
-  5010289  1981-01-01 01:01   assets/pdfjs/build/pdf.worker.mjs.map
-  1016315  1981-01-01 01:01   assets/pdfjs/web/compressed.tracemonkey-pldi-09.pdf
-  1459188  1981-01-01 01:01   assets/pdfjs/web/viewer.mjs.map
+android.permission.ACCESS_ADSERVICES_AD_ID
+android.permission.ACCESS_ADSERVICES_ATTRIBUTION
+android.permission.ACCESS_ADSERVICES_TOPICS
+android.permission.ACCESS_NETWORK_STATE
+android.permission.CAMERA
+android.permission.INTERNET
+android.permission.MODIFY_AUDIO_SETTINGS
+android.permission.POST_NOTIFICATIONS
+android.permission.RECEIVE_BOOT_COMPLETED
+android.permission.RECORD_AUDIO
+android.permission.WAKE_LOCK
+com.google.android.gms.permission.AD_ID
+in.prepalot.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
