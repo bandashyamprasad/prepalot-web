@@ -1,0 +1,54 @@
+# Apps job: installs an older finished Morcket version on an emulator, updates it to a newer one and checks that everything saved is still there.
+# Both come from the private R2 bucket. Nothing is built, published or kept. Added 30 Dec 2026.
+name: "Apps: Morcket update test"
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: "Older version", required: true, default: "1.0.148" }
+      to: { description: "Newer version", required: true }
+permissions:
+  contents: read
+concurrency:
+  group: apps-morcket-update-test
+jobs:
+  test:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FROM: ${{ inputs.from }}
+      TO: ${{ inputs.to }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/market-replay
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch both versions
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          set -e
+          for v in "$FROM" "$TO"; do
+            echo "$v" | grep -qE '^1\.0\.[0-9]+$'
+            aws s3 cp "s3://prepalot-store/builds/morcket/$v/morcket-$v-universal-from-aab.apk" "$v.apk" --endpoint-url "$E" --only-show-errors
+            sha256sum "$v.apk"
+          done
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: timeout 900 node tools/emulator-update.mjs "$FROM.apk" "$TO.apk"
