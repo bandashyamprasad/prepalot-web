@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:45:14Z",
-   "last_success": "2026-12-30T08:45:14Z",
+   "last_run": "2026-12-30T09:19:32Z",
+   "last_success": "2026-12-30T09:19:32Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -740,8 +740,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T09:15:23Z",
-   "last_success": "2026-12-30T09:15:23Z",
+   "last_run": "2026-12-30T09:18:21Z",
+   "last_success": "2026-12-30T09:18:21Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -850,8 +850,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:57:15Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T02:22:15Z",
-   "last_success": "2026-12-30T02:22:15Z",
+   "last_run": "2026-12-30T09:24:08Z",
+   "last_success": "2026-12-30T09:24:08Z",
    "name": "Site health check"
   },
   "study-chapters.yml": {
@@ -878,5 +878,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-30T09:18:17Z"
+ "written_at": "2026-12-30T09:24:29Z"
 }
