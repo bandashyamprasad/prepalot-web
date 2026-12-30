@@ -527,10 +527,10 @@
    "name": "Apps: Swara Shuddhi recordings"
   },
   "apps-swara-release.yml": {
-   "failures_in_a_row": 2,
-   "last_failure": "2026-12-29T17:38:33Z",
+   "failures_in_a_row": 3,
+   "last_failure": "2026-12-30T03:20:04Z",
    "last_result": "failed",
-   "last_run": "2026-12-29T17:38:33Z",
+   "last_run": "2026-12-30T03:20:04Z",
    "last_success": "2026-12-29T06:57:54Z",
    "name": "Apps: Swara Shuddhi release"
   },
@@ -709,8 +709,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T03:10:02Z",
-   "last_success": "2026-12-30T03:10:02Z",
+   "last_run": "2026-12-30T03:19:07Z",
+   "last_success": "2026-12-30T03:19:07Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -847,5 +847,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-30T03:17:48Z"
+ "written_at": "2026-12-30T03:20:27Z"
 }
