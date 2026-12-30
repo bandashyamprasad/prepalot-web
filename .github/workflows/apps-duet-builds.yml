@@ -62,7 +62,12 @@ jobs:
           COMMIT: ${{ inputs.commit }}
         run: |
           cd pinakl
-          if git fetch -q --depth 1 origin duet/builds; then git checkout -q -B duet/builds FETCH_HEAD; else git checkout -q -b duet/builds; fi
+          # duet/builds is always one commit with no history, holding only the newest files of each app
+          # and nothing of the website. Only this job writes to it.
+          old=""; if git fetch -q --depth 1 origin duet/builds; then old=$(git rev-parse FETCH_HEAD); fi
+          git checkout -q --orphan next
+          git rm -rqf .
+          [ -z "$old" ] || git checkout -q "$old" -- docs/duet/builds
           app=${BUILD%%/*}
           d="docs/duet/builds/$app"
           rm -rf "$d"; mkdir -p "$d"
@@ -76,5 +81,5 @@ jobs:
             cat docs/duet/builds/*/INFO.md; } > docs/duet/builds/README.md
           git add docs/duet/builds
           git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -qm "Duet builds: $app $VERSION [skip ci]"
-          git push -q origin duet/builds
+          git push -q --force-with-lease="duet/builds:$old" origin next:duet/builds
           echo "Put on duet/builds: $app $VERSION"
