@@ -41,7 +41,7 @@ for name in ("CLOUDFLARE_API_TOKEN", "APPS_CLOUDFLARE_API_TOKEN", "INGRESENSE_CL
     else: rows.append((name, -1 if s in (400, 401, 403) else None, "answer %s" % s, README))
 
 # Supabase keys give no date, so only whether they still work
-for name, ref in (("CRUIXO_SUPABASE_ACCESS_TOKEN", "mwmmhqzjowdpvguohgea"), ("SUPABASE_OLD_READ_TOKEN", "spmzsdvdtxmfklzdcmuz")):
+for name, ref in (("CRUIXO_SUPABASE_ACCESS_TOKEN", "mwmmhqzjowdpvguohgea"), ("SUPABASE_OLD_READ_TOKEN", "atpelambkmpakdlkqefg")):
     if E(name):
         s, _, _ = get("https://api.supabase.com/v1/projects/" + ref, {"Authorization": "Bearer " + E(name)})
         rows.append((name, -1 if s == 401 else None, "works" if s == 200 else "answer %s" % s, README))

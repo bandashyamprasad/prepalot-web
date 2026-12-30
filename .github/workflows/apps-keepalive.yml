@@ -25,7 +25,6 @@ jobs:
           }
           J='{"action":"join","code":"KEEPAWAKE0","name":"keep-awake"}'
           ask "cruixo"            -X POST -H 'content-type: application/json' -d "$J" https://mwmmhqzjowdpvguohgea.supabase.co/functions/v1/ride
-          ask "cruixo spill-over" -X POST -H 'content-type: application/json' -d "$J" https://spmzsdvdtxmfklzdcmuz.supabase.co/functions/v1/ride
           K='sb_publishable_l_0_tVvg64NRBlS6P4p-8A_cH99ZClS' # public key, the same one the Swara Shuddhi site ships
           ask "pinakl (shared)"   -H "apikey: $K" "https://zerrijyyrxqhovkxnocs.supabase.co/rest/v1/ss_submissions?select=id&limit=1"
           exit $bad

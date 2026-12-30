@@ -51,7 +51,7 @@ jobs:
           KB_PER_LINE = 1.9   # measured by the Cruixo work from real log lines
           # Supabase accounts: name -> (token, projects). Log quota and function calls are counted per account.
           accounts = {"Pinakl account": (os.environ.get("PINAKL_TOKEN"), [("cruixo", "mwmmhqzjowdpvguohgea"), ("pinakl", "zerrijyyrxqhovkxnocs")]),
-                      "Old account": (os.environ.get("OLD_TOKEN"), [("prepalot", "atpelambkmpakdlkqefg"), ("ride-tracker", "spmzsdvdtxmfklzdcmuz")])}
+                      "Old account": (os.environ.get("OLD_TOKEN"), [("prepalot", "atpelambkmpakdlkqefg")])}
           for acc, (tok, projects) in accounts.items():
               if not tok:
                   rows.append((acc, None, "not measured, no read token yet")); continue
