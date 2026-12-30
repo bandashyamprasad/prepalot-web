@@ -1,4 +1,4 @@
-run 9 mode control
+run 10 mode control
 PASS debug APK installs
 website ad switch answer: {"networks":{"adsense":false,"infolinks":false}}
 PASS the founder's AdMob switch is off
@@ -20,5 +20,5 @@ test: pressed "Start a free mock →", now at /human-check/?next=%2Fmock%2F%3Fex
 test: ad addresses asked for by the web page itself: none
 test: crash log at the end: none
 0 failed
-hosts looked up: 31; prepalot.in seen: 1
+hosts looked up: 32; prepalot.in seen: 1
 ad servers asked for (control build):  2 pagead2.googlesyndication.com.;
