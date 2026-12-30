@@ -385,6 +385,13 @@
    "last_success": "2026-12-27T13:55:06Z",
    "name": "Apps: murti tries"
   },
+  "apps-old-logs.yml": {
+   "failures_in_a_row": 0,
+   "last_result": "ok",
+   "last_run": "2026-12-30T03:00:07Z",
+   "last_success": "2026-12-30T03:00:07Z",
+   "name": "Apps: delete old logs and test output"
+  },
   "apps-pinakl-deploy.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
@@ -486,8 +493,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T15:23:47Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T15:38:47Z",
-   "last_success": "2026-12-29T15:38:47Z",
+   "last_run": "2026-12-30T02:54:05Z",
+   "last_success": "2026-12-30T02:54:05Z",
    "name": "Apps: Swara Shuddhi sound check"
   },
   "apps-swara-build.yml": {
@@ -702,8 +709,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T02:48:38Z",
-   "last_success": "2026-12-30T02:48:38Z",
+   "last_run": "2026-12-30T02:52:34Z",
+   "last_success": "2026-12-30T02:52:34Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -840,5 +847,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-30T02:52:30Z"
+ "written_at": "2026-12-30T03:03:24Z"
 }
