@@ -33,6 +33,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
           E: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
         run: aws s3 cp "s3://${{ matrix.src }}" app.apk --endpoint-url "$E" --only-show-errors
+      - run: pip install -q pillow
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
@@ -51,4 +52,4 @@ jobs:
         if: always()
         run: |
           echo "HOSTS ${{ matrix.app }}"
-          tcpdump -nn -r /tmp/traffic.pcap port 53 2>/dev/null | grep -oE '(A|AAAA|HTTPS|Type65)\? [^ ]+' | awk '{print "HOST " $2}' | sed 's/\.$//' | sort | uniq -c
+          tcpdump -tt -nn -r /tmp/traffic.pcap port 53 2>/dev/null | awk -v t="$(cat launch.txt)" '$1 >= t' | grep -oE '(A|AAAA|HTTPS|Type65)\? [^ ]+' | awk '{print "HOST " $2}' | sed 's/\.$//' | sort | uniq -c

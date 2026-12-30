@@ -30,7 +30,7 @@ def screen():
     for n in root.iter('node'):
         words = (n.get('text') or n.get('content-desc') or '').strip()
         m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds') or '')
-        if words and m:
+        if words and m and n.get('package') in (PKG, 'android', 'com.google.android.permissioncontroller'):
             x1, y1, x2, y2 = map(int, m.groups())
             if x2 > x1 and y2 > y1:
                 out.append((words, (x1 + x2) // 2, (y1 + y2) // 2, n.get('package')))
@@ -44,31 +44,59 @@ def tap(pattern):
             return True
     return False
 
+SHOTS = []
+
 def show(label):
+    open(f'shot{len(SHOTS)}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+    SHOTS.append(f'shot{len(SHOTS)}.png')
     s = [w for w, *_ in screen()]
     print(f'--- {label}: {len(s)} texts | ' + ' | '.join(w[:40] for w in s[:14]))
 
+for app in ['youtube', 'apps.youtube.music', 'apps.messaging', 'apps.photos', 'apps.maps', 'googlequicksearchbox', 'gm', 'calendar', 'apps.docs']:
+    adb('shell', 'pm', 'disable-user', '--user', '0', 'com.google.android.' + app)
+if PKG:
+    print(adb('install', '-g', APK, t=400).strip())
+    adb('emu', 'geo', 'fix', '78.4867', '17.3850')
+time.sleep(100)
+print(f'LAUNCH {time.time():.0f}', flush=True)
+open('launch.txt', 'w').write(str(int(time.time())))
 if not PKG:
     time.sleep(240)
     sys.exit()
-print(adb('install', '-g', APK, t=400).strip())
-adb('emu', 'geo', 'fix', '78.4867', '17.3850')
 adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
-time.sleep(35)
+time.sleep(45)
+screen()
+time.sleep(5)
+tap('^wait$|^retry$')
+time.sleep(10)
 show('opened')
 for _ in range(2):
     for p in FIRST:
         if tap(p):
             time.sleep(4)
-for p in TOUR[sys.argv[1]]:
+for i, p in enumerate(TOUR[sys.argv[1]]):
     if not tap(p):
         adb('shell', 'input', 'swipe', '500', '1700', '500', '700', '400')
         time.sleep(2)
         if not tap(p):
             print(f'  not found: {p}')
-            continue
+            if screen():
+                continue
+            # nothing readable: press the bottom bar, one place after another
+            adb('shell', 'input', 'tap', str(108 + 216 * (i % 5)), '2250')
     time.sleep(10)
     for q in FIRST[:6]:
         tap(q)
     show(p)
 time.sleep(30)
+from PIL import Image
+import base64, io
+ims = [Image.open(f).convert('RGB').resize((270, 600)) for f in SHOTS]
+sheet = Image.new('RGB', (280 * len(ims), 600), 'magenta')
+for k, im in enumerate(ims):
+    sheet.paste(im, (280 * k, 0))
+b = io.BytesIO()
+sheet.save(b, 'JPEG', quality=55)
+b = base64.b64encode(b.getvalue()).decode()
+for k in range(0, len(b), 4000):
+    print('SHEET', b[k:k + 4000])
