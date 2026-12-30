@@ -1,0 +1,77 @@
+name: "Apps: builds for Duet"
+
+# Puts the AAB and APK that went to Google on the branch duet/builds of the private repo pinakl.in,
+# so Duet can check the built files. That branch is never merged into main and nothing of it is on the website.
+# Run by hand only. "list" shows file names, sizes and checksums; "copy" also commits them.
+on:
+  workflow_dispatch:
+    inputs:
+      build: { description: "Folder under builds/, for example prepalot/vc118-run20 (a start is enough for list)", required: true }
+      mode: { type: choice, options: [list, copy], default: list }
+      sha256: { description: "copy: SHA-256 of the AAB that went to Google", required: false }
+      version: { description: "copy: version name, for example 1.0.118", required: false }
+      commit: { description: "copy: source commit of the build", required: false }
+permissions:
+  contents: read
+concurrency: { group: duet-builds }
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      BUILD: ${{ inputs.build }}
+    steps:
+      - name: Find and fetch
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          echo "$BUILD" | grep -Eq '^[a-z]+/[A-Za-z0-9._-]+$' || { echo "::error::build must look like ingresense/1.0.167"; exit 1; }
+          case "$BUILD" in ingresense/*) K=label-reader-data; P=private/builds/;; *) K=prepalot-store; P=builds/;; esac
+          E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3api list-objects-v2 --bucket "$K" --prefix "$P$BUILD" --endpoint-url "$E" --query 'Contents[].[Size,Key]' --output text
+          [ "$MODE" = copy ] || exit 0
+          mkdir -p /tmp/out
+          aws s3 cp "s3://$K/$P$BUILD/" /tmp/out/ --recursive --exclude '*' --include '*.aab' --include '*.apk' --endpoint-url "$E" > /dev/null
+          [ "$(ls /tmp/out/*.aab | wc -l)" = 1 ] || { echo "::error::expected one .aab"; exit 1; }
+          ls /tmp/out/*.apk > /dev/null || { echo "::error::no .apk in the folder"; exit 1; }
+          ls -l /tmp/out; sha256sum /tmp/out/*
+          big=$(find /tmp/out -type f -size +99M); [ -z "$big" ] || { echo "::error::over GitHub's 100 MB limit: $big"; exit 1; }
+      - name: Check the AAB
+        if: inputs.mode == 'copy'
+        env: { SHA: '${{ inputs.sha256 }}' }
+        run: sha256sum /tmp/out/*.aab | grep -q "^$SHA " || { echo "::error::this AAB is not the one that went to Google"; exit 1; }
+      - if: inputs.mode == 'copy'
+        uses: actions/checkout@v5
+        with:
+          repository: bandashyamprasad/pinakl.in
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          path: pinakl
+          fetch-depth: 1
+      - name: Commit to duet/builds
+        if: inputs.mode == 'copy'
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          cd pinakl
+          if git fetch -q --depth 1 origin duet/builds; then git checkout -q -B duet/builds FETCH_HEAD; else git checkout -q -b duet/builds; fi
+          app=${BUILD%%/*}
+          d="docs/duet/builds/$app"
+          rm -rf "$d"; mkdir -p "$d"
+          cp /tmp/out/*.aab /tmp/out/*.apk "$d/"
+          { echo "## $app $VERSION"; echo; echo "Source commit: ${COMMIT:-not recorded}"; echo "R2 folder: $BUILD"; echo
+            (cd "$d" && sha256sum *.aab *.apk) | awk '{print "- "$2": `"$1"`"}'; } > "$d/INFO.md"
+          { echo "# Builds for Duet to check"; echo
+            echo "The AAB and APK of each app as built. The AAB is the file that went to Google Play (closed test)."
+            echo "Google re-signs what testers install, so their APK differs from this one in its signature."
+            echo "This branch is only for checking. Never merge it into main."; echo
+            cat docs/duet/builds/*/INFO.md; } > docs/duet/builds/README.md
+          git add docs/duet/builds
+          git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -qm "Duet builds: $app $VERSION [skip ci]"
+          git push -q origin duet/builds
+          echo "Put on duet/builds: $app $VERSION"
