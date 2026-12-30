@@ -46,7 +46,7 @@ jobs:
           mode = os.environ["MODE"]
           keep_extra = [k.strip() for k in os.environ["KEEP"].split(",") if k.strip()]
           keep_extra += [l.split("#")[0].strip() for l in open("apps/r2-keep.txt") if l.split("#")[0].strip()]
-          APPS = {"prepalot", "cruixo", "swara", "morcket", "ingresense"}
+          APPS = {"prepalot", "cruixo", "swara", "morcket", "ingresense", "kaalavartha"}
           VER = re.compile(r"^(vc\d+(-run\d+)?|\d+(\.\d+)+(-.+)?)$")
           skip = {}   # (bucket, app) -> why nothing of it is deleted
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
