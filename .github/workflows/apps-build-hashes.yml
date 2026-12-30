@@ -42,4 +42,5 @@ jobs:
             echo "== log: $K"; rm -rf /tmp/l; mkdir -p /tmp/l; aws s3 cp "s3://prepalot-store/$K" /tmp/log --endpoint-url "$E" > /dev/null
             case "$K" in *.zip) unzip -qo /tmp/log -d /tmp/l;; *.gz) gunzip -c < /tmp/log > /tmp/l/log;; *) cp /tmp/log /tmp/l/log;; esac
             find /tmp/l -type f -exec cat {} + | sed -E 's/^[0-9T:.-]+Z //' | grep -aE ': (yes|NO)  |Packs: |looked into|^The app is running|(yes|YES|no|NO)( \(.*)?$|[Pp]ass(ed)?|FAIL|fail [0-9]|[Pp]roblem|::error|##\[error|VERSION_NAME: |cancel' | grep -avE '36;1m|ColorBuffer|PIC |PASSWORD|fail-on|exit code 1$' | cut -c1-240 | awk '!s[$0]++' | tail -80
+            find /tmp/l -type f -name '*.txt' -size +20k | head -1 | xargs -r sed -n '/App with packs installs: /,/Terminate Emulator/p' | sed -E 's/^[0-9-]+T([0-9:]+)[.0-9]*Z /\1 /' | grep -v '36;1m' | cut -c1-300 | head -80   # the part about packs, whole
           done < /tmp/keys
