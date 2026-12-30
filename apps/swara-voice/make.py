@@ -92,7 +92,7 @@ for w in W:
         for j, x in enumerate(l['p']):
             f = f"{D}/{l['i']:04d}-{j:02d}.flac"
             if os.path.exists(f): continue
-            y = say(x, m, REDO.get(f, 60)); sf.write(f + '.tmp', y, 24000, format='FLAC'); os.replace(f + '.tmp', f)
+            y = say(x, m, REDO.get(f, w.get('seed', 60))); sf.write(f + '.tmp', y, 24000, format='FLAC'); os.replace(f + '.tmp', f)
             made += 1; snd += len(y) / 24000; log(state='working', t=w['t'], line=l['i'], made=made, sound_s=round(snd, 1), machine_per_s=round((time.time() - T0) / snd, 1), have=len(glob.glob(BASE + '/out/*/*/*.flac')), of=rows)
     os.makedirs(BASE + '/ready', exist_ok=True); join(D, w, f"{BASE}/ready/{w['t'].replace('/', '_')}.{w['of']}")
     json.dump({'t': w['t'], 'of': w['of'], 'steps': NFE}, open(D + '/done.json', 'w')); log(state='text done', t=w['t'])
