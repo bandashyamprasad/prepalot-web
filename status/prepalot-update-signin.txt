@@ -1,0 +1,10 @@
+run 1 signin (vc118-run18 to vc120-run22)
+PASS debug APK installs
+PASS DevTools reachable
+PASS both sign-in plugins are on the page
+test: phone-account sign-in said: none No credentials available; in front in.prepalot.app/in.prepalot.app.MainActivity
+test: Google sign-in start returned
+test: Google sign-in said:  Google Sign-In failed: No credentials available; in front in.prepalot.app/in.prepalot.app.MainActivity
+PASS no crash from either sign-in
+test: crash log: none
+0 failed
