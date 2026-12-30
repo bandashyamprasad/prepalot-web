@@ -65,13 +65,14 @@ def say(x, meter, s0=60):
     return C.gate(w / max(1, abs(w).max() / .97), fric=x.lstrip()[:1] in tuple('शषस'), halant=C._ends_halant(k))
 
 only = set(sys.argv[1:]); W = json.load(open(BASE + '/work.json'))['items']; W = [w for w in W if not only or w['t'] in only][PK - 1::PN]
-# redo.json: single rows that came out wrong, as [text, of, line, row, first seed]. Each is thrown away once and made again, and its text is put together again.
-REDO = {}
+# redo.json: single rows that came out wrong, as [text, of, line, row, first seed]. Each is thrown away once and made again, and its text is put together again. To make a row again a second time, give it a new first seed.
+# Texts that are no longer on the work list (words changed, or a doubt found) are left alone.
+REDO = {}; NOW = {(w['t'], w['of']) for w in W}
 for t, of, i, j, s0 in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redo.json'))):
-    D = f"{BASE}/out/{t.replace('/', '_')}/{of}"; f = f"{D}/{i:04d}-{j:02d}.flac"; REDO[f] = s0
-    if (not only or t in only) and os.path.exists(f) and not os.path.exists(f + '.redone'):
+    D = f"{BASE}/out/{t.replace('/', '_')}/{of}"; f = f"{D}/{i:04d}-{j:02d}.flac"; REDO[f] = s0; K = f + '.redone' + ('' if s0 in (60, 70) else str(s0))
+    if (t, of) in NOW and os.path.exists(f) and not os.path.exists(K):
         if os.path.exists(D + '/done.json'): os.remove(D + '/done.json')
-        os.remove(f); open(f + '.redone', 'w').close()
+        os.remove(f); open(K, 'w').close()
 # Half-made texts from before the soft s was kept: their rows that start with s or sh are made again too, once.
 S0 = BASE + '/soft_s_since'
 if not os.path.exists(S0): open(S0, 'w').close()
