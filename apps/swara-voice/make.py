@@ -77,7 +77,7 @@ S0 = BASE + '/soft_s_since'
 if not os.path.exists(S0): open(S0, 'w').close()
 for w in W:
     D = f"{BASE}/out/{w['t'].replace('/', '_')}/{w['of']}"
-    if os.path.exists(D + '/done.json'): continue
+    if os.path.exists(D + '/done.json') or os.path.exists(f"{BASE}/ready/{w['t'].replace('/', '_')}.{w['of']}.json"): continue
     for l in w['lines']:
         for j, x in enumerate(l['p']):
             f = f"{D}/{l['i']:04d}-{j:02d}.flac"
