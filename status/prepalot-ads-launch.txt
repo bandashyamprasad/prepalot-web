@@ -1,25 +1,25 @@
-run 7 mode launch
+run 8 mode launch
 PASS debug APK installs
-test: start 1: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 1741 WaitTime: 1762 Complete 
-test: start 1, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4660
-test: start 1, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4660
-test: start 1, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4660
-PASS start 1: the app is in front
-test: screen: 
-test: start 2: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 866 WaitTime: 869 Complete 
-test: start 2, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5192
-test: start 2, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5192
-test: start 2, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5192
+test: start 1: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 1697 WaitTime: 1729 Complete 
+test: start 1, 5 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process gone
+test: start 1, 15 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process gone
+test: start 1, 30 s: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process gone
+FAIL start 1: the app is in front
+test: screen: Wed, Dec 30 | Wed, Dec 30 | Home | Phone | Phone | Prepalot | Predicted app: Prepalot | Settings | Predicted app: Settings | Clock | Predicted app: Clock | Search | Google app | Voice search | Google Lens
+test: start 2: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 832 WaitTime: 841 Complete 
+test: start 2, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4815
+test: start 2, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4815
+test: start 2, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 4815
 PASS start 2: the app is in front
 test: screen: 
-test: start 3: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 781 WaitTime: 787 Complete 
-test: start 3, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5468
-test: start 3, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5468
-test: start 3, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5468
+test: start 3: Starting: Intent { cmp=in.prepalot.app/.MainActivity } Status: ok LaunchState: COLD Activity: in.prepalot.app/.MainActivity TotalTime: 886 WaitTime: 899 Complete 
+test: start 3, 5 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5124
+test: start 3, 15 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5124
+test: start 3, 30 s: in.prepalot.app/in.prepalot.app.MainActivity; process 5124
 PASS start 3: the app is in front
 test: screen: 
 test: crash log: none
-test: system:   516  2337 I WindowManager: WIN DEATH: Window{d65f923 u0 in.prepalot.app/in.prepalot.app.MainActivity} /   516  1186 I WindowManager: WIN DEATH: Window{6c3fd4b u0 in.prepalot.app/in.prepalot.app.MainActivity} /   516  2334 I WindowManager: WIN DEATH: Window{293bb61 u0 in.prepalot.app/in.prepalot.app.MainActivity}
+test: system:   521  2050 I ActivityManager: Process com.google.android.gms.persistent (pid 1421) has died: fg  BTOP /   521  2050 I ActivityManager: Process com.google.android.gms (pid 1457) has died: fg  BTOP /   521  2255 I WindowManager: WIN DEATH: Window{8102607 u0 in.prepalot.app/in.prepalot.app.MainActivity} /   521  2334 I ActivityManager: Process com.google.android.gms.ui (pid 3391) has died: cch+35 CEM  /   521  2315 I WindowManager: WIN DEATH: Window{a97a99a u0 in.prepalot.app/in.prepalot.app.MainActivity} /   521  1834 I WindowManager: WIN DEATH: Window{23b1d66 u0 in.prepalot.app/in.prepalot.app.MainActivity}
 test: crash log at the end: none
-0 failed
-hosts looked up: 33; prepalot.in seen: 1
+1 failed
+hosts looked up: 34; prepalot.in seen: 1
