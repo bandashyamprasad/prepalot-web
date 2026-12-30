@@ -83,6 +83,8 @@ for w in W:
         for j, x in enumerate(l['p']):
             f = f"{D}/{l['i']:04d}-{j:02d}.flac"
             if x.lstrip()[:1] in tuple('शषस') and os.path.exists(f) and os.path.getmtime(f) < os.path.getmtime(S0): os.remove(f)
+# Texts that only wait for a row to be made again come first, they are done in minutes.
+W.sort(key=lambda w: not any(f.startswith(f"{BASE}/out/{w['t'].replace('/', '_')}/{w['of']}/") and not os.path.exists(f) for f in REDO))
 rows = sum(len(l['p']) for w in W for l in w['lines']); made = 0; snd = 0.; T0 = time.time()
 if os.environ.get('SV_MARK'): log(state='ready', rows=rows)
 for w in W:
