@@ -1,0 +1,30 @@
+# One job, once: puts the copy of an old, unused app database into the private bucket label-reader-data. Nothing of it is shown here.
+name: "Apps: save old database copy"
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  save:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/ride-tracker
+          ref: save/old-supabase
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+      - name: Save and read back
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          O=s3://label-reader-data/private/backups/old-ride-tracker-db/old-ride-tracker-dump.json
+          aws s3 cp old-ride-tracker-dump.json "$O" --endpoint-url "$E" > /dev/null
+          aws s3 cp "$O" /tmp/back.json --endpoint-url "$E" > /dev/null
+          cmp old-ride-tracker-dump.json /tmp/back.json
+          sha256sum /tmp/back.json | cut -c1-64
+          stat -c '%s bytes saved' /tmp/back.json
