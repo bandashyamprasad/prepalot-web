@@ -50,6 +50,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, ".github/workflows/*.yml"))):
     crons = re.findall(r"cron:\s*[\"']([^\"']+)[\"']", open(path, encoding="utf-8").read())
     j = done.get(f, {})
     if not crons: continue
+    if f.startswith("apps-"): crons = crons[:1]   # the first line is the job's own time, as in apps-timer.yml; later lines are extra looks (Kaalavartha's dates near an Eid)
     timed += 1
     res = j.get("conclusion") or j.get("last_result") or j.get("result") or "?"
     last = j.get("last_run")
@@ -63,13 +64,21 @@ h = json.load(open(os.path.join(ROOT, "status/health.json")))
 if now - dt.datetime.fromisoformat(h["checked_at"].replace("Z", "+00:00")) > dt.timedelta(hours=36): bad.append("prepalot.in was last checked " + h["checked_at"][:16])
 if h["pages_ok"] != h["pages_checked"]: bad.append("prepalot.in: %d of %d pages up" % (h["pages_ok"], h["pages_checked"]))
 if not h["database"]["ok"]: bad.append("prepalot.in: database not answering")
-r = subprocess.run(["gh", "api", "repos/bandashyamprasad/prepalot-web/issues?state=open&per_page=100"], capture_output=True, text=True)
-try:
-    for i in json.loads(r.stdout):
-        t = i["title"]
-        if t in KNOWN: note.append("%s (%s)" % (t, KNOWN[t]))
-        else: bad.append("Open warning: " + t)
-except Exception: bad.append("Could not read the open warnings on GitHub")
-print("\n".join(bad) if bad else "All well: %d sites, prepalot.in %d pages, %d timed jobs." % (len(SITES), h["pages_ok"], timed))
+def warnings():
+    path, unread = "repos/bandashyamprasad/prepalot-web/issues?state=open&per_page=100", None
+    try:   # the repository is public, so this needs no key
+        with urllib.request.urlopen(urllib.request.Request("https://api.github.com/" + path, headers={"User-Agent": "apps-daily-round"}), timeout=30) as r: return json.load(r)
+    except Exception: pass
+    try: got = json.loads(subprocess.run(["gh", "api", path], capture_output=True, text=True).stdout)
+    except Exception: return unread
+    return got if isinstance(got, list) else unread
+found = warnings()
+for i in found or []:
+    t = i["title"]
+    if t in KNOWN: note.append("%s (%s)" % (t, KNOWN[t]))
+    else: bad.append("Open warning: " + t)
+well = "%d sites, prepalot.in %d pages, %d timed jobs." % (len(SITES), h["pages_ok"], timed)
+print("\n".join(bad) if bad else ("All well: " if found is not None else "No fault in what was checked: ") + well)
+if found is None: print("Not checked: the open warnings on GitHub (limits, keys that run out)")
 if note: print("Known: " + "; ".join(note))
 sys.exit(bool(bad))
