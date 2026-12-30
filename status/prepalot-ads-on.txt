@@ -1,4 +1,4 @@
-run 8 mode on
+run 9 mode on
 PASS debug APK installs
 test: consent message shown and accepted: false
 PASS banner shows below the page and the page is shortened (842 to 772)
@@ -10,14 +10,18 @@ PASS no banner on the mock page, even with the page marked
 PASS the "Watch a short ad" line is drawn
 PASS no full-screen ad opened by itself
 PASS pressing the button opens the rewarded ad
+test: rewarded screen: Reward granted | workforce-planning%3Futm_source%3Dyoutube%26utm_medium%3Dvideo%26utm_campaign%3Drapid_response%26gad_source%3D5&amp;label=video_click_to_advertiser_site&amp;ctype=110 | Plan Headcount in Excel | Plan | &#10; | Headcount in | &#10; | Excel | venasolutions.com | venasolutions.com | wo
+test: rewarded screen: Reward granted | workforce-planning%3Futm_source%3Dyoutube%26utm_medium%3Dvideo%26utm_campaign%3Drapid_response%26gad_source%3D5&amp;label=video_click_to_advertiser_site&amp;ctype=110 | Plan Headcount in Excel | Plan | &#10; | Headcount in | &#10; | Excel | venasolutions.com | venasolutions.com | wo
+test: rewarded screen: Reward granted | workforce-planning%3Futm_source%3Dyoutube%26utm_medium%3Dvideo%26utm_campaign%3Drapid_response%26gad_source%3D5&amp;label=video_click_to_advertiser_site&amp;ctype=110 | Plan Headcount in Excel | Plan | &#10; | Headcount in | &#10; | Excel | venasolutions.com | venasolutions.com | wo
+test: rewarded screen: Reward granted | workforce-planning%3Futm_source%3Dyoutube%26utm_medium%3Dvideo%26utm_campaign%3Drapid_response%26gad_source%3D5&amp;label=video_click_to_advertiser_site&amp;ctype=110 | Plan Headcount in Excel | Plan | &#10; | Headcount in | &#10; | Excel | venasolutions.com | venasolutions.com | wo
 PASS the ad closes and the app is back
 PASS banner is away after watching
-PASS away for 3 hours (179 minutes left)
-test: the line now says: Thank you. The banner is away until 11:44 am.Watch a short ad
+PASS away for 3 hours (178 minutes left)
+test: the line now says: Thank you. The banner is away until 12:13 pm.Watch a short ad
 PASS still away after the app is closed and opened again
 PASS banner is back after 3 hours (phone clock moved on 3 h 5 min)
 test: ad addresses asked for by the web page itself: none
-test: crash log at the end: FATAL EXCEPTION: UiAutomation / java.lang.RuntimeException: Bad file descriptor / java.lang.RuntimeException: Bad file descriptor / at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:160) / at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1071) / at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1066) / at java.lang.Thread.dispatchUncaughtException(Thread.java:2306)
+test: crash log at the end: none
 0 failed
-hosts looked up: 38; prepalot.in seen: 1
-ad servers asked for (on build):  4 fundingchoicesmessages.google.com.; 5 googleads.g.doubleclick.net.; 4 pagead2.googleadservices.com.; 7 pagead2.googlesyndication.com.; 2 tpc.googlesyndication.com.;
+hosts looked up: 48; prepalot.in seen: 1
+ad servers asked for (on build):  2 ad.doubleclick.net.; 3 ade.googlesyndication.com.; 4 fundingchoicesmessages.google.com.; 6 googleads.g.doubleclick.net.; 4 pagead2.googleadservices.com.; 5 pagead2.googlesyndication.com.; 2 tpc.googlesyndication.com.; 2 www.googleadservices.com.;
