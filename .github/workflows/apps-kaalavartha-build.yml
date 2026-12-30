@@ -40,6 +40,10 @@ on:
         description: "Parts of the game come later from Google Play (docs/PACKS.md of the game). Off: the whole game is in the app"
         type: boolean
         default: false
+      only_packs:
+        description: "With apk_version: only the check of the packs, for an app whose other checks have passed"
+        type: boolean
+        default: false
 permissions: {}
 # Builds wait for each other. Checks of an earlier app with different settings may run side by side.
 concurrency:
@@ -168,7 +172,10 @@ jobs:
           curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
           keytool -genkeypair -keystore "$RUNNER_TEMP/try.jks" -storepass trying -keypass trying -alias try -keyalg RSA -keysize 2048 -validity 30 -dname CN=try > /dev/null 2>&1
           java -jar bundletool.jar build-apks --local-testing --bundle="$(ls out/*.aab)" --output="$RUNNER_TEMP/local.apks" --ks="$RUNNER_TEMP/try.jks" --ks-pass=pass:trying --ks-key-alias=try --key-pass=pass:trying > /dev/null 2>&1 || { echo "::error::The packs could not be put beside the app"; exit 1; }
-          echo "The bundle's own packs are ready for the emulator"
+          # the packs' files as the check wants them: packs/<name>/src/main/assets/public/... (tools/packs.mjs)
+          mkdir -p "$RUNNER_TEMP/aabx" game/packs; unzip -q -o out/*.aab -d "$RUNNER_TEMP/aabx"
+          for d in "$RUNNER_TEMP"/aabx/*/assets/public; do n=$(basename "$(dirname "$(dirname "$d")")"); [ "$n" = base ] && continue; mkdir -p "game/packs/$n/src/main/assets"; mv "$d" "game/packs/$n/src/main/assets/public"; done
+          rm -rf "$RUNNER_TEMP/aabx"; echo "$(ls game/packs | wc -l) packs, ready for the emulator"
       - name: Build the files that go inside the app
         if: ${{ inputs.apk_version == '' }}
         working-directory: game
@@ -342,7 +349,7 @@ jobs:
           emulator-options: -no-window -gpu ${{ inputs.gpu }} -feature -Vulkan -noaudio -no-boot-anim -camera-back none -camera-front none > ${{ github.workspace }}/emu-out/emulator.log 2>&1
           disable-animations: true
           working-directory: game
-          script: bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk ../out/kaalavartha-${{ steps.meta.outputs.vname }}-debug.apk ../emu-out ${{ inputs.packs && format('{0}/local.apks', runner.temp) || '' }}
+          script: ONLY=${{ inputs.only_packs && 'packs' || 'all' }} bash tools/ci/emu.sh ../out/kaalavartha-${{ steps.meta.outputs.vname }}-test.apk ../out/kaalavartha-${{ steps.meta.outputs.vname }}-debug.apk ../emu-out ${{ inputs.packs && format('{0}/local.apks', runner.temp) || '' }}
       - name: Copy the files to private storage (R2)
         if: ${{ always() && steps.meta.outputs.vname != '' }}
         env:
