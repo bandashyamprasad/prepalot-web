@@ -45,3 +45,5 @@ prepalot/vc118
 swara/1.0.170
 morcket/1.0.148
 ingresense/1.0.175
+# Asked by the coordinator, 30 Dec 2026: Cruixo 1.0.186
+cruixo/vc186

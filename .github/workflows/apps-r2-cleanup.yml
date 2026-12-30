@@ -52,6 +52,25 @@ jobs:
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           now = dt.datetime.now(dt.timezone.utc)
+          # Size of every bucket this key can read, by top folder. Listing only.
+          try: names = [b["Name"] for b in s3.list_buckets()["Buckets"]]
+          except Exception as e:
+              names = ["prepalot-store", "label-reader-data", "pinakl-apks", "prepalot-media"]; print("cannot list buckets:", type(e).__name__)
+          grand = 0
+          for b in names:
+              tops = {}
+              try:
+                  for page in s3.get_paginator("list_objects_v2").paginate(Bucket=b):
+                      for o in page.get("Contents", []):
+                          seg = o["Key"].split("/")
+                          t = "/".join(seg[:2]) if len(seg) > 2 else (seg[0] if len(seg) > 1 else "(loose files)")
+                          tops[t] = tops.get(t, 0) + o["Size"]
+              except Exception as e:
+                  print("BUCKET %s not readable with this key: %s" % (b, type(e).__name__)); continue
+              grand += sum(tops.values())
+              print("BUCKET %-22s %9.3f GB" % (b, sum(tops.values()) / 1e9))
+              for t, v in sorted(tops.items(), key=lambda x: -x[1])[:15]: print("    %-40s %9.1f MB" % (t, v / 1e6))
+          print("ALL READABLE BUCKETS %.3f GB" % (grand / 1e9))
           SPECS = [("prepalot-store", "builds/"), ("label-reader-data", "private/builds/")]
           plan, total_before, total_del = [], 0, 0
           for bucket, prefix in SPECS:
