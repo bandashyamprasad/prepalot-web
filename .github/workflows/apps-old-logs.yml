@@ -1,0 +1,52 @@
+# Apps job (not part of the website). Added 30 December 2026; the owner said yes to it that day.
+# Once a day it deletes, from R2, two things by age and nothing else:
+#   apps' job logs      prepalot-store     logs/apps-*/                 older than 7 days (Kaalavartha build logs stay)
+#   Kaalavartha tests   label-reader-data  private/tests/kaalavartha/   older than 3 days
+# Builds have their own rule (apps-r2-cleanup.yml). "dry-run" only counts.
+name: "Apps: delete old logs and test output"
+on:
+  schedule:
+    - cron: "20 4 * * *"   # daily, deletes
+  workflow_dispatch:
+    inputs:
+      mode: { description: "dry-run only counts", type: choice, default: dry-run, options: [dry-run, delete] }
+permissions: {}
+concurrency:
+  group: apps-r2-cleanup
+jobs:
+  tidy:
+    if: github.event_name == 'workflow_dispatch' || vars.APPS_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Count, and delete only in delete mode
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'delete' || inputs.mode }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          pip install --quiet boto3
+          python3 - <<'PY'
+          import os, datetime as dt, boto3
+          s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
+                            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
+          now = dt.datetime.now(dt.timezone.utc)
+          RULES = [("prepalot-store", "logs/apps-", 7, ("logs/apps-kaalavartha-build.yml/",)),
+                   ("label-reader-data", "private/tests/kaalavartha/", 3, ())]
+          for bucket, prefix, days, stay in RULES:
+              old, size, kept = [], 0, 0
+              for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
+                  for o in page.get("Contents", []):
+                      if o["Key"].startswith(prefix) and not o["Key"].startswith(stay or ("\0",)) and now - o["LastModified"] > dt.timedelta(days=days):
+                          old.append(o["Key"]); size += o["Size"]
+                      else:
+                          kept += 1
+              print("%s %s older than %d days: %d files, %.1f MB; staying: %d files" % (bucket, prefix, days, len(old), size / 1e6, kept))
+              if os.environ["MODE"] == "delete":
+                  bad = 0
+                  for i in range(0, len(old), 1000):
+                      bad += len(s3.delete_objects(Bucket=bucket, Delete={"Objects": [{"Key": k} for k in old[i:i + 1000]], "Quiet": True}).get("Errors", []))
+                  print("deleted %d, errors %d" % (len(old) - bad, bad))
+                  if bad: raise SystemExit(1)
+          PY
