@@ -125,6 +125,6 @@ A Cloudflare token is renewed at dash.cloudflare.com, My Profile, API Tokens, th
 ## Old build clean-up (monthly)
 
 Workflow `apps-r2-cleanup.yml` runs on the 1st of each month at 03:30 UTC in delete mode. By hand it defaults to a dry run. It only looks in `builds/` of `prepalot-store` and `private/builds/` of `label-reader-data`. It keeps the newest 3 versions of each app (sorted by version number), anything written in the last 6 hours, and every version in `apps/r2-keep.txt`. An app folder it doesn't know, or one with a version name it can't read, is left alone and named in the log, and the other apps are still cleaned. It stops without deleting if an app would be left with fewer than 3 builds. The plan of each run is saved in `prepalot-store/cleanup/`.
-To protect a version that went to Play, add a line `app/version` to `apps/r2-keep.txt` (for example `prepalot/vc110`). Do that whenever a build is uploaded to Play, because it may age out of the newest 3.
+To protect a version that went to Play, add a line `app/version` to `apps/r2-keep.txt` (for example `prepalot/vc110`). Do that whenever a build is uploaded to Play, because it may age out of the newest 3. The Morcket and Swara release jobs, which keep only their newest five builds, spare every version in that list too.
 
 `apps-murti-pictures.yml` makes pictures of decorated murtis for Swara Shuddhi with a free model on the runner's own processor. Started by hand; the words for each god are in `apps/murti/prompts.json`.

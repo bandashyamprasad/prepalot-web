@@ -146,6 +146,10 @@ jobs:
           mkdir -p out/evidence && cp evidence/*.png out/evidence/ 2>/dev/null || true
           EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"; P="s3://prepalot-store/builds/morcket"
           aws s3 cp out "$P/${{ steps.meta.outputs.vname }}/" --recursive --endpoint-url "$EP" --only-show-errors
-          # keep the five newest versions
-          aws s3 ls "$P/" --endpoint-url "$EP" | awk '{print $2}' | sed 's#/##' | sort -V | head -n -5 | while read old; do [ -n "$old" ] && aws s3 rm "$P/$old/" --recursive --endpoint-url "$EP" --only-show-errors; done
+          # keep the five newest, and every version in apps/r2-keep.txt (the ones on Play). If that list can't be read, delete nothing.
+          if KEEP=$(curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/apps/r2-keep.txt" | sed 's/#.*//' | tr -d ' \t\r' | grep '^morcket/'); then
+            aws s3 ls "$P/" --endpoint-url "$EP" | awk '{print $2}' | sed 's#/##' | sort -V | head -n -5 | while read old; do
+              [ -n "$old" ] && ! grep -qxF "morcket/$old" <<<"$KEEP" && aws s3 rm "$P/$old/" --recursive --endpoint-url "$EP" --only-show-errors || true
+            done
+          else echo "::warning::apps/r2-keep.txt not read, no old builds removed"; fi
           echo "Stored under builds/morcket/${{ steps.meta.outputs.vname }}/ in the bucket prepalot-store."
