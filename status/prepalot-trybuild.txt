@@ -16,11 +16,11 @@ result: failed
 + ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug
 + cd ..
 + bash check-manifest.sh release
-unused pdf.js files in android/app/build/outputs/bundle/release/app-release.aab
- 36324180  1981-01-01 01:01   BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
-  1888447  1981-01-01 01:01   base/assets/pdfjs/build/pdf.mjs.map
-   645363  1981-01-01 01:01   base/assets/pdfjs/build/pdf.sandbox.mjs.map
-  5010289  1981-01-01 01:01   base/assets/pdfjs/build/pdf.worker.mjs.map
+unused pdf.js files in android/app/build/outputs/apk/release/app-release.apk
+  1888447  1981-01-01 01:01   assets/pdfjs/build/pdf.mjs.map
+   645363  1981-01-01 01:01   assets/pdfjs/build/pdf.sandbox.mjs.map
+  5010289  1981-01-01 01:01   assets/pdfjs/build/pdf.worker.mjs.map
+  1459188  1981-01-01 01:01   assets/pdfjs/web/viewer.mjs.map
 ---
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some input files use or override a deprecated API.
@@ -39,11 +39,11 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 + cd ..
 + bash check-manifest.sh release
-Manifest: android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+Manifest: android/app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml
 targetSdk=37
-unused pdf.js files in android/app/build/outputs/bundle/release/app-release.aab
- 36324180  1981-01-01 01:01   BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
-  1888447  1981-01-01 01:01   base/assets/pdfjs/build/pdf.mjs.map
-   645363  1981-01-01 01:01   base/assets/pdfjs/build/pdf.sandbox.mjs.map
-  5010289  1981-01-01 01:01   base/assets/pdfjs/build/pdf.worker.mjs.map
-  1016315  1981-01-01 01:01   base/assets/pdfjs/web/compressed.tracemonkey-pldi-09.pdf
+unused pdf.js files in android/app/build/outputs/apk/release/app-release.apk
+  1888447  1981-01-01 01:01   assets/pdfjs/build/pdf.mjs.map
+   645363  1981-01-01 01:01   assets/pdfjs/build/pdf.sandbox.mjs.map
+  5010289  1981-01-01 01:01   assets/pdfjs/build/pdf.worker.mjs.map
+  1016315  1981-01-01 01:01   assets/pdfjs/web/compressed.tracemonkey-pldi-09.pdf
+  1459188  1981-01-01 01:01   assets/pdfjs/web/viewer.mjs.map
