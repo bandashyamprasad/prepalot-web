@@ -65,10 +65,17 @@ jobs:
                   print("BUCKET %s %.3f GB" % (b, total / 1e9))
               raise SystemExit(0)
 
+          # the card counted 3030 logs; any written while it was being made are newer, so the oldest 3030 are those
+          def oldest_logs():
+              found = []
+              for page in s3.get_paginator("list_objects_v2").paginate(Bucket=PS, Prefix="logs/apps-"):
+                  found += [(o["LastModified"], o["Key"], o["Size"]) for o in page.get("Contents", []) if o["LastModified"] <= CUT and not o["Key"].startswith("logs/apps-kaalavartha-build.yml/")]
+              return [[PS, k, n] for _, k, n in sorted(found)[:EXPECT["3 app job logs"]]]
+
           groups = {
               "1 source copies": list(under(LR, "private/source/kaalavartha/kaalavartha-src-tests-20261225-")),
               "2 test output": list(under(LR, "private/tests/kaalavartha/")),
-              "3 app job logs": [x for x in under(PS, "logs/apps-") if not x[1].startswith("logs/apps-kaalavartha-build.yml/")],
+              "3 app job logs": oldest_logs(),
               "4 removed apks": list(under(PS, "removed-apks/")),
               "5 old data": [x for p in ("202612161653", "202612212043", "202612291651") for x in under(LR, "packs/%s/" % p)],
               "6 old builds": list(under(LR, "private/builds/ingresense/1.0.173/")) + list(under(PS, "builds/morcket/1.0.145/")),
