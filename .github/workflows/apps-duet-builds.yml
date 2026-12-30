@@ -34,9 +34,11 @@ jobs:
           case "$BUILD" in ingresense/*) K=label-reader-data; P=private/builds/;; *) K=prepalot-store; P=builds/;; esac
           E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           aws s3api list-objects-v2 --bucket "$K" --prefix "$P$BUILD" --endpoint-url "$E" --query 'Contents[].[Size,Key]' --output text
+          for t in $(aws s3api list-objects-v2 --bucket "$K" --prefix "$P$BUILD" --endpoint-url "$E" --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -E '/(BUILD|SHA256|SHA256SUMS)\.txt$'); do echo "--- $t"; aws s3 cp "s3://$K/$t" - --endpoint-url "$E" | head -20 | grep -iE 'sha|commit|version|\.aab|\.apk|[0-9a-f]{40}'; done
           [ "$MODE" = copy ] || exit 0
           mkdir -p /tmp/out
-          aws s3 cp "s3://$K/$P$BUILD/" /tmp/out/ --recursive --exclude '*' --include '*.aab' --include '*.apk' --endpoint-url "$E" > /dev/null
+          aws s3 cp "s3://$K/$P$BUILD/" /tmp/all/ --recursive --exclude '*' --include '*.aab' --include '*.apk' --exclude '*debug*' --endpoint-url "$E" > /dev/null
+          find /tmp/all -type f -exec mv {} /tmp/out/ \;
           [ "$(ls /tmp/out/*.aab | wc -l)" = 1 ] || { echo "::error::expected one .aab"; exit 1; }
           ls /tmp/out/*.apk > /dev/null || { echo "::error::no .apk in the folder"; exit 1; }
           ls -l /tmp/out; sha256sum /tmp/out/*
