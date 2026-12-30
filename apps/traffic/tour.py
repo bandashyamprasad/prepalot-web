@@ -5,7 +5,7 @@ import re, subprocess, sys, time, xml.etree.ElementTree as ET
 PKG, APK = {
     'cruixo': 'in.cruixo.app', 'morcket': 'in.morcket.app', 'swara': 'in.swarashuddhi.app',
     'ingresense': 'in.ingresense.app', 'prepalot': 'in.prepalot.app', 'none': ''}[sys.argv[1]], sys.argv[2] if len(sys.argv) > 2 else ''
-FIRST = ['^skip', '^got it', '^continue$', '^not now', '^ok$', '^i agree', '^agree$', '^close$', '^later', '^done$', '^start$']
+FIRST = ['^english', '^skip', '^got it', '^continue$', '^not now', '^ok$', '^i agree', '^agree$', '^close$', '^later', '^done$', '^start$']
 TOUR = {
     'cruixo': ['guides', 'emergency', 'find a place|places', '^more', 'plan', 'map', 'settings'],
     'morcket': ['^money', '^chart', 'yahoo|us stocks|india', '^load|^start|play', '^learn', '^today', '^more|^info'],
@@ -52,14 +52,15 @@ def show(label):
     s = [w for w, *_ in screen()]
     print(f'--- {label}: {len(s)} texts | ' + ' | '.join(w[:40] for w in s[:14]))
 
-for app in ['youtube', 'apps.youtube.music', 'apps.messaging', 'apps.photos', 'apps.maps', 'googlequicksearchbox', 'gm', 'calendar', 'apps.docs']:
+for app in ['youtube', 'apps.youtube.music', 'apps.messaging', 'apps.photos', 'apps.maps', 'gm', 'calendar', 'apps.docs']:
     adb('shell', 'pm', 'disable-user', '--user', '0', 'com.google.android.' + app)
 if PKG:
     print(adb('install', '-g', APK, t=400).strip())
     adb('emu', 'geo', 'fix', '78.4867', '17.3850')
 time.sleep(100)
 print(f'LAUNCH {time.time():.0f}', flush=True)
-open('launch.txt', 'w').write(str(int(time.time())))
+import shutil
+shutil.copyfile('/tmp/traffic.pcap', 'before.pcap')
 if not PKG:
     time.sleep(240)
     sys.exit()
@@ -67,7 +68,13 @@ adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
 time.sleep(45)
 screen()
 time.sleep(5)
-tap('^wait$|^retry$')
+for _ in range(3):
+    if not tap('^wait$'):
+        break
+    time.sleep(20)
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
+    time.sleep(30)
+tap('^retry$')
 time.sleep(10)
 show('opened')
 for _ in range(2):
@@ -85,7 +92,7 @@ for i, p in enumerate(TOUR[sys.argv[1]]):
             # nothing readable: press the bottom bar, one place after another
             adb('shell', 'input', 'tap', str(108 + 216 * (i % 5)), '2250')
     time.sleep(10)
-    for q in FIRST[:6]:
+    for q in FIRST[:7]:
         tap(q)
     show(p)
 time.sleep(30)

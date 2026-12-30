@@ -52,4 +52,6 @@ jobs:
         if: always()
         run: |
           echo "HOSTS ${{ matrix.app }}"
-          tcpdump -tt -nn -r /tmp/traffic.pcap port 53 2>/dev/null | awk -v t="$(cat launch.txt)" '$1 >= t' | grep -oE '(A|AAAA|HTTPS|Type65)\? [^ ]+' | awk '{print "HOST " $2}' | sed 's/\.$//' | sort | uniq -c
+          n=$(tcpdump -nn -r before.pcap 2>/dev/null | wc -l)
+          echo "packets before the app opened: $n"
+          tcpdump -nn -r /tmp/traffic.pcap 2>/dev/null | tail -n +$((n+1)) | grep -E '\.53: ' | grep -oE '(A|AAAA|HTTPS|Type65)\? [^ ]+' | awk '{print "HOST " $2}' | sed 's/\.$//' | sort | uniq -c
