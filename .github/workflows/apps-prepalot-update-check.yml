@@ -1,0 +1,85 @@
+# Apps job (not part of the website). Installs a new signed Prepalot release over an older one in an emulator, looks inside the new
+# files, and asks both sign-in plugins in a debug build (old source beside new, to compare).
+name: "Apps: Prepalot update check"
+on:
+  workflow_dispatch:
+    inputs:
+      old: { description: "Older build under builds/prepalot/", required: true, default: "vc118-run18" }
+      new: { description: "New build under builds/prepalot/", required: true }
+      old_source: { description: "prepalot-app commit of the older build", required: true, default: "5ec21de" }
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { mode: [update, signin, signin-old] }
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bandashyamprasad/prepalot-app
+          token: ${{ secrets.APPS_REPO_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: mkdir -p out "$RUNNER_TEMP/old" "$RUNNER_TEMP/new"
+      - name: Get both releases and look inside them
+        if: matrix.mode == 'update'
+        env:
+          OLD: ${{ inputs.old }}
+          NEW: ${{ inputs.new }}
+        run: |
+          EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for x in old new; do D=$OLD; [ $x = new ] && D=$NEW
+            aws s3 cp "s3://prepalot-store/builds/prepalot/$D/" "$RUNNER_TEMP/$x/" --recursive --exclude "*" --include "*universal.apk" --include "*.aab" --endpoint-url "$EP" --only-show-errors
+            for F in "$RUNNER_TEMP/$x"/*.apk "$RUNNER_TEMP/$x"/*.aab; do
+              echo "test: $x $(basename "$F"): $(stat -c %s "$F") bytes; map files $(unzip -l "$F" | grep -Ec '\.map$'); tracemonkey $(unzip -l "$F" | grep -c tracemonkey); files named facebook $(unzip -l "$F" | grep -ci facebook); facebook classes in code $(unzip -p "$F" '*.dex' | grep -ao 'Lcom/facebook/[A-Za-z/]*' | sort -u | wc -l)" | tee -a out/results.txt
+            done
+          done
+          cp out/results.txt "$RUNNER_TEMP/look.txt"
+      - name: Debug build for the sign-in check
+        if: matrix.mode != 'update'
+        env:
+          REF: ${{ matrix.mode == 'signin-old' && inputs.old_source || 'HEAD' }}
+        run: |
+          set -e
+          cp tools/update-check.mjs "$RUNNER_TEMP/update-check.mjs"
+          git checkout -q "$REF"; cp "$RUNNER_TEMP/update-check.mjs" tools/update-check.mjs
+          npm install > /dev/null 2>&1
+          npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx capacitor-assets generate --android > /dev/null && npx cap sync android > /dev/null
+          (cd android && ./gradlew --no-daemon -q assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/new/app.apk"; cp "$RUNNER_TEMP/new/app.apk" "$RUNNER_TEMP/old/app.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          profile: pixel_6
+          script: node tools/update-check.mjs ${{ matrix.mode == 'update' && 'update' || 'signin' }} "$(ls $RUNNER_TEMP/old/*.apk)" "$(ls $RUNNER_TEMP/new/*.apk)" out
+      - name: Keep the results
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/look.txt" ] && cat "$RUNNER_TEMP/look.txt" >> out/results.txt
+          aws s3 cp out "s3://prepalot-store/builds/prepalot/update-check/${{ github.run_number }}-${{ matrix.mode }}/" --recursive --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors || true
+          git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw" && mkdir -p status
+          { echo "run ${{ github.run_number }} ${{ matrix.mode }} (${{ inputs.old }} to ${{ inputs.new }})"; grep -E "^(PASS|FAIL|test|[0-9]+ failed)" "$GITHUB_WORKSPACE/out/results.txt"; } > "status/prepalot-update-${{ matrix.mode }}.txt"
+          git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
+          git add status && git commit -qm "Prepalot update check note [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
