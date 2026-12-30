@@ -1,6 +1,6 @@
 name: "Apps: builds for Duet"
 
-# Puts the AAB and APK that went to Google on the branch duet/builds of the private repo pinakl.in,
+# Puts the AAB and APK of a build on the branch duet/builds of the private repo pinakl.in,
 # so Duet can check the built files. That branch is never merged into main and nothing of it is on the website.
 # Writing needs the secret DUET_BUILDS_TOKEN (a token for pinakl.in only, Contents: read and write).
 # Run by hand only. "list" shows file names, sizes and checksums; "copy" also commits them.
@@ -9,7 +9,7 @@ on:
     inputs:
       build: { description: "Folder under builds/, for example prepalot/vc118-run20 (a start is enough for list)", required: true }
       mode: { type: choice, options: [list, copy], default: list }
-      sha256: { description: "copy: SHA-256 of the AAB that went to Google", required: false }
+      sha256: { description: "copy: SHA-256 of the AAB", required: false }
       version: { description: "copy: version name, for example 1.0.118", required: false }
       commit: { description: "copy: source commit of the build", required: false }
 permissions:
@@ -47,7 +47,7 @@ jobs:
       - name: Check the AAB
         if: inputs.mode == 'copy'
         env: { SHA: '${{ inputs.sha256 }}' }
-        run: sha256sum /tmp/out/*.aab | grep -q "^$SHA " || { echo "::error::this AAB is not the one that went to Google"; exit 1; }
+        run: sha256sum /tmp/out/*.aab | grep -q "^$SHA " || { echo "::error::this AAB does not have the SHA-256 you gave"; exit 1; }
       - if: inputs.mode == 'copy'
         uses: actions/checkout@v5
         with:
@@ -75,7 +75,7 @@ jobs:
           { echo "## $app $VERSION"; echo; echo "Source commit: ${COMMIT:-not recorded}"; echo "R2 folder: $BUILD"; echo
             (cd "$d" && sha256sum *.aab *.apk) | awk '{print "- "$2": `"$1"`"}'; } > "$d/INFO.md"
           { echo "# Builds for Duet to check"; echo
-            echo "The AAB and APK of each app as built. The AAB is the file that went to Google Play (closed test)."
+            echo "The AAB and APK of each app as built. The AAB is the file that goes to Google Play once it has been checked (closed test)."
             echo "Google re-signs what testers install, so their APK differs from this one in its signature."
             echo "This branch is only for checking. Never merge it into main."; echo
             cat docs/duet/builds/*/INFO.md; } > docs/duet/builds/README.md
