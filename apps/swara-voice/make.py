@@ -72,6 +72,16 @@ for t, of, i, j, s0 in json.load(open(os.path.join(os.path.dirname(os.path.abspa
     if (not only or t in only) and os.path.exists(f) and not os.path.exists(f + '.redone'):
         if os.path.exists(D + '/done.json'): os.remove(D + '/done.json')
         os.remove(f); open(f + '.redone', 'w').close()
+# Half-made texts from before the soft s was kept: their rows that start with s or sh are made again too, once.
+S0 = BASE + '/soft_s_since'
+if not os.path.exists(S0): open(S0, 'w').close()
+for w in W:
+    D = f"{BASE}/out/{w['t'].replace('/', '_')}/{w['of']}"
+    if os.path.exists(D + '/done.json'): continue
+    for l in w['lines']:
+        for j, x in enumerate(l['p']):
+            f = f"{D}/{l['i']:04d}-{j:02d}.flac"
+            if x.lstrip()[:1] in tuple('शषस') and os.path.exists(f) and os.path.getmtime(f) < os.path.getmtime(S0): os.remove(f)
 rows = sum(len(l['p']) for w in W for l in w['lines']); made = 0; snd = 0.; T0 = time.time()
 if os.environ.get('SV_MARK'): log(state='ready', rows=rows)
 for w in W:
