@@ -12,6 +12,7 @@ on:
       sha256: { description: "copy: SHA-256 of the AAB", required: false }
       version: { description: "copy: version name, for example 1.0.118", required: false }
       commit: { description: "copy: source commit of the build", required: false }
+      drop: { description: "copy: app folder to take off the branch at the same time, for example prepalot", required: false }
 permissions:
   contents: read
 concurrency: { group: duet-builds }
@@ -60,6 +61,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           COMMIT: ${{ inputs.commit }}
+          DROP: ${{ inputs.drop }}
         run: |
           cd pinakl
           # duet/builds is always one commit with no history, holding only the newest files of each app
@@ -68,6 +70,7 @@ jobs:
           git checkout -q --orphan next
           git rm -rqf .
           [ -z "$old" ] || git checkout -q "$old" -- docs/duet/builds
+          if [ -n "$DROP" ]; then echo "$DROP" | grep -Eq '^[a-z]+$' || exit 1; rm -rf "docs/duet/builds/$DROP"; git rm -rq --cached --ignore-unmatch "docs/duet/builds/$DROP"; fi
           app=${BUILD%%/*}
           d="docs/duet/builds/$app"
           rm -rf "$d"; mkdir -p "$d"
@@ -79,7 +82,7 @@ jobs:
             echo "Google re-signs what testers install, so their APK differs from this one in its signature."
             echo "This branch is only for checking. Never merge it into main."; echo
             cat docs/duet/builds/*/INFO.md; } > docs/duet/builds/README.md
-          git add docs/duet/builds
+          git add -A docs/duet/builds
           git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -qm "Duet builds: $app $VERSION [skip ci]"
           git push -q --force-with-lease="duet/builds:$old" origin next:duet/builds
           echo "Put on duet/builds: $app $VERSION"
