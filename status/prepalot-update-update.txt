@@ -1,18 +1,18 @@
-run 1 update (vc118-run18 to vc120-run22)
+run 2 update (vc118-run18 to vc120-run22)
 PASS old release installs
-test: old start 1: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 4816
+test: old start 1: in.prepalot.app/in.prepalot.app.MainActivity; process 4652
 test: old start 2: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process gone
-test: old start 3: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 6347
-FAIL old: opens and stays open (0 of 3 starts in front, no crash)
+test: old start 3: in.prepalot.app/in.prepalot.app.MainActivity; process 6135
+PASS old: opens and stays open (2 of 3 starts in front, no crash)
 PASS new release installs over the old one Performing Streamed Install Success 
 test: version code 118 to 120
 PASS version code went up
-test: new start 1: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 6570
-test: new start 2: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 6835
-test: new start 3: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; process 6992
-FAIL new: opens and stays open (0 of 3 starts in front, no crash)
+test: new start 1: in.prepalot.app/in.prepalot.app.MainActivity; process 6355
+test: new start 2: in.prepalot.app/in.prepalot.app.MainActivity; process 6654
+test: new start 3: in.prepalot.app/in.prepalot.app.MainActivity; process 6810
+PASS new: opens and stays open (3 of 3 starts in front, no crash)
 test: crash log: none
-2 failed
+0 failed
 test: old prepalot-vc118-release-universal.apk: 15089464 bytes; map files 4; tracemonkey 1; files named facebook 47; facebook classes in code 317
 test: old prepalot-vc118-release.aab: 17920966 bytes; map files 4; tracemonkey 1; files named facebook 47; facebook classes in code 317
 test: new prepalot-vc120-release-universal.apk: 11588425 bytes; map files 0; tracemonkey 0; files named facebook 0; facebook classes in code 0
