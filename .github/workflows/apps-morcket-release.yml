@@ -46,7 +46,7 @@ jobs:
       - name: Install and prepare the Android project
         working-directory: android-app
         run: |
-          (npm ci || npm install) > /dev/null 2>&1 || { echo "::error::npm install failed"; exit 1; }
+          npm ci > /dev/null 2>&1 || { echo "::error::npm install failed"; exit 1; }
           bash tools/build-app.sh > /dev/null
           npx cap add android > /dev/null && bash patch-android.sh > /dev/null && npx cap sync android > /dev/null
       - name: Signing key
