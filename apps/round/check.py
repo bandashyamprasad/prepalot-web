@@ -57,7 +57,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, ".github/workflows/*.yml"))):
     due = [t for c in crons for t in slots(c) if now - t > dt.timedelta(hours=12)]   # 12 hours of grace, GitHub is often late
     if f in KNOWN: note.append("%s (%s)" % (f, KNOWN[f])); continue
     if not last: bad.append("%s has a timer but no run on record" % f)
-    elif due and dt.datetime.fromisoformat(last.replace("Z", "+00:00")) < max(due): bad.append("%s was due %s, last ran %s" % (f, max(due).strftime("%d %b %H:%M"), last[:16]))
+    elif due and dt.datetime.fromisoformat(last.replace("Z", "+00:00")) < max(due): bad.append("%s was due %s, last run on record %s (a good run is sometimes not recorded: look before calling it missed)" % (f, max(due).strftime("%d %b %H:%M"), last[:16]))
     if last and res != "ok": bad.append("%s: last run %s" % (f, res))
 
 h = json.load(open(os.path.join(ROOT, "status/health.json")))
