@@ -1,0 +1,45 @@
+result: failed
++ npm install
++ npx cap add android
++ bash patch-android.sh
++ npx capacitor-assets generate --android
++ npx cap sync android
++ keytool -genkeypair -noprompt -keystore /home/runner/work/_temp/t.jks -storepass testtest -keypass testtest -alias test -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=TEST ONLY'
++ export KEYSTORE_PATH=/home/runner/work/_temp/t.jks KEYSTORE_PASSWORD=testtest KEY_PASSWORD=testtest KEY_ALIAS=test VERSION_CODE=1
++ KEYSTORE_PATH=/home/runner/work/_temp/t.jks
++ KEYSTORE_PASSWORD=testtest
++ KEY_PASSWORD=testtest
++ KEY_ALIAS=test
++ VERSION_CODE=1
++ bash patch-release.sh
++ cd android
++ ./gradlew --no-daemon -q bundleRelease assembleRelease assembleDebug
+FAILURE: Build failed with an exception.
+* What went wrong:
+BUILD FAILED in 13s
+---
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve com.google.crypto.tink:tink:1.7.0.
+     Required by:
+         buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+      > Could not resolve com.google.crypto.tink:tink:1.7.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
+     Required by:
+         buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+      > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
+               > Received status code 429 from server: Too Many Requests
+> There are 37 more failures with identical causes.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 13s
