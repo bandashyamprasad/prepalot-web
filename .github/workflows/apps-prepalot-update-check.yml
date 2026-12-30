@@ -44,7 +44,7 @@ jobs:
           for x in old new; do D=$OLD; [ $x = new ] && D=$NEW
             aws s3 cp "s3://prepalot-store/builds/prepalot/$D/" "$RUNNER_TEMP/$x/" --recursive --exclude "*" --include "*universal.apk" --include "*.aab" --endpoint-url "$EP" --only-show-errors
             for F in "$RUNNER_TEMP/$x"/*.apk "$RUNNER_TEMP/$x"/*.aab; do
-              echo "test: $x $(basename "$F"): $(stat -c %s "$F") bytes; map files $(unzip -l "$F" | grep -Ec '\.map$'); tracemonkey $(unzip -l "$F" | grep -c tracemonkey); files named facebook $(unzip -l "$F" | grep -ci facebook); facebook classes in code $(unzip -p "$F" '*.dex' | grep -ao 'Lcom/facebook/[A-Za-z/]*' | sort -u | wc -l)" | tee -a out/results.txt
+              echo "test: $x $(basename "$F"): $(stat -c %s "$F") bytes; map files $(unzip -l "$F" | grep -v ' BUNDLE-METADATA/' | grep -Ec '\.map$'); tracemonkey $(unzip -l "$F" | grep -c tracemonkey); files named facebook $(unzip -l "$F" | grep -ci facebook); facebook classes in code $(unzip -p "$F" '*.dex' | grep -ao 'Lcom/facebook/[A-Za-z/]*' | sort -u | wc -l)" | tee -a out/results.txt
             done
           done
           cp out/results.txt "$RUNNER_TEMP/look.txt"
