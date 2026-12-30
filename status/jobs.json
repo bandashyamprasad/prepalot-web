@@ -97,8 +97,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T22:45:44Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:42:15Z",
-   "last_success": "2026-12-30T08:42:15Z",
+   "last_run": "2026-12-30T08:45:57Z",
+   "last_success": "2026-12-30T08:45:57Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -201,8 +201,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T18:17:08Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T00:12:07Z",
-   "last_success": "2026-12-30T00:12:07Z",
+   "last_run": "2026-12-30T08:52:53Z",
+   "last_success": "2026-12-30T08:52:53Z",
    "name": "Apps: IngreSense site deploy"
   },
   "apps-ingresense-label-bench.yml": {
@@ -225,8 +225,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-30T08:30:06Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:44:12Z",
-   "last_success": "2026-12-30T08:44:12Z",
+   "last_run": "2026-12-30T08:50:58Z",
+   "last_success": "2026-12-30T08:50:58Z",
    "name": "Apps: IngreSense update test"
   },
   "apps-kaalavartha-build.yml": {
@@ -431,10 +431,10 @@
    "name": "Apps: Play store pictures"
   },
   "apps-prepalot-ads-check.yml": {
-   "failures_in_a_row": 0,
-   "last_failure": "2026-12-29T11:13:10Z",
-   "last_result": "ok",
-   "last_run": "2026-12-29T13:27:12Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2026-12-30T08:46:25Z",
+   "last_result": "failed",
+   "last_run": "2026-12-30T08:46:25Z",
    "last_success": "2026-12-29T13:27:12Z",
    "name": "Apps: Prepalot ads check"
   },
@@ -476,10 +476,11 @@
    "name": "Apps: Prepalot try build"
   },
   "apps-prepalot-update-check.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2026-12-30T08:43:25Z",
-   "last_result": "failed",
-   "last_run": "2026-12-30T08:43:25Z",
+   "last_result": "ok",
+   "last_run": "2026-12-30T08:51:28Z",
+   "last_success": "2026-12-30T08:51:28Z",
    "name": "Apps: Prepalot update check"
   },
   "apps-private-storage-delete.yml": {
@@ -690,8 +691,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:41:57Z",
-   "last_success": "2026-12-30T08:41:57Z",
+   "last_run": "2026-12-30T08:46:29Z",
+   "last_success": "2026-12-30T08:46:29Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -739,8 +740,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:44:53Z",
-   "last_success": "2026-12-30T08:44:53Z",
+   "last_run": "2026-12-30T08:45:28Z",
+   "last_success": "2026-12-30T08:45:28Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -877,5 +878,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-30T08:45:23Z"
+ "written_at": "2026-12-30T08:53:12Z"
 }
