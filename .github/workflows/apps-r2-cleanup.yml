@@ -52,7 +52,7 @@ jobs:
           s3 = boto3.client("s3", endpoint_url="https://%s.r2.cloudflarestorage.com" % os.environ["R2_ACCOUNT_ID"],
                             aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto")
           now = dt.datetime.now(dt.timezone.utc)
-          # Size of every bucket this key can read, by top folder. Listing only.
+          # Size of every bucket this key can read, by folder. Listing only: folders of 20 MB or more, three levels deep.
           try: names = [b["Name"] for b in s3.list_buckets()["Buckets"]]
           except Exception as e:
               names = ["prepalot-store", "label-reader-data", "pinakl-apks", "prepalot-media"]; print("cannot list buckets:", type(e).__name__)
@@ -63,13 +63,15 @@ jobs:
                   for page in s3.get_paginator("list_objects_v2").paginate(Bucket=b):
                       for o in page.get("Contents", []):
                           seg = o["Key"].split("/")
-                          t = "/".join(seg[:2]) if len(seg) > 2 else (seg[0] if len(seg) > 1 else "(loose files)")
-                          tops[t] = tops.get(t, 0) + o["Size"]
+                          t = "/".join(seg[:min(3, len(seg) - 1)]) or "(loose files)"
+                          n, v, new = tops.get(t, (0, 0, o["LastModified"]))
+                          tops[t] = (n + 1, v + o["Size"], max(new, o["LastModified"]))
               except Exception as e:
                   print("BUCKET %s not readable with this key: %s" % (b, type(e).__name__)); continue
-              grand += sum(tops.values())
-              print("BUCKET %-22s %9.3f GB" % (b, sum(tops.values()) / 1e9))
-              for t, v in sorted(tops.items(), key=lambda x: -x[1])[:15]: print("    %-40s %9.1f MB" % (t, v / 1e6))
+              total = sum(x[1] for x in tops.values()); grand += total
+              print("BUCKET %-22s %9.3f GB" % (b, total / 1e9))
+              for t, (n, v, new) in sorted(tops.items(), key=lambda x: -x[1][1]):
+                  if v >= 20e6: print("    %s | %-60s %7d files %9.1f MB  newest %s" % (b, t, n, v / 1e6, new.date()))
           print("ALL READABLE BUCKETS %.3f GB" % (grand / 1e9))
           SPECS = [("prepalot-store", "builds/"), ("label-reader-data", "private/builds/")]
           plan, total_before, total_del = [], 0, 0
