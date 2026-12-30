@@ -223,10 +223,10 @@
   },
   "apps-ingresense-update-test.yml": {
    "failures_in_a_row": 0,
-   "last_failure": "2026-12-30T08:25:29Z",
+   "last_failure": "2026-12-30T08:30:06Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:27:54Z",
-   "last_success": "2026-12-30T08:27:54Z",
+   "last_run": "2026-12-30T08:37:22Z",
+   "last_success": "2026-12-30T08:37:22Z",
    "name": "Apps: IngreSense update test"
   },
   "apps-kaalavartha-build.yml": {
@@ -349,8 +349,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-16T03:37:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-29T09:33:24Z",
-   "last_success": "2026-12-29T09:33:24Z",
+   "last_run": "2026-12-30T08:31:34Z",
+   "last_success": "2026-12-30T08:31:34Z",
    "name": "Apps: Market Replay daily data"
   },
   "apps-morcket-release.yml": {
@@ -453,10 +453,10 @@
    "name": "Apps: Prepalot build pictures"
   },
   "apps-prepalot-release.yml": {
-   "failures_in_a_row": 6,
-   "last_failure": "2026-12-30T07:29:00Z",
+   "failures_in_a_row": 7,
+   "last_failure": "2026-12-30T08:30:37Z",
    "last_result": "failed",
-   "last_run": "2026-12-30T07:29:00Z",
+   "last_run": "2026-12-30T08:30:37Z",
    "last_success": "2026-12-25T17:49:31Z",
    "name": "Apps: Prepalot release"
   },
@@ -732,8 +732,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:13:35Z",
-   "last_success": "2026-12-30T08:13:35Z",
+   "last_run": "2026-12-30T08:28:14Z",
+   "last_success": "2026-12-30T08:28:14Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -833,8 +833,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T07:15:33Z",
-   "last_success": "2026-12-30T07:15:33Z",
+   "last_run": "2026-12-30T08:37:17Z",
+   "last_success": "2026-12-30T08:37:17Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -870,5 +870,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-30T08:28:09Z"
+ "written_at": "2026-12-30T08:37:37Z"
 }
