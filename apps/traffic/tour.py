@@ -54,6 +54,8 @@ def show(label):
 
 for app in ['youtube', 'apps.youtube.music', 'apps.messaging', 'apps.photos', 'apps.maps', 'gm', 'calendar', 'apps.docs']:
     adb('shell', 'pm', 'disable-user', '--user', '0', 'com.google.android.' + app)
+adb('shell', 'svc', 'wifi', 'disable')  # the emulator only records the mobile-data side
+adb('shell', 'svc', 'data', 'enable')
 if PKG:
     print(adb('install', '-g', APK, t=400).strip())
     adb('emu', 'geo', 'fix', '78.4867', '17.3850')
@@ -69,7 +71,7 @@ time.sleep(45)
 screen()
 time.sleep(5)
 for _ in range(3):
-    if not tap('^wait$'):
+    if not tap('^close app$'):
         break
     time.sleep(20)
     adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
