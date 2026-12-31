@@ -75,8 +75,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-25T05:09:46Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T16:04:05Z",
-   "last_success": "2026-12-31T16:04:05Z",
+   "last_run": "2026-12-31T20:36:29Z",
+   "last_success": "2026-12-31T20:36:29Z",
    "name": "Apps: Cruixo India map"
   },
   "apps-cruixo-names.yml": {
@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T19:41:17Z",
-   "last_success": "2026-12-31T19:41:17Z",
+   "last_run": "2026-12-31T20:28:48Z",
+   "last_success": "2026-12-31T20:28:48Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T20:03:24Z",
-   "last_success": "2026-12-31T20:03:24Z",
+   "last_run": "2026-12-31T20:33:16Z",
+   "last_success": "2026-12-31T20:33:16Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -863,8 +863,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T19:57:07Z",
-   "last_success": "2026-12-31T19:57:07Z",
+   "last_run": "2026-12-31T20:36:47Z",
+   "last_success": "2026-12-31T20:36:47Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-31T20:27:34Z"
+ "written_at": "2026-12-31T20:37:10Z"
 }
