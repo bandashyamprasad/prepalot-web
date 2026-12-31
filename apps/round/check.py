@@ -49,7 +49,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, ".github/workflows/*.yml"))):
     f = os.path.basename(path)
     crons = re.findall(r"cron:\s*[\"']([^\"']+)[\"']", open(path, encoding="utf-8").read())
     j = done.get(f, {})
-    if not crons: continue
+    if not crons or (f == "apps-round.yml" and os.environ.get("GITHUB_ACTIONS")): continue   # the daily look doesn't judge itself; run by hand it is judged too
     if f.startswith("apps-"): crons = crons[:1]   # the first line is the job's own time, as in apps-timer.yml; later lines are extra looks (Kaalavartha's dates near an Eid)
     timed += 1
     res = j.get("conclusion") or j.get("last_result") or j.get("result") or "?"
@@ -78,6 +78,7 @@ def warnings():
 found = warnings()
 for i in found or []:
     t = i["title"]
+    if t == "Daily look: something needs attention": continue   # our own, from report.py
     if t in KNOWN: note.append("%s (%s)" % (t, KNOWN[t]))
     else: bad.append("Open warning: " + t)
 well = "%d sites, prepalot.in %d pages, %d timed jobs." % (len(SITES), h["pages_ok"], timed)
