@@ -24,6 +24,7 @@ Times are UTC. Add 5 hours 30 minutes for India. GitHub often starts timed jobs 
 | `apps-kaalavartha-packs-try.yml` | Makes a throwaway Kaalavartha app and tries, on a cloud test phone, the parts of the game that Google Play sends later. Stores nothing | only when you start it | `kaalavartha` |
 | `apps-kaalavartha-dates.yml` | Looks up festival and national-day dates for Kaalavartha and writes `dates.json` to R2 `kaalavartha-data`. Code in `apps/kaalavartha-dates/` | daily 01:47, and more often before an Eid | free calendar sources |
 | `apps-expiry-check.yml` | Counts the days left on the keys, web addresses and certificates of the apps. At 30 days it opens a GitHub issue, which reaches Shyam by mail. Code in `apps/expiry/` | daily 06:25 | nothing |
+| `apps-round.yml` | The daily look: are the sites up, did the timed jobs run, are warnings open? The result goes to `status/round.json`. While something is wrong one GitHub issue stands open, which reaches Shyam by mail. It repairs nothing. Code in `apps/round/` | daily 02:40 | `status/jobs.json` and the sites |
 | `apps-timer.yml` | Starts any timed apps job that is more than 2 hours late, because GitHub's own timer is unreliable here. Runs after the hourly PIB trigger | hourly | `status/jobs.json` |
 | `apps-android.yml` | Builds a test Android app file | only when you start it | `mantra-helper`, `market-replay`, `ride-tracker` (Cruixo), `prepalot-app` |
 
