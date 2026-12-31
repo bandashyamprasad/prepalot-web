@@ -57,6 +57,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, ".github/workflows/*.yml"))):
     due = [t for c in crons for t in slots(c) if now - t > dt.timedelta(hours=12)]   # 12 hours of grace, GitHub is often late
     if f in KNOWN: note.append("%s (%s)" % (f, KNOWN[f])); continue
     if not last: bad.append("%s has a timer but no run on record" % f)
+    elif j.get("expect_hours"):   # Prepalot's daily jobs are started by its own timer, not at the cron time; the status file says how old a good run may be
+        ok = j.get("last_success")
+        if not ok or now - dt.datetime.fromisoformat(ok.replace("Z", "+00:00")) > dt.timedelta(hours=max(j["expect_hours"], 12)): bad.append("%s: last good run on record %s, expected every %d hours" % (f, (ok or "never")[:16], j["expect_hours"]))
     elif due and dt.datetime.fromisoformat(last.replace("Z", "+00:00")) < max(due): bad.append("%s was due %s, last run on record %s (a good run is sometimes not recorded: look before calling it missed)" % (f, max(due).strftime("%d %b %H:%M"), last[:16]))
     if last and res != "ok": bad.append("%s: last run %s" % (f, res))
 
