@@ -1,0 +1,1 @@
+{"category":"format_unsupported","group":"unchecked","label":"An answer format that cannot be solved blind from text yet (drag, select in passage, two-part)","help":"Waits for a checker for that format. Not a fault of the question.","count":0,"cut_at":20000,"items":[]}

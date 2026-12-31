@@ -1,0 +1,1 @@
+{"category":"repair_held","group":"repair","label":"Repair held for human check","help":"An automatic repair changed this question's key or numbers and no code solution or third review confirmed it, so the old version is kept. Re-solve it by hand, then run tools/qbank/repair_guard.py approve <bank> <id> (or leave it).","count":0,"cut_at":20000,"items":[]}
