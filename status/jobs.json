@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T08:05:53Z",
-   "last_success": "2026-12-31T08:05:53Z",
+   "last_run": "2026-12-31T08:16:44Z",
+   "last_success": "2026-12-31T08:16:44Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -356,8 +356,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-16T03:37:31Z",
    "last_result": "ok",
-   "last_run": "2026-12-30T08:31:34Z",
-   "last_success": "2026-12-30T08:31:34Z",
+   "last_run": "2026-12-31T08:33:08Z",
+   "last_success": "2026-12-31T08:33:08Z",
    "name": "Apps: Market Replay daily data"
   },
   "apps-morcket-release.yml": {
@@ -722,8 +722,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-30T18:26:47Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T07:08:18Z",
-   "last_success": "2026-12-31T07:08:18Z",
+   "last_run": "2026-12-31T08:27:22Z",
+   "last_success": "2026-12-31T08:27:22Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2026-12-31T08:03:27Z",
-   "last_success": "2026-12-31T08:03:27Z",
+   "last_run": "2026-12-31T08:12:00Z",
+   "last_success": "2026-12-31T08:12:00Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2026-12-31T08:11:54Z"
+ "written_at": "2026-12-31T08:33:32Z"
 }
