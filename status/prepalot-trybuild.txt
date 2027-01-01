@@ -17,8 +17,6 @@ result: ok
 + cd ..
 + bash check-manifest.sh release
 ---
-Note: /home/runner/work/prepalot-web/prepalot-web/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
 Note: /home/runner/work/prepalot-web/prepalot-web/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some input files use or override a deprecated API.
@@ -27,8 +25,10 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 + cd ..
 + bash check-manifest.sh release
-Manifest: android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+Manifest: android/app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml
 targetSdk=37
+app-release.aab: allowed hosts and Play Integrity are right
+app-release.apk: allowed hosts and Play Integrity are right
 android.permission.ACCESS_ADSERVICES_AD_ID
 android.permission.ACCESS_ADSERVICES_ATTRIBUTION
 android.permission.ACCESS_ADSERVICES_TOPICS
