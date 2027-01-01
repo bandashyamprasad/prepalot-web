@@ -461,10 +461,10 @@
    "name": "Apps: Prepalot build pictures"
   },
   "apps-prepalot-release.yml": {
-   "failures_in_a_row": 7,
-   "last_failure": "2026-12-30T08:30:37Z",
+   "failures_in_a_row": 8,
+   "last_failure": "2027-01-01T03:59:35Z",
    "last_result": "failed",
-   "last_run": "2026-12-30T08:30:37Z",
+   "last_run": "2027-01-01T03:59:35Z",
    "last_success": "2026-12-25T17:49:31Z",
    "name": "Apps: Prepalot release"
   },
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T03:40:30Z",
-   "last_success": "2027-01-01T03:40:30Z",
+   "last_run": "2027-01-01T03:56:16Z",
+   "last_success": "2027-01-01T03:56:16Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-01T03:56:11Z"
+ "written_at": "2027-01-01T03:59:47Z"
 }
