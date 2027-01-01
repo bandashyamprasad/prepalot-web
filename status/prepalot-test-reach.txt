@@ -1,0 +1,26 @@
+test run 14 of vc121-run23, part reach
+PASS release APK installs on a clean phone
+test: internet off: unreachable
+PASS no internet, first start: only Retry ({"off":true,"retry":true,"saved":false,"line":false})
+test: internet on: 100% packet loss
+PASS Retry opens the site once the internet is back
+test: internet off: unreachable
+PASS no internet, after the site has opened: saved pages are offered ({"off":true,"retry":true,"saved":true,"line":true})
+test: saved pages screen: You're offline | Prepalot | Prepalot™ home | Prepalot™ | Log in | Menu | You're offline | This phone has no internet right now. Mock tests, practice and sign-in need a connection, but pages you opened earlier can still be read. | Retry | Pages saved on this device | Nothing is saved yet. Chapters an
+PASS Open saved pages opens the site's list without internet
+test: internet on: 100% packet loss
+PASS debug APK installs
+PASS no Cloudflare block on the home page
+test: native Google plugin present: true
+PASS the page can see the phone-account sign-in
+test: Play Integrity says: refused: integrity: -9: Standard Integrity API error (-9): Binding to the service in the Play Store has failed. This can be due to having an old Play Store version installed on the device.
+PASS the Play Integrity plugin is in the app and answers
+PASS phone sign-out answers
+PASS accounts.google.com opens outside the app (page in the app https://prepalot.in/, in front com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity)
+PASS atpelambkmpakdlkqefg.supabase.co opens outside the app (page in the app https://prepalot.in/, in front com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity)
+PASS example.com opens outside the app (page in the app https://prepalot.in/, in front com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity)
+PASS the founder page opens Cloudflare's sign-in inside the app (https://silent-unit-d6e0.cloudflareaccess.com/cdn-cgi/access/login/prepalot.in)
+test: founder sign-in page says: silent-unit-d6e0.cloudflareaccess.com Log in to prepalot.in Sign in with: Cloudflare
+test: outside link: in front in.prepalot.app/com.outsystems.plugins.inappbrowser.osinappbrowserlib.views.OSIABWebViewActivity; screen: Back to Prepalot | https://www.india.gov.in/ | Start Button | End Button | Home | National Portal of India | Accessibility | National Portal of India | Where Government Information Converges | Online Services | Online Services | Government Schemes | Government Schemes | Citizen Engagements | Citizen
+PASS a link to another site opens in the reading view with Back to Prepalot
+0 failed
