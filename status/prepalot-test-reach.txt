@@ -1,6 +1,9 @@
-test run 14 of vc121-run23, part reach
+test run 15 of vc121-run23, part reach
 PASS release APK installs on a clean phone
 test: internet off: unreachable
+test: first start, no internet: not in front (mCurrentFocus=Window{add4602 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}); screen: Fri, Jan 1 | Fri, Jan 1 | Gmail | Gmail | Photos | Photos | YouTube | YouTube | Home | Phone | Phone | Messages | Messages | Chrome | Chrome | Prepalot | Predicted app: Prepalot | Search | Google app | Voice search | Google Lens
+test: crash log: 
+test: first start, no internet: after bringing it back mCurrentFocus=Window{d0a90db u0 in.prepalot.app/in.prepalot.app.MainActivity}
 PASS no internet, first start: only Retry ({"off":true,"retry":true,"saved":false,"line":false})
 test: internet on: 100% packet loss
 PASS Retry opens the site once the internet is back
