@@ -1,13 +1,12 @@
 {
- "checked_at": "2026-12-31T03:14:47Z",
+ "checked_at": "2027-01-01T04:40:33Z",
  "ok": true,
- "summary": "All well: 9 sites, prepalot.in 242 pages, 28 timed jobs.",
+ "summary": "All well: 9 sites, prepalot.in 239 pages, 28 timed jobs.",
  "faults": [],
  "not_checked": [],
  "known": [
   "ai-verification-models.yml (Prepalot's own job, quiet until 2027-03-31)",
   "bank-review.yml (Prepalot's own job, pauses when the free models are used up, quiet until 2027-03-31)",
-  "exam-dates.yml (reported 29 Dec for the Prepalot chat, quiet until 2027-01-01)",
   "study-chapters.yml (Prepalot's own job, unused since November, quiet until 2027-03-31)",
   "Runs out soon: APPS_REPO_TOKEN (on Shyam's list, renew by 3 January, quiet until 2027-01-03)",
   "Free limit warning: Cloudflare R2 storage (of 10 GB) (clean-up runs on 1 January, quiet until 2027-01-02)"
