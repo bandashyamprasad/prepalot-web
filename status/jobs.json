@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T06:43:35Z",
-   "last_success": "2027-01-01T06:43:35Z",
+   "last_run": "2027-01-01T07:41:31Z",
+   "last_success": "2027-01-01T07:41:31Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -722,8 +722,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-30T18:26:47Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T06:23:22Z",
-   "last_success": "2027-01-01T06:23:22Z",
+   "last_run": "2027-01-01T07:41:25Z",
+   "last_success": "2027-01-01T07:41:25Z",
    "name": "Current affairs"
   },
   "deploy-site.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T07:33:21Z",
-   "last_success": "2027-01-01T07:33:21Z",
+   "last_run": "2027-01-01T07:40:50Z",
+   "last_success": "2027-01-01T07:40:50Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-01T07:40:45Z"
+ "written_at": "2027-01-01T07:41:57Z"
 }
