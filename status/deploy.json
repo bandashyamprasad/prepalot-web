@@ -1,18 +1,8 @@
 {
- "checked_at": "2026-12-31T02:21:53Z",
- "state": "behind",
+ "checked_at": "2027-01-01T02:21:59Z",
+ "state": "current",
  "files_compared": 8,
- "behind": [
-  "/resources/exams/bob-lbo/study-materials/notes-ca.json",
-  "/resources/exams/ibps-clerk-mains/study-materials/notes-ca.json",
-  "/resources/exams/ibps-po-mains/study-materials/notes-ca.json",
-  "/resources/exams/indian-bank-lbo/study-materials/notes-ca.json",
-  "/resources/exams/iob-lbo/study-materials/notes-ca.json",
-  "/resources/exams/pnb-lbo/study-materials/notes-ca.json",
-  "/resources/exams/punjab-sind-bank-lbo/study-materials/notes-ca.json",
-  "/resources/exams/rrb-ntpc-graduate-cbt-1/study-materials/notes-ca.json"
- ],
- "action": "deploy started",
+ "behind": [],
  "last_deploy": {
   "sha": "47369825532f6cd076dbbc16d869c52d79d56fa2",
   "time": "2026-12-31T02:37:00Z",
@@ -102,10 +92,5 @@
    "commits_since_previous": 0,
    "commits": []
   }
- ],
- "deploys_today": {
-  "day": "2026-12-31",
-  "n": 2,
-  "cap": 18
- }
+ ]
 }
