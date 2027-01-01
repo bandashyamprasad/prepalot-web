@@ -101,10 +101,10 @@
    "name": "Apps: save old database copy"
   },
   "apps-cruixo-pip.yml": {
-   "failures_in_a_row": 3,
-   "last_failure": "2027-01-01T22:39:34Z",
+   "failures_in_a_row": 5,
+   "last_failure": "2027-01-01T22:52:01Z",
    "last_result": "failed",
-   "last_run": "2027-01-01T22:39:34Z",
+   "last_run": "2027-01-01T22:52:01Z",
    "last_success": "2027-01-01T21:16:28Z",
    "name": "Apps: Cruixo floating window check"
   },
@@ -171,8 +171,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-30T03:45:08Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T21:20:29Z",
-   "last_success": "2027-01-01T21:20:29Z",
+   "last_run": "2027-01-01T22:47:09Z",
+   "last_success": "2027-01-01T22:47:09Z",
    "name": "Apps: builds for Duet"
   },
   "apps-expiry-check.yml": {
@@ -232,8 +232,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-30T09:36:12Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T21:19:22Z",
-   "last_success": "2027-01-01T21:19:22Z",
+   "last_run": "2027-01-01T22:46:13Z",
+   "last_success": "2027-01-01T22:46:13Z",
    "name": "Apps: IngreSense update test"
   },
   "apps-kaalavartha-build.yml": {
@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T22:27:01Z",
-   "last_success": "2027-01-01T22:27:01Z",
+   "last_run": "2027-01-01T22:41:19Z",
+   "last_success": "2027-01-01T22:41:19Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T22:37:04Z",
-   "last_success": "2027-01-01T22:37:04Z",
+   "last_run": "2027-01-01T22:40:44Z",
+   "last_success": "2027-01-01T22:40:44Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-01T22:40:40Z"
+ "written_at": "2027-01-01T22:52:30Z"
 }
