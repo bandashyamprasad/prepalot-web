@@ -60,3 +60,4 @@ prepalot/vc120
 # Sent to the Play closed test, 1 Jan 2027
 morcket/1.0.156
 swara/1.0.177
+prepalot/vc121
