@@ -1,8 +1,10 @@
 {
- "checked_at": "2027-01-01T04:40:33Z",
- "ok": true,
- "summary": "All well: 9 sites, prepalot.in 239 pages, 28 timed jobs.",
- "faults": [],
+ "checked_at": "2027-01-01T10:11:46Z",
+ "ok": false,
+ "summary": "1 fault(s)",
+ "faults": [
+  "apps-kaalavartha-dates.yml: last run failed"
+ ],
  "not_checked": [],
  "known": [
   "ai-verification-models.yml (Prepalot's own job, quiet until 2027-03-31)",
