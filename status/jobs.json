@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T13:45:22Z",
-   "last_success": "2027-01-01T13:45:22Z",
+   "last_run": "2027-01-01T14:29:18Z",
+   "last_success": "2027-01-01T14:29:18Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T14:03:29Z",
-   "last_success": "2027-01-01T14:03:29Z",
+   "last_run": "2027-01-01T14:33:21Z",
+   "last_success": "2027-01-01T14:33:21Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -863,8 +863,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T12:36:08Z",
-   "last_success": "2027-01-01T12:36:08Z",
+   "last_run": "2027-01-01T14:38:17Z",
+   "last_success": "2027-01-01T14:38:17Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-01T14:25:49Z"
+ "written_at": "2027-01-01T14:38:53Z"
 }
