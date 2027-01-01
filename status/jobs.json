@@ -104,8 +104,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-30T15:12:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T13:52:34Z",
-   "last_success": "2027-01-01T13:52:34Z",
+   "last_run": "2027-01-01T21:06:30Z",
+   "last_success": "2027-01-01T21:06:30Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -193,8 +193,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T06:58:58Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T13:33:15Z",
-   "last_success": "2027-01-01T13:33:15Z",
+   "last_run": "2027-01-01T21:08:01Z",
+   "last_success": "2027-01-01T21:08:01Z",
    "name": "Apps: IngreSense build"
   },
   "apps-ingresense-changes.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T20:52:00Z",
-   "last_success": "2027-01-01T20:52:00Z",
+   "last_run": "2027-01-01T21:03:20Z",
+   "last_success": "2027-01-01T21:03:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-01T21:03:16Z"
+ "written_at": "2027-01-01T21:08:20Z"
 }
