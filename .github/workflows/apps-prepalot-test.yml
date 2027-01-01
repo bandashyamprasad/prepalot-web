@@ -14,6 +14,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { part: [reach, pages] }   # side by side; reach = no-internet start, plugins, which sites stay in the app
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_STORE_MEDIA || secrets.R2_SECRET_ACCESS_KEY }}
@@ -53,14 +56,14 @@ jobs:
           target: google_apis
           disable-animations: true
           profile: pixel_6
-          script: node tools/emulator-check.mjs out-apk/*universal.apk android/app/build/outputs/apk/debug/app-debug.apk out
+          script: node tools/emulator-check.mjs out-apk/*universal.apk android/app/build/outputs/apk/debug/app-debug.apk out ${{ matrix.part }}
       - name: Keep the results (R2 for screenshots, a short note here)
         if: always()
         run: |
-          aws s3 cp out "s3://prepalot-store/builds/prepalot/$BUILD_DIR/test-${{ github.run_number }}/" --recursive --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors || true
+          aws s3 cp out "s3://prepalot-store/builds/prepalot/$BUILD_DIR/test-${{ github.run_number }}-${{ matrix.part }}/" --recursive --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors || true
           git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/pw"
           cd "$RUNNER_TEMP/pw" && mkdir -p status
-          { echo "test run ${{ github.run_number }} of $BUILD_DIR"; grep -E "^(PASS|FAIL|3D|website|test|after|before|am start|history|[0-9]+ failed)" "$GITHUB_WORKSPACE/out/results.txt"; } > status/prepalot-test.txt || true
+          { echo "test run ${{ github.run_number }} of $BUILD_DIR, part ${{ matrix.part }}"; grep -E "^(PASS|FAIL|3D|website|test|after|before|am start|history|[0-9]+ failed)" "$GITHUB_WORKSPACE/out/results.txt"; } > status/prepalot-test-${{ matrix.part }}.txt || true
           git config user.name "apps job" && git config user.email "apps-job@users.noreply.github.com"
-          git add status/prepalot-test.txt && git commit -qm "Prepalot test note [skip ci]"
+          git add status/prepalot-test-${{ matrix.part }}.txt && git commit -qm "Prepalot test note [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
