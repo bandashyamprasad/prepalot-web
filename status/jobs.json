@@ -141,8 +141,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T13:12:56Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T21:43:23Z",
-   "last_success": "2027-01-01T21:43:23Z",
+   "last_run": "2027-01-02T02:40:40Z",
+   "last_success": "2027-01-02T02:40:40Z",
    "name": "Apps: Cruixo SOS check"
   },
   "apps-cruixo-tags.yml": {
@@ -645,8 +645,8 @@
   "apps-timer.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2027-01-02T01:40:20Z",
-   "last_success": "2027-01-02T01:40:20Z",
+   "last_run": "2027-01-02T02:40:40Z",
+   "last_success": "2027-01-02T02:40:40Z",
    "name": "Apps: timer"
   },
   "apps-traffic-check.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:22:50Z",
-   "last_success": "2027-01-02T02:22:50Z",
+   "last_run": "2027-01-02T02:33:17Z",
+   "last_success": "2027-01-02T02:33:17Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -800,8 +800,8 @@
   "pib-trigger.yml": {
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2027-01-02T01:40:12Z",
-   "last_success": "2027-01-02T01:40:12Z",
+   "last_run": "2027-01-02T02:40:29Z",
+   "last_success": "2027-01-02T02:40:29Z",
    "name": "PIB trigger (starts the PIB job on the Oracle runner)"
   },
   "purge-inactive-accounts.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T02:30:59Z"
+ "written_at": "2027-01-02T02:40:54Z"
 }
