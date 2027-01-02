@@ -13,7 +13,7 @@ concurrency:
 jobs:
   pip:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.check == 'track' && 300 || inputs.check == 'track-short' && 90 || 60 }}
+    timeout-minutes: ${{ inputs.check == 'track' && 300 || inputs.check == 'track-short' && 90 || inputs.check == 'push' && 85 || 60 }}
     steps:
       - uses: actions/checkout@v4
         with:
