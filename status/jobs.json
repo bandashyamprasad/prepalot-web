@@ -44,8 +44,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-24T06:13:06Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T16:25:59Z",
-   "last_success": "2027-01-02T16:25:59Z",
+   "last_run": "2027-01-02T17:00:17Z",
+   "last_success": "2027-01-02T17:00:17Z",
    "name": "Apps: Cruixo site deploy"
   },
   "apps-cruixo-figures.yml": {
@@ -369,11 +369,11 @@
    "name": "Apps: Morcket release"
   },
   "apps-morcket-test.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2027-01-02T16:39:13Z",
-   "last_result": "failed",
-   "last_run": "2027-01-02T16:39:13Z",
-   "last_success": "2027-01-02T15:37:33Z",
+   "last_result": "ok",
+   "last_run": "2027-01-02T16:55:41Z",
+   "last_success": "2027-01-02T16:55:41Z",
    "name": "Apps: Morcket feature test"
   },
   "apps-morcket-update-test.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T16:40:40Z",
-   "last_success": "2027-01-02T16:40:40Z",
+   "last_run": "2027-01-02T16:52:26Z",
+   "last_success": "2027-01-02T16:52:26Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T16:48:46Z"
+ "written_at": "2027-01-02T17:00:38Z"
 }
