@@ -141,8 +141,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2027-01-02T07:05:57Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T13:24:39Z",
-   "last_success": "2027-01-02T13:24:39Z",
+   "last_run": "2027-01-02T14:35:26Z",
+   "last_success": "2027-01-02T14:35:26Z",
    "name": "Apps: Cruixo SOS check"
   },
   "apps-cruixo-tags.yml": {
@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T13:41:53Z",
-   "last_success": "2027-01-02T13:41:53Z",
+   "last_run": "2027-01-02T14:35:18Z",
+   "last_success": "2027-01-02T14:35:18Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T14:03:45Z",
-   "last_success": "2027-01-02T14:03:45Z",
+   "last_run": "2027-01-02T14:33:20Z",
+   "last_success": "2027-01-02T14:33:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -863,8 +863,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T13:40:24Z",
-   "last_success": "2027-01-02T13:40:24Z",
+   "last_run": "2027-01-02T14:35:53Z",
+   "last_success": "2027-01-02T14:35:53Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T14:26:29Z"
+ "written_at": "2027-01-02T14:36:13Z"
 }
