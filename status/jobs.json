@@ -141,8 +141,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2027-01-02T07:05:57Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T10:21:23Z",
-   "last_success": "2027-01-02T10:21:23Z",
+   "last_run": "2027-01-02T13:24:39Z",
+   "last_success": "2027-01-02T13:24:39Z",
    "name": "Apps: Cruixo SOS check"
   },
   "apps-cruixo-tags.yml": {
@@ -193,8 +193,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T06:58:58Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T10:47:33Z",
-   "last_success": "2027-01-02T10:47:33Z",
+   "last_run": "2027-01-02T13:26:35Z",
+   "last_success": "2027-01-02T13:26:35Z",
    "name": "Apps: IngreSense build"
   },
   "apps-ingresense-changes.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T13:03:19Z",
-   "last_success": "2027-01-02T13:03:19Z",
+   "last_run": "2027-01-02T13:24:14Z",
+   "last_success": "2027-01-02T13:24:14Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T13:24:10Z"
+ "written_at": "2027-01-02T13:26:54Z"
 }
