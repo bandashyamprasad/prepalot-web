@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:31:32Z",
-   "last_success": "2027-01-02T07:31:32Z",
+   "last_run": "2027-01-02T07:49:14Z",
+   "last_success": "2027-01-02T07:49:14Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -104,8 +104,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2027-01-02T02:53:00Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:07:49Z",
-   "last_success": "2027-01-02T07:07:49Z",
+   "last_run": "2027-01-02T07:46:27Z",
+   "last_success": "2027-01-02T07:46:27Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -138,11 +138,11 @@
    "name": "Cruixo route server check"
   },
   "apps-cruixo-sos.yml": {
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2027-01-02T07:05:57Z",
-   "last_result": "failed",
-   "last_run": "2027-01-02T07:05:57Z",
-   "last_success": "2027-01-02T02:40:40Z",
+   "last_result": "ok",
+   "last_run": "2027-01-02T07:46:11Z",
+   "last_success": "2027-01-02T07:46:11Z",
    "name": "Apps: Cruixo SOS check"
   },
   "apps-cruixo-tags.yml": {
@@ -690,8 +690,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:52:14Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:15:37Z",
-   "last_success": "2027-01-02T02:15:37Z",
+   "last_run": "2027-01-02T07:49:14Z",
+   "last_success": "2027-01-02T07:49:14Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:16:04Z",
-   "last_success": "2027-01-02T07:16:04Z",
+   "last_run": "2027-01-02T07:44:19Z",
+   "last_success": "2027-01-02T07:44:19Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:33:30Z",
-   "last_success": "2027-01-02T07:33:30Z",
+   "last_run": "2027-01-02T07:40:31Z",
+   "last_success": "2027-01-02T07:40:31Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T07:40:27Z"
+ "written_at": "2027-01-02T07:49:35Z"
 }
