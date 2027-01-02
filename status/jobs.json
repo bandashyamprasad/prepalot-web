@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T18:55:11Z",
-   "last_success": "2027-01-02T18:55:11Z",
+   "last_run": "2027-01-02T19:25:33Z",
+   "last_success": "2027-01-02T19:25:33Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T19:15:06Z",
-   "last_success": "2027-01-02T19:15:06Z",
+   "last_run": "2027-01-02T19:19:49Z",
+   "last_success": "2027-01-02T19:19:49Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -863,8 +863,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:04:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T18:38:03Z",
-   "last_success": "2027-01-02T18:38:03Z",
+   "last_run": "2027-01-02T19:29:20Z",
+   "last_success": "2027-01-02T19:29:20Z",
    "name": "Copy media to R2"
   },
   "site-health.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T19:19:44Z"
+ "written_at": "2027-01-02T19:29:37Z"
 }
