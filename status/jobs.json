@@ -29,8 +29,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-27T19:22:43Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T08:07:59Z",
-   "last_success": "2027-01-02T08:07:59Z",
+   "last_run": "2027-01-02T10:50:04Z",
+   "last_success": "2027-01-02T10:50:04Z",
    "name": "Apps: build hashes"
   },
   "apps-compile-check.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T10:47:59Z",
-   "last_success": "2027-01-02T10:47:59Z",
+   "last_run": "2027-01-02T10:48:59Z",
+   "last_success": "2027-01-02T10:48:59Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -778,8 +778,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2027-01-02T06:18:49Z",
-   "last_success": "2027-01-02T06:18:49Z",
+   "last_run": "2027-01-02T10:49:57Z",
+   "last_success": "2027-01-02T10:49:57Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T10:48:54Z"
+ "written_at": "2027-01-02T10:50:16Z"
 }
