@@ -245,10 +245,10 @@
    "name": "Apps: Kaalavartha build"
   },
   "apps-kaalavartha-dates.yml": {
-   "failures_in_a_row": 1,
-   "last_failure": "2027-01-02T04:40:47Z",
+   "failures_in_a_row": 2,
+   "last_failure": "2027-01-02T08:32:05Z",
    "last_result": "failed",
-   "last_run": "2027-01-02T04:40:47Z",
+   "last_run": "2027-01-02T08:32:05Z",
    "last_success": "2027-01-02T00:56:48Z",
    "name": "Apps: Kaalavartha festival dates"
   },
@@ -356,8 +356,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-16T03:37:31Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T14:40:51Z",
-   "last_success": "2027-01-01T14:40:51Z",
+   "last_run": "2027-01-02T08:29:12Z",
+   "last_success": "2027-01-02T08:29:12Z",
    "name": "Apps: Market Replay daily data"
   },
   "apps-morcket-release.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T08:24:29Z",
-   "last_success": "2027-01-02T08:24:29Z",
+   "last_run": "2027-01-02T08:25:29Z",
+   "last_success": "2027-01-02T08:25:29Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T08:25:25Z"
+ "written_at": "2027-01-02T08:32:41Z"
 }
