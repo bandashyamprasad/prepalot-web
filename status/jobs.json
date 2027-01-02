@@ -104,8 +104,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2027-01-01T22:52:01Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:02:14Z",
-   "last_success": "2027-01-02T02:02:14Z",
+   "last_run": "2027-01-02T02:13:28Z",
+   "last_success": "2027-01-02T02:13:28Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -156,8 +156,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T12:49:30Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T21:10:42Z",
-   "last_success": "2027-01-01T21:10:42Z",
+   "last_run": "2027-01-02T02:10:08Z",
+   "last_success": "2027-01-02T02:10:08Z",
    "name": "Apps - Cruixo Play video"
   },
   "apps-downloads-remove.yml": {
@@ -208,8 +208,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-23T18:17:08Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T01:38:28Z",
-   "last_success": "2027-01-02T01:38:28Z",
+   "last_run": "2027-01-02T02:16:05Z",
+   "last_success": "2027-01-02T02:16:05Z",
    "name": "Apps: IngreSense site deploy"
   },
   "apps-ingresense-label-bench.yml": {
@@ -690,8 +690,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-09T14:52:14Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T20:42:15Z",
-   "last_success": "2027-01-01T20:42:15Z",
+   "last_run": "2027-01-02T02:15:37Z",
+   "last_success": "2027-01-02T02:15:37Z",
    "name": "Question bank review (free models)"
   },
   "commons-pictures.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:01:16Z",
-   "last_success": "2027-01-02T02:01:16Z",
+   "last_run": "2027-01-02T02:03:23Z",
+   "last_success": "2027-01-02T02:03:23Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T02:03:19Z"
+ "written_at": "2027-01-02T02:16:20Z"
 }
