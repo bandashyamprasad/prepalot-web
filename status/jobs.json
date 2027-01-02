@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T06:03:17Z",
-   "last_success": "2027-01-02T06:03:17Z",
+   "last_run": "2027-01-02T06:04:19Z",
+   "last_success": "2027-01-02T06:04:19Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -778,8 +778,8 @@
    "expect_hours": 26,
    "failures_in_a_row": 0,
    "last_result": "ok",
-   "last_run": "2027-01-02T03:54:27Z",
-   "last_success": "2027-01-02T03:54:27Z",
+   "last_run": "2027-01-02T06:18:49Z",
+   "last_success": "2027-01-02T06:18:49Z",
    "name": "Tell Bing and DuckDuckGo about changed pages (IndexNow)"
   },
   "interview-content.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T06:04:15Z"
+ "written_at": "2027-01-02T06:19:04Z"
 }
