@@ -2,10 +2,10 @@
  "jobs": {
   "ai-verification-models.yml": {
    "expect_hours": 50,
-   "failures_in_a_row": 0,
-   "last_failure": "2027-01-01T02:50:31Z",
-   "last_result": "ok",
-   "last_run": "2027-01-01T10:11:09Z",
+   "failures_in_a_row": 1,
+   "last_failure": "2027-01-02T02:50:20Z",
+   "last_result": "failed",
+   "last_run": "2027-01-02T02:50:20Z",
    "last_success": "2027-01-01T10:11:09Z",
    "name": "Verification model names and syllabus labels"
   },
@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T01:41:12Z",
-   "last_success": "2027-01-02T01:41:12Z",
+   "last_run": "2027-01-02T02:49:39Z",
+   "last_success": "2027-01-02T02:49:39Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:40:58Z",
-   "last_success": "2027-01-02T02:40:58Z",
+   "last_run": "2027-01-02T02:44:40Z",
+   "last_success": "2027-01-02T02:44:40Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T02:44:36Z"
+ "written_at": "2027-01-02T02:50:33Z"
 }
