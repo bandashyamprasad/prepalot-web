@@ -754,16 +754,16 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-29T02:37:12Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:44:23Z",
-   "last_success": "2027-01-02T02:44:23Z",
+   "last_run": "2027-01-02T07:58:56Z",
+   "last_success": "2027-01-02T07:58:56Z",
    "name": "Exam dates and official sources"
   },
   "export-logs.yml": {
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:40:31Z",
-   "last_success": "2027-01-02T07:40:31Z",
+   "last_run": "2027-01-02T07:49:40Z",
+   "last_success": "2027-01-02T07:49:40Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T07:49:35Z"
+ "written_at": "2027-01-02T07:59:10Z"
 }
