@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:49:14Z",
-   "last_success": "2027-01-02T07:49:14Z",
+   "last_run": "2027-01-02T08:00:02Z",
+   "last_success": "2027-01-02T08:00:02Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -193,8 +193,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T06:58:58Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T02:51:37Z",
-   "last_success": "2027-01-02T02:51:37Z",
+   "last_run": "2027-01-02T07:59:52Z",
+   "last_success": "2027-01-02T07:59:52Z",
    "name": "Apps: IngreSense build"
   },
   "apps-ingresense-changes.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T07:49:40Z",
-   "last_success": "2027-01-02T07:49:40Z",
+   "last_run": "2027-01-02T07:59:14Z",
+   "last_success": "2027-01-02T07:59:14Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T07:59:10Z"
+ "written_at": "2027-01-02T08:00:22Z"
 }
