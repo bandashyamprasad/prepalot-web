@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T08:00:02Z",
-   "last_success": "2027-01-02T08:00:02Z",
+   "last_run": "2027-01-02T18:55:11Z",
+   "last_success": "2027-01-02T18:55:11Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -713,8 +713,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-28T14:28:28Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T18:27:35Z",
-   "last_success": "2027-01-02T18:27:35Z",
+   "last_run": "2027-01-02T18:41:10Z",
+   "last_success": "2027-01-02T18:41:10Z",
    "name": "Current affairs (PIB, Oracle machine)"
   },
   "current-affairs.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T18:38:23Z",
-   "last_success": "2027-01-02T18:38:23Z",
+   "last_run": "2027-01-02T18:52:20Z",
+   "last_success": "2027-01-02T18:52:20Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T18:40:27Z"
+ "written_at": "2027-01-02T18:55:29Z"
 }
