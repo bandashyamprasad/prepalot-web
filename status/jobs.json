@@ -14,8 +14,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-18T20:08:22Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T20:00:21Z",
-   "last_success": "2027-01-01T20:00:21Z",
+   "last_run": "2027-01-02T06:57:15Z",
+   "last_success": "2027-01-02T06:57:15Z",
    "name": "AI verification"
   },
   "apps-android.yml": {
@@ -104,8 +104,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2027-01-02T02:53:00Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T06:36:07Z",
-   "last_success": "2027-01-02T06:36:07Z",
+   "last_run": "2027-01-02T06:57:13Z",
+   "last_success": "2027-01-02T06:57:13Z",
    "name": "Apps: Cruixo floating window check"
   },
   "apps-cruixo-push-check.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T06:40:48Z",
-   "last_success": "2027-01-02T06:40:48Z",
+   "last_run": "2027-01-02T06:52:25Z",
+   "last_success": "2027-01-02T06:52:25Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T06:41:58Z"
+ "written_at": "2027-01-02T06:57:32Z"
 }
