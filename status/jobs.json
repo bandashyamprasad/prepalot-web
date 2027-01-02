@@ -2,11 +2,11 @@
  "jobs": {
   "ai-verification-models.yml": {
    "expect_hours": 50,
-   "failures_in_a_row": 1,
+   "failures_in_a_row": 0,
    "last_failure": "2027-01-02T02:50:20Z",
-   "last_result": "failed",
-   "last_run": "2027-01-02T02:50:20Z",
-   "last_success": "2027-01-01T10:11:09Z",
+   "last_result": "ok",
+   "last_run": "2027-01-02T09:33:33Z",
+   "last_success": "2027-01-02T09:33:33Z",
    "name": "Verification model names and syllabus labels"
   },
   "ai-verification.yml": {
@@ -419,8 +419,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:11:31Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T04:40:50Z",
-   "last_success": "2027-01-02T04:40:50Z",
+   "last_run": "2027-01-02T09:33:26Z",
+   "last_success": "2027-01-02T09:33:26Z",
    "name": "Apps: pinakl.in deploy"
   },
   "apps-pinakl-prepalot-key.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T09:14:10Z",
-   "last_success": "2027-01-02T09:14:10Z",
+   "last_run": "2027-01-02T09:33:24Z",
+   "last_success": "2027-01-02T09:33:24Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T09:33:19Z"
+ "written_at": "2027-01-02T09:34:07Z"
 }
