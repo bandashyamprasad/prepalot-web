@@ -1,16 +1,14 @@
 {
- "checked_at": "2027-01-01T10:11:46Z",
- "ok": false,
- "summary": "1 fault(s)",
- "faults": [
-  "apps-kaalavartha-dates.yml: last run failed"
- ],
+ "checked_at": "2027-01-02T04:40:49Z",
+ "ok": true,
+ "summary": "All well: 9 sites, prepalot.in 240 pages, 28 timed jobs.",
+ "faults": [],
  "not_checked": [],
  "known": [
   "ai-verification-models.yml (Prepalot's own job, quiet until 2027-03-31)",
   "bank-review.yml (Prepalot's own job, pauses when the free models are used up, quiet until 2027-03-31)",
   "study-chapters.yml (Prepalot's own job, unused since November, quiet until 2027-03-31)",
   "Runs out soon: APPS_REPO_TOKEN (on Shyam's list, renew by 3 January, quiet until 2027-01-03)",
-  "Free limit warning: Cloudflare R2 storage (of 10 GB) (clean-up runs on 1 January, quiet until 2027-01-02)"
+  "Free limit warning: Cloudflare R2 storage (of 10 GB) (107% on 2 January, asked about another clean-up, quiet until 2027-01-05)"
  ]
 }
