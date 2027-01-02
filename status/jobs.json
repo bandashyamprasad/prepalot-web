@@ -332,8 +332,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-25T06:04:32Z",
    "last_result": "ok",
-   "last_run": "2027-01-01T13:10:10Z",
-   "last_success": "2027-01-01T13:10:10Z",
+   "last_run": "2027-01-02T04:02:44Z",
+   "last_success": "2027-01-02T04:02:44Z",
    "name": "Apps: free limits check"
   },
   "apps-mantra-deploy.yml": {
@@ -762,8 +762,8 @@
    "failures_in_a_row": 0,
    "last_failure": "2026-12-22T16:41:09Z",
    "last_result": "ok",
-   "last_run": "2027-01-02T03:52:18Z",
-   "last_success": "2027-01-02T03:52:18Z",
+   "last_run": "2027-01-02T03:54:49Z",
+   "last_success": "2027-01-02T03:54:49Z",
    "name": "Export and delete run logs"
   },
   "gbt-or.yml": {
@@ -900,5 +900,5 @@
    "name": "Listen voices: fetch to R2"
   }
  },
- "written_at": "2027-01-02T03:54:44Z"
+ "written_at": "2027-01-02T04:03:21Z"
 }
